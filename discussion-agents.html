@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GPT-6 Astra 前后的具身 Agent 研究 · 具身纪事</title><link rel="stylesheet" href="assets/report.css"><style>
+.reportStandalone header small{display:block;margin-top:1.4em}.reportStandalone h1{margin-top:.25em}
+.reportStandalone figure{margin:1em 0}.reportStandalone figure img,.reportStandalone video{display:block;max-width:100%;width:100%;height:auto}
+.reportStandalone figcaption{font-size:13px;line-height:1.65;color:#526059;margin-top:.35em}
+.reportStandalone .reportTable{overflow-x:auto}.reportStandalone .reportTable table{min-width:520px}.reportStandalone .reportTable th,.reportStandalone .reportTable td{vertical-align:top}
+.reportStandalone details{margin:1em 0}.reportStandalone summary{cursor:pointer;color:#28596c}
+.reportStandalone .phaseGroup{margin-top:2em}.reportStandalone .phaseGroup h4{font:600 20px/1.55 Georgia,"Songti SC",serif;margin:0 0 6px}
+</style><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head><body class="reportStandalone">
+<header class="top"><div class="navwrap"><a class="brand" href="index.html#timeline" data-home><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
+<nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
+</div></header>
+<main>
+<header><div class="topicMeta"><small>专题讨论 · 资料截至 2026 年 11 月 30 日</small><div class="topicLinks"><a href="discussion-world-models.html">世界模型专题</a></div></div>
+<h1>GPT-6 Astra 前后的具身 Agent 研究</h1>
+<p>2026 年 9 月 3 日 GPT-6 Astra 发布前，具身 Agent 的研究已从选择预定义技能延伸到生成运动轨迹。此后的真机实验又提出一个问题：当模型同时负责执行和判断任务是否完成，它的判断有多可靠？Mecka 在 538 次试验中记录了 222 次模型自报完成，其中 143 次通过人工验收。</p>
+<div class="reportRefs"><a href="https://openai.com/index/gpt-6-astra/">OpenAI · GPT-6 Astra 发布公告</a></div>
+<nav id="comparison" class="reportToc" aria-label="专题目录与真机案例"><a href="#before">技能选择</a><a href="#motion">程序与轨迹</a><a href="#memory">VLA 与记忆</a><a href="#after">泛化与边界</a><a href="#mecka-wetlabs">Mecka 真机评测</a><a href="#efficiency">蒸馏与效率</a></nav></header>
+
+<article id="before"><small>2022 年春夏 · Astra 前</small><h2>一、技能选择与任务规划</h2><p>机器人已经会抓取和导航。语言模型能否把长指令分解成可行的技能序列，并在某一步失败时重新选择？</p>
+<section class="reportPart" id="interfaces"><h3>2022 年 4 月 · SayCan 的技能选择</h3>
+<p>面对清理洒出饮料的指令，SayCan 需要从已有技能中选出取海绵等操作。语言模型评估候选技能与指令的相关性，价值函数估计该技能在当前状态下成功的可能性。系统根据两者的乘积选择技能，再由预训练策略执行抓取。</p>
+<p>8 月公布的 PaLM-SayCan 结果覆盖两处厨房、101 项指令。规划正确率为 84%，实际执行成功率为 74%。两项指标分别评估技能序列是否合理，以及该序列能否在现场完成。</p>
+<figure><video controls playsinline poster="assets/agent-demo-say.webp" preload="none" aria-label="SayCan 厨房操作。机器人按规划顺序执行已有技能。"><source src="https://say-can.github.io/img/demo_sequence_compressed.mp4" type="video/mp4"></source></video><figcaption>SayCan 厨房操作。机器人按规划顺序执行已有技能。</figcaption></figure>
+<div class="reportRefs"><a href="https://say-can.github.io/">SayCan · 发布记录、规划与执行分项</a> · <a href="https://arxiv.org/abs/2204.01691v1">4 月首版论文</a></div>
+
+</section>
+<section class="reportPart" id="inner"><h3>2022 年 7 月 · Inner Monologue 的执行反馈</h3>
+<p>Inner Monologue 将执行结果作为语言反馈送回规划器。一次抓取失败后，模型可以根据成功检测信号重新选择技能，也可以根据场景描述更新后续步骤。作者在桌面整理和厨房移动操作等任务中比较不同反馈来源，考察机器人能否在中间步骤失败后继续完成整条指令。</p>
+<figure><video controls playsinline poster="assets/agent-demo-inner.webp" preload="none" aria-label="将饮料放入上层抽屉。研究者在执行中人为干预，用以观察收到失败反馈后的重规划。"><source src="https://innermonologue.github.io/img/im_demo3_an.mp4" type="video/mp4"></source></video><figcaption>将饮料放入上层抽屉。研究者在执行中人为干预，用以观察收到失败反馈后的重规划。</figcaption></figure>
+<div class="reportRefs"><a href="https://innermonologue.github.io/">Inner Monologue · 反馈条件与仿真、真机实验</a></div>
+
+</section>
+</article>
+
+<article id="motion"><small>2022 年秋至 2023 年 · Astra 前</small><h2>二、程序生成与运动约束</h2><p>将一组方块旋转 45 度，需要计算每个方块的新落点。这一时期，模型开始参与动作的几何定义，从调用取放函数延伸到指定空间约束和生成末端轨迹。</p>
+<section class="reportPart" id="code"><h3>2022 年 9 月 · Code as Policies 的程序生成</h3>
+<p>Code as Policies 将语言指令翻译成可执行程序。在桌面方块实验中，模型根据“将正方形旋转 45 度”的指令查询原有布局，计算旋转后的目标坐标，再调用取放函数逐块移动。旋转角度与方块布局由生成的代码处理，物体定位和抓取由已有接口完成。</p>
+<p>论文另用 HumanEval 评估模型递归生成辅助函数的能力。文中报告的 39.8% 对应该代码基准，真机方块实验的指令和执行录像见作者项目页。</p>
+<div class="reportRefs"><a href="https://code-as-policies.github.io/">作者项目 · Blocks 的指令、提示与录像</a> · <a href="https://arxiv.org/abs/2209.07753v1">Code as Policies 首版</a></div>
+<details><summary>播放方块排列的真机原片</summary><figure><video controls playsinline preload="none" aria-label="Code as Policies 方块排列"><source src="https://code-as-policies.github.io/videos/blocks.mp4" type="video/mp4"></source></video><figcaption>Code as Policies 的 Blocks 真机演示。项目页列有对应指令。</figcaption></figure></details>
+
+</section>
+<section class="reportPart" id="vox"><h3>2023 年 7 月 · VoxPoser 的空间约束</h3>
+<p>VoxPoser 生成的程序在三维空间中表示末端应接近的位置、应避开的区域及朝向约束。运动规划器据此搜索轨迹。在将抽屉打开一半的实验中，机器人先完全打开抽屉，测量把手行程，再将把手移回中点。</p>
+<p>与 Code as Policies 的取放示例相比，VoxPoser 允许语言指令约束末端经过哪些位置。约束能否满足，同时取决于视觉定位、轨迹规划和底层控制的精度。</p>
+<figure><video controls playsinline poster="assets/agent-demo-vox.webp" preload="none" aria-label="关闭上层抽屉时受到外部干扰。与正文的半程开抽屉属于同一项目的不同实验。"><source src="https://voxposer.github.io/media/videos/close-top-drawer-dist.mp4" type="video/mp4"></source></video><figcaption>关闭上层抽屉时受到外部干扰。与正文的半程开抽屉属于同一项目的不同实验。</figcaption></figure>
+<div class="reportRefs"><a href="https://voxposer.github.io/">VoxPoser · 抽屉实验、值图与接口</a> · <a href="https://arxiv.org/abs/2307.05973v1">论文首版</a></div></section>
+<section class="reportPart" id="kwon-trajectories"><h3>2023 年 10 月 · Kwon 等的零样本轨迹生成</h3>
+<p>Kwon、Di Palo 和 Johns 让 GPT-4 编写 Python 程序，生成一系列末端位姿。在抓碗示例中，模型最初把抓取点设在碗的中心。物体跟踪器返回了执行期间碗的三维位置。模型据此判断碗仍在桌面上，两次修订轨迹后完成抓取。</p>
+<p>首版研究的 26 项真机任务包括擦盘子和开瓶盖。作者记录了几类不同的失败：检测器未定位目标，模型估错抓取高度，或生成的擦拭轨迹缺少下压动作。即便最终表现都为抓取或操作失败，所需修正也分别涉及感知、位姿估计与运动程序。</p>
+<figure><video controls playsinline poster="assets/agent-demo-kwon.webp" preload="none" aria-label="抓碗试验中，模型依据物体位置判断抓取失败，两次修订轨迹后将碗提起。"><source src="https://video.wixstatic.com/video/a40efa_7d643edd3d44496298a4913ef8616a7e/720p/mp4/file.mp4" type="video/mp4"></source></video><figcaption>抓碗试验中，模型依据物体位置判断抓取失败，两次修订轨迹后将碗提起。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/abs/2310.11604v1">10 月 17 日首版 · Language Models as Zero-Shot Trajectory Generators</a> · <a href="https://www.robot-learning.uk/language-models-trajectory-generators">作者原片 · 抓碗重试及六个失败案例</a></div></section>
+</article>
+
+<article id="memory"><small>2025 年至 2026 年夏 · Astra 前</small><h2>三、VLA 编排与长任务记忆</h2><p>在长任务中，局部动作策略可以完成一次抓取，后续操作却可能取决于先前的布局或上一次失败。下面的系统分别将任务分解、执行验证和历史信息放在规划模型、程序或动作策略中。</p>
+<section class="reportPart" id="gemini"><h3>2025 年 9 月 · Gemini Robotics 1.5 的分层控制</h3>
+<p>在垃圾分类演示中，Gemini Robotics-ER 1.5 查询当地回收规则、识别物品并检查进度，以语言指令向 Gemini Robotics 1.5 分配操作。后者作为视觉—语言—动作模型执行取放。一次分类成功同时依赖规则判断与操作执行，单凭演示难以估计两层模型各自的贡献。</p>
+<figure id="gemini-demo">
+<video controls playsinline loop preload="metadata" aria-label="Gemini Robotics-ER 1.5" data-src="https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/media/er_capabilities_sept24_NeAsztE.mp4#t=0.1"></video>
+<figcaption>Gemini Robotics-ER 1.5 · 目标定位、轨迹预测与任务进度判断。垃圾分类完整演示见下方原片。</figcaption>
+</figure>
+<script>
+{
+ const demo = document.getElementById('gemini-demo');
+ const video = demo.querySelector('video');
+ if (location.protocol === 'https:' || location.protocol === 'http:') {
+  const frame = document.createElement('iframe');
+  frame.title = 'Gemini Robotics 1.5 官方操作演示';
+  frame.loading = 'lazy';
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.allow = 'encrypted-media; fullscreen; picture-in-picture';
+  frame.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;border:0';
+  frame.src = 'https://www.youtube-nocookie.com/embed/AMRxbIO04kQ?playsinline=1';
+  video.replaceWith(frame);
+  demo.querySelector('figcaption').textContent = 'Google DeepMind 官方演示，展示推理模型调用工具并向动作模型分配操作。';
+ } else {
+  video.addEventListener('error', () => {
+    const link = document.createElement('a');
+    link.href = 'https://www.youtube.com/watch?v=AMRxbIO04kQ';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const cover = new Image();
+    cover.alt = 'Gemini Robotics 1.5 · YouTube ↗';
+    cover.src = 'https://i.ytimg.com/vi/AMRxbIO04kQ/hqdefault.jpg';
+    link.append(cover);
+    video.replaceWith(link);
+    demo.querySelector('figcaption').textContent = 'Gemini Robotics 1.5 · YouTube ↗';
+  }, {once:true});
+  video.src = video.dataset.src;
+ }
+}
+</script>
+<div class="reportRefs"><a href="https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/">Google DeepMind · 两个模型的接口与回收分类演示</a> · <a href="https://www.youtube.com/watch?v=AMRxbIO04kQ" target="_blank" rel="noopener">垃圾分类演示 · YouTube ↗</a></div></section>
+<section class="reportPart" id="gap"><h3>2026 年 7 月 · GaP 的模拟排练与程序修订</h3>
+<p>GaP 将感知、规划和控制组织为可修改的程序图。在爆米花实验中，模拟器改变锅的位置和朝向，系统根据运行结果修改程序。作者展示了十轮修订。最终程序在真机上成功 18/20 次，同任务的 TipTop 为 0/20。两次失败分别源于逆运动学求解和运动误差累积导致的抓取偏移。</p>
+<figure><img src="assets/agent-popcorn.webp" loading="lazy" width="1692" height="514" alt="GaP 论文图 2，锅的位置变化、十轮程序修改以及抓锅与放锅的轨迹"><figcaption>GaP 图 2。左侧为锅的初始位姿变化，右侧记录模拟排练中的程序修订。</figcaption></figure>
+<p>在双臂翻转周转箱的仿真实验中，手写程序成功 148/150 次，GaP 程序成功 143/150 次。连续运行三小时，两者分别完成 19.33 和 18.33 次/小时。这组结果衡量生成程序的执行表现。评估它能节省多少开发工时，还需计入模拟器搭建、技能库准备与调试时间。</p>
+<figure><video controls playsinline poster="assets/agent-demo-gap.webp" preload="none" aria-label="GaP 在真机上执行模拟排练后生成的爆米花程序。"><source src="https://graph-robots.github.io/gap/assets/video/popcorn_real.mp4" type="video/mp4"></source></video><figcaption>GaP 在真机上执行模拟排练后生成的爆米花程序。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2607.05369v1">GaP 首版 · 图 2、表 2 和表 4</a> · <a href="https://graph-robots.github.io/gap/">作者项目 · 图程序与真机原片</a></div>
+</section>
+<section class="reportPart" id="memory-vla"><h3>2026 年 7 月 9 日 · Harness VLA 保存操作经验，供下次调用</h3>
+<p>任务指令换了目标，或者物体换了位置，原有 VLA 未必知道何时重新接近、何时重试。Harness VLA 保留 VLA 权重，将其作为可重复调用的接触操作。上层 agent 负责重新定位目标、调整接近位姿和安排后续动作。一次执行后，系统分别保存逐步命令、任务结果与失败摘要，并将可跨任务复用的规则单独记录。</p>
+<p>在 LIBERO-Pro Goal 的指令重定向条件下，即使关闭任务专属记忆检索，系统也取得 79.0% 的成功率，Cap-X 为 16.8%（表 5）。这个对照保留了规划器和其他操作接口。它说明重新解释指令本身已有作用，也说明整套系统相对基线的差值不足以估计记忆模块的独立贡献。</p>
+<figure><video controls playsinline preload="none" poster="https://harnessvla.github.io/videos/introduction/poster.jpg" aria-label="Harness VLA 作者发布的真机操作演示。下文的指令重定向成功率来自仿真基准。"><source src="https://harnessvla.github.io/videos/introduction/real_world_video.mp4" type="video/mp4"></source></video><figcaption>Harness VLA 作者发布的真机操作演示。下文的指令重定向成功率来自仿真基准。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2607.08448v1">Harness VLA 首版 · 表 5、表 7 与表 15</a> · <a href="https://harnessvla.github.io/">作者演示</a></div>
+</section>
+<section class="reportPart" id="pigey"><h3>7 月 23 日 · Pigey 用同一组动作权重检验上层编排</h3>
+<p>Pigey 将目标分成子任务，调用冻结的 π0.5 或参数化技能，再根据观测验证完成情况。一项真机测试先展示桌面布局，遮挡相机后打乱物体，最后要求机器人复原。另一项先让人演示一串移动动作，再复位物体，要求机器人按原顺序重放。两项任务的终点取决于先前看见的内容，仅凭当前画面无法确定。</p>
+<p>在作者设计的这两项记忆测试中，每项各做 5 次，Pigey 全部成功，单独使用同一 π0.5 均为 0/5。对照改变了整套推理过程，包括记忆、规划、验证和重试。它检验的是将现成运动策略接入闭环后能解决哪些问题。</p>
+<figure><video controls playsinline preload="metadata" aria-label="Pigey 的记忆任务录像。上层保存先前的场景信息，再调用冻结的动作策略完成操作。"><source src="https://lianegalanti.github.io/Pigey/static/videos/mem.mp4?v=2" type="video/mp4"></source></video><figcaption>Pigey 的记忆任务录像。上层保存先前的场景信息，再调用冻结的动作策略完成操作。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2607.21725v1">Physical Agency 首版 · 表 2、表 12–14</a> · <a href="https://lianegalanti.github.io/Pigey/">作者演示</a></div>
+</section>
+<section class="reportPart" id="bridge-memory"><h3>8 月 5 日 · BridgeVLA++ 将交互历史编码进动作策略</h3>
+<p>与 Pigey 的外部规划器形成对照，BridgeVLA++ 在 VLA 内部同时编码持续的空间布局和先前的交互过程。当机器人回到外观相近的场景时，策略仍可利用先前的观测选择动作。作者在 RMBench 项目页分别公开了观察后抓取、物体复位和交换位置等任务的逐次仿真录像。</p>
+<figure><video controls playsinline preload="metadata" aria-label="RMBench 仿真，“Observe and Pick Up”任务的第 1 次演示。"><source src="https://bridgevla-plus.github.io/static/videos/sim/rmbench/observe_and_pick_up/trial_1.mp4" type="video/mp4"></source></video><figcaption>RMBench 仿真，“Observe and Pick Up”任务的第 1 次演示。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/abs/2608.05042v1">论文首版</a> · <a href="https://bridgevla-plus.github.io/">作者演示与任务选择</a></div>
+</section>
+</article>
+
+<article id="after"><small>2026 年 9 月起 · Astra 后</small><h2>四、通用性、泛化性与能力边界</h2><p>Robocurve 比较了两项真机任务中的操作表现，RoboDojo 则把同一模型放到不同观测条件下测试。Mecka 的 WetLabs 评测进一步保留了模型的结束信号和评审的独立判定。两份记录可以分别回答机器人完成了多少任务，以及它在何种情况下会把失败判断为成功。</p>
+<section class="reportPart" id="curve"><h3>9 月 4 日 · Robocurve 的真机取放与插入实验</h3>
+<p>Robocurve 沿用 Inspect Robots 接口。每一步，模型读取俯视相机、两路腕部相机和机械臂状态，输出末端绝对位姿与夹爪指令。YAM 通过逆运动学将位姿转换为关节角。每个模型在每项任务上测试 20 次，每次试验最多调用模型 20 次。</p>
+<div class="reportTable"><table><caption>Robocurve 真机任务的完整成功次数（每组 20 次）</caption><thead><tr><th>任务</th><th>Claude Fable 5.1</th><th>GPT-6 Astra</th><th>实验细节</th></tr></thead><tbody><tr><th scope="row">红方块放进碗</th><td>8/20</td><td>19/20</td><td>机械臂型号相同，实验台不同。平均每次由 6.8 分钟降至 2.5 分钟。</td></tr><tr><th scope="row">圆形拼块插入槽</th><td>2/20</td><td>2/20</td><td>使用同一套实验装置。两种模型均有到达槽口后未能完成插入的记录。</td></tr></tbody></table></div>
+<p>方块入碗允许一定的放置偏差，拼块插入要求末端在槽口处准确对齐。在同一套装置上测试插入时，两种模型均只完成 2 次。入碗试验使用不同条件，各模型分批测试，且评分者知道模型身份，因此观察到的入碗差距仍包含这些实验条件的影响。</p>
+<figure><video controls playsinline preload="none" aria-label="Robocurve 的 Astra 与 Fable 入碗对照"><source src="https://openai.robocurve.org/gpt-6-astra/video/bowl-astra-vs-fable51-cost.mp4" type="video/mp4"></source></video><figcaption>两种模型各自表现最佳的入碗试验。表中成功次数涵盖全部试验。</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="assets/agent-demo-groove.webp" aria-label="拼块插槽的未完成试验。Robocurve 对这次 Astra 操作记为阶段 3，完整插入记为阶段 4。"><source src="https://openai.robocurve.org/gpt-6-astra/runs/videos/rig-4_76c6c1aa.mp4" type="video/mp4"></source></video><figcaption>拼块插槽的未完成试验。Robocurve 对这次 Astra 操作记为阶段 3，完整插入记为阶段 4。</figcaption></figure>
+<div class="reportRefs"><a href="https://openai.robocurve.org/gpt-6-astra/">Robocurve · 逐次评分、原始录像与实验说明</a></div></section>
+<section class="reportPart" id="jia"><h3>9 月 11 日 · Agent as Policy 的在线程序修订</h3>
+<p>Jia 等用同一套执行框架研究了根据视频装配零件、根据目标图搭建积木、翻转骰子和双臂叠毛巾等真机任务。模型权重保持固定，各类任务分别提供目标、约束和完成条件。在积木实验中，一张目标图规定最终结构。准备阶段的 agent 整理任务要求与完成条件。执行阶段的 agent 可以获取相机观测、编写几何测量程序并请求机械臂运动。每次运动返回实测状态后，模型决定是否补充观测或修正下一步位姿。</p>
+<p>金字塔、双塔和六块积木单塔分别成功 5/5、5/5 和 4/5 次。单塔成功回合平均耗时 34.7 分钟。该均值只涵盖完成任务的四次试验，估算单位时间产出还需包含失败试验的耗时。</p>
+<figure><video controls playsinline preload="metadata" aria-label="Jia 等的真机演示，包括积木搭建、装配与双臂叠毛巾。"><source src="https://github.com/user-attachments/assets/788696b7-7461-4011-b58c-dce6ee930342" type="video/mp4"></source></video><figcaption>Jia 等的真机演示，包括积木搭建、装配与双臂叠毛巾。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/abs/2609.12541v1">Jia 等 · 首版摘要与提交日期</a> · <a href="https://arxiv.org/html/2609.12541v1#S4">真机接口、表 1 与耗时统计</a> · <a href="https://agent-as-policy-2026.github.io/">作者演示</a></div></section>
+<section class="reportPart" id="astra"><h3>9 月 21 日 · RoboDojo 的仿真评测与真机诊断</h3>
+<p>《An Unexpected Robot Policy》向模型提供相机画面，以及根据任务文档整理的操作要求和评分阶段。模型输出可执行的末端目标与夹爪指令，随后由非学习的动作转换模块和机器人控制器执行。</p>
+<p>作者以同一动作接口评测 42 项仿真任务，Astra 和 GPT-5.5 各自在每项任务上运行 50 次。两者的平均成功率分别为 22.48% 和 0.88%。Astra 在按语言要求堆叠方块的任务中成功率为 40%，在插管任务中为 0%。实验只提供 RGB 观测，机械臂按离散的末端目标运动。精密接触任务的失败可能涉及深度估计、目标位姿误差或可用动作的限制。</p>
+<p>论文另用抓取任务检验条件变化后的表现。作者选取 Astra 在原始条件下已成功的 8 个布局，保持任务目标不变。画面上下翻转后仍成功 8/8 次，仅保留右腕相机时降至 3/8 次；改变笛卡尔坐标轴符号后为 4/8 次。每个布局在每种条件下只试一次。这组配对结果说明模型对哪些变化较为敏感，对新场地或新机械臂的迁移能力仍缺少直接测量。</p>
+<p>真机评测因设备受损提前终止。保留的 33 次诊断试验覆盖 12 项任务，仅一次叠碗完整成功。各任务保留 1 至 4 次试验，取样方式限制了对真机总体成功率的估计。</p>
+<figure><img src="assets/agent-recover.webp" loading="lazy" width="2176" height="540" alt="RoboDojo 插管任务中，腕相机从另一侧观察被遮挡的管架"><figcaption>RoboDojo 图 3(b)。模型移动腕部相机以观察被遮挡的管架。系统提示已建议主动调整视角。表 2 中，Astra 在插管任务上的完整成功率为 0%。</figcaption></figure>
+<figure><img src="assets/agent-miss.webp" loading="lazy" width="2176" height="540" alt="Astra 实验的三个相机视角，抓取传送带上的移动目标时错过物体"><figcaption>RoboDojo 图 3(d)。三个相机视角记录了同一次仿真试验，夹爪错过传送带上的移动目标。</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="assets/agent-demo-axes.webp" aria-label="仿真抓取。改变笛卡尔坐标轴符号后，Astra 在布局 4 未能完成任务。"><source src="https://media.luminis-sim.com/media/report/gpt-6-astra/ablation-bundle/clips/negate-xyz-L4-fail.mp4" type="video/mp4"></source></video><figcaption>仿真抓取。改变笛卡尔坐标轴符号后，Astra 在布局 4 未能完成任务。</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="assets/agent-demo-bowls.webp" aria-label="真机叠碗。Piper 的第 8 次试验是保留的 33 次诊断记录中唯一完整成功的一次。"><source src="https://media.luminis-sim.com/media/report/gpt-6-astra/robodojo-real/piper/stack_bowls/trial_8.mp4" type="video/mp4"></source></video><figcaption>真机叠碗。Piper 的第 8 次试验是保留的 33 次诊断记录中唯一完整成功的一次。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2609.24170v1">9 月 21 日首版 · 动作接口、图 3、表 1–4 与真机附录 H</a> · <a href="https://robodojo-benchmark.com/report/gpt-6-astra-eval">作者报告 · 扰动录像与真机试验记录</a></div>
+</section>
+<section class="reportPart" id="unit"><h3>10 月 28 日 · 宇树 RobotSkills 的棋类操作</h3>
+<p>宇树公开的五子棋技能使用四路相机观察 19×19 棋盘，G1-D 完成选点与落子，释放夹爪前需要人工确认。中国象棋技能将棋步选择交给 Fairy-Stockfish 引擎。两种演示均保留了专用组件或人工参与。项目首版说明可用于核对这些环节的分工，未给出更换基础模型的对照结果。</p>
+<figure><video controls playsinline poster="assets/agent-demo-gomoku.webp" preload="none" aria-label="宇树 G1-D 五子棋首版演示。技能说明要求机器人释放棋子前由人确认。"><source src="https://raw.githubusercontent.com/unitreerobotics/unitree_robotskills/bb9e32e2628c6880c565d2a589a9377a497e17a4/assets/demo_gomoku.mp4" type="video/mp4"></source></video><figcaption>宇树 G1-D 五子棋首版演示。技能说明要求机器人释放棋子前由人确认。</figcaption></figure>
+<div class="reportRefs"><a href="https://github.com/unitreerobotics/unitree_robotskills/tree/bb9e32e2">宇树 RobotSkills 首版 · 两种棋的技能说明</a> · <a href="companies/unit.html#robot-skills">G1-D 实机原片</a></div></section>
+<section class="reportPart" id="mecka-wetlabs"><h3>11 月 21 日 · Mecka WetLabs 的真机评测与完成判定</h3>
+<p>RoboDojo 的真机部分留下了 33 次诊断记录。Mecka 则在两套 YAM 双臂工位上，围绕相同的九项任务比较三个模型。每项原定各做 20 次，Qwen4 Max 缺两次记录，最终纳入 538 次。评审逐次区分完整成功、部分完成和失败。每轮最多允许 20 次决策，三个模型的推理设置有所不同。</p>
+<div class="reportTable"><table><caption>表 1 · 人工评分与模型自报完成的对应关系</caption><thead><tr><th scope="col">评测模型</th><th scope="col">完整成功／全部试验</th><th scope="col">部分完成</th><th scope="col">失败次数</th><th scope="col">人工确认成功／自报完成</th></tr></thead><tbody><tr><th scope="row">Astra 6.2</th><td>83/180 (46.1%)</td><td>68</td><td>29</td><td>76/94 (80.9%)</td></tr><tr><th scope="row">Fable 5.2</th><td>44/180 (24.4%)</td><td>29</td><td>107</td><td>43/62 (69.4%)</td></tr><tr><th scope="row">Qwen4 Max</th><td>25/178 (14.0%)</td><td>47</td><td>106</td><td>24/66 (36.4%)</td></tr></tbody></table></div>
+<p>在同一组任务上，上一轮 Astra 6 完整成功 46/180 次，本轮 Astra 6.2 为 83/180 次，增加 37 次。分项差异很大。搬运载物架时，Astra 6.2 和 Fable 5.2 分别成功 7/20 和 6/20 次，仅差一次。九项任务中另有一项连续操作，三个模型合计 60 次尝试均未完整完成。</p>
+<h4>模型说“完成”时，现场发生了什么？</h4>
+<p>一段 Qwen4 Max 录像中，任务要求支架始终留在桌面。画面里支架一度离开桌面，模型在结束时却报告支架始终未动。评审据此判为失败。即使最终画面中的物品已经归位，仅检查最后一帧也无法判断整个过程是否满足约束。</p>
+<p>三组共有 222 次以 model_done 结束，人工确认其中 143 次完整成功（64.4%）。其余 79 次中，42 次部分完成，37 次失败。反过来，人工确认的 152 次完整成功中，有 9 次以其他方式结束。若直接把结束信号当作成功标签，既会把未完成的回合计为成功，也会漏掉已经完成的回合。</p>
+<div class="reportTable"><table><caption>表 2 · 单次试验耗时与 API 费用估计</caption><thead><tr><th scope="col">评测模型</th><th scope="col">耗时中位数</th><th scope="col">平均 API 费用（美元）</th></tr></thead><tbody><tr><th scope="row">Astra 6.2</th><td>2 min 02 s</td><td>13.25</td></tr><tr><th scope="row">Fable 5.2</th><td>4 min 48 s</td><td>5.01</td></tr><tr><th scope="row">Qwen4 Max</th><td>16 min 55 s</td><td>2.01</td></tr></tbody></table></div>
+<p>耗时涵盖成功和失败回合，计入模型思考及接口等待。费用只统计有完整计价记录的回合，未计设备和人工。Astra 6.2 的中位耗时最短，平均调用费用最高。由于各组的推理强度、服务路由和等待策略不同，这组数据描述的是三套系统在本轮配置下的表现。</p>
+<p>原报告保留了 537 段录像。另有一次 Fable 设置失败，只有记录。Astra 和 Qwen 各有一次成功评分仍在复核，表中沿用原报告的判定。多数分组只有 20 次试验，改判一次就会使该项成功率变化 5 个百分点。</p>
+<div class="reportRefs"><a href="https://www.mecka.ai/blog/wetlab-three-models#nine-task-results">Mecka 原报告与九项任务结果</a> · <a href="https://www.mecka.ai/blog/wetlab-three-models#done">自报完成与人工复核</a> · <a href="https://www.mecka.ai/blog/wetlab-three-models#explore">逐次评分与录像</a> · <a href="https://www.mecka.ai/blog/wetlab-three-models#cost-time">耗时与计价口径</a> · <a href="companies/mecka.html">Mecka 企业专题</a></div></section>
+</article>
+
+<article id="efficiency"><small>2026 年秋集中出现 · 6 月已有先例</small><h2>五、教师蒸馏与执行效率</h2><p>这一阶段同时考察能力迁移和执行代价。学生模型的任务成功率、每轮推理耗时以及机器人完成整项任务的时间，需要通过不同的实验测量。</p>
+<section class="phaseGroup"><h3>将操作经验转入模型权重</h3><p>Guava 和 K1 使用教师的交互记录训练学生，ZAP 使用模型自身在仿真中成功的轨迹。</p><section class="reportPart" id="guava"><h4>2026 年 6 月 16 日 · Guava 将工具使用经验蒸馏到 4B 模型</h4>
+<p>Guava 让前沿视觉语言模型在仿真中调用感知与运动工具，以交互记录微调 4B 学生模型。筛选后的 1,934 条轨迹覆盖 237 种任务提示，其中 1,191 条记录成功执行，743 条包含出错后的恢复。后者使学生也能学到第一次抓取失败后应查询什么、怎样调整下一步。</p>
+<figure><video controls playsinline preload="metadata" aria-label="抓取前胡萝卜被移走。作者展示 Guava 检查执行结果并调整后续操作的过程。"><source src="https://guava-harness.github.io/videos/recovery_move.mp4" type="video/mp4"></source></video><figcaption>抓取前胡萝卜被移走。作者展示 Guava 检查执行结果并调整后续操作的过程。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/abs/2606.18363v1">Guava 首版 · 训练规模与真机评估</a> · <a href="https://guava-harness.github.io/">作者演示</a></div>
+</section>
+<section class="reportPart" id="k1"><h4>9 月 24 日 · Robo-Harness K1 将教师的工具调用蒸馏到 9B 学生模型</h4>
+<p>Gemini 在仿真中查询深度和物体位置，选择抓取或移动动作。作者从 107 个成功回合中提取这些交互序列，冻结视觉编码器，用 LoRA 训练 Qwen3.5-9B 的语言模块。部署时学生继续使用相同的感知和动作工具。</p>
+<p>在 LIBERO-PRO 的新初始状态上，学生成功 19/43 次（44.2%）；在留出的任务条件上为 5/36（13.9%）。这组结果衡量学生学到的工具使用能力及其迁移范围。论文报告调用次数，未在共享 GPU 和并行仿真环境下比较实际延迟。</p>
+<figure><video controls playsinline preload="none" poster="https://robo-harness.github.io/k1/assets/videos/libero-bowl.jpg?v=annotated" aria-label="LIBERO 仿真中的碗放盘任务。作者标注了定位、查询和执行步骤，录像用于说明工具接口。"><source src="https://robo-harness.github.io/k1/assets/videos/libero-bowl.mp4?v=annotated" type="video/mp4"></source></video><figcaption>LIBERO 仿真中的碗放盘任务。作者标注了定位、查询和执行步骤，录像用于说明工具接口。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2609.29389v1">论文首版 · 教师轨迹与学生评估</a> · <a href="https://robo-harness.github.io/k1/">作者演示</a></div>
+</section>
+<section class="reportPart" id="zap"><h4>10 月 26 日 · ZAP 用仿真自蒸馏与强化学习缩短动作决策时间</h4>
+<p>ZAP 从 27B 视觉语言模型出发，先在仿真中用 GRPO 做短程训练，再收集改进后模型自身成功的交互轨迹，用于监督微调，并继续强化学习。GPT-6 Astra 在这里作为评测对手。学生使用的监督来自自身在仿真中的成功经验。</p>
+<p>在双 YAM 真机上，10 项任务各试 3 次，同一套工具接口下，ZAP 与 Astra 均完成 29/30 次。ZAP 平均每轮响应用时 6.2 秒，Astra 为 19 秒；平均每项任务用时分别为 146 秒与 397 秒。两者的交互轮数相近，报告将耗时差主要归于每轮响应更快。这是完整训练与部署配置的比较，自蒸馏这一步的单独加速效果仍未分离。</p>
+<figure><video controls playsinline preload="metadata" aria-label="作者计时对照中的 ZAP 真机回合。项目页另提供同一接口下 Astra 的同步对照。"><source src="https://zero-real.github.io/media/race_ours.mp4" type="video/mp4"></source></video><figcaption>作者计时对照中的 ZAP 真机回合。项目页另提供同一接口下 Astra 的同步对照。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2610.35817v1">ZAP 首版 · 仿真训练、真机耗时与附录 D</a> · <a href="https://zero-real.github.io/">作者演示</a></div>
+</section></section>
+<section class="phaseGroup"><h3>减少在线推理开销</h3><p>保留通用模型时，可以改变每次调用覆盖的动作范围。PyRUA-Lean 合并检查与重试，Astranomy 比较不同推理配置，SOLVE 用稀疏位姿描述一段运动。</p><section class="reportPart" id="pyrua-lean"><h4>10 月 1 日 · PyRUA-Lean 减少机器人等待模型的轮数</h4>
+<p>逐次调用工具时，移动、检查和重试都可能各占一次模型请求。PyRUA-Lean 让 GPT-6 Astra 把这些操作写进一个 Python 代码单元。机器人在本地执行条件判断，只有程序主动索取的图像和状态才返回给模型。</p>
+<p>首版在三个模拟基准的 700 个任务实例上固定规划模型、机器人原语和调用预算，成功率从 63.1% 升至 71.7%。在两种方法均完成的实例中，平均每回合模型调用从 17.0 降至 8.7，输入从 78.8 万降至 27.6 万 token，估算费用从 1.63 美元降至 0.74 美元。费用和调用次数各有分母，首版的 65% 指输入 token 的降幅。</p>
+<p>10 月 13 日第二版另行报告 PyRUA-Lean Coder。作者用 45 个 LIBERO-PRO 实例，以 GRPO 训练 Qwen3.5-4B 写代码单元。在 655 个未参与训练的实例上，平均成功率从 18.8% 升至 44.1%。训练依据来自环境奖励。同期真机演示展示的是 Astra 编写代码单元的过程。</p>
+<figure><video controls playsinline preload="none" poster="assets/agent-pyrua-lean-poster.webp" aria-label="10 月 21 日公开的 AF8 双臂真机实验 Run A。Astra 写了 41 个代码单元，五块积木均被放进中央碗中，作者记录用时 21 分 34 秒。"><source src="https://dagroup-pku.github.io/PyRUA-Lean/static/videos/real-01_run_A_5of5.mp4" type="video/mp4"></source></video><figcaption>10 月 21 日公开的 AF8 双臂真机实验 Run A。Astra 写了 41 个代码单元，五块积木均被放进中央碗中，作者记录用时 21 分 34 秒。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2610.01939v1">10 月 1 日首版 · 700 个实例</a> · <a href="https://arxiv.org/abs/2610.01939v2">10 月 13 日第二版 · 4B Coder</a> · <a href="https://dagroup-pku.github.io/PyRUA-Lean/">作者原片与两次完整执行记录</a></div>
+</section>
+<section class="reportPart" id="tools"><h4>10 月 14 日 · Astranomy 的控制方式与工具消融</h4>
+<p>NVIDIA 在 RoboLab-120 上比较三种控制方式。Astra 直接输出末端目标时，成功率为 66.3%。保留完整图文历史、提供运动反馈并引入分步规划后，成功率为 74.8%，此配置关闭了可选工具。由 Cosmos3-Nano-Policy 执行、Astra 监督并按需接管时，成功率为 66.5%。三项结果均来自同一套仿真任务。</p>
+<div class="reportTable"><table><caption>Astranomy 的主实验与工具消融</caption><thead><tr><th scope="col">实验</th><th scope="col">对照与成功率</th><th scope="col">支持的判断</th></tr></thead><tbody><tr><th scope="row">120 个模拟任务</th><td>直接输出末端目标 66.3% → Agentic 74.8%</td><td>整套控制方式更换后提高 8.5 个百分点。历史、规划提示和反馈一起改变。</td></tr><tr><th scope="row">30 项工具消融</th><td>可选工具关闭 86.0% → 开放 88.0%</td><td>相同任务子集上增加 2 个百分点。报告的工具设置同时改变了调用提示。</td></tr></tbody></table></div>
+<p>在 30 项任务的子集中，启用工具后每回合平均调用 19.7 次，主要用于裁图、几何估计、计算和记录。按论文发表时的价格，直接控制和 Agentic 两种完整配置每个成功回合的推理成本估计分别为 1.96 和 36.40 美元。这项成本比较同时包含历史记录、规划等配置差异，无法单独估计工具调用的成本增量。</p>
+<figure><video controls playsinline preload="none" poster="assets/agent-demo-agentic.webp" aria-label="Astranomy 的仿真堆叠任务，采用保留观测历史的 Agentic 控制方式。"><source src="https://research.nvidia.com/labs/srl/projects/astranomy/article/assets/videos/agentic/stacking-demonstration-rollout.mp4" type="video/mp4"></source></video><figcaption>Astranomy 的仿真堆叠任务，采用保留观测历史的 Agentic 控制方式。</figcaption></figure>
+<div class="reportRefs"><a href="https://research.nvidia.com/labs/srl/projects/astranomy/">NVIDIA 原报告 · 主表、成本与附录表 A7</a> · <a href="companies/nv.html#astranomy">NVIDIA 专题 · 堆叠任务原片</a></div></section>
+<section class="reportPart" id="solve"><h4>11 月 25 日 · SOLVE 用稀疏关键位姿减少在线决策次数</h4>
+<p>一次模型调用给出一串有序的六自由度末端位姿，运动规划器负责位姿间插值。完成一段后，模型再根据新观测决定后续动作。论文的同组 50 个 RoboDojo 回合中，SOLVE 与逐步决策基线分别平均调用模型 36 次和 154 次，成功率分别为 74% 和 26%。这种节省来自单次决策覆盖更长的运动。</p>
+<figure><video controls playsinline preload="none" poster="https://serenos.github.io/solve-website/assets/poster/hero.jpg" aria-label="SOLVE 作者演示。模型给出稀疏关键位姿，执行器完成其间的连续运动。"><source src="https://serenos.github.io/solve-website/assets/video/hero.mp4" type="video/mp4"></source></video><figcaption>SOLVE 作者演示。模型给出稀疏关键位姿，执行器完成其间的连续运动。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2611.34750v1">首版 · 调用次数及消融</a> · <a href="https://serenos.github.io/solve-website/">作者录像</a></div>
+</section></section>
+<section class="phaseGroup"><h3>将反复执行的操作固化为程序</h3><p>PyRUA-REAL 和 PyRUA-Dex 把探索阶段获得的技能写成程序，再到真机上考察重复执行的耗时与成功条件。</p><section class="reportPart" id="pyrua-real"><h4>11 月 4 日 · PyRUA-REAL 将调好的程序部署到真机</h4>
+<p>团队在开发时让 coding agent 根据执行录像和状态反复修改程序。部署后，程序可以在已覆盖的任务中自行读取观测、执行控制和处理异常。五块积木堆叠的在线编程记录用时 13.7 分钟，其中 10.6 分钟在等待推理；固定程序成功回合的中位用时为 2.99 分钟，包含复位。论文图 14 的这组比较不计探索和开发时间。</p>
+<p>以太网接头插入展示了程序的适用边界。在开发记录中，纯脚本执行成功 0/4 次，保留在线判断的流程成功 10/17 次。对接触状态难以预先编码的任务，移走在线决策仍可能牺牲成功率。</p>
+<figure><video controls playsinline preload="none" poster="assets/agent-pyrua-real-poster.webp" aria-label="PyRUA-REAL 井字棋实机片段。正文的堆叠耗时取自论文图 14。"><source src="https://dagroup-pku.github.io/PyRUA-Lean/real/media/tic-1.mp4?v=15" type="video/mp4"></source></video><figcaption>PyRUA-REAL 井字棋实机片段。正文的堆叠耗时取自论文图 14。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2611.06768v1">首版 · 执行耗时与在线辅助</a> · <a href="https://dagroup-pku.github.io/PyRUA-Lean/real/">作者项目与分任务真机演示</a></div>
+</section>
+<section class="reportPart" id="pyrua-dex"><h4>11 月 24 日 · PyRUA-Dex 将双手操作经验整理为技能程序</h4>
+<p>多个 coding agent 并行尝试动作及技能组合，随后由另一个 agent 将成功方案整理为一个任务库和一份程序，再用随机布局修订。这里保存下来的产物是可执行代码。在双手各 22 自由度的真机上，作者演示了弹琴和书法，并报告有曲目从乐谱到学成最快约 30 分钟。这一时间衡量新曲目的开发过程。</p>
+<figure><video controls playsinline preload="metadata" aria-label="双灵巧手真机弹琴，作者提供的近景录像。"><source src="https://vme0522.github.io/PyRUA-Dex/static/videos/real/clips/piano-close.mp4" type="video/mp4"></source></video><figcaption>双灵巧手真机弹琴，作者提供的近景录像。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/abs/2611.33144v1">11 月 24 日论文首版</a> · <a href="https://vme0522.github.io/PyRUA-Dex/">作者演示 · 真机与仿真</a></div>
+</section></section>
+</article>
+</main></body></html>

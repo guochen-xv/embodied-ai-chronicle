@@ -1,0 +1,3017 @@
+{
+  "asOf": "2026-11-30",
+  "companies": [
+    {
+      "id": "xs",
+      "name": "自变量机器人 X Square Robot",
+      "region": "中国",
+      "group": "模型与数据",
+      "products": "TwinDEX、HOST、WALL",
+      "description": "三指接口将人手示范与机器执行端配对，HOST 研究用视频指定新技能。",
+      "source": "https://www.x2robot.com",
+      "media": [
+        {
+          "title": "WALL-OSS 发布片",
+          "url": "https://x2robot-open.oss-cn-shenzhen.aliyuncs.com/wall-pai-1.0/wall-oss-1.0%20blog%20ch_1122.mp4",
+          "page": "https://www.x2robot.com",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "TwinDEX 实验室演示",
+          "url": "https://x2robot-open.oss-cn-shenzhen.aliyuncs.com/twindex/twindex-lab-demo.mp4",
+          "page": "https://www.x2robot.com",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "support": [
+        [
+          "小红书 · 官网所链账号",
+          "https://xhslink.com/m/8SGUVyhWNS1"
+        ]
+      ],
+      "waic": [],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "gx",
+      "name": "星海图 Galaxea AI",
+      "region": "中国",
+      "group": "模型与数据",
+      "products": "R1、G0、开放世界数据集",
+      "description": "用统一双臂本体采多场景数据，以高层规划配合低层控制。",
+      "source": "https://www.galaxea-ai.com/en",
+      "media": [
+        {
+          "title": "基础模型介绍",
+          "url": "https://www.galaxea-ai.com/uploads/2026/10/home-gseries/foundationmodel-20261012.mp4",
+          "page": "https://www.galaxea-ai.com/en",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "support": [
+        [
+          "小红书 · 官网所链账号",
+          "https://www.xiaohongshu.com/user/profile/5d0724e00000000010011a06"
+        ]
+      ],
+      "waic": [],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "gal",
+      "name": "银河通用 Galbot",
+      "region": "中国",
+      "group": "工业与服务机器人",
+      "products": "Galbot G1、智慧药房",
+      "description": "移动双臂在货架间识别并取药，将模型接入门店订单流程。",
+      "source": "https://www.galbot.com",
+      "media": [
+        {
+          "title": "网球演示",
+          "url": "https://oss-cn-beijing.galbot.com/online/portal/website/videos/260828-%E7%BD%91%E7%90%83.mp4",
+          "page": "https://www.galbot.com",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "WAM 模型片段",
+          "url": "https://oss-cn-beijing.galbot.com/online/portal/website/home/WAM.mp4",
+          "page": "https://www.galbot.com",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "WBC 全身控制",
+          "url": "https://oss-cn-beijing.galbot.com/online/portal/website/home/WBC.mp4",
+          "page": "https://www.galbot.com",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2025,
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "agi",
+      "name": "智元机器人 AGIBOT",
+      "region": "中国",
+      "group": "整机与部署",
+      "products": "灵犀、远征、G2、AgiBot World",
+      "description": "同时覆盖人形整机、操作示范数据和营业门店试验。",
+      "source": "https://www.agibot.com/news/newsroom/post-134",
+      "media": [
+        {
+          "title": "官网交互片段",
+          "url": "https://cms-tos.agibot.com/editorial/zh/home-exact-versions-20261119/631aa39644f88420-interaction-1.2-web.mp4",
+          "page": "https://www.agibot.com",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "G2 便利店 24 小时试验",
+          "url": "https://agibot.roboind.com/en/videos/show-950770492.html",
+          "page": "https://agibot.roboind.com/en/videos/show-950770492.html",
+          "origin": "行业视频页",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2024,
+        2025,
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "era",
+      "name": "星动纪元 RobotEra",
+      "region": "中国",
+      "group": "整机与部署",
+      "products": "ERA 系列、灵巧手",
+      "description": "自研人形与手部硬件，向物流中心的分拣、搬运等工序扩展。",
+      "source": "https://www.robotera.com",
+      "media": [
+        {
+          "title": "仓储物流操作",
+          "url": "https://www.bilibili.com/video/BV1cByMBvEVu/",
+          "page": "https://www.bilibili.com/video/BV1cByMBvEVu/",
+          "origin": "公开单片",
+          "check": "平台元数据",
+          "author": "星动纪元ROBOTERA"
+        },
+        {
+          "title": "小件供包",
+          "url": "https://www.bilibili.com/video/BV1Xq4z6eELy/",
+          "page": "https://www.bilibili.com/video/BV1Xq4z6eELy/",
+          "origin": "公开单片",
+          "check": "平台元数据",
+          "author": "星动纪元ROBOTERA"
+        }
+      ],
+      "waic": [
+        2024,
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "psi",
+      "name": "灵初智能 PsiBot",
+      "region": "中国",
+      "group": "模型与数据",
+      "products": "Psi-R2、Psi-W0、SynGlove",
+      "description": "用手套采集人体操作数据，在鞋服仓试运行入箱拣。",
+      "source": "https://www.psibot.ai/",
+      "media": [
+        {
+          "title": "官网概览（型号未标）",
+          "url": "https://psibot-data.oss-us-west-1.aliyuncs.com/website/Websource/Home/HeroSection/01.mp4",
+          "page": "https://www.psibot.ai/",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "spirit",
+      "name": "千寻智能 Spirit AI",
+      "region": "中国",
+      "group": "模型与数据",
+      "products": "Spirit 系列、小墨",
+      "description": "把通用操作策略部署到双臂平台，重点看实物操作及任务适配。",
+      "source": "https://www.spirit-ai.com/product",
+      "media": [
+        {
+          "title": "产品页演示（型号未标）",
+          "url": "https://www.spirit-ai.com/templates/dist/images/tl001.mp4",
+          "page": "https://www.spirit-ai.com/product",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "alpha",
+      "name": "智平方 AI² Robotics",
+      "region": "中国",
+      "group": "整机与部署",
+      "products": "AlphaBot、Alpha Brain",
+      "description": "把操作模型与轮式双臂整机结合，用于服务业和工业生产。",
+      "source": "https://www.ai2robotics.com/",
+      "media": [
+        {
+          "title": "AlphaBot 2 产品介绍",
+          "url": "https://video.innohere.com/sv/356cfbcd-199287a9440/356cfbcd-199287a9440.mp4",
+          "page": "https://www.innohere.com/tv/116863.html",
+          "origin": "媒体页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2025
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "astri",
+      "name": "星尘智能 Astribot",
+      "region": "中国",
+      "group": "整机与部署",
+      "products": "Astribot S1",
+      "description": "以双臂协调执行家务、工具使用等操作任务。",
+      "source": "https://www.astribot.com/",
+      "media": [
+        {
+          "title": "官网 S2 片段",
+          "url": "https://www.astribot.com/index/s2test/index-s2-test.m3u8",
+          "page": "https://www.astribot.com/",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "Astribot S1 发布片",
+          "url": "https://www.youtube.com/watch?v=6X-s4Qsn1z4",
+          "page": "https://www.youtube.com/watch?v=6X-s4Qsn1z4",
+          "origin": "公开单片",
+          "check": "公开单片索引",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "noe",
+      "name": "穹彻智能 Noematrix",
+      "region": "中国",
+      "group": "模型与数据",
+      "products": "Noematrix Brain、具身操作方案",
+      "description": "把感知、规划和控制接到现场工作流，通过不同本体交付操作能力。",
+      "source": "https://www.noematrix.ai/noematrix-brain",
+      "media": [
+        {
+          "title": "WAIC 2025 展台采访",
+          "url": "https://image.imrobotic.com/video/selected/20250731/MN37MHfNNz.mp4",
+          "page": "https://www.imrobotic.com/video/detail/2286.html",
+          "origin": "媒体现场",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2024,
+        2025,
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "simate",
+      "name": "硅基伙伴 Simate",
+      "region": "中国",
+      "group": "模型与数据",
+      "products": "Simate-beta、Physical RSI",
+      "description": "研究用执行反馈迭代技能和系统；重点看同一任务的多轮实机表现。",
+      "source": "https://mate-robot.cn/",
+      "media": [
+        {
+          "title": "桌面清扫",
+          "url": "https://www.mate-robot.cn/open_videos/upload/regular_demo/C0538-260920-tabletop_sweeping.mp4",
+          "page": "https://mate-robot.cn/",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "抽纸",
+          "url": "https://www.mate-robot.cn/open_videos/upload/regular_demo/C0506-260920-tissue_extraction.mp4",
+          "page": "https://mate-robot.cn/",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "搬方块",
+          "url": "https://www.mate-robot.cn/open_videos/upload/regular_demo/C0518-260920-block_handling.mp4",
+          "page": "https://mate-robot.cn/",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "放环仿真",
+          "url": "https://www.mate-robot.cn/open_videos/upload/regular_demo/ring_placement_sim.mp4",
+          "page": "https://mate-robot.cn/research/sinfra/",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "dex",
+      "name": "跨维智能 DexForce",
+      "region": "中国",
+      "group": "工业与服务机器人",
+      "products": "3D 视觉、DexForce 具身平台",
+      "description": "从物体姿态估计、料箱抓取延伸到整机操作。",
+      "source": "https://www.dexforce.com",
+      "media": [
+        {
+          "title": "公司产品概览（型号未标）",
+          "url": "https://static.dexforce.com/home/1793253871374-af38ea7f-c3e7-40f6-a4d6-0146cda8a46e.mp4",
+          "page": "https://www.dexforce.com",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "support": [
+        [
+          "小红书 · 官网所链账号",
+          "https://xhslink.com/m/9OpqBLd4nJw"
+        ]
+      ],
+      "waic": [],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "unit",
+      "name": "宇树科技 Unitree",
+      "region": "中国",
+      "group": "整机与部署",
+      "products": "G1、H1、Dex 系列",
+      "description": "提供双足与四足开发平台；G1 常作为第三方实验的机器人本体。",
+      "source": "https://www.unitree.com/g1",
+      "media": [
+        {
+          "title": "G1 产品页演示",
+          "url": "https://www.unitree.com/images/7504897529034b05890225e149d3af28.mp4",
+          "page": "https://www.unitree.com/g1",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2022,
+        2024,
+        2025,
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "lim",
+      "name": "逐际动力 LimX Dynamics",
+      "region": "中国",
+      "group": "整机与部署",
+      "products": "Oli、TRON 1",
+      "description": "从足式控制延伸到人形全身运动与移动操作。",
+      "source": "https://www.limxdynamics.com",
+      "media": [
+        {
+          "title": "大唐巡检片段",
+          "url": "https://oss.limxdynamics.com/uploads/video/2026/04/10/1775820596472_%E5%A4%A7%E5%94%90%E5%B7%A1%E6%A3%80.mp4",
+          "page": "https://www.limxdynamics.com",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "导览片段",
+          "url": "https://oss.limxdynamics.com/uploads/video/2026/04/10/1775820720401_%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%AF%BC%E8%A7%88.mp4",
+          "page": "https://www.limxdynamics.com",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2024,
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "eng",
+      "name": "众擎机器人 EngineAI",
+      "region": "中国",
+      "group": "整机与部署",
+      "products": "PM01、SE01",
+      "description": "做人形整机、关节与运动控制，同时参与实机技能研究。",
+      "source": "https://www.engineai.com.cn",
+      "media": [
+        {
+          "title": "公司产品概览（型号未标）",
+          "url": "https://cn-engineai-1304599088.cos.ap-guangzhou.myqcloud.com/uploads/upload/video/20261105/c310a801b90c1ac13939b4e2f126a2a7.mp4",
+          "page": "https://www.engineai.com.cn",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "support": [
+        [
+          "小红书 · 官网所链账号",
+          "https://xhslink.com/m/1FeLwqpwie"
+        ]
+      ],
+      "waic": [],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "boost",
+      "name": "加速进化 Booster Robotics",
+      "region": "中国",
+      "group": "整机与部署",
+      "products": "T1、K1、Booster Studio",
+      "description": "人形开发平台及赛事生态，可以追踪第三方从仿真到上机的过程。",
+      "source": "https://www.booster.tech",
+      "media": [
+        {
+          "title": "技术概览",
+          "url": "https://fe-cdn.booster.tech/booster-official-website/release-0.1.22/_astro/frontier-technology-cn.CJCnp40q.mp4",
+          "page": "https://www.booster.tech",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "support": [
+        [
+          "小红书 · 官网所链账号",
+          "https://www.xiaohongshu.com/user/profile/5a913d90b1da142f0585714c"
+        ]
+      ],
+      "waic": [
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "ub",
+      "name": "优必选 UBTECH",
+      "region": "中国",
+      "group": "工业与服务机器人",
+      "products": "Walker S1、Walker S2",
+      "description": "把工业人形接入汽车等工厂的线边作业、搬运或检测工序。",
+      "source": "https://www.ubtrobot.com/cn/humanoid/solutions/industry",
+      "media": [
+        {
+          "title": "箱体搬运",
+          "url": "https://dwebsite.ubtrobot.com/resources/video/2025/08/14/708721604980805.mp4",
+          "page": "https://www.ubtrobot.com/cn/humanoid/solutions/industry",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        },
+        {
+          "title": "汽车 SPS 线边分拣",
+          "url": "https://dwebsite.ubtrobot.com/resources/video/2025/08/14/708722009903173.mp4",
+          "page": "https://www.ubtrobot.com/cn/humanoid/solutions/industry",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        },
+        {
+          "title": "随线检测",
+          "url": "https://dwebsite.ubtrobot.com/resources/video/2025/08/14/708723950149701.mp4",
+          "page": "https://www.ubtrobot.com/cn/humanoid/solutions/industry",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "four",
+      "name": "傅利叶 Fourier",
+      "region": "中国",
+      "group": "整机与部署",
+      "products": "GR-1、GR-2、康复平台",
+      "description": "从康复人机交互拓展到可供第三方训练策略的人形本体。",
+      "source": "https://www.fftai.com",
+      "media": [
+        {
+          "title": "GR-1 产品片",
+          "url": "https://www.youtube.com/watch?v=KoAEaZm1Hw4",
+          "page": "https://www.youtube.com/watch?v=KoAEaZm1Hw4",
+          "origin": "公开单片",
+          "check": "公开单片索引",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "agx",
+      "name": "松灵 AgileX Robotics",
+      "region": "中国",
+      "group": "工具与采集",
+      "products": "PiPER、COBOT Magic",
+      "description": "提供移动底盘、机械臂、双臂遥操作和数据采集设备。",
+      "source": "https://www.agilex.ai",
+      "media": [
+        {
+          "title": "操作数据采集",
+          "url": "https://www.agilex.ai/raw/videos/page-manage_6870cec1b09e073d42d2a64d_1763022258434-418313635.mp4",
+          "page": "https://www.agilex.ai",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "dob",
+      "name": "越疆 DOBOT",
+      "region": "中国",
+      "group": "工业与服务机器人",
+      "products": "CR 系列、Atom",
+      "description": "协作机械臂用于标准化生产，另布局全尺寸人形机器人。",
+      "source": "https://www.dobot-robots.com",
+      "media": [
+        {
+          "title": "公司产品概览（型号未标）",
+          "url": "https://img.dobot.cc/upload/index/newbannerpc.mp4",
+          "page": "https://www.dobot-robots.com",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "pax",
+      "name": "帕西尼 PaXini",
+      "region": "中国",
+      "group": "触觉与手",
+      "products": "多维触觉传感器、DexH",
+      "description": "将分布式触觉传感放入灵巧手，并向操作数据采集延伸。",
+      "source": "https://paxini.com",
+      "media": [
+        {
+          "title": "公司产品概览（型号未标）",
+          "url": "https://paxini.com/video/banner-video.mp4",
+          "page": "https://paxini.com",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "link",
+      "name": "灵心巧手 Linker Hand",
+      "region": "中国",
+      "group": "触觉与手",
+      "products": "Linker Hand、动捕与遥操",
+      "description": "提供多指灵巧手及外部接入工具；每款手的驱动和传感配置要单独核。",
+      "source": "https://www.linkerbot.cn/",
+      "media": [
+        {
+          "title": "灵巧手官网演示（型号未标）",
+          "url": "https://botdata.oss-cn-beijing.aliyuncs.com/afterSales/linkerbot_video/video_jn.mp4",
+          "page": "https://www.linkerbot.cn/",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "mech",
+      "name": "梅卡曼德 Mech-Mind",
+      "region": "中国",
+      "group": "工业与服务机器人",
+      "products": "Mech-Eye、Mech-Vision、Mech-Viz",
+      "description": "工业 3D 相机、识别与运动规划组合用于无序抓取和拆垛。",
+      "source": "https://www.mech-mind.com",
+      "media": [
+        {
+          "title": "工业视觉官网案例视频",
+          "url": "https://www.youtube.com/watch?v=cCxneZnBQ9w",
+          "page": "https://www.mech-mind.com",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "qian",
+      "name": "千觉机器人 Xense Robotics",
+      "region": "中国",
+      "group": "触觉与手",
+      "products": "XTac UMI G1、指尖视触觉、VTLA",
+      "description": "从指尖和夹爪感知一路做到同步数采和触觉策略。",
+      "source": "https://www.xenserobotics.com/zh/product/392224/detail/20",
+      "media": [
+        {
+          "title": "XTac UMI G1 数采夹爪",
+          "url": "https://www.xenserobotics.com/storage/file/20260627/3e0ad639f3f5111c42fee3cf2f66f527.mp4",
+          "page": "https://www.xenserobotics.com/zh/product/392224/detail/20",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "dai",
+      "name": "戴盟机器人 Daimon Robotics",
+      "region": "中国",
+      "group": "触觉与手",
+      "products": "DM-Tac F、W2、X",
+      "description": "为指尖、通用接触面及狭窄位置提供不同形态的视触觉传感器。",
+      "source": "https://www.dmrobot.com/devices/dm-tac-w2.html",
+      "media": [
+        {
+          "title": "DM-Tac W2 多模态感知",
+          "url": "https://www.dmrobot.com/template/index/pc/images/product1/%E5%A4%9A%E6%A8%A1%E6%80%81%E6%84%9F%E7%9F%A5.mp4",
+          "page": "https://www.dmrobot.com/devices/dm-tac-w2.html",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "DM-Tac W2 高频数据采集（厂商标注 120 Hz）",
+          "url": "https://www.dmrobot.com/template/index/pc/images/product1/120Hz%20%E9%AB%98%E9%A2%91%E7%8E%87%E6%95%B0%E6%8D%AE%E9%87%87%E9%9B%86.mp4",
+          "page": "https://www.dmrobot.com/devices/dm-tac-w2.html",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "DM-Tac F 力控",
+          "url": "https://www.dmrobot.com/template/index/pc/images/product3/%E7%B2%BE%E5%87%86%E5%8A%9B%E6%8E%A7-1.mp4",
+          "page": "https://www.dmrobot.com/devices/dm-tac-f.html",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "DM-Tac F 感知面积",
+          "url": "https://www.dmrobot.com/template/index/pc/images/product3/%E6%84%9F%E7%9F%A5%E9%9D%A2%E7%A7%AF%E5%A4%A7.mp4",
+          "page": "https://www.dmrobot.com/devices/dm-tac-f.html",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2025,
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "tash",
+      "name": "他山科技 TaShan",
+      "region": "中国",
+      "group": "触觉与手",
+      "products": "AI 触觉芯片、电子皮肤",
+      "description": "把触觉信号采集与计算集成到芯片及覆盖部件，关注大面积接触。",
+      "source": "https://www.imrobotic.com/video/detail/2351.html",
+      "media": [
+        {
+          "title": "WAIC 2025 现场访谈",
+          "url": "https://image.imrobotic.com/video/selected/20250811/RF6zESC2C3.mp4",
+          "page": "https://www.imrobotic.com/video/detail/2351.html",
+          "origin": "媒体采访",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2025,
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "pi",
+      "name": "Physical Intelligence",
+      "region": "美国",
+      "group": "模型与数据",
+      "products": "π₀、π₀.₅、π₀.₇、Pi API",
+      "description": "跨本体操作基模及托管适配服务；分别看折衣、收拾房间与现场适配。",
+      "source": "https://www.pi.website/blog/pi0",
+      "media": [
+        {
+          "title": "π₀ 自主折衣",
+          "url": "https://www.youtube.com/watch?v=Oa19cq_MxE0",
+          "page": "https://www.youtube.com/watch?v=Oa19cq_MxE0",
+          "origin": "公开单片",
+          "check": "公开单片索引",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "gen",
+      "name": "Generalist",
+      "region": "美国",
+      "group": "模型与数据",
+      "products": "GEN-0、GEN-1、GEN-1.5",
+      "description": "从物理交互数据规模到任务可靠性，再到给一次示范的上下文学习。",
+      "source": "https://generalistai.com/blog/gen-1.5",
+      "media": [
+        {
+          "title": "GEN-1.5 技术报告配片",
+          "url": "https://www.youtube.com/watch?v=1cllCVK-9lo",
+          "page": "https://generalistai.com/blog/gen-1.5",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "fig",
+      "name": "Figure",
+      "region": "美国",
+      "group": "整机与部署",
+      "products": "Figure 02、Helix",
+      "description": "研究快慢双系统控制，另有 BMW 钣金装载的厂内使用证据。",
+      "source": "https://www.figure.ai/news/production-at-bmw",
+      "media": [
+        {
+          "title": "Figure 02 在 BMW 工厂",
+          "url": "https://videos.ctfassets.net/qx5k8y1u9drj/2fhO8Txwv7qK3hSxtyANqe/e6b814d2e72dcb12d4d9219b4d672247/BMW_Clip_Wide.mp4",
+          "page": "https://www.figure.ai/news/production-at-bmw",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "Helix 视觉语言动作策略",
+          "url": "https://videos.ctfassets.net/qx5k8y1u9drj/2a4YQTPs9dnzYKWZQ6c2ni/78812ae00c3232d684e6e5e7ef748a36/VLA_Full_Quality_MASTER_21925A.mp4",
+          "page": "https://www.figure.ai/news/helix",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "Helix 苹果操作片段",
+          "url": "https://videos.ctfassets.net/qx5k8y1u9drj/5uOKAGkEqDISJXys5zl28i/f354a6ca801cd28966de775be3dfd919/APPLE_VIDEO.mp4",
+          "page": "https://www.figure.ai/news/helix",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "sun",
+      "name": "Sunday Robotics",
+      "region": "美国",
+      "group": "模型与数据",
+      "products": "Memo、Skill Capture Glove",
+      "description": "以可穿戴手套采家庭活动，训练家务机器人。",
+      "source": "https://www.sunday.ai/",
+      "media": [
+        {
+          "title": "Memo 家庭机器人",
+          "url": "https://www.youtube.com/watch?v=ERH-tMUHV1E",
+          "page": "https://www.youtube.com/watch?v=ERH-tMUHV1E",
+          "origin": "公开单片",
+          "check": "公开单片索引",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "sk",
+      "name": "Skild AI",
+      "region": "美国",
+      "group": "模型与数据",
+      "products": "Skild Brain、S1",
+      "description": "研究跨本体控制及以示范上下文指定长任务。",
+      "source": "https://www.skild.ai/blogs/s1",
+      "media": [
+        {
+          "title": "杯子操作",
+          "url": "https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/lab-cup.mp4",
+          "page": "https://www.skild.ai/blogs/s1",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "贴创可贴",
+          "url": "https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/bandaid-elbow.mp4",
+          "page": "https://www.skild.ai/blogs/s1",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "整理线缆",
+          "url": "https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/cable-loop.mp4",
+          "page": "https://www.skild.ai/blogs/s1",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "xdof",
+      "name": "XDOF",
+      "region": "美国",
+      "group": "工具与采集",
+      "products": "机器人操作数据与评估服务",
+      "description": "面向模型开发团队提供遥操作数据及测评，关注合格示范而非拍摄时长。",
+      "source": "https://www.xdof.ai/blog/abc-130k",
+      "media": [
+        {
+          "title": "ABC-130K 项目策略评估：开锁",
+          "url": "https://abc.bot/assets/results/unlock_720p.mp4",
+          "page": "https://abc.bot",
+          "origin": "研究项目页",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "数据样例：遥操作折长袖衣服",
+          "url": "https://abc.bot/assets/data/data_grid_clips_lite/folding_fold_long_sleeve_shirt.mp4",
+          "page": "https://abc.bot",
+          "origin": "研究项目页",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "agius",
+      "name": "Agility Robotics",
+      "region": "美国",
+      "group": "工业与服务机器人",
+      "products": "Digit、Agility Arc",
+      "description": "GXO 仓内转移周转箱，软件调度与上下游物流设备共同组成工作流。",
+      "source": "https://www.agilityrobotics.com/content/digit-moves-over-100k-totes",
+      "media": [
+        {
+          "title": "GXO 周转箱作业延时摄影",
+          "url": "https://cdn.prod.website-files.com/672aa4455c7532b497ba15be%2F691f8bb580d5b7c21e6ce2f6_GXO-Timelapse-compressed_mp4.mp4",
+          "page": "https://www.agilityrobotics.com/content/digit-moves-over-100k-totes",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "bd",
+      "name": "Boston Dynamics",
+      "region": "美国",
+      "group": "工业与服务机器人",
+      "products": "Stretch、Atlas",
+      "description": "Stretch 用于集装箱卸箱；Atlas 为人形平台，两条产品线成熟度不同。",
+      "source": "https://bostondynamics.com/products/stretch/",
+      "media": [
+        {
+          "title": "Stretch 在 DHL 卸货",
+          "url": "https://www.youtube.com/watch?v=qgGH6Vk8nY8",
+          "page": "https://www.youtube.com/watch?v=qgGH6Vk8nY8",
+          "origin": "公开单片",
+          "check": "公开单片索引",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "app",
+      "name": "Apptronik",
+      "region": "美国",
+      "group": "整机与部署",
+      "products": "Apollo",
+      "description": "与汽车制造商测试厂内物流，工人可遥操作提供示范。",
+      "source": "https://apptronik.com",
+      "media": [
+        {
+          "title": "奔驰测试 Apollo",
+          "url": "https://media.mbusa.com/media/62adf364-2029-4eec-985a-e6a5efb5447b/mercedes-benz-is-testing-the-use-of-apollo-a-humanoid-robot-from-apptronik-in-production",
+          "page": "https://media.mbusa.com/media/62adf364-2029-4eec-985a-e6a5efb5447b/mercedes-benz-is-testing-the-use-of-apollo-a-humanoid-robot-from-apptronik-in-production",
+          "origin": "客户媒体中心",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "one",
+      "name": "1X",
+      "region": "挪威起源／美国",
+      "group": "整机与部署",
+      "products": "NEO、Expert Mode",
+      "description": "面向家庭服务，公开方案为不熟悉的家务保留预约远程协助。",
+      "source": "https://www.1x.tech/discover/neo-home-robot",
+      "media": [
+        {
+          "title": "NEO 发布会",
+          "url": "https://www.youtube.com/watch?v=LTYMWadOW7c",
+          "page": "https://www.1x.tech/discover/neo-home-robot",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "dyna",
+      "name": "Dyna Robotics",
+      "region": "美国",
+      "group": "工业与服务机器人",
+      "products": "Dyna-1、Dyna-2.1",
+      "description": "从折餐巾等单项操作扩展到供料、折叠和交接等连续工序。",
+      "source": "https://www.dyna.co/dyna-2.1",
+      "media": [
+        {
+          "title": "Taku 工作站介绍",
+          "url": "https://www.dyna.co/assets/research/whole-employee/meet-taku.mp4",
+          "page": "https://www.dyna.co/dyna-2.1",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "操作冰箱",
+          "url": "https://www.dyna.co/assets/research/whole-employee/fridge-e2e.mp4",
+          "page": "https://www.dyna.co/dyna-2.1",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "dexterity",
+      "name": "Dexterity",
+      "region": "美国",
+      "group": "工业与服务机器人",
+      "products": "DexR",
+      "description": "双臂机器人装卸纸箱，需要兼顾堆叠稳定性、占用体积和节拍。",
+      "source": "https://dexterity.ai",
+      "media": [
+        {
+          "title": "搬运系统官网片段",
+          "url": "https://dexterity.ai/videos/mech-move-faster-e6ee21.mp4",
+          "page": "https://dexterity.ai",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "neoai",
+      "name": "Google DeepMind",
+      "region": "美国／英国",
+      "group": "模型与数据",
+      "products": "RT-2、Gemini Robotics、Robotics-ER",
+      "description": "分别研究语言到动作、空间推理与控制；合作伙伴可提供本体。",
+      "source": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+      "media": [
+        {
+          "title": "Gemini Robotics 概览",
+          "url": "https://www.youtube.com/watch?v=4MvGnmmP3c0",
+          "page": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        },
+        {
+          "title": "泛化演示",
+          "url": "https://www.youtube.com/watch?v=sY20x_tyWpQ",
+          "page": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        },
+        {
+          "title": "物体移动后的重规划",
+          "url": "https://www.youtube.com/watch?v=HyQs2OAIf-I",
+          "page": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "nv",
+      "name": "NVIDIA",
+      "region": "美国",
+      "group": "工具与采集",
+      "products": "GR00T N1、Isaac、合成轨迹",
+      "description": "提供人形策略及训练仿真工具；上机演示依赖合作本体。",
+      "source": "https://developer.nvidia.com/isaac/gr00t",
+      "media": [
+        {
+          "title": "GR00T 工具操作",
+          "url": "https://developer.nvidia.com/content/dam/en-zz/nvidiaweb/industries/robotics/isaac-groot/isaac-groot-tool-use.mp4",
+          "page": "https://developer.nvidia.com/isaac/gr00t",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        },
+        {
+          "title": "机械手演示",
+          "url": "https://developer.nvidia.com/content/dam/en-zz/nvidiaweb/industries/robotics/isaac-groot/isaac-groot-models-robot-hands.mp4",
+          "page": "https://developer.nvidia.com/isaac/gr00t",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "hf",
+      "name": "Hugging Face",
+      "region": "美国／法国团队",
+      "group": "工具与采集",
+      "products": "LeRobot、SO-101、SmolVLA",
+      "description": "开放低成本机械臂工作流、数据格式和模型，适合读书会复现。",
+      "source": "https://huggingface.co/blog/smolvla",
+      "media": [
+        {
+          "title": "LeRobot SO-101 电机配置教学",
+          "url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/lerobot/setup_motors_so101_2.mp4",
+          "page": "https://huggingface.co/docs/lerobot/so101",
+          "origin": "产品文档",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "support": [
+        [
+          "SmolVLA 社区数据动图",
+          "https://cdn-uploads.huggingface.co/production/uploads/640e21ef3c82bd463ee5a76d/V4QU-B-6YBONb-8K_lSpj.gif"
+        ]
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "touchgel",
+      "name": "GelSight",
+      "region": "美国",
+      "group": "触觉与手",
+      "products": "GelSight Mini、DIGIT",
+      "description": "利用成像恢复接触几何，用于表面计量及机器人指端感知。",
+      "source": "https://www.gelsight.com/products/gelsightmini/",
+      "media": [
+        {
+          "title": "GelSight Mini 表面粗糙度演示（账号待核）",
+          "url": "https://www.youtube.com/watch?v=EhvuZaydEW4",
+          "page": "https://www.youtube.com/watch?v=EhvuZaydEW4",
+          "origin": "公开单片",
+          "check": "公开单片索引",
+          "author": ""
+        }
+      ],
+      "support": [
+        [
+          "GelSight 官方媒体库",
+          "https://gelsight.com/resource-center/videos/"
+        ]
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "xela",
+      "name": "XELA Robotics",
+      "region": "日本",
+      "group": "触觉与手",
+      "products": "uSkin 三轴触觉阵列",
+      "description": "将分布式三轴力传感装到夹爪和手上，可观察剪切与滑移。",
+      "source": "https://xelarobotics.com/products/",
+      "media": [
+        {
+          "title": "uSkin 三轴传感器",
+          "url": "https://www.bilibili.com/video/BV12g411g7fA/",
+          "page": "https://www.bilibili.com/video/BV12g411g7fA/",
+          "origin": "第三方视频页",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "contact",
+      "name": "Contactile",
+      "region": "澳大利亚",
+      "group": "触觉与手",
+      "products": "PapillArray、触觉夹爪",
+      "description": "通过柔性接触结构测量三维力等信号，用于调整抓握力度。",
+      "source": "https://contactile.com/videos/",
+      "media": [
+        {
+          "title": "触觉闭环夹爪",
+          "url": "https://www.youtube.com/watch?v=A6SNmZr07ec",
+          "page": "https://contactile.com/videos/",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        },
+        {
+          "title": "ARENA2036 交接物体",
+          "url": "https://www.youtube.com/watch?v=4Tl1iGuC-Xg",
+          "page": "https://contactile.com/videos/",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        },
+        {
+          "title": "皮具耐久测试中的抓握",
+          "url": "https://www.youtube.com/watch?v=SvnjxQVmeDg",
+          "page": "https://contactile.com/videos/",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow Robot",
+      "region": "英国",
+      "group": "触觉与手",
+      "products": "Dexterous Hand、DEX-EE",
+      "description": "多指手与触觉集成平台，关注反复操作耐久性和力反馈。",
+      "source": "https://www.shadowrobot.com/",
+      "media": [
+        {
+          "title": "DEX-EE 产品页视频",
+          "url": "https://www.youtube.com/watch?v=9mDZHU9hmKA",
+          "page": "https://shadowrobot.com/dex-ee/",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "robotiq",
+      "name": "Robotiq",
+      "region": "加拿大",
+      "group": "触觉与手",
+      "products": "2F 自适应夹爪、FT 300-S",
+      "description": "工业夹爪与腕部力矩传感提供接触控制的传统对照。",
+      "source": "https://robotiq.com/products",
+      "media": [
+        {
+          "title": "2F-85 与 2F-140 夹爪",
+          "url": "https://13401.fs1.hubspotusercontent-na1.net/hubfs/13401/2F-85%20&%202F-140%20Adaptive%20Grippers.mp4",
+          "page": "https://robotiq.com/products",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "Hand-E 夹爪",
+          "url": "https://blog.robotiq.com/hubfs/2026.05.07-HandE-Landingpage.mp4",
+          "page": "https://robotiq.com/products",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "sanct",
+      "name": "Sanctuary AI",
+      "region": "加拿大",
+      "group": "整机与部署",
+      "products": "Phoenix、Carbon",
+      "description": "以灵巧手、人形平台与操作控制系统探索多任务工作。",
+      "source": "https://sanctuary.ai/",
+      "media": [
+        {
+          "title": "Phoenix 手内重定向",
+          "url": "https://www.youtube.com/watch?v=O73vVHbSX1s",
+          "page": "https://sanctuary.ai/news/sanctuary-ai-demonstrates-in-hand-manipulation-capabilities-for-improved-general-purpose-robot-dexterity/",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "touchlab",
+      "name": "Touchlab",
+      "region": "英国",
+      "group": "触觉与手",
+      "products": "电子皮肤、触觉遥操作",
+      "description": "把柔性触觉层集成到机器人表面，研究与人和环境接触时的反馈。",
+      "source": "https://www.touchlab.io/",
+      "media": [
+        {
+          "title": "医疗操作演示",
+          "url": "https://www.linkedin.com/posts/touchlab-limited_unmatched-precision-robotic-catheterization-activity-7406302008590241793-A3fn",
+          "page": "https://www.linkedin.com/posts/touchlab-limited_unmatched-precision-robotic-catheterization-activity-7406302008590241793-A3fn",
+          "origin": "公司发布帖",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "flex",
+      "name": "非夕科技 Flexiv",
+      "region": "中国／美国团队",
+      "group": "工业与服务机器人",
+      "products": "Rizon 自适应机器人",
+      "description": "在接触中同时控制运动和受力，适合与视觉 VLA 的操作失败对读。",
+      "source": "https://www.flexiv.com/",
+      "media": [
+        {
+          "title": "Rizon 自适应机器人",
+          "url": "https://oss-flexiv-web-com.flexiv.com/video/index/rizon.mp4",
+          "page": "https://www.flexiv.com/",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2022
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "jaka",
+      "name": "节卡机器人 JAKA",
+      "region": "中国",
+      "group": "工业与服务机器人",
+      "products": "JAKA Zu 协作机器人",
+      "description": "面向产线集成、人与机器人协作及服务操作。",
+      "source": "https://www.jaka.com/",
+      "media": [
+        {
+          "title": "协作机器人官网片段",
+          "url": "https://www.jaka.com/profile/upload/2025/10/11/20251011185531A014.mp4",
+          "page": "https://www.jaka.com/",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2022,
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "dh",
+      "name": "大寰机器人 DH-Robotics",
+      "region": "中国",
+      "group": "触觉与手",
+      "products": "PGT 视触觉夹爪、PGE 电动夹爪",
+      "description": "电动夹爪执行抓握，与戴盟合作把接触成像集成到末端。",
+      "source": "https://www.dh-robotics.com/15016.html",
+      "media": [
+        {
+          "title": "PGE-5-26 夹爪配合 UR 机械臂取放磁芯",
+          "url": "https://www.youtube.com/watch?v=Gg9IS3PtVTw",
+          "page": "https://www.youtube.com/watch?v=Gg9IS3PtVTw",
+          "origin": "公开单片",
+          "check": "公开单片索引",
+          "author": "DH - Robotics（单片页署名）"
+        }
+      ],
+      "support": [
+        [
+          "PGT 联合产品报道",
+          "https://www.x-techcon.com/article/167382.html"
+        ]
+      ],
+      "waic": [
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "vita",
+      "name": "纬钛机器人",
+      "region": "中国",
+      "group": "触觉与手",
+      "products": "VT-TacUMI-90",
+      "description": "把触觉纳入可采集操作示范的夹爪，关注采集信号与实机末端的对齐。",
+      "source": "https://vit.ai/product/vt-gripper",
+      "media": [
+        {
+          "title": "纬钛传感器滑移检测（个人实验）",
+          "url": "https://www.bilibili.com/video/BV1t91YBsE93/",
+          "page": "https://www.bilibili.com/video/BV1t91YBsE93/",
+          "origin": "第三方实验",
+          "check": "平台元数据",
+          "author": "mushroom菌OvO"
+        }
+      ],
+      "support": [
+        [
+          "WAIC 产品报道",
+          "https://www.aibangbots.com/a/11040"
+        ]
+      ],
+      "waic": [
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "huaw",
+      "name": "华威科",
+      "region": "中国",
+      "group": "触觉与手",
+      "products": "触觉电子皮肤、UMI 数采夹爪、TipDex-VTLA",
+      "description": "兼有末端感知和数据采集形态，需区分传感器供货与整机部署。",
+      "source": "https://wrc.cie.org.cn/profile/robot/download/2026/07/21/20260721161130000873_20260721161130A221.pdf",
+      "media": [
+        {
+          "title": "朱晓辉谈触觉传感器与量产",
+          "url": "https://www.bilibili.com/video/BV1Nmk7BYEeV/",
+          "page": "https://www.bilibili.com/video/BV1Nmk7BYEeV/",
+          "origin": "论坛演讲",
+          "check": "平台元数据",
+          "author": "堂博士"
+        },
+        {
+          "title": "TipDex-VTLA · 侧光下抽纸",
+          "url": "https://tiplab.github.io/TipDex-VTLA/assets/lighting/tissue-side.mp4",
+          "page": "https://tiplab.github.io/TipDex-VTLA/",
+          "origin": "校企联合项目",
+          "check": "已核媒体文件头",
+          "author": ""
+        },
+        {
+          "title": "TipDex-VTLA · 低光下倒绿豆",
+          "url": "https://tiplab.github.io/TipDex-VTLA/assets/lighting/beans-low.mp4",
+          "page": "https://tiplab.github.io/TipDex-VTLA/",
+          "origin": "校企联合项目",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "support": [
+        [
+          "WRC 产品卡 · 触觉数采手套",
+          "https://wrc.cie.org.cn/expo/product/1415.html"
+        ],
+        [
+          "武汉大学、华威科论文 · 表 2",
+          "https://arxiv.org/html/2611.25683v1"
+        ]
+      ],
+      "waic": [
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "tach",
+      "name": "途见科技",
+      "region": "中国",
+      "group": "触觉与手",
+      "products": "TachinGlove",
+      "description": "用柔性触觉数据采集手套记录人手操作接触，是人侧数采的案例。",
+      "source": "https://www.tachin.com/zh",
+      "media": [
+        {
+          "title": "TachinGlove 产品片",
+          "url": "https://www.tachin.com/TachinGlove_Promotion.mp4",
+          "page": "https://www.tachin.com/zh",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "mx",
+      "name": "墨现科技",
+      "region": "中国",
+      "group": "触觉与手",
+      "products": "Bending 触觉数据采集手套",
+      "description": "以人手穿戴设备记录操作接触，面向灵巧操作示范数据采集。",
+      "source": "https://www.moxiantech.com/product-specification",
+      "media": [
+        {
+          "title": "WRC 产品页演示（另一场展会）",
+          "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/23/20260723094613000630_20260723094613A204.mp4",
+          "page": "https://www.worldrobotconference.com/expo/product/901.html",
+          "origin": "展会产品页",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "ke",
+      "name": "擎朗智能 KEENON",
+      "region": "中国",
+      "group": "工业与服务机器人",
+      "products": "T2 Pro、W3",
+      "description": "配送机器人接入餐饮、酒店电梯与呼叫系统，用于比较限定场景的可交付性。",
+      "source": "https://www.keenon.com/",
+      "media": [
+        {
+          "title": "W3 多楼层服务产品片段",
+          "url": "https://storage.keenon.cn/uploads/20260722/6f4073c1d194abb87243b1458ba0d9f1.mp4?sign=3f4501cdf84e391bb70a6d0dac43a40a&t=6b0d7469",
+          "page": "https://www.keenon.com/en/product/W3",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2023,
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "cl",
+      "name": "达闼 CloudMinds",
+      "region": "中国",
+      "group": "整机与部署",
+      "products": "Cloud Ginger、XR4、海睿",
+      "description": "将人形本体与云端控制、交互和多机协同结合。",
+      "source": "https://www.cloudminds.com/",
+      "media": [
+        {
+          "title": "WAIC 2022 现场展演",
+          "url": "https://cloudvideo.thepaper.cn/video/fc31e7b61a3e4786a923c7de0170b81f/sd/ffb72965-fdf6-4ba6-afc9-496f09b2dadc-3bc0c876-b6f9-3932-51d0-c3ff9be9ab61.mp4",
+          "page": "https://m.thepaper.cn/newsDetail_forward_19727110?commTag=true",
+          "origin": "媒体现场",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2022,
+        2023,
+        2024
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "deep",
+      "name": "云深处 DEEP Robotics",
+      "region": "中国",
+      "group": "工业与服务机器人",
+      "products": "绝影 X20、X30",
+      "description": "四足用于巡检及特殊场景，移动能力与操作能力应分开观察。",
+      "source": "https://www.deeprobotics.cn/",
+      "media": [
+        {
+          "title": "四足机器人官网片段",
+          "url": "https://www.deeprobotics.cn/bocstatic/web/video/10.mp4?v=v3",
+          "page": "https://www.deeprobotics.cn/",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2022,
+        2025,
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "lej",
+      "name": "乐聚机器人 Leju",
+      "region": "中国",
+      "group": "整机与部署",
+      "products": "夸父系列",
+      "description": "人形机器人本体与工业、教育开发场景，历届 WAIC 有具名展示。",
+      "source": "https://www.lejurobot.com/",
+      "media": [
+        {
+          "title": "人形机器人官网片段",
+          "url": "https://website-file.lejugym.com/videos/f60b9a2836ec8db9254a40d853dbce32.mp4",
+          "page": "https://www.lejurobot.com/",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2024,
+        2025,
+        2026
+      ],
+      "market": "中国及跨国团队"
+    },
+    {
+      "id": "tes",
+      "name": "Tesla",
+      "region": "美国",
+      "group": "整机与部署",
+      "products": "Optimus",
+      "description": "通用人形机器人项目，上海展会的实物展示与其工厂验证须分别追溯。",
+      "source": "https://www.tesla.com/AI",
+      "media": [
+        {
+          "title": "Optimus Gen 2",
+          "url": "https://www.youtube.com/watch?v=cpraXaw7dyc",
+          "page": "https://www.youtube.com/watch?v=cpraXaw7dyc",
+          "origin": "公开单片",
+          "check": "公开单片索引",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2023,
+        2024
+      ],
+      "market": "海外"
+    },
+    {
+      "id": "any",
+      "name": "ANYbotics",
+      "region": "瑞士",
+      "group": "工业与服务机器人",
+      "products": "ANYmal",
+      "description": "面向工业设施的四足巡检；客户购买的是巡检数据、可达性和运行服务。",
+      "source": "https://www.anybotics.com/robotics/anymal/",
+      "media": [
+        {
+          "title": "工业巡检工作流",
+          "url": "https://www.youtube.com/watch?v=g3odef0EAFA",
+          "page": "https://www.youtube.com/watch?v=g3odef0EAFA",
+          "origin": "公开单片",
+          "check": "公开单片索引",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "franka",
+      "name": "Franka Robotics",
+      "region": "德国",
+      "group": "工具与采集",
+      "products": "Franka Research 3",
+      "description": "力控机械臂广泛用于真机 RL 与精密装配，提供研究控制接口。",
+      "source": "https://franka.de/research",
+      "media": [
+        {
+          "title": "Franka Research 3",
+          "url": "https://24883234.fs1.hubspotusercontent-eu1.net/hubfs/24883234/FR3_Hubspot_1920x1080.mp4",
+          "page": "https://franka.de/research",
+          "origin": "公司页面",
+          "check": "已核媒体文件头",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "pal",
+      "name": "PAL Robotics",
+      "region": "西班牙",
+      "group": "工具与采集",
+      "products": "TIAGo、TIAGo Pro",
+      "description": "轮式操作平台把导航、感知和机械臂组合，便于重现实验。",
+      "source": "https://pal-robotics.com/robot/tiago/",
+      "media": [
+        {
+          "title": "TIAGo 研究平台",
+          "url": "https://www.youtube.com/watch?v=Z9y8FXwqxbM",
+          "page": "https://pal-robotics.com/robot/tiago/",
+          "origin": "公司页面",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    },
+    {
+      "id": "abb",
+      "name": "ABB Robotics",
+      "region": "瑞士起源",
+      "group": "工业与服务机器人",
+      "products": "YuMi、GoFa",
+      "description": "工业双臂与协作臂，装配与上下料为评估学习型策略提供了实际生产案例。",
+      "source": "https://www.abb.com/global/en/areas/robotics",
+      "media": [
+        {
+          "title": "YuMi 双臂协作机器人",
+          "url": "https://www.youtube.com/watch?v=-AitCwCF5VM",
+          "page": "https://www.youtube.com/watch?v=-AitCwCF5VM",
+          "origin": "公开单片",
+          "check": "公开单片索引",
+          "author": ""
+        }
+      ],
+      "waic": [
+        2022
+      ],
+      "market": "海外"
+    },
+    {
+      "id": "fan",
+      "name": "FANUC",
+      "region": "日本",
+      "group": "工业与服务机器人",
+      "products": "CRX 协作系列",
+      "description": "工业现场的示教、协作臂与视觉应用，为比较产线节拍提供背景。",
+      "source": "https://crx.fanucamerica.com/",
+      "media": [
+        {
+          "title": "CRX 力控教学：相位匹配",
+          "url": "https://crx.fanucamerica.com/training/force-control-part-2-phase-match",
+          "page": "https://crx.fanucamerica.com/training/force-control-part-2-phase-match",
+          "origin": "公司教程",
+          "check": "出处页可定位",
+          "author": ""
+        }
+      ],
+      "waic": [],
+      "market": "海外"
+    }
+  ],
+  "years": [
+    {
+      "year": 2022,
+      "dates": "09-01/09-03",
+      "title": "力反馈遥操作、书法演示与定点操作",
+      "references": [
+        {
+          "title": "“智联世界 元生无界”，2022世界人工智能大会今天开幕！",
+          "url": "https://app.sheitc.sh.gov.cn/zxxx/693329.htm"
+        },
+        {
+          "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+          "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+        }
+      ],
+      "records": [
+        {
+          "company": "达闼 CloudMinds",
+          "id": "cl",
+          "item": "Cloud Ginger 2.0 与京剧展演",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          }
+        },
+        {
+          "company": "节卡机器人 JAKA",
+          "id": "jaka",
+          "item": "冰激凌工作站",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          }
+        },
+        {
+          "company": "非夕科技 Flexiv",
+          "id": "flex",
+          "item": "主从力反馈遥操作与数据采集",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          }
+        },
+        {
+          "company": "ABB Robotics",
+          "id": "abb",
+          "item": "机械臂模仿书法",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          }
+        },
+        {
+          "company": "宇树科技 Unitree",
+          "id": "unit",
+          "item": "四足互动",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          }
+        },
+        {
+          "company": "云深处 DEEP Robotics",
+          "id": "deep",
+          "item": "绝影 X20 避障、爬楼",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          }
+        },
+        {
+          "company": "京东物流",
+          "id": "",
+          "item": "智能快递车",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          }
+        },
+        {
+          "company": "微创医疗",
+          "id": "",
+          "item": "图迈四臂腔镜手术机器人",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          }
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "dates": "07-06/07-08",
+      "title": "人形首发与配送产品同场",
+      "references": [
+        {
+          "title": "直击2023世界人工智能大会：最新AI成果集体亮相 机器人展台人气火爆-证券日报网",
+          "url": "http://www.zqrb.cn/finance/hongguanjingji/2023-07-07/A1688657861595.html"
+        },
+        {
+          "title": "2023世界人工智能大会重磅发布：傅利叶智能GR-1通用人形机器人问世-中新社上海",
+          "url": "https://www.sh.chinanews.com.cn/chanjing/2023-07-06/113764.shtml"
+        },
+        {
+          "title": "Automatons, for the people, shine at conference - Chinadaily.com.cn",
+          "url": "https://www.chinadaily.com.cn/a/202307/20/WS64b89876a31035260b81781d.html"
+        }
+      ],
+      "records": [
+        {
+          "company": "达闼 CloudMinds",
+          "id": "cl",
+          "item": "小姜及 RobotGPT",
+          "role": "现场报道",
+          "source": {
+            "title": "直击2023世界人工智能大会：最新AI成果集体亮相 机器人展台人气火爆-证券日报网",
+            "url": "http://www.zqrb.cn/finance/hongguanjingji/2023-07-07/A1688657861595.html"
+          }
+        },
+        {
+          "company": "Tesla",
+          "id": "tes",
+          "item": "Tesla Bot 实物展示",
+          "role": "现场报道",
+          "source": {
+            "title": "直击2023世界人工智能大会：最新AI成果集体亮相 机器人展台人气火爆-证券日报网",
+            "url": "http://www.zqrb.cn/finance/hongguanjingji/2023-07-07/A1688657861595.html"
+          }
+        },
+        {
+          "company": "擎朗智能 KEENON",
+          "id": "ke",
+          "item": "T2 Pro、W3 配送机器人",
+          "role": "现场报道",
+          "source": {
+            "title": "直击2023世界人工智能大会：最新AI成果集体亮相 机器人展台人气火爆-证券日报网",
+            "url": "http://www.zqrb.cn/finance/hongguanjingji/2023-07-07/A1688657861595.html"
+          }
+        },
+        {
+          "company": "傅利叶 Fourier",
+          "id": "four",
+          "item": "通用人形 GR-1 在大会发布",
+          "role": "现场报道",
+          "source": {
+            "title": "2023世界人工智能大会重磅发布：傅利叶智能GR-1通用人形机器人问世-中新社上海",
+            "url": "https://www.sh.chinanews.com.cn/chanjing/2023-07-06/113764.shtml"
+          }
+        },
+        {
+          "company": "扩博智能",
+          "id": "",
+          "item": "Clobotics 风机叶片内部巡检爬行机器人",
+          "role": "现场报道",
+          "source": {
+            "title": "Automatons, for the people, shine at conference - Chinadaily.com.cn",
+            "url": "https://www.chinadaily.com.cn/a/202307/20/WS64b89876a31035260b81781d.html"
+          }
+        },
+        {
+          "company": "商汤科技",
+          "id": "",
+          "item": "元萝卜象棋与围棋机器人",
+          "role": "现场报道",
+          "source": {
+            "title": "Automatons, for the people, shine at conference - Chinadaily.com.cn",
+            "url": "https://www.chinadaily.com.cn/a/202307/20/WS64b89876a31035260b81781d.html"
+          }
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "dates": "07-04/07-07",
+      "title": "共享控制的人形阵列与双臂折衣",
+      "references": [
+        {
+          "title": "【WAIC】展商名录｜WAIC 2024参展企业名单公布！",
+          "url": "https://www.sheitc.sh.gov.cn/zxxx/20240624/d334aeaca947423b9218946c5575298b.html"
+        },
+        {
+          "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+          "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+        },
+        {
+          "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+          "url": "https://news.qq.com/rain/a/20240706A03ES600"
+        }
+      ],
+      "records": [
+        {
+          "company": "人形机器人（上海）有限公司",
+          "id": "",
+          "item": "青龙",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          }
+        },
+        {
+          "company": "智元机器人 AGIBOT",
+          "id": "agi",
+          "item": "远征 A2",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          }
+        },
+        {
+          "company": "傅利叶 Fourier",
+          "id": "four",
+          "item": "GR-1",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          }
+        },
+        {
+          "company": "中电科机器人",
+          "id": "",
+          "item": "电科机器人一号",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          }
+        },
+        {
+          "company": "星动纪元 RobotEra",
+          "id": "era",
+          "item": "星动1号",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          }
+        },
+        {
+          "company": "开普勒",
+          "id": "",
+          "item": "先行者 K1",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          }
+        },
+        {
+          "company": "乐聚机器人 Leju",
+          "id": "lej",
+          "item": "夸父四代",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          }
+        },
+        {
+          "company": "宇树科技 Unitree",
+          "id": "unit",
+          "item": "H1",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          }
+        },
+        {
+          "company": "达闼 CloudMinds",
+          "id": "cl",
+          "item": "海睿统一控制阵列动作",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          }
+        },
+        {
+          "company": "卓益得",
+          "id": "",
+          "item": "X02-LITE",
+          "role": "现场联合展示",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          }
+        },
+        {
+          "company": "清宝机器人",
+          "id": "",
+          "item": "人形机器人",
+          "role": "现场联合展示",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          }
+        },
+        {
+          "company": "巨蟹智能",
+          "id": "",
+          "item": "小蟹",
+          "role": "现场联合展示",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          }
+        },
+        {
+          "company": "钛虎机器人",
+          "id": "",
+          "item": "瑶光",
+          "role": "现场联合展示",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          }
+        },
+        {
+          "company": "松延动力",
+          "id": "",
+          "item": "Song",
+          "role": "现场联合展示",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          }
+        },
+        {
+          "company": "逐际动力 LimX Dynamics",
+          "id": "lim",
+          "item": "双足 P1 现场展示",
+          "role": "现场报道",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          }
+        },
+        {
+          "company": "Tesla",
+          "id": "tes",
+          "item": "Optimus Gen 2",
+          "role": "现场报道",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          }
+        },
+        {
+          "company": "傲鲨智能",
+          "id": "",
+          "item": "启元 ETH 01",
+          "role": "现场报道",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          }
+        },
+        {
+          "company": "穹彻智能 Noematrix",
+          "id": "noe",
+          "item": "双臂展开、识别并折叠柔性衣物",
+          "role": "现场报道",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          }
+        },
+        {
+          "company": "施耐德电气",
+          "id": "",
+          "item": "睿动 IOT 魔方机器人",
+          "role": "现场报道",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          }
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "dates": "07-26/07-29",
+      "title": "集成商展台、工业应用与触觉",
+      "references": [
+        {
+          "title": "人工智能大会7月26日举行 知识共创阵容系历届之最 展览展示面积首破7万平方米",
+          "url": "https://www.shanghai.gov.cn/nw4411/20250627/3220fdea33f8465bbb84d3e77ea32f57.html"
+        },
+        {
+          "title": "东浩兰生会展集团股份有限公司",
+          "url": "https://www.dlg-expo.com/Home/NewsDate/390?typeid=0"
+        },
+        {
+          "title": "《WAIC世界人工智能大会展商名录》（PDF文件） | AI工具集",
+          "url": "https://ai-bot.cn/ai-tutorials-2025072301/"
+        },
+        {
+          "title": "打拳击、煮咖啡、做康复训练......最大规模人形机器人亮相WAIC",
+          "url": "https://www.cls.cn/detail/2097220"
+        }
+      ],
+      "records": [
+        {
+          "company": "宇树科技 Unitree",
+          "id": "unit",
+          "item": "G1 拳击",
+          "role": "现场报道",
+          "source": {
+            "title": "打拳击、煮咖啡、做康复训练......最大规模人形机器人亮相WAIC",
+            "url": "https://www.cls.cn/detail/2097220"
+          }
+        },
+        {
+          "company": "智平方 AI² Robotics",
+          "id": "alpha",
+          "item": "冰品、饮料服务与码垛",
+          "role": "现场报道",
+          "source": {
+            "title": "打拳击、煮咖啡、做康复训练......最大规模人形机器人亮相WAIC",
+            "url": "https://www.cls.cn/detail/2097220"
+          }
+        },
+        {
+          "company": "傅利叶 Fourier",
+          "id": "four",
+          "item": "康复训练系统",
+          "role": "现场报道",
+          "source": {
+            "title": "打拳击、煮咖啡、做康复训练......最大规模人形机器人亮相WAIC",
+            "url": "https://www.cls.cn/detail/2097220"
+          }
+        },
+        {
+          "company": "人形机器人（上海）有限公司",
+          "id": "",
+          "item": "国地中心青龙矩阵",
+          "role": "现场报道",
+          "source": {
+            "title": "打拳击、煮咖啡、做康复训练......最大规模人形机器人亮相WAIC",
+            "url": "https://www.cls.cn/detail/2097220"
+          }
+        },
+        {
+          "company": "戴盟机器人 Daimon Robotics",
+          "id": "dai",
+          "item": "华为生态展台，Sparky 1 与 Daimon One",
+          "role": "合作方展台",
+          "source": {
+            "title": "新闻动态-戴盟（深圳）机器人科技有限公司",
+            "url": "https://www.dmrobot.com/news/233.html"
+          }
+        },
+        {
+          "company": "穹彻智能 Noematrix",
+          "id": "noe",
+          "item": "通用操作能力与应用方案",
+          "role": "企业会后或现场自述",
+          "source": {
+            "title": "穹彻智能亮相2025世界人工智能大会：展示“软硬兼修”的技术与产品，打通从技术到应用的“任督二脉” | 穹彻智能",
+            "url": "https://www.noematrix.ai/news/Noematrix-WAIC-2025"
+          }
+        },
+        {
+          "company": "他山科技 TaShan",
+          "id": "tash",
+          "item": "触觉产品展台采访",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC2025｜他山科技展示机器人触觉技术新成果-机器人在线视频频道！",
+            "url": "https://www.imrobotic.com/video/detail/2351.html"
+          }
+        },
+        {
+          "company": "云深处 DEEP Robotics",
+          "id": "deep",
+          "item": "C1216",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          }
+        },
+        {
+          "company": "群核科技",
+          "id": "",
+          "item": "C901，SpatialVerse 空间仿真",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          }
+        },
+        {
+          "company": "松延动力",
+          "id": "",
+          "item": "E109",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          }
+        },
+        {
+          "company": "强脑科技",
+          "id": "",
+          "item": "B127",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          }
+        },
+        {
+          "company": "智元机器人 AGIBOT",
+          "id": "agi",
+          "item": "C101",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          }
+        },
+        {
+          "company": "银河通用 Galbot",
+          "id": "gal",
+          "item": "B616",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          }
+        },
+        {
+          "company": "北京人形",
+          "id": "",
+          "item": "C110",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          }
+        },
+        {
+          "company": "优理奇",
+          "id": "",
+          "item": "C1525（指南写作“优里奇”）",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          }
+        },
+        {
+          "company": "乐聚机器人 Leju",
+          "id": "lej",
+          "item": "C1520",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          }
+        },
+        {
+          "company": "开普勒",
+          "id": "",
+          "item": "C126",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          }
+        },
+        {
+          "company": "魔法原子",
+          "id": "",
+          "item": "B410",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          }
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "dates": "07-17/07-20",
+      "title": "触觉数采设备与多机工作流",
+      "references": [
+        {
+          "title": "WAIC 2026: Must-see exhibits_Participate and Explore",
+          "url": "https://english.shanghai.gov.cn/en-ParticipateExplore/20260717/36193160d9d94efb9c0aa5fa4fbed5fd.html"
+        },
+        {
+          "title": "展商名录｜WAIC 2026参展企业名单公布！_工业机器人-机器人在线",
+          "url": "https://www.imrobotic.com/news/detail/37628.html"
+        },
+        {
+          "title": "2026世界人工智能大会机器人亮点纷呈-新华网",
+          "url": "https://www.news.cn/photo/20260718/0e1550682c864824bbda0ab73cdb09f9/c.html"
+        },
+        {
+          "title": "International visitors impressed by embodied AI at WAIC 2026",
+          "url": "https://english.shanghai.gov.cn/en-ExpressNewsClips-Videos-WhatsNew/20260722/9e01b49240254863ba60af71deaa3d21.html"
+        }
+      ],
+      "records": [
+        {
+          "company": "智元机器人 AGIBOT",
+          "id": "agi",
+          "item": "远征 A3 打乒乓；同一展台另有茶艺表演",
+          "role": "现场报道",
+          "source": {
+            "title": "2026世界人工智能大会机器人亮点纷呈-新华网",
+            "url": "https://www.news.cn/photo/20260718/0e1550682c864824bbda0ab73cdb09f9/c.html"
+          }
+        },
+        {
+          "company": "傅利叶 Fourier",
+          "id": "four",
+          "item": "GR Nano",
+          "role": "现场报道",
+          "source": {
+            "title": "2026世界人工智能大会机器人亮点纷呈-新华网",
+            "url": "https://www.news.cn/photo/20260718/0e1550682c864824bbda0ab73cdb09f9/c.html"
+          }
+        },
+        {
+          "company": "宇树科技 Unitree",
+          "id": "unit",
+          "item": "GD-01",
+          "role": "现场报道",
+          "source": {
+            "title": "2026世界人工智能大会机器人亮点纷呈-新华网",
+            "url": "https://www.news.cn/photo/20260718/0e1550682c864824bbda0ab73cdb09f9/c.html"
+          }
+        },
+        {
+          "company": "银河通用 Galbot",
+          "id": "gal",
+          "item": "拆垛、搬运、码放",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "乐聚机器人 Leju",
+          "id": "lej",
+          "item": "工厂生产线演示",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "节卡机器人 JAKA",
+          "id": "jaka",
+          "item": "重载机器人",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "优艾智合",
+          "id": "",
+          "item": "隙锋与移动机器人协同",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "擎朗智能 KEENON",
+          "id": "ke",
+          "item": "XMAN-R1 与挪瓦咖啡联合演示",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "苏度科技",
+          "id": "",
+          "item": "四机协作装配电池模组",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "开普勒",
+          "id": "",
+          "item": "麒麟四足",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "魔法原子",
+          "id": "",
+          "item": "叠盒封胶",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "千觉机器人 Xense Robotics",
+          "id": "qian",
+          "item": "XTac UMI G1、VTLA；双臂折盒、耳机装配、与得物合作鞋垫取放",
+          "role": "企业会后或现场自述",
+          "source": {
+            "title": "触觉原生破局具身智能，千觉机器人WAIC 2026打造全栈触觉生态闭环-公司动态-新闻动态-千觉机器人",
+            "url": "https://www.xenserobotics.com/zh/article/387/detail/26"
+          }
+        },
+        {
+          "company": "戴盟机器人 Daimon Robotics",
+          "id": "dai",
+          "item": "水果装盒、笔袋收纳、空包质检与操作数采",
+          "role": "企业会后或现场自述",
+          "source": {
+            "title": "新闻动态-戴盟（深圳）机器人科技有限公司",
+            "url": "https://www.dmrobot.com/news/219.html"
+          }
+        },
+        {
+          "company": "穹彻智能 Noematrix",
+          "id": "noe",
+          "item": "具身模型与操作场景",
+          "role": "企业会后或现场自述",
+          "source": {
+            "title": "穹彻智能亮相2026世界人工智能大会：让模型理解世界，让智能进入现实 | 穹彻智能",
+            "url": "https://www.noematrix.ai/news/Noematrix-WAIC2026"
+          }
+        },
+        {
+          "company": "他山科技 TaShan",
+          "id": "tash",
+          "item": "TS-ECHO 指套",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          }
+        },
+        {
+          "company": "纬钛机器人",
+          "id": "vita",
+          "item": "VT-TacUMI-90 夹爪",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          }
+        },
+        {
+          "company": "华威科",
+          "id": "huaw",
+          "item": "UMI 触觉数采夹爪",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          }
+        },
+        {
+          "company": "途见科技",
+          "id": "tach",
+          "item": "TachinGlove 手套",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          }
+        },
+        {
+          "company": "墨现科技",
+          "id": "mx",
+          "item": "Bending 手套",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          }
+        },
+        {
+          "company": "悟通感控",
+          "id": "",
+          "item": "THD500Y 全掌力手套",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          }
+        },
+        {
+          "company": "一目科技",
+          "id": "",
+          "item": "视触觉夹爪辅助移液",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          }
+        },
+        {
+          "company": "大寰机器人 DH-Robotics",
+          "id": "dh",
+          "item": "触觉夹爪与末端产品；PGT 与戴盟合作",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          }
+        },
+        {
+          "company": "星动纪元 RobotEra",
+          "id": "era",
+          "item": "H3-A501",
+          "role": "展位指南",
+          "source": {
+            "title": "投后企业动态：2026WAIC逛展指南（璞跃生态版）_上海世博中心_机器人_人工智能",
+            "url": "https://www.sohu.com/a/1050729890_621617"
+          }
+        },
+        {
+          "company": "加速进化 Booster Robotics",
+          "id": "boost",
+          "item": "H3-C210",
+          "role": "展位指南",
+          "source": {
+            "title": "投后企业动态：2026WAIC逛展指南（璞跃生态版）_上海世博中心_机器人_人工智能",
+            "url": "https://www.sohu.com/a/1050729890_621617"
+          }
+        },
+        {
+          "company": "灵心巧手 Linker Hand",
+          "id": "link",
+          "item": "H3-B122，预告 O30、L30 Pro",
+          "role": "展位指南",
+          "source": {
+            "title": "WAIC 2026现场见！中科英智投后企业逛展指南",
+            "url": "https://laoyaoba.com/n/1064786"
+          }
+        },
+        {
+          "company": "深涌智能",
+          "id": "",
+          "item": "李卓，物理 AI 初创路演预告",
+          "role": "论坛日程",
+          "source": {
+            "title": "投后企业动态：2026WAIC逛展指南（璞跃生态版）_上海世博中心_机器人_人工智能",
+            "url": "https://www.sohu.com/a/1050729890_621617"
+          }
+        },
+        {
+          "company": "纽娲机器人",
+          "id": "",
+          "item": "杨睿刚，论坛日程",
+          "role": "论坛日程",
+          "source": {
+            "title": "投后企业动态：2026WAIC逛展指南（璞跃生态版）_上海世博中心_机器人_人工智能",
+            "url": "https://www.sohu.com/a/1050729890_621617"
+          }
+        },
+        {
+          "company": "逐际动力 LimX Dynamics",
+          "id": "lim",
+          "item": "TRON2 模块化多形态本体",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "临界点",
+          "id": "",
+          "item": "OmniPicker 3 集成华威科电子皮肤",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          }
+        },
+        {
+          "company": "矩阵超智",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "松延动力",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "青心意创",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "中科慧灵",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "PND Botics",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "动易科技",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "浩海星空",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "超维动力",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "灵初智能 PsiBot",
+          "id": "psi",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "优理奇",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "极智嘉",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "零次方",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "天链",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "睿尔曼",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "鹿明",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "云深处 DEEP Robotics",
+          "id": "deep",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "五八智能",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "智身科技",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "晨昏线",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "灵境智源",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "中科第五纪",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "速腾聚创",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "傲意科技",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "中科硅纪",
+          "id": "",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          }
+        },
+        {
+          "company": "千寻智能 Spirit AI",
+          "id": "spirit",
+          "item": "Moz1 在展区收拾物品，报道具名 Spirit v1.6",
+          "role": "现场报道",
+          "source": {
+            "title": "遇见独角兽｜千寻智能在 WAIC 展示 Moz1 与 Spirit v1.6",
+            "url": "https://kw.beijing.gov.cn/ztzl/rdzt/kjrmt/202608/t20260812_4819478.html"
+          }
+        }
+      ]
+    }
+  ],
+  "readings": [
+    {
+      "title": "哪些海外团队在测「看一次就会」？",
+      "body": "Generalist 的 GEN-1.5 在十个短任务上，冻结权重、给 3–12 秒示范时报告 59%；给每项五分钟示范并做十步梯度更新时为 83%。两项条件同时变化。Skild S1 报告的 66% 按累计步骤计分。读书会可以把三种协议的示范预算、更新方式和成功分母分别写出来。",
+      "sources": [
+        [
+          "GEN-1.5 · Fig. 2",
+          "https://generalistai.com/blog/gen-1.5"
+        ],
+        [
+          "Skild S1 · Fig. 4",
+          "https://www.skild.ai/blogs/s1"
+        ]
+      ]
+    },
+    {
+      "title": "怎样认出一次真实的工厂使用？",
+      "body": "Figure 02 在 BMW 美国工厂把钣金件放入夹具。双方回顾可交叉核对工序和超过九万件的作业量；Figure 披露累计超过 1,250 小时，37 秒节拍是设计目标。奔驰公开的 Apollo 项目仍有工人遥操作传授动作。两处都能看到机器人进厂，证据分别走到了累计使用和客户试验。",
+      "sources": [
+        [
+          "Figure 生产回顾",
+          "https://www.figure.ai/news/production-at-bmw"
+        ],
+        [
+          "BMW 客户回顾",
+          "https://www.press.bmwgroup.com/global/article/detail/T0455864EN/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time"
+        ],
+        [
+          "奔驰数字工厂",
+          "https://group.mercedes-benz.com/company/production/production-network/mbdfc-humanoid-robots.html"
+        ]
+      ]
+    },
+    {
+      "title": "仓内机器人的购买单位是什么？",
+      "body": "Digit 在 GXO 转运周转箱，供应商披露累计超十万箱，尚缺台数、可用工时和接管时长来计算单机吞吐。Stretch 在 DHL 卸货；2025 年双方的千台规模扩张写进谅解备忘录，实际交付台数应逐期核对。Dyna 回顾折餐巾任务时指出，人仍须补料和清堆；Taku 把这些相邻步骤带入工作流。",
+      "sources": [
+        [
+          "Agility 作业量",
+          "https://www.agilityrobotics.com/content/digit-moves-over-100k-totes"
+        ],
+        [
+          "DHL 客户公告",
+          "https://group.dhl.com/en/media-relations/press-releases/2025/dhl-group-signs-mou-with-boston-dynamics-and-accelerates-cross-business-automation-strategy.html"
+        ],
+        [
+          "Dyna 工作流",
+          "https://www.dyna.co/dyna-2.1"
+        ]
+      ]
+    },
+    {
+      "title": "指尖接触如何变成可训练的信号？",
+      "body": "千觉把指尖视触觉、XTac UMI G1 采集和 VTLA 策略接在一起，展台上有纸板受扰后的折盒与耳机装配。戴盟从 DM-Tac 指端感知延伸到数据采集、笔袋拉链等长任务。可用 GelSight Mini 的表面成像、XELA uSkin 的三轴力阵列对读，比较同一接触位置究竟记录图像、法向力还是切向力。",
+      "sources": [
+        [
+          "千觉现场原稿",
+          "https://www.xenserobotics.com/zh/article/387/detail/26"
+        ],
+        [
+          "戴盟现场回顾",
+          "https://www.dmrobot.com/news/219.html"
+        ],
+        [
+          "GelSight Mini",
+          "https://www.gelsight.com/products/gelsightmini/"
+        ],
+        [
+          "XELA uSkin",
+          "https://xelarobotics.com/products/"
+        ]
+      ]
+    },
+    {
+      "title": "触觉进入了哪一端？",
+      "body": "纬钛与华威科把传感器装在数采夹爪，他山做指套，途见和墨现做在人手上佩戴的采集手套。大寰与戴盟联合的 PGT 则装在机器人执行端。采集端和执行端的接触形状、采样时钟与标定方法，决定了两侧记录能否对齐。比较策略收益还需要相同任务下去掉触觉输入的对照实验、不同物料批次和传感表面更换后的复测。",
+      "sources": [
+        [
+          "现场采访与产品清单",
+          "https://www.x-techcon.com/article/167382.html"
+        ],
+        [
+          "途见产品与演示",
+          "https://www.tachin.com/zh"
+        ],
+        [
+          "大寰参展回顾",
+          "https://www.dh-robotics.com/15016.html"
+        ],
+        [
+          "Contactile 夹爪与交接演示",
+          "https://contactile.com/videos/"
+        ]
+      ]
+    },
+    {
+      "title": "触觉能不能补偿光照变化？",
+      "body": "武汉大学与华威科的 TipDex-VTLA 在移蛋、夹葡萄、抽纸和倒绿豆四项真机任务上，对每种方法、每个任务、每种光照条件各做 20 次。论文表 2 给出正常光照平均整任务成功率 87.5%，未见光照 73.8%。读片时可对照侧光抽纸与低光倒豆；项目页还注明，部分片段的触觉热图取自另一轮试验。要推算产线可靠性，仍缺跨场景与长期磨损数据。",
+      "sources": [
+        [
+          "论文 v1 · 表 2",
+          "https://arxiv.org/html/2611.25683v1"
+        ],
+        [
+          "项目页 · 实机逐任务结果",
+          "https://tiplab.github.io/TipDex-VTLA/"
+        ]
+      ]
+    }
+  ]
+}

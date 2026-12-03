@@ -1,0 +1,132 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>机器人如何从一段示范中学习？ · 具身纪事</title><link rel="stylesheet" href="assets/report.css"><link rel="stylesheet" href="assets/icl-study/study.css"><script defer src="assets/icl-study/generalist-figure2.js"></script><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head><body class="reportStandalone">
+<header class="top"><div class="navwrap"><a class="brand" href="index.html#timeline" data-home><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
+<nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
+</div></header>
+<main>
+<header><div class="topicMeta"><small>专题讨论 · 机器人上下文学习 · 资料截至 2026 年 11 月 30 日</small><div class="topicLinks"><a href="companies/gen.html#research-10">Generalist 企业专题</a></div></div>
+<h1>机器人如何从一段示范中学习？</h1><p>同一块黄色积木，桌上有黑碗和灰碗。机器人已经会抓积木，但眼前的场景没有告诉它该放进哪只碗。操作者先做一遍，再把桌面重新摆好。机器人能从刚才的示范里读出什么？</p><p>在机器人上下文学习（in-context learning，ICL）实验中，策略在执行前读入示范，测试时保持模型权重固定。示范可以指明目的地，也可以规定到达目的地的路径。要判断机器人学到了哪一层，得看实验者改变了什么，又怎样给一次执行计分。</p><nav class="reportToc" aria-label="专题目录"><a href="#trajectory">一段示范能指定什么任务？</a><a href="#entangle">目标相同，能否指定做法？</a><a href="#tests">换掉示范，结果会怎样？</a><a href="#field">一段示范够不够上线？</a></nav></header>
+<article id="trajectory"><h2>一段示范能指定什么任务？</h2><section class="reportPart">
+<h3>ICRT 用两只碗区分任务目标</h3>
+<p>2024 年的 ICRT 在 Franka 机械臂上测试了开头的设置。研究者为每项任务录制三条遥操作轨迹，测试时随机抽取一条，里面含相机观测、本体状态和动作。黑碗和灰碗的位置可以变。机器人需要从示范识别目的地，再根据当前观测找到积木和碗。</p>
+<figure><a href="assets/icl-study/icrtfig.webp"><img loading="lazy" src="assets/icl-study/icrtfig.webp" alt="ICRT 图 3。用“把萝卜放进灰碗”说明推理流程。示范中的位置与机器人执行时的位置不同。"></a><figcaption>ICRT 图 3。用“把萝卜放进灰碗”说明推理流程。示范中的位置与机器人执行时的位置不同。　<a href="https://arxiv.org/html/2408.15980v1#S4.F3">图像与原文</a></figcaption></figure>
+<p>六项取放任务中，ICRT 的平均得分为 65.0%，目标条件基线为 33.3%。只抓起正确物体给 0.5 分，正确放置才给 1 分。六项触碰任务采用另一套判据，触碰错误物体即失败，两组分别为 93.3% 和 6.7%。触碰前后的物体位置可以几乎相同，完整示范却能显示夹爪在何处接触物体。每次执行限时 25 秒，期间允许重试。</p>
+<p class="reportRefs"><a href="https://arxiv.org/html/2408.15980v1#S5">ICRT §5，表 1–2 与计分协议</a></p>
+<figure><video controls playsinline preload="none" aria-label="ICRT 项目页的真机取放片段。"><source src="https://icrt.dev/videos/obspp1.mp4" type="video/mp4"></source></video><figcaption>ICRT 项目页的真机取放片段。　<a href="https://icrt.dev/">作者原片</a></figcaption></figure>
+<h3 id="gen15">从 GEN-1 到 GEN-1.5，换一项任务需要多少示范？</h3>
+<p>ICRT 把任务的歧义设计进了桌面。Generalist 关心的是实际部署时的问题：换一道工序，需要重新采多久的数据、训练多少步？2026 年 4 月，GEN-1 在扫地机器人维护、折纸盒、手机装盒三项作业上，各用约一小时目标任务数据做后训练，报告约 99% 的成功率。8 月公布的 GEN-1.5 则在十项短操作上测试只给一条示范的条件。两批任务和训练设置各异。</p>
+<p class="reportRefs"><a href="https://generalistai.com/blog/gen-1">GEN-1 图 1–3</a></p>
+<p>以拉开笔袋为例，操作者用一对手持夹爪固定袋身、拉动拉环。GEN-1.5 可以把示范中的传感观测和动作放入 30 秒的上下文窗口，随后结合机器人实时采集的图像执行。两段录像分别是示范与真机执行。</p>
+<div class="mediaPair">
+<figure><video controls playsinline preload="none" poster="assets/icl-study/gen-human.webp" aria-label="操作者示范拉开笔袋。"><source src="https://generalistai.com/assets/pages/blog/gen-1.5/assets/videos/top_down_human_unzip.mp4" type="video/mp4"></source></video><figcaption>操作者示范拉开笔袋。　<a href="https://generalistai.com/blog/gen-1.5">作者原片</a></figcaption></figure>
+<figure><video controls playsinline preload="none" poster="assets/icl-study/gen-robot.webp" aria-label="GEN-1.5 在真机上执行同一任务。"><source src="https://generalistai.com/assets/pages/blog/gen-1.5/assets/videos/top_down_robot_unzip.mp4" type="video/mp4"></source></video><figcaption>GEN-1.5 在真机上执行同一任务。　<a href="https://generalistai.com/blog/gen-1.5">作者原片</a></figcaption></figure>
+</div>
+<figure class="gen-1-5-article"><div class="results-chart" id="figure-results" aria-label="十项真机任务的逐项结果"></div><figcaption>Generalist 图 2。绿色为上下文示范，蓝色为五分钟数据、十步梯度更新。图中保留作者发布的逐项结果。</figcaption></figure>
+<p>十项短任务中，一条 3–12 秒示范、零梯度更新的平均成功率为 59%（作者报告标准差 ±10%）。每项收集约 50 条示范、五分钟数据，再更新十步，平均为 83%（±9%）。翻转手机的两组成绩为 78% 和 81%，用刷子清扫垃圾为 37.3% 和 99%。平均差值同时包含额外示范和参数更新的贡献。估计任一项贡献，都要固定另一项。</p>
+<p class="reportRefs"><a href="https://generalistai.com/blog/gen-1.5#introducing-gen-1-5">GEN-1.5 图 2 与训练设置</a></p>
+<details><summary>Generalist 的连续操作、跨本体提示与研发记录</summary>
+<p>另一项实验把两条独立录制的示范依次放进上下文。机器人先拉开笔袋，再从袋内取钱。团队还展示了用仿真轨迹提示真机，以及从人手录像获取提示。图 2 的统计只覆盖十项短任务。这些组合与迁移录像说明相应行为可以出现，其重复成功率需要按各自的协议另测。</p>
+<p class="reportRefs"><a href="https://generalistai.com/blog/gen-1.5#one-shot-in-context">Generalist 实验原文与分任务录像</a></p>
+<p>GEN-1.5 的预训练已持续八个多月。团队在逐渐减少微调步数的实验中，进一步测试了零步更新。有关 GEN-0 的规模实验及 GEN-1 的连续作业测试，见<a href="companies/gen.html#research-10">Generalist 企业时间线</a>。</p>
+</details>
+<details><summary>轨迹示范的早期实验：积木堆叠与 Instant Policy</summary>
+<p>Duan 等人于 2017 年用积木堆叠研究过类似问题。同一任务在不同初始状态下产生两条轨迹，第一条指明堆叠关系，模型在另一布局预测动作。任务关系和演示中的绝对坐标由此可以分开检验。</p><p class="reportRefs"><a href="https://arxiv.org/abs/1703.07326v1">One-Shot Imitation Learning，论文首版</a></p><p>Instant Policy 把示范、当前点云和夹爪动作表示成图。在仿真中，研究者生成多条遵循同一操作关系的轨迹，用其中一些轨迹指定任务，让模型预测另一场景中的夹爪运动。测试时提供一至两条示范，扩散模型根据当前几何观测生成动作。这种构造使团队可以系统地改变示范与执行时的物体位置，并在真实机械臂上检验迁移。</p>
+<figure><a href="assets/icl-study/instantfig.webp"><img loading="lazy" src="assets/icl-study/instantfig.webp" alt="Instant Policy 作者项目页的图表示。示范、当前观测与待预测的夹爪动作构成同一推理问题。"></a><figcaption>Instant Policy 作者项目页的图表示。示范、当前观测与待预测的夹爪动作构成同一推理问题。　<a href="https://www.robot-learning.uk/instant-policy">图像与原文</a></figcaption></figure>
+</details>
+</section></article>
+<article id="entangle"><h2>目标相同，能否指定做法？</h2><section class="reportPart">
+<p>笔袋最后打开了，并不能说明机器人采用了示范中的手法。Entangle 把这两件事拆开测量。取杯任务允许从不同方向接近杯子，人类在录像中选择左侧通道。如果机器人从右侧取到同一只杯子，终态正确，路径仍要扣 30 分。每碰到一个障碍再扣 20 分。</p>
+<div class="mediaPair"><figure><video controls playsinline preload="none" poster="assets/icl-study/obstacle-human.webp" aria-label="人类示范：从左侧开口接近杯子。"><source src="https://entangle-robotics.github.io/assets/obstacle-human-native.mp4" type="video/mp4"></source></video><figcaption>人类示范：从左侧开口接近杯子。　<a href="https://entangle-robotics.github.io/">作者原片</a></figcaption></figure><figure><video controls playsinline preload="none" poster="assets/icl-study/obstacle-robot.webp" aria-label="真机执行：与示范比较通过的开口和沿途接触。"><source src="https://entangle-robotics.github.io/assets/obstacle-robot-native.mp4" type="video/mp4"></source></video><figcaption>真机执行：与示范比较通过的开口和沿途接触。　<a href="https://entangle-robotics.github.io/">作者原片</a></figcaption></figure></div>
+<p>清华大学、GensPI Technology 与 Motubrain 团队于 2026 年 11 月 21 日公开 Entangle。以下采用 11 月 25 日的第二版。策略读取人类视频、机器人的多视角观测与本体状态，在 MotuBrain 的基础上联合预测未来观测和动作。</p>
+<p class="reportRefs"><a href="https://arxiv.org/html/2611.28732v2">Entangle · v2 全文</a> · <a href="https://arxiv.org/abs/2611.28732">版本记录</a> · <a href="https://arxiv.org/abs/2604.27792v1">MotuBrain · 初始化模型</a></p>
+<h3>让一段人类视频对应到一次机器人执行</h3>
+<p>同样叫“取杯”，左右两次执行却需要不同的动作标签。研究者先记录机器人轨迹，再请人对着回放，在原场景中重演动作。合成数据也以整段机器人录像为参照，筛掉改变目标物、动作方向或接触时序的片段。团队为 635 项任务得到 21,269 对记录，其中约 5,300 对来自真实重演。训练时，同一任务中走另一条路线的轨迹可作为负样本，促使模型保留两种做法之间的差别。</p>
+<figure><a href="assets/icl-study/pairfig.webp"><img loading="lazy" src="assets/icl-study/pairfig.webp" alt="Entangle 图 2。左侧从机器人录像生成匹配的人类片段，下方按相同时刻并列两种执行。"></a><figcaption>Entangle 图 2。左侧从机器人录像生成匹配的人类片段，下方按相同时刻并列两种执行。　<a href="https://arxiv.org/html/2611.28732v2#S3.F2">原图与图注</a></figcaption></figure>
+<h3>配错示范后，指定路线最容易丢失</h3>
+<p>真机六项任务各执行十次，按动作细节从 100 分起扣。完整模型平均 83.5 分。作者保持机器人动作标签不变，把训练视频换成同一任务另一次执行，再重新训练。六项均分降到 41.3 分，指定通道避障从 62 分降到 8 分。毛巾任务对配对方式没那么敏感，分数从 76 变为 73。</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="Entangle 真机消融"><table><caption>Entangle 表 2 节选，单位为分（满分 100）</caption><thead><tr><th scope="col">条件</th><th scope="col">拧毛巾</th><th scope="col">指定通道避障</th><th scope="col">六项平均</th></tr></thead><tbody>
+<tr><th scope="row">完整模型</th><td>76</td><td>62</td><td>83.5</td></tr><tr><th scope="row">训练时换成同任务另一回合的录像</th><td>7</td><td>38</td><td>41.3</td></tr><tr><th scope="row">训练时去掉同任务对比损失</th><td>83</td><td>20</td><td>64.7</td></tr><tr><th scope="row">训练时固定视频窗口长度</th><td>71</td><td>0</td><td>62.7</td></tr><tr><th scope="row">同一权重，每次执行满 24 步再规划</th><td>55</td><td>28</td><td>61.3</td></tr></tbody></table></div>
+<p class="reportRefs"><a href="https://arxiv.org/html/2611.28732v2#S5.T2">表 2 与图 5</a> · <a href="https://arxiv.org/html/2611.28732v2#S8.T4">逐任务扣分规则</a> · <a href="https://arxiv.org/html/2611.28732v2#S9">训练预算与替换协议</a></p>
+<p>这项对照说明，训练样本是否保留具体做法，会影响最终学到的策略。若要知道已经训练好的同一个机器人有多依赖眼前这段录像，还需要在测试时换掉示范。</p>
+<details><summary>视频如何与机器人当前动作对齐？HOST、Entangle 与 JEDI</summary>
+<h4 id="video">HOST 的进度估计</h4><p>普通人类视频没有机器人的关节读数，人的手速和机器人的执行速度也不同。HOST 用同任务的成对数据学习进度对齐。策略先判断机器人已经做到哪一步，再预测机器人视角中的后续观测，据此推断动作。机器人在一次抓取上花费较长时间时，按任务进度匹配仍可读取与当前步骤有关的示范。</p>
+<p>首版在 50 项新操作上各做 20 次真机试验，并另选任务与视频模仿、语言条件基线比较。论文报告的新技能平均成功率为 62%。平均 29 秒指获取一段人类示范并使其可供策略使用的时间。图 6 中，每项采 50 条机器人示范再微调的比较组需要约 4.0–4.9 小时，包含遥操作采集和离线训练。</p>
+<figure><a href="assets/icl-study/hostfig.webp"><img loading="lazy" src="assets/icl-study/hostfig.webp" alt="HOST 图 5。同一任务上，视频模仿基线和 HOST 均获得一段人类视频，语言条件策略获得指令。"></a><figcaption>HOST 图 5。同一任务上，视频模仿基线和 HOST 均获得一段人类视频，语言条件策略获得指令。　<a href="https://arxiv.org/html/2607.20033v1#S2.F5">图像与原文</a></figcaption></figure>
+<p class="reportRefs"><a href="https://arxiv.org/html/2607.20033v1#S2.F6">HOST 图 6 · 数据量、采集与训练时间</a></p><h4>Entangle 的参考窗口与 JEDI 的顺序匹配实验</h4><p>对每段人类视频，Entangle 既有与其配对的机器人动作，也能从同一任务取出另一种执行作为负样本。InfoNCE 损失要求预测动作更接近前者。训练还改变视频窗口长度，使用 13、25 或 37 帧。真机执行时每次读取 13 帧人类视频，以 5 Hz 采样，覆盖 2.4 秒；模型预测 24 步动作，实际执行其中 6–24 步后重新观测。参考视频按已下发的动作步数推进。HOST 则显式估计任务进度，以处理人机节奏的差异。</p>
+<p class="reportRefs"><a href="https://arxiv.org/html/2611.28732v2#S4.SS3">Entangle §4.3 · 同任务负样本</a> · <a href="https://arxiv.org/html/2611.28732v2#S12.SS3">附录 12.3 · 参考视频的推进方式</a> · <a href="#video">HOST 的进度估计</a></p>
+<p>JEDI 从压缩示范的角度研究相同的问题。若两条示范只有操作顺序或抬升高度不同，压缩表示需要保留这些差别。作者固定骨干、数据与训练日程，在 LIBERO 的消融中，只用动作目标训练的压缩器取得 52.2% 的顺序匹配率；加入未来关键帧预测及任务、过程两类负样本后为 84.1%。这是对示范顺序的专门计分，与整项任务是否完成分别报告。</p>
+<p class="reportRefs"><a href="https://arxiv.org/html/2610.40356v1#S4.T3">JEDI · 压缩目标消融，表 3</a></p>
+</details>
+<details><summary>人机配对数据从哪里来？Human2Robot、RHyME、MimicDroid、Zero-WAM 与 WATCH</summary>
+<p>Human2Robot 通过 VR 遥操作建立了 2,600 段第三人称人机配对记录。Entangle 的同步重演也追求轨迹级对应。逐段重演的代价，促使另一些团队转向检索、合成与跨视频预测。</p><p>RHyME 与 MimicDroid 采用两种检索办法来减少逐段重演。RHyME 从短人类录像中检索片段，按长机器人示范的操作次序拼接，以序列级最优传输代价处理动作速度和风格差异。MimicDroid 则从无标注的人类自由操作录像中找出行为相近的轨迹对，以一条为提示预测另一条的动作，再把估计的人腕位姿映射到人形机器人。下文 WATCH 使用的 MimicDroid 评测来自这项工作。　<a href="https://arxiv.org/abs/2409.06615">RHyME</a> · <a href="https://arxiv.org/html/2509.09769v1">MimicDroid</a></p>
+<p>Zero-WAM 的 HumanGen 有 74,200 对、覆盖约 8,600 项任务。团队从机器人任务构造语义相符的人类视频，用跨时间间隔的未来片段预测促使模型读取提示。WATCH 则先用两个人在不同环境中完成同一任务的录像做跨视频预测，再进行机器人后训练。以 Cosmos Policy 为骨干时，WATCH 报告 MimicDroid 评测从 40.9% 升到 68.3%。这三种配对对应不同的训练监督：WATCH 保留跨环境共享的交互，Zero-WAM 强调任务覆盖，Entangle 进一步约束动作次序、接触时刻与对应视角。三篇工作的指标各有评测协议。</p>
+<p class="reportRefs"><a href="https://arxiv.org/abs/2502.16587v1">Human2Robot · H&amp;R 数据</a> · <a href="https://arxiv.org/abs/2608.26103v1">Zero-WAM · HumanGen 与未来片段预测</a> · <a href="https://arxiv.org/html/2610.14351v1#S4.T2">WATCH · MimicDroid 分项实验</a></p>
+<figure><a href="assets/icl-study/ent-zfig.webp"><img loading="lazy" src="assets/icl-study/ent-zfig.webp" alt="Zero-WAM 原图。HumanGen 的数据生成流程可与上方 Entangle 使用整段机器人录像作运动参照的做法对读。"></a><figcaption>Zero-WAM 原图。HumanGen 的数据生成流程可与上方 Entangle 使用整段机器人录像作运动参照的做法对读。　<a href="https://arxiv.org/html/2608.26103v1">原图与图注</a></figcaption></figure>
+</details>
+<details><summary>换任务、换工具的证据：七项仿真评测与跨情境原图</summary>
+<p>RoboTwin 实验先做多任务仿真适配，再评估七项留出任务。每项固定一条生成的人类示范，每个随机种子跑 100 回合，共三个种子。Entangle 的平均成功率为 69.52%，Zero-WAM 为 46.95%（沿用原论文结果）。三块积木堆叠分别为 70.33% 与 9.00%。另行训练的无视频参照版本在堆叠上只有 2.33%，但在把面包放进篮子上为 92.67%，略高于完整模型的 90.33%。后一任务的场景本身已经提供了很强的目标线索。</p>
+<p>RoboICL 在同表列为 32.38%，使用 GPT-6 Astra 组织示范与交互记忆，表注注明采纳首次尝试成绩。它与下节 RoboDojo 的 340 个配对布局是两篇独立研究，不能用同表的分数解释 RoboDojo 加入示范后的变化。</p>
+<p class="reportRefs"><a href="https://arxiv.org/html/2611.28732v2#S4.T1">Entangle 表 1 · 基线出处与首试口径</a> · <a href="https://arxiv.org/html/2611.28732v2#S9">无参照组的训练协议</a> · <a href="https://arxiv.org/abs/2609.34261v1">RoboICL 首版</a></p>
+<figure><a href="assets/icl-study/contextfig.webp"><img loading="lazy" src="assets/icl-study/contextfig.webp" alt="Entangle 图 6。四组跨情境示例依次改变布局、同类物体、物体类别与工具功能。作者将它们列为定性结果。"></a><figcaption>Entangle 图 6。四组跨情境示例依次改变布局、同类物体、物体类别与工具功能。作者将它们列为定性结果。　<a href="https://arxiv.org/html/2611.28732v2#S5.F6">原图与图注</a></figcaption></figure>
+<p>用香蕉将木块扫入盒中，是训练和执行物体差异最大的示例之一。论文没有报告这四类条件各自的重复成功率。The Imitator Game 把示范和执行场景的差异设为四级，从匹配轨迹，到保持物体终态、保持任务语义，再到利用另一种物体功能完成原意。把 Entangle 的例子放进这种分级协议重复测试，才有条件比较换工具后的可靠性。</p>
+<p class="reportRefs"><a href="https://arxiv.org/html/2611.28732v2#S6">Entangle §6 · 跨情境证据的范围</a> · <a href="https://arxiv.org/html/2608.22301v1#S3.T1">The Imitator Game 表 1</a></p>
+</details>
+<details><summary>相关工作对读：人类视频在哪个环节起作用？</summary><div class="reportTable" role="region" aria-label="相关研究输入与实验" tabindex="0"><table><thead><tr><th>研究</th><th>视频或经验的用途</th><th>与 Entangle 的区别</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://arxiv.org/abs/2410.11792v1">OKAMI</a></th><td>从一段 RGB-D 视频识别任务物体，分别重定向身体运动与手部姿势。</td><td>可用重定向后的机器人执行轨迹再训练视觉运动策略，形成两阶段流程。</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/abs/2606.08154v1">SynthICL</a></th><td>完全用 RGB 合成数据训练流匹配策略，并监督下一子目标图像。</td><td>16 项未见真机操作中，一条示范下平均成功率为 79%；评价单位与 Entangle 的六项扣分制不同。</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/abs/2606.02745v1">SeeTraceAct</a></th><td>从跨本体示范预测未来末端轨迹，同时处理末端在画面中不可见的情形。</td><td>把小目标定位误差显式放进评估；RoboCasa-DC 仿真与 Franka 真机分别测试。</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/abs/2606.26025v1">ICWM</a></th><td>利用机器人自身的交互历史推断当前系统的性质。</td><td>上下文描述相机或机器人配置，用于系统适配；示范在 Entangle 中描述希望执行的操作。</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/abs/2607.08639v1">LingBot-VA 2.0</a></th><td>将视觉与动作共同分词，视频示范可作为任务提示。</td><td>应区分不同版本与协议。Entangle 表 1 列的是沿用 Zero-WAM 的 LingBot-VA 基线，不能据此给 2.0 排名。</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/abs/2607.18840v1">WorldScape Policy 2.0</a></th><td>将按事件组织的历史记忆用于进度检索与隐式子目标；还支持目标图和视频提示。</td><td>测试当前任务的示范，与回读机器人自身执行过的步骤，有不同的信息来源。</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2607.06988v1#S4.T2">WAM-TTT</a></th><td>看人类视频时用自监督视频预测更新轻量记忆，主干权重冻结。</td><td>表 2 每组十次，清理桌面任务的进度分从取消测试时训练的 40.0% 升至 100%。Entangle 推理时保留参数并重复读取局部视频。</td></tr>
+</tbody></table></div></details>
+</section></article>
+<article id="tests"><h2>换掉示范，结果会怎样？</h2><section class="reportPart">
+<h3>同一套策略，换成现场示范</h3>
+<p>11 月的 JEPA-ICL 提供了同策略对照。两套实验装置使用同型号 Piper 双臂，桌面、背景和照明不同。任务是让两枚齿轮啮合，插入后有时要补一次旋转。策略用训练环境中的 100 条示范学习，测试时保持参数固定。不给示范时成功 12/20 次，提供一条来自训练环境的示范为 13/20，提供一条来自测试环境的示范为 16/20。这个比较固定了策略与装配任务，检验的是示范中现场信息的作用。</p>
+<figure><a href="assets/icl-study/jepafig.webp"><img loading="lazy" src="assets/icl-study/jepafig.webp" alt="JEPA-ICL 图 3。两处实验场景、示范与执行的阶段对齐，以及每种设置的一次失败。各组成功数见表 4。"></a><figcaption>JEPA-ICL 图 3。两处实验场景、示范与执行的阶段对齐，以及每种设置的一次失败。各组成功数见表 4。　<a href="https://arxiv.org/html/2611.30516v1#S4.T4">图像与原文</a></figcaption></figure>
+<p>三组实验用的都是齿轮啮合这一项已训练过的技能。测试环境的示范带来了较多成功回合，但每组只有 20 次。若要检验一段示范能否教会机器人新的装配关系，需要在训练阶段留出这种关系。</p>
+<h3>相同任务和布局，加入示范也可能降低成功率</h3>
+<p>GPT-6 Astra 在 34 项仿真任务上各面对十个布局。各条件使用相同的 340 个任务与布局组合，示范取自同一任务的另一布局。无示范基线成功 78/340 次（22.9%），加入图像及对应末端位姿后成功 61/340 次（17.9%），用文本描述同一轨迹后为 44/340 次（12.9%）。无示范数据来自原评测中匹配的回合，两个示范条件各重新运行 340 回合。</p>
+<p>附录表 7 将任务按基线表现拆开。在基线从未成功的 15 项任务上，加入图像示范后成功了 2/150 次；在其余 19 项任务上，成功次数从 78/190 降为 59/190。总体下降与个别任务受益可以同时发生。参考轨迹与当前布局存在几何差异，论文没有单独操纵这一因素来确定下降的原因。</p>
+<p class="reportRefs"><a href="https://arxiv.org/html/2609.24170v1#S4.SS5">RoboDojo §4.5，表 3 与附录 C；配对实验</a></p>
+<p>这两项研究改变的都是测试输入。JEPA-ICL 的部署示范取自现场，RoboDojo 的示范取自另一布局，后者使用的还是不同模型与仿真任务。两组结果可以说明示范的收益依赖具体设置；要把差异归因于布局，则应在同一策略上对照现场示范和异地示范。</p>
+<details><summary>视频作为任务提示的其他方法：BC-Z、ViP、Vid2Robot 与 RICL</summary>
+<p>BC-Z 让语言或人类录像提供任务表征，在一百多项操作上训练机器人，随后测试 24 项缺少该任务机器人示范的操作。论文报告平均成功率为 44%。这种做法能检验新任务是否可以由视频指定。若要进一步判断策略是否跟随视频中的某个中间动作，就需要在任务名相同的条件下改变示范。</p>
+<p>ViP 又引入了家庭录像与机器人操作环境之间的外观差异。研究者先用动作识别特征把人类视频与机器人视频投到共同的表示空间，测试时通过视频检索得到机器人侧的表征，再据此生成动作。这个设计把“哪项已知操作与示范最相近”变成一个可以独立检查的步骤。　<a href="https://arxiv.org/abs/2305.06289">ViP 原文</a></p>
+<p>Vid2Robot 将视频特征与当前机器人观测通过交叉注意力结合。随着执行推进，同一段示范可以向不同的机器人状态提供不同的信息。另一条路线 RICL 在 π₀-FAST 上增加专门的训练，使策略能从用户给出的 10–20 条机器人示范中检索相关片段。部署时检索到的片段进入冻结策略；论文另测了允许用目标示范微调的设置。这里的新任务数据预算比单段人类视频大，也包含人类录像通常缺少的机器人动作。</p>
+<p class="reportRefs"><a href="https://arxiv.org/abs/2202.02005v1">BC-Z · 任务与评估</a> · <a href="https://arxiv.org/abs/2403.12943v1">Vid2Robot · 模型与真机实验</a> · <a href="https://proceedings.mlr.press/v305/sridhar25a.html">RICL · CoRL 论文</a></p>
+</details>
+<details><summary>改变训练条件或测试时权重的对照：SimpleICL 与 RoboTTT</summary>
+<p>2026 年 9 月的 SimpleICL 在 RoboTwin 中构造单看场景难以确定目标的任务。表 1 中，用专门为 ICL 构造的数据训练，完整模型平均成绩为 72.1%，移除视频条件的消融为 61.6%。表 2 在七项分布外仿真任务上分别为 65.9% 和 26.3%。该实验检验视频条件在这套训练配置中的作用。若要单独测定同一策略如何解释一条示范，还需固定权重和布局，只替换输入的视频。</p>
+<figure><a href="assets/icl-study/simplefig.webp"><img loading="lazy" src="assets/icl-study/simplefig.webp" alt="SimpleICL 图 2。训练样本分别控制动作、目标物等条件，以区分示范可以传递的信息。"></a><figcaption>SimpleICL 图 2。训练样本分别控制动作、目标物等条件，以区分示范可以传递的信息。　<a href="https://arxiv.org/html/2609.38173v1#S3.F2">图像与原文</a></figcaption></figure>
+<p>RoboTTT 将观测与动作历史写入快速权重，推理期间通过梯度更新循环状态。表 2 固定电路装配任务，给双臂策略一条新布局示范。按整项完成计，RoboTTT 成功 6/10 次，GDN 基线为 0/10；RoboTTT 的平均任务进度为 65%。这项比较涉及模型在执行中记住步骤的机制。GEN-1.5 的零步更新组则把示范直接作为冻结策略的输入。</p>
+<figure><a href="assets/research-media/nvidia/robottt-assembly.webp"><img loading="lazy" src="assets/research-media/nvidia/robottt-assembly.webp" alt="RoboTTT 图 5 展示三种装配任务的步骤；新电路布局的完整成功次数另见表 2。"></a><figcaption>RoboTTT 图 5 展示三种装配任务的步骤；新电路布局的完整成功次数另见表 2。　<a href="https://arxiv.org/html/2607.15275v1">图像与原文</a></figcaption></figure>
+</details>
+</section></article>
+<article id="field"><h2>一段示范够不够上线？</h2><section class="reportPart">
+<p>验收时要看一整道工序能否独立完成。短任务实验记录一次取放的成败；当一次操作持续几分钟，中间失败后是否允许人接手，会直接改变结果的含义。</p>
+<h3>Skild S1 的长任务如何处理失败步骤</h3>
+<div class="mediaPair">
+<figure><video controls playsinline preload="none" poster="assets/icl-study/skprompt.webp" aria-label="摊饼任务。给策略的单段示范。"><source src="https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/pancakes-prompt.mp4" type="video/mp4"></source></video><figcaption>摊饼任务。给策略的单段示范。　<a href="https://www.skild.ai/blogs/s1">作者原片</a></figcaption></figure>
+<figure><video controls playsinline preload="none" poster="assets/icl-study/skpan.webp" aria-label="相应的机器人执行，可与示范对照用具和操作次序。"><source src="https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/pancakes.mp4" type="video/mp4"></source></video><figcaption>相应的机器人执行，可与示范对照用具和操作次序。　<a href="https://www.skild.ai/blogs/s1">作者原片</a></figcaption></figure>
+</div>
+<p>拿起锅铲、翻面和后续操作可以分别评价。S1 报告按累计步骤汇总四至八分钟长任务的表现。为继续评估后续步骤，策略失败时允许人工恢复，作者说明这一做法主要用于语言基线。在十万小时预训练配置的未见任务上，示范条件取得 66%，语言条件为 9%。GEN-1.5 的 59% 衡量十项短操作。两项研究的任务长度、计分单位与人工恢复规则均有差异。</p>
+<p>Skild 还改变了后训练所用的示范数。团队在相邻实测点之间插值，估计后训练约需 380 条长示范才能达到上述 66%。这个交点依赖具体任务、所用基线和计分方式；它可用于估计该组任务的采集成本。</p>
+<p class="reportRefs"><a href="https://www.skild.ai/blogs/s1#fig-scaling">Skild S1 · 图 4 及目标任务后训练实验</a></p>
+<h3>怎样测一项新工序的适配成本</h3>
+<p>HOST 报告获取并准备一段人类示范平均用时 29 秒。GEN-1.5 记录固定数据预算下的短任务成功率。Skild 则允许人工恢复，以便继续观察后续步骤。估算上线成本，还需要在相同条件下记录从首次示范到整项工序通过验收的总工时，包括试运行、复位与接管。</p>
+<p>以笔袋为例，可以在相同初始布局下随机给出直接拉开、先转动袋身再拉开或无示范三种条件。先记录是否遵循指定顺序，再记录笔袋是否完全打开、用时多久、途中有没有接管。若要判断策略能否从示范学到新的操作顺序，还应在训练集中留出该顺序，并在新的袋子和布局上重复测试。这个实验是针对现有证据提出的复测方案。</p>
+<details><summary>各研究的示范预算与评分单位</summary>
+<div class="reportTable" tabindex="0" role="region" aria-label="实验协议对照"><table><caption>主要实验的比较单位</caption><thead><tr><th scope="col">研究</th><th scope="col">测试输入或比较条件</th><th scope="col">评价单位</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://arxiv.org/html/2408.15980v1#S5">ICRT</a></th><td>遥操作轨迹；测试布局与示范不同</td><td>取放可得半分；触碰按目标判定</td></tr>
+<tr><th scope="row"><a href="https://generalistai.com/blog/gen-1.5#introducing-gen-1-5">GEN-1.5</a></th><td>3–12 秒示范，或五分钟数据再更新十步</td><td>十项短操作平均成功率</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2607.20033v1#S2.F6">HOST</a></th><td>一段人类视频；另测采集与微调</td><td>真机分任务成功率、取得技能的时间</td></tr>
+<tr><th scope="row"><a href="https://www.skild.ai/blogs/s1#fig-scaling">Skild S1</a></th><td>示范提示或语言提示，长任务可人工恢复</td><td>累计步骤成功指标</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2609.24170v1#S4.T3">RoboDojo</a></th><td>无示范、图像加位姿或文本轨迹</td><td>相同 340 个仿真任务与布局组合的成功数</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2607.15275v1">RoboTTT</a></th><td>新电路布局的一条示范，快速权重更新</td><td>完整装配 6/10；另报步骤进度</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2609.38173v1">SimpleICL</a></th><td>完整模型与移除视频条件的消融</td><td>分布外仿真任务均值；真机另测</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2611.30516v1#S4.T4">JEPA-ICL</a></th><td>同一策略，测试时改变示范来源</td><td>真机齿轮啮合，每组 20 次</td></tr>
+<tr><th scope="row"><a href="#entangle">Entangle</a></th><td>单段人类视频；训练时对齐动作与接触时刻</td><td>真机六项平均 83.5/100 分；仿真七项成功率 69.52%</td></tr>
+</tbody></table></div>
+</details>
+</section></article><nav><a href="index.html#timeline">← 双线时间轴</a>　<a href="companies/gen.html#research-10">Generalist · GEN-1.5</a>　<a href="discussion-world-models.html">机器人世界模型专题</a></nav></main></body></html>

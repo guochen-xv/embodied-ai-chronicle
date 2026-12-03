@@ -1,0 +1,29 @@
+[data-language]{display:inline-flex;align-items:center;white-space:nowrap;gap:.45em;line-height:1.5;font:14px/1.5 Arial,"PingFang SC",sans-serif;color:#74766c;vertical-align:middle;margin-inline-start:1em}
+[data-language] button{appearance:none;font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:6px 3px}
+[data-language] button[aria-pressed=true]{font-weight:700;color:#9b4227}
+[data-language] button:hover{text-decoration:underline;text-underline-offset:4px}
+.navwrap [data-language],.mast [data-language]{margin-left:auto}
+.readerTop [data-language]{margin-left:0;font-size:13px}
+.readerTop{flex-wrap:wrap}
+html:lang(en) body{overflow-wrap:break-word}
+html:lang(en) .cover h1{font-size:clamp(36px,4.2vw,65px);letter-spacing:-.045em;text-wrap:initial}
+html:lang(en) .cover h1 .accent{white-space:nowrap}
+html:lang(en) .navwrap{gap:clamp(18px,3vw,52px)}
+html:lang(en) .brand{font-size:clamp(18px,1.95vw,25px);letter-spacing:-.025em}
+html:lang(en) .eraNav button strong{line-height:1.25;display:block}
+html:lang(en) .annalCol .node h3,html:lang(en) .mobRow .node h3{display:block;overflow:visible;font-size:16px;line-height:1.28}
+html:lang(en) .nodehead{gap:6px;flex-wrap:wrap}
+html:lang(en) .annalCol .node{min-height:150px}
+html:lang(en) .idxRow,html:lang(en) .articleHead,html:lang(en) .reportTable,html:lang(en) .featureLink{overflow-wrap:anywhere}
+html:lang(en) .reportTable thead th{white-space:normal}
+html:lang(en) .reportTable table{min-width:600px}
+html:lang(en) .quarterly table{min-width:900px}
+html:lang(en) .capital table{min-width:990px}
+@media(max-width:950px){html:lang(en) .top .navwrap{height:auto;min-height:56px;flex-wrap:wrap;padding-block:8px;gap:4px 14px}html:lang(en) .top nav{order:3;flex-basis:100%;justify-content:space-between;min-height:30px;gap:7px}html:lang(en) .top nav a{font-size:clamp(11px,3.1vw,14px);white-space:normal}html:lang(en) .brand{font-size:19px}}
+@media(max-width:700px){html:lang(en) .navwrap .symbol{display:none}html:lang(en) .eraNav button{min-width:124px}html:lang(en) .cover h1{font-size:clamp(31px,8vw,46px)}html:lang(en) .sectiontitle{flex-wrap:wrap;gap:7px}html:lang(en) .coverActions{gap:14px;flex-wrap:wrap}html:lang(en) .readerTools{gap:5px}html:lang(en) .readerTop{gap:6px}.readerTop [data-language]{margin-left:auto}html:lang(en) .top .navwrap{column-gap:5px}html:lang(en) .top nav{flex-wrap:wrap}}
+
+html:lang(en) .cover h1 br{display:block}
+@media(max-width:700px){
+  .timelineSec .eraLens{display:none}
+  .mobileRange small{display:block;color:var(--dim);font:400 14px/1.55 var(--sans);margin:6px 0 12px}
+}

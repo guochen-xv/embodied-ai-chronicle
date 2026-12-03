@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机器人仿真 · Benchmark 与仿真应用｜具身纪事</title>
+<link rel="stylesheet" href="assets/report.css">
+<style>
+.reportStandalone header { padding: 24px 0 4px }
+.reportStandalone h1 { margin: .22em 0 .45em }
+
+.reportStandalone .reportToc { margin: 18px 0 0 }
+.reportStandalone h2 { margin: 0 0 .5em }
+.reportStandalone h3 { margin-top: 1em }
+.reportStandalone figure { margin: 1em 0 }
+.reportStandalone figure img, .reportStandalone video { display:block; width:100%; height:auto }
+.reportStandalone figcaption, .reportStandalone caption { color:#526059; font-size:13px; line-height:1.65; margin:.4em 0; text-align:left }
+.films { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+.films.three { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.reportStandalone .films figure { margin:.5em 0 }
+.reportTable { max-width:100% }
+.reportStandalone .protocols { min-width:680px }
+.reportStandalone .protocols th:first-child { width:18% }
+.reportStandalone .protocols th:nth-child(2) { width:24% }
+.reportStandalone .protocols th:nth-child(3) { width:31% }
+.reportStandalone footer { border-top:1px solid var(--report-rule); padding-top:15px; margin-top:30px }
+@media(max-width:620px){
+ .films,.films.three { grid-template-columns:1fr }
+
+ .reportStandalone .protocols { min-width:0 }
+ .protocols thead { position:absolute; clip-path:inset(100%); height:1px; width:1px; overflow:hidden }
+ .protocols :is(tbody,tr,th,td) { display:block }
+ .reportStandalone .protocols tbody th { width:auto; background:#e9ede3; font-weight:600 }
+ .protocols td[data-label]::before { content:attr(data-label) "　"; font-weight:600; color:#486159 }
+}
+.catalog-tabs,.catalog-filters,.catalog-paging,.catalog-sources {display:flex;flex-wrap:wrap;align-items:center;gap:.45em .8em}
+#task-directory button,#task-directory input,#task-directory select {font:inherit;color:var(--report-ink);border:1px solid #acb6ab;border-radius:4px;background:#fffdf7;padding:5px 9px}
+#task-directory button {cursor:pointer}
+#task-directory button[aria-pressed="true"] {background:#304d41;color:white}
+#task-directory button:disabled {opacity:.45;cursor:default}
+.catalog-tabs button {scroll-margin-top:24px}
+.catalog-filters {margin:1em 0}
+.catalog-filters label:not([hidden]) {display:grid;gap:3px;font-size:14px}
+.catalog-filters label:first-child {flex:1 1 200px}
+.catalog-filters input {width:100%;box-sizing:border-box}
+.catalog-paging {font-size:14px}
+.catalog-list {padding-left:2.6em}
+.catalog-list li {padding:8px 0;border-bottom:1px solid var(--report-rule);overflow-wrap:anywhere}
+.catalog-list li::marker {font-size:13px;color:#68796e}
+.catalog-list :is(code,strong,small) {display:block}
+.catalog-list code {font-size:12px;color:#526059}
+.reportStandalone .catalog-list p,.catalog-list a {font-size:14px}
+.catalog-examples {margin:14px 0 18px}
+.catalog-examples video {background:transparent}
+.module-links {display:flex;flex-wrap:wrap;gap:12px 32px;margin:20px 0 0;padding:12px 0;border-top:1px solid var(--report-rule);font-size:18px;font-weight:600}
+.reportStandalone .use-case {margin:2.3em 0 0;border-top:1px solid var(--report-rule);scroll-margin-top:15px}
+.reportStandalone .use-case > h3 {font:600 24px/1.4 Georgia,"Songti SC",serif;margin:16px 0}
+.reportStandalone .use-case h4 {font:600 20px/1.5 Georgia,"Songti SC",serif;margin:1.1em 0 .3em}
+.reportStandalone .use-case h5 {font-size:16px;margin:1.2em 0 .3em}
+</style><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head>
+<body class="reportStandalone">
+<header class="top"><div class="navwrap"><a class="brand" href="index.html#timeline" data-home><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
+<nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
+</div></header>
+<main id="top">
+<header><div class="topicMeta"><small>仿真专题 · 机器人操作 · 资料截至 2026 年 11 月 30 日</small><div class="topicLinks"><a href="discussion-world-models.html#uses">世界模型专题</a></div></div>
+<h1>机器人仿真</h1>
+<nav class="module-links" aria-label="专题模块"><a href="#benchmarks">Benchmark · 操作基准</a><a href="#applications">仿真应用</a></nav>
+</header>
+<article id="benchmarks"><h2>Benchmark · 操作基准</h2>
+<p>CALVIN 让机械臂连续执行五条指令，RoboDojo 则能给一次尚未完成的叠碗操作记部分分数。比较模型前，先看基准给机器人布置了什么任务、换了哪些初始条件，以及怎样判定成功。</p>
+<nav class="reportToc" aria-label="Benchmark 内容"><a href="#protocols">六套基准的评测协议</a><a href="#robodojo">RoboDojo 的评分与演示</a><a href="#libero-robustness">LIBERO-Plus 的扰动设计</a><a href="#task-directory">任务录像与完整目录</a></nav>
+<section class="reportPart" id="protocols"><h3>评测协议对照</h3>
+<div class="reportTable"><table class="protocols"><caption>操作基准的训练与评测协议。次数对应所引论文或代码配置。</caption><thead><tr><th>基准 / 版本</th><th>本体与动作</th><th>训练与测试划分</th><th>计分与真机对照</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://github.com/mees/calvin">CALVIN</a><br>2021<br><a class="task-jump" href="#tasks-cal">查看任务</a></th><td data-label="动作">固定 Franka 单臂，常用末端相对位姿与夹爪动作。</td><td data-label="划分">经典 ABC→D 用三个场景训练，在第四个场景测试。由 34 项技能组成五步语言指令链。</td><td data-label="计分">官方脚本测试 1,000 条指令链。报告连续完成 1–5 步的比例和平均长度。判据读取仿真状态。</td></tr>
+<tr><th scope="row"><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO</a><br>2023<br><a class="task-jump" href="#tasks-lib">查看任务</a></th><td data-label="动作">仿真 Franka 单臂，末端平移、旋转与夹爪。</td><td data-label="划分">Spatial、Object、Goal 各 10 项。LIBERO-100 可拆成 90 项预训练及 10 项长任务。复用原训练示范时应注明套件。</td><td data-label="计分">检查物体关系等任务谓词。原仓库默认每任务 20 回合，可配置。每任务 50 条示范指训练集大小。</td></tr>
+<tr><th scope="row"><a href="https://robotwin-platform.github.io/">RoboTwin 2.0</a><br>2025.06<br><a class="task-jump" href="#tasks-twin">查看任务</a></th><td data-label="动作">双臂，支持关节位置或末端位姿及夹爪控制。</td><td data-label="划分">50 项任务。论文比较干净与随机化环境，并另选 5 个未见任务，用每项 50 条示范训练或微调。</td><td data-label="计分">按任务完成条件计成功，多任务测试脚本默认每项 100 回合。真机表 4 只涵盖四项双臂任务。</td></tr>
+<tr><th scope="row"><a href="https://github.com/sylvestf/LIBERO-plus">LIBERO-Plus</a><br>2025.10<br><a class="task-jump" href="#tasks-plus">查看任务</a></th><td data-label="动作">沿用 LIBERO 的机械臂与控制接口。</td><td data-label="划分">构造 10,030 个扰动任务实例，涉及物体布局、视角、手臂初态、语言、灯光、背景及传感器噪声。</td><td data-label="计分">除去多数模型都能解决的例子，测扰动下的仿真成功率。附录 F 的组合扰动另做 2,000 次重复试验。</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2603.04356v1">RoboCasa365</a><br>2026.03 论文<br><a class="task-jump" href="#tasks-casa">查看任务</a></th><td data-label="动作">移动 Franka，20 Hz。7 维手臂与夹爪动作，另有底盘、躯干与模式控制。</td><td data-label="划分">365 个任务定义。人工预训练示范覆盖 300 项，论文选择 50 项目标任务，在单列的目标厨房中测试。</td><td data-label="计分">每个目标任务 30 回合，在时限内满足二元成功条件，再按任务平均。表 4 是仿真，表 5 另测四项真机任务。</td></tr>
+<tr><th scope="row"><a href="https://robodojo-benchmark.com/">RoboDojo</a><br>2026.07<br><a class="task-jump" href="#tasks-dojo">查看任务</a></th><td data-label="动作">Isaac Sim 双臂操作。真机使用 ARX X5、Piper 和 Piper X，支持关节或末端控制。</td><td data-label="划分">仿真 42 项，其中 8 项开放任务仅供测试。真机 18 项，每种本体各 6 项。</td><td data-label="计分">论文每个评测种子、每项仿真任务 50 回合，真机每项 10 次。分别记录阶段得分和完整成功率。</td></tr>
+</tbody></table></div>
+<div class="reportRefs"><a href="https://github.com/mees/calvin/blob/main/calvin_models/calvin_agent/evaluation/evaluate_policy.py">CALVIN 测试脚本</a> · <a href="https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/libero/configs/eval/default.yaml">LIBERO 默认配置</a> · <a href="https://github.com/RoboTwin-Platform/RoboTwin/blob/main/scripts/eval_policy_multitask.py">RoboTwin 回合设置</a> · <a href="https://robotwin-platform.github.io/doc/usage/control-robot.html">双臂动作接口</a></div>
+<p>跨维智能等团队用 LIBERO 测 UNITAS 的任务成功率，又用 RoboTwin 测物体运动的三维预测误差。论文报告 LIBERO 成功率 99.8%，另选真机任务的平均成功率为 85%。两组任务和初始条件不同，无法从这两个平均值算出同一任务的虚实差距。</p>
+<div class="reportRefs"><a href="companies/dex.html#research-1">UNITAS · 实验、图 3 与代码</a></div>
+</section>
+<section class="reportPart" id="robodojo"><h3>2026 年 7 月 · RoboDojo 怎样在仿真和真机上评同一类操作</h3>
+<p>以叠碗为例。仿真里，机械臂要把三个碗依次套入，形成直立、稳定的一摞。真机使用 Piper 双臂，评测员还要看碗放在什么位置。桌面中央叠好两个碗记 0.3 分，三个都叠好记 1 分。因此一个策略可以提高平均得分，而完整任务成功率保持不变。</p>
+<figure><video controls playsinline preload="none" poster="assets/simulation-media/dojo-real.webp" aria-label="真机 · Piper 双臂叠碗。两段为作者的任务示范。"><source src="https://robodojo-benchmark.com/doc/videos/real-tasks/stack-bowls.mp4" type="video/mp4"></video><figcaption>真机 · Piper 双臂叠碗。两段为作者的任务示范。</figcaption></figure>
+<p class="reportRefs"><a href="#tasks-dojo" class="task-jump">对照 RoboDojo 的仿真叠碗录像</a></p>
+<p>仿真集按泛化、记忆、精细操作、长程操作和开放任务分组。例如记忆组要复现先前看到的分拣顺序，精细操作组要将钥匙插入锁孔。首版评测每个种子运行 2,100 个仿真回合，泛化组每项的 50 回合均分给标准布置与随机化布置。真机端预先记录初始布局，在各策略试验前按同一规程复位。两边各有独立的任务集和榜单，叠碗这类重合项目才适合进一步对照失败发生在哪一步。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2607.04434v1">RoboDojo 首版 · 表 1–2、附录评测协议</a> · <a href="https://robodojo-benchmark.com/doc/sim-tasks/stack-bowls/">仿真叠碗规程</a> · <a href="https://robodojo-benchmark.com/doc/real-tasks/stack-bowls/">真机叠碗评分表</a></div></section>
+<section class="reportPart" id="libero-robustness"><h3>LIBERO-Plus 的难度来自怎样的样本选择</h3>
+<p>移动相机，机器人看到的手、目标和桌边就同时改变了。即使一条指令的含义完全相同，作者发现某些模型在改变视角或机械臂初态后，成功率可以从约 95% 跌到 30% 以下。测试集构造时还会剔除过易样本，并按扰动维度平衡数量。因此，论文适合用来定位策略依赖了哪些视觉或位置线索。要估计实际部署时的失败频率，还需要知道这类相机偏移在现场出现的频率。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2510.13626v1">LIBERO-Plus · 扰动实验与附录 D、F</a> · <a href="https://sylvestf.github.io/LIBERO-plus">作者项目与扰动示例</a></div></section>
+<section class="reportPart" id="task-directory"><h3>任务录像与完整目录</h3>
+<div class="catalog-tabs" role="group" aria-label="选择基准">
+<button type="button" id="tasks-dojo" data-benchmark="dojo">RoboDojo</button><button type="button" id="tasks-cal" data-benchmark="cal">CALVIN</button><button type="button" id="tasks-lib" data-benchmark="lib">LIBERO</button><button type="button" id="tasks-twin" data-benchmark="twin">RoboTwin 2.0</button><button type="button" id="tasks-plus" data-benchmark="plus">LIBERO-Plus</button><button type="button" id="tasks-casa" data-benchmark="casa">RoboCasa365</button></div>
+<p data-field="description"></p><div class="reportRefs catalog-sources" data-field="sources"></div>
+<div data-field="examples" class="catalog-examples" aria-label="所选基准的仿真任务示例"></div>
+<template id="clips-dojo"><div class="films"><figure><video controls playsinline preload="none" poster="assets/simulation-media/dojo-sim.webp" aria-label="叠碗 · 标准场景，双臂将三个碗依次套叠。"><source src="https://robodojo-benchmark.com/doc/videos/tasks/stack-bowls.mp4" type="video/mp4"></video><figcaption>叠碗 · 标准场景，双臂将三个碗依次套叠。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/dojo-sequence.webp" aria-label="模仿分拣顺序 · 观察物品放入的先后，再按相同顺序分拣。"><source src="https://robodojo-benchmark.com/doc/videos/tasks/imitate-sorting-sequence.mp4" type="video/mp4"></video><figcaption>模仿分拣顺序 · 观察物品放入的先后，再按相同顺序分拣。</figcaption></figure></div><div class="reportRefs"><a href="https://robodojo-benchmark.com/doc/sim-tasks/">RoboDojo 任务手册</a></div></template>
+<template id="clips-cal"><div class="films"><figure><video controls playsinline preload="none" poster="assets/simulation-media/cal-0.webp" aria-label="拉开抽屉 · GR-1 在 CALVIN 中执行的指令序列，从拉动抽屉把手开始。"><source src="https://gr1-manipulation.github.io/static/videos/intro/calvin_0.mp4" type="video/mp4"></video><figcaption>拉开抽屉 · GR-1 在 CALVIN 中执行的指令序列，从拉动抽屉把手开始。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/cal-1.webp" aria-label="向左推滑门 · 这一段从横向移动柜门开始，当前指令显示在画面下方。"><source src="https://gr1-manipulation.github.io/static/videos/intro/calvin_1.mp4" type="video/mp4"></video><figcaption>向左推滑门 · 这一段从横向移动柜门开始，当前指令显示在画面下方。</figcaption></figure></div><div class="reportRefs"><a href="https://gr1-manipulation.github.io/">GR-1 作者的 CALVIN 实验</a></div></template>
+<template id="clips-lib"><div class="films"><figure><video controls playsinline preload="none" poster="assets/simulation-media/lib-bowl.webp" aria-label="Spatial · 找到盘子与小烤碗之间的黑碗，把它放到盘上。K1 团队的仿真录像。"><source src="https://robo-harness.github.io/k1/assets/videos/libero-bowl.mp4?v=annotated" type="video/mp4"></video><figcaption>Spatial · 找到盘子与小烤碗之间的黑碗，把它放到盘上。K1 团队的仿真录像。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/lib-drawer.webp" aria-label="Goal · 打开柜子中间的抽屉。画面同时标出 K1 对把手的定位和执行步骤。"><source src="https://robo-harness.github.io/k1/assets/videos/libero-drawer.mp4?v=annotated" type="video/mp4"></video><figcaption>Goal · 打开柜子中间的抽屉。画面同时标出 K1 对把手的定位和执行步骤。</figcaption></figure></div><div class="reportRefs"><a href="https://robo-harness.github.io/k1/">RoboHarness K1 · LIBERO 任务录像</a></div></template>
+<template id="clips-twin"><div class="films"><figure><video controls playsinline preload="none" poster="assets/simulation-media/tw-bowls.webp" aria-label="叠两个碗 · ALOHA-AgileX 双臂，固定外部视角。"><source src="https://robotwin-platform.github.io/doc/tasks/task_video_clean/stack_bowls_two/aloha-agilex_world.mp4" type="video/mp4"></video><figcaption>叠两个碗 · ALOHA-AgileX 双臂，固定外部视角。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/tw-block.webp" aria-label="交接积木 · 一侧夹爪抓起积木，再交给另一侧夹爪。"><source src="https://robotwin-platform.github.io/doc/tasks/task_video_clean/handover_block/aloha-agilex_world.mp4" type="video/mp4"></video><figcaption>交接积木 · 一侧夹爪抓起积木，再交给另一侧夹爪。</figcaption></figure></div><div class="reportRefs"><a href="https://robotwin-platform.github.io/doc/tasks/stack_bowls_two.html">叠碗任务</a> · <a href="https://robotwin-platform.github.io/doc/tasks/handover_block.html">交接积木任务</a></div></template>
+<template id="clips-plus"><div class="films"><figure><video controls playsinline preload="none" poster="assets/simulation-media/plus-view.webp" aria-label="视角扰动 · 打开中间抽屉。OpenVLA-OFT 在此回合失败。"><source src="https://sylvestf.github.io/LIBERO-plus/static/videos/case_study/cam/2025_09_09-01_38_16--openvla_oft--episode=474--success=False--task=open_the_middle_drawer_of_the_cabinet_view_346_15_.mp4" type="video/mp4"></video><figcaption>视角扰动 · 打开中间抽屉。OpenVLA-OFT 在此回合失败。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/plus-light.webp" aria-label="照明扰动 · 把两把摩卡壶都放上炉灶。OpenVLA-OFT 在此回合失败。"><source src="https://sylvestf.github.io/LIBERO-plus/static/videos/case_study/light/2025_09_11-14_40_49--openvla_oft--episode=153--success=False--task=put_both_moka_pots_on_the_stove_light_11.mp4" type="video/mp4"></video><figcaption>照明扰动 · 把两把摩卡壶都放上炉灶。OpenVLA-OFT 在此回合失败。</figcaption></figure></div><div class="reportRefs"><a href="https://github.com/sylvestf/LIBERO-plus/tree/main/static/videos/case_study">LIBERO-Plus 作者的扰动案例</a></div></template>
+<template id="clips-casa"><div class="films"><figure><video controls playsinline preload="none" poster="assets/simulation-media/kettle-root.webp" aria-label="合上电水壶盖 · CloseElectricKettleLid，多视角仿真示范。"><source src="https://pub-4433dcd10060475196ea5832312785f9.r2.dev/CloseElectricKettleLid.mp4" type="video/mp4"></video><figcaption>合上电水壶盖 · CloseElectricKettleLid，多视角仿真示范。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/sink-root.webp" aria-label="打开水龙头 · TurnOnSinkFaucet，多视角仿真示范。"><source src="https://pub-4433dcd10060475196ea5832312785f9.r2.dev/TurnOnSinkFaucet.mp4" type="video/mp4"></video><figcaption>打开水龙头 · TurnOnSinkFaucet，多视角仿真示范。</figcaption></figure></div><div class="reportRefs"><a href="https://robocasa.ai/docs/build/html/tasks/atomic_tasks.html">RoboCasa365 原子任务录像</a></div></template>
+<div class="catalog-filters"><label>搜索任务<input data-field="query" type="search" placeholder="输入名称、指令或编号"></label><label>任务分组<select data-field="group"></select></label><label hidden>任务类别<select data-field="facet"></select></label></div>
+<div class="catalog-paging"><span aria-live="polite" data-field="status"></span><label>每页 <select data-field="size"><option value="20">20 项</option><option value="100">100 项</option><option value="all">全部</option></select></label><button type="button" data-field="previous">上一页</button><button type="button" data-field="next">下一页</button></div>
+<ol class="catalog-list" data-field="list"></ol>
+<noscript>交互目录需要启用 JavaScript。可从上表中的基准名称进入官方任务清单。</noscript></section>
+</article>
+<article id="applications"><h2>仿真应用</h2>
+<p>一套仿真环境可以生成示范，供模仿学习使用。它也可以让策略反复试错，学习零件接触后怎样调整位姿。已有策略还可以在上机之前进入仿真环境，检查它会在哪一步失败。人类操作视频还提供了另一种起点。通过重建物体、校正接触，研究者可以在仿真里试验人手的动作如何迁移到机器人。</p>
+<nav class="reportToc" aria-label="仿真应用内容"><a href="#demonstrations">生成训练数据</a><a href="#transfer">训练控制策略</a><a href="#evaluation">上机前评测</a><a href="#real2sim">从人类示范到机器人技能</a></nav>
+<section id="demonstrations" class="use-case"><h3>生成训练数据</h3>
+<section class="reportPart" id="mimicgen"><h4>2023–2025 · MimicGen 从一段示范里保留什么</h4>
+<p>装配三件式零件时，零件挪了位置，原样回放整条轨迹会抓空。MimicGen 把人工示范切成若干段，分别记录末端相对当前操作物体的运动。换一组初始位姿后，系统把各段变换到新物体的坐标系，连接各段，在仿真里执行，并保留成功轨迹。这样可以重复使用一段抓取或对齐动作，前提是任务仍可按原来的步骤完成。</p>
+<figure><video controls playsinline preload="none" poster="assets/simulation-media/mimic.webp" aria-label="MimicGen 的三件式装配。仿真中的零件可以重新摆放，抓取与接合仍需按次序完成。"><source src="https://mimicgen.github.io/resources/new_reset_dists/three_piece_assembly.mp4" type="video/mp4"></video><figcaption>MimicGen 的三件式装配。仿真中的零件可以重新摆放，抓取与接合仍需按次序完成。</figcaption></figure>
+<p>项目以不足 200 条人工示范生成超过 5 万条轨迹，覆盖 18 项任务。DexMimicGen 将方法扩展到双手操作。交接物体时需要指定双手在哪个阶段同步，两只手独立变换轨迹会错过交接时刻。作者用 60 条示范为 9 项任务生成超过 2 万条轨迹。2025 年 GR00T N1 报告表 1 明确写出仿真轨迹生成器基于 DexMimicGen，这里可以追到方法进入模型训练的直接记录。</p>
+<div class="reportRefs"><a href="https://mimicgen.github.io/">MimicGen · 分段、初始位姿与生成录像</a> · <a href="https://arxiv.org/abs/2410.24185v1">DexMimicGen</a> · <a href="https://arxiv.org/html/2503.14734v1">GR00T N1 · 表 1</a></div></section>
+<section class="reportPart" id="robotwin"><h4>2025 年 6 月 · RoboTwin 2.0 在杂乱桌面上测试双臂策略</h4>
+<p>RoboTwin 2.0 预先为物体标出抓取点和功能部位，让模型写出双臂操作程序，再在仿真里执行和筛选。训练时可改变背景、干扰物、照明、桌面高度和指令措辞。论文表 4 把其中四项任务搬到真机，在见过或未见过的背景上分别设置整洁和杂乱两种桌面。</p>
+<figure><video controls playsinline preload="none" poster="assets/simulation-media/robotwin.webp" aria-label="RoboTwin 2.0 作者的项目录像，包含双臂任务、示范生成与随机化场景。"><source src="https://robotwin-platform.github.io/RoboTwin2.0_video.mp4" type="video/mp4"></video><figcaption>RoboTwin 2.0 作者的项目录像，包含双臂任务、示范生成与随机化场景。</figcaption></figure>
+<p>只给每项任务 10 条干净的真机示范，未见背景的杂乱桌面上，四项平均成功率为 9%。再加入 1,000 条随机化的仿真示范，平均升至 42%。逐项结果并不一致。在熟悉背景的干净桌面上，叠碗从 22% 升到 64%，按铃从 36% 降到 24%。平均收益主要说明合成数据补足了部分环境变化。它还不能回答同样的采集经费如果继续投入真机，能获得多少提升。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2506.18088v2">RoboTwin 2.0 · 图 10 与表 4</a> · <a href="https://robotwin-platform.github.io/">作者项目与任务录像</a></div></section>
+<section class="reportPart" id="robocasa"><h4>RoboCasa365 中，加进更多轨迹为何反而掉分</h4>
+<figure><video controls playsinline preload="none" poster="assets/simulation-media/kitchen.webp" aria-label="RoboCasa 项目页的厨房布局录像。365 版训练与评测的具体划分见论文表 4 和附录。"><source src="https://robocasa.ai/assets/videos/scene_collage.mp4" type="video/mp4"></video><figcaption>RoboCasa 项目页的厨房布局录像。365 版训练与评测的具体划分见论文表 4 和附录。</figcaption></figure>
+<p>RoboCasa365 把 50 种布局和 50 种风格组合成 2,500 个预训练厨房，又保留单独的目标厨房。训练和测试都能把杯子放进柜子，但机器人在新厨房里需要重新找到把手、接近柜门，再确定杯子的落点。RoboCasa365 作者在致谢中确认，Lightwheel 为这项工作提供了仿真资产，并支持数据采集。</p>
+<p>论文表 4 固定下游微调方案。只用 10% 的目标数据时，使用 300 项任务的人工示范预训练，平均成功率为 40.0%。加入 60 项任务的 MimicGen 轨迹后降到 35.9%。在未见过的复合任务上，下降更大，从 32.3% 到 22.7%。作者指出生成轨迹质量参差。实验直接量到的是这两种数据配比的差异，尚未单独分离轨迹质量、采样比例和任务覆盖的影响。</p>
+<p>同一篇论文还搭了真实厨房。研究者采集 140 条真机示范，比较仅用这些示范训练，与先用 150 个模拟任务继续训练、再混合虚实数据微调。四项真机任务每项测试 20 次，表 5 报告的平均成绩从 61.8% 升至 79.8%。从台式烤箱取物放到台面由 70% 升至 100%，合上电水壶盖则维持在 70%。这一组结果检验了整套训练方案，和表 4 单独改变预训练数据配比的实验回答了不同的问题。</p>
+<figure><img src="assets/simulation-media/kitchen-real.webp" loading="lazy" alt="RoboCasa365 团队用于四项真机实验的厨房与 Panda 机械臂"><figcaption>RoboCasa365 原文图 6。作者按真机的三个相机视角重新渲染仿真训练数据，以减小从模拟厨房到实体厨房的视角变化。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2603.04356v1">RoboCasa365 · 图 6、表 4–5 与附录 G</a> · <a href="https://lightwheel.ai/">Lightwheel 资产库</a> · <a href="#tasks-casa" class="task-jump">365 项任务目录</a> · <a href="https://robocasa.ai/">RoboCasa 官方场景与录像</a></div></section>
+</section>
+<section id="transfer" class="use-case"><h3>训练控制策略</h3>
+<section class="reportPart" id="industreal"><h4>2023 年 5 月 · IndustReal 如何在仿真中学会把销钉插进孔里？</h4>
+<p>销钉和孔的配合间隙只有 0.5–0.6 毫米。如果机械臂瞄准的位置偏了 2 毫米，销钉就可能顶在孔边。NVIDIA 研究者让机械臂在仿真中反复练习对准和插入，再把学到的控制策略直接用在真机上。</p>
+<figure><img src="assets/simulation-media/industreal-tasks.webp" loading="lazy" alt="图 2。每行从左到右依次是零件、抓起、移到目标上方、完成装配。三行分别展示插销钉、套齿轮和插接头。"><figcaption>图 2。每行从左到右依次是零件、抓起、移到目标上方、完成装配。三行分别展示插销钉、套齿轮和插接头。</figcaption></figure>
+<h5>策略控制夹爪的下一小步</h5>
+<p>早期装配工位用柔顺机构吸收小幅偏差。IndustReal 也保留了底层的柔顺控制，另用强化学习训练一个策略，决定夹爪下一步往哪边移、转多少。假设销钉顶在孔边，机械臂实际到达的位置就会偏离刚才下发的目标。策略根据最新的关节角、夹爪位姿和估计的孔位，再给出下一小步调整。</p>
+<figure><img src="assets/simulation-media/assembly-sim-real.webp" loading="lazy" alt="图 1。上排是 Isaac Gym 中的齿轮装配，下排是 Franka 机械臂实际执行这三个步骤。"><figcaption>图 1。上排是 Isaac Gym 中的齿轮装配，下排是 Franka 机械臂实际执行这三个步骤。</figcaption></figure>
+<h5>仿真怎样提供训练信号？</h5>
+<p>圆销绕自身轴线旋转，仍然可以插进圆孔。方销即使中心对得很准，转过 45° 后，四个角也会卡在孔外。作者在销钉表面取样，计算这些点到装配完成时销钉表面的距离，用它衡量当前姿态离目标还有多远。这样，零件的形状直接决定了哪些旋转值得纠正。</p>
+<p>如果每次练习都从销钉已经插入一半的位置开始，策略只要往下压就能得分。作者让一部分试验从孔内开始，另一部分从孔口上方开始。随着成功率提高，逐步减少已经对准的简单情况。这样，策略从训练初期就会遇到需要自己寻找孔口的情形。</p>
+<h5>怎样排除靠穿过孔壁获得的奖励？</h5>
+<p>仿真器计算碰撞时，两个零件的表面可能短暂重叠。销钉明明没有对准，却能挤进孔壁，离目标更近。若照常给奖励，强化学习就会鼓励这种动作。作者在训练时剔除最大穿透深度超过 1 毫米的回合，对其余回合按重叠程度降低权重。这里的 1 毫米是筛选仿真数据的阈值，和真机的孔位误差是两个量。</p>
+<figure><img src="assets/simulation-media/peg-penetration.webp" loading="lazy" alt="图 S16。销钉已经压进孔壁的部分在仿真中仍有坐标。颜色表示两个模型重叠的深度，单位为米。"><figcaption>图 S16。销钉已经压进孔壁的部分在仿真中仍有坐标。颜色表示两个模型重叠的深度，单位为米。</figcaption></figure>
+<p>论文图 3 比较了四种训练方法。按最严格的穿透容限判定成功时，常规训练、只剔除严重穿透、只降低回合权重，三组的仿真成功率都低于 40%。同时采用剔除和降权后，在各档容限下的成功率为 84.9%–87.6%。这组实验在仿真中完成，真机只测试了整套方法。</p>
+<h5>真机如何执行连续的小幅修正？</h5>
+<p>假设策略连续两次要求夹爪向右移动 1 毫米，第一次因摩擦只走了 0.6 毫米。如果从实测位置计算，第二次的目标就落在距起点 1.6 毫米处。IndustReal 把增量加在上一次的目标上，第二次的目标仍是 2 毫米。这样可以保留尚未走完的位移。策略每一步都根据最新观测决定是否继续往右。论文图 6 单独测试了这种控制方式对定位误差的影响。</p>
+<h5>找到孔口和插到底分别统计</h5>
+<p>研究者先把销钉放进夹爪，再把提供给策略的孔位坐标沿横、纵两个方向分别随机偏移最多 2 毫米。六种销钉各试 10 次。60 次里，8 次没能进入孔口，6 次进了孔却卡在中途，46 次完全插到底。作者观察到，前一类失败多与零件在夹爪中滑动有关，后一类多由销钉倾斜后楔紧造成。</p>
+<figure><img src="assets/simulation-media/insertion.webp" loading="lazy" alt="图 7。下排的三脚插头先沿插座表面移动，找到入口后才插入。上排展示机械臂受到人为扰动后重新将齿轮套到轴上。"><figcaption>图 7。下排的三脚插头先沿插座表面移动，找到入口后才插入。上排展示机械臂受到人为扰动后重新将齿轮套到轴上。</figcaption></figure>
+<p>另一组试验让机器人自己识别零件、抓起、搬运并装配。在销钉、齿轮和连接器共 120 次试验中，107 次完全装好，其中销钉为 48/60。这组试验采用实际感知和抓取产生的误差，前一组则人为扰动目标坐标。两组结果分别回答了策略在给定的定位误差下能否完成插入，以及整套系统能连续完成多少次装配。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2305.17110v1#S3.F2">图 2 · 三种装配任务</a> · <a href="https://arxiv.org/html/2305.17110v1#S4.SS5">第 IV-E 至 IV-G 节 · 仿真训练对照</a> · <a href="https://arxiv.org/html/2305.17110v1#S5.SS4">第 V-D 节 · 动作增量的累积</a> · <a href="https://arxiv.org/html/2305.17110v1#S6.SS4">第 VI-D、VI-E 节 · 真机试验与表 III</a></div></section>
+<section class="reportPart" id="industry"><h4>2026 年 11 月 · Steel 的并行物理计算</h4>
+<p>训练控制策略时，一张显卡往往要同时模拟多台机械臂。Skild AI 与 NVIDIA 把刚体求解器 Steel 接入 Newton，单独测量推进一个物理时间步需要多久。在一张 RTX PRO 6000 Blackwell 上，各求解器分别取最佳批量，20 项单任务测试中有 19 项快于 PhysX，吞吐量之比的几何平均为 3.8。完整训练还需要渲染相机画面、运行策略和重置环境，这些环节需要分别计时。</p>
+<figure><video controls playsinline preload="none" poster="assets/simulation-media/steel.webp" aria-label="Steel 团队的柔顺接触抓取演示。报告中的 3.8 倍取自另行计时的单任务刚体测试。"><source src="https://assets.skild.ai/site/v1/blog/fp-1a8dae8895300d67965f/hydro-panda-compliant-grasp-v2.mp4" type="video/mp4"></video><figcaption>Steel 团队的柔顺接触抓取演示。报告中的 3.8 倍取自另行计时的单任务刚体测试。</figcaption></figure>
+<div class="reportRefs"><a href="https://www.skild.ai/blogs/steel">Skild AI 与 NVIDIA · 测试配置与分项计时</a></div></section>
+</section>
+<section id="evaluation" class="use-case"><h3>上机前评测</h3>
+<section class="reportPart" id="simpler"><h4>2024 年 5 月 · SIMPLER 用真机轨迹校准控制器</h4>
+<p>发出相同的末端增量指令，真机会有滞后，模拟手臂可能更快到位。执行几十步后，模型读到的下一帧画面也随之改变。SIMPLER 先取一小组真机轨迹，辨识仿真控制参数，比较相同动作在两个环境里实际产生的运动，再分别用视觉匹配与场景变体评测策略。</p>
+<div class="films three"><figure><video controls playsinline preload="none" poster="assets/simulation-media/reach-real.webp" aria-label="真机 · 抓罐时记录的参考轨迹。"><source src="https://simpler-env.github.io/static/videos/sysid/real_rollout.mp4" type="video/mp4"></video><figcaption>真机 · 抓罐时记录的参考轨迹。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/reach-before.webp" aria-label="仿真 · 控制参数失配时的运动。"><source src="https://simpler-env.github.io/static/videos/sysid/bad_control.mp4" type="video/mp4"></video><figcaption>仿真 · 控制参数失配时的运动。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/reach-after.webp" aria-label="仿真 · 参数校准后的运动。"><source src="https://simpler-env.github.io/static/videos/sysid/good_control.mp4" type="video/mp4"></video><figcaption>仿真 · 参数校准后的运动。</figcaption></figure></div>
+<p>附录表 XI 用 Isaac Sim 复测 Google Robot 抓饮料罐，汇总三种罐体朝向。成熟版 RT-1 的真机成功率为 85.3%，仿真为 41.0%。但横向比较五个策略版本，这一任务的真机与仿真成绩仍有 0.973 的 Pearson 相关系数。若用分数挑选较强的模型，两边的趋势相当接近。若直接预测它在现场每百次能抓起几罐，同一组数字会严重低估 RT-1。</p>
+<p><strong>表 XII 的 8 个任务组。</strong> Google Robot 测抓饮料罐、把物体移近另一物体、开关抽屉、打开抽屉放入苹果。WidowX 测勺子放上毛巾、胡萝卜放到盘中、叠积木、茄子放入篮子。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2405.05941v1">SIMPLER · 表 XI，Isaac Sim 变体汇总</a> · <a href="https://simpler-env.github.io/">作者项目 · 控制辨识与成对录像</a></div></section>
+<section class="reportPart" id="polaris"><h4>2025 年 12 月 · PolaRiS 将评测搬到真实场景的重建场景</h4>
+<p>PolaRiS 用短视频重建桌面，以 3D Gaussian Splatting 保留相机所见的外观，再为可移动物体配置碰撞几何。DROID 平台上的每个环境、每个候选策略都做 20 次真机试验。作者还在与目标环境分开的 15 个模拟环境中采集示范，给策略做少量仿真与真实数据联合微调。论文报告跨环境平均相关系数约为 0.90。这里应记录候选策略是否经历了这种微调，因为面向陌生模拟画面的适应本身就会改变排名。</p>
+<p><strong>附录表 1 的任务指令。</strong> 食物收到碗里、积木在绿托盘上堆叠、用黄海绵擦蓝柄锅、拿铁杯移到砧板上、剪刀放入大容器、胶带放入容器。表中逐项列出可得分的动作阶段。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2512.16881v1">PolaRiS · 方法、适应实验与图 11</a> · <a href="https://polaris-evals.github.io/">作者重建与策略录像</a></div></section>
+<section class="reportPart" id="ge-sim"><h4>2026 年 5 月 · 智元 GE-Sim 2.0 的逐回合判定</h4>
+<p>智元采用另一种闭环评测。策略发出动作，生成模型返回多个相机视角和预测的本体状态，策略据此发下一段动作。论文图 8 比较各任务的模拟与真机成功率，图 10 再追踪同一回合在两边是否同成同败。模拟器把一次失败判成成功，又把另一次成功判成失败，平均分仍可能相同。对需要筛查危险失误或接触失败的任务，逐回合的一致性更接近实际用途。</p>
+<figure><video controls playsinline preload="none" poster="assets/simulation-media/ge.webp" aria-label="GE-Sim 2.0 的多视角生成示例。同一动作在各视角下的可见结果可与论文的逐回合成败检验对读。"><source src="https://ge-sim-v2.github.io/assets/converted/capability_2_cross_view.mp4" type="video/mp4"></video><figcaption>GE-Sim 2.0 的多视角生成示例。同一动作在各视角下的可见结果可与论文的逐回合成败检验对读。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2605.27491v1">GE-Sim 2.0 · 图 8、10</a> · <a href="https://ge-sim-v2.github.io/">作者项目</a> · <a href="companies/agi.html#ge-sim-2">智元评测记录</a> · <a href="discussion-world-models.html#uses">世界模型专题</a></div></section>
+<section class="reportPart" id="simfoundry"><h4>2026 年 6 月 · SimFoundry 的两项放笔实验</h4>
+<p>SimFoundry 用同一套 π₀.₅ 策略在真机和仿真里做两项任务，每项各试 25 次。把笔放进杯子，真机成功 23 次，仿真成功 22 次。把笔收进抽屉，真机成功 15 次，仿真只成功 5 次。</p>
+<div class="films">
+<figure><video controls playsinline preload="none" poster="assets/simulation-media/marker-real.webp" aria-label="真机演示 · 把笔收进抽屉"><source src="https://research.nvidia.com/labs/gear/simfoundry/videos/real2sim/Store_Marker_real.mp4" type="video/mp4"></video><figcaption>真机演示 · 把笔收进抽屉</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/marker-sim.webp" aria-label="仿真演示 · 把笔收进抽屉"><source src="https://research.nvidia.com/labs/gear/simfoundry/videos/real2sim/Store_Marker_sim.mp4" type="video/mp4"></video><figcaption>仿真演示 · 把笔收进抽屉</figcaption></figure>
+</div>
+<p>收笔要先拉开抽屉，再拿笔、放笔、关抽屉。作者在仿真里预先拉开抽屉，让机器人只做后三步，成功率就从 20% 升到了 76%。开抽屉是这项任务在仿真中的难点。</p>
+<div class="reportRefs"><a href="https://research.nvidia.com/labs/gear/simfoundry/">作者项目 · 四步评分规则与录像</a> · <a href="https://arxiv.org/html/2606.28276v4#A7.T1">表 G.1 · 完整任务</a> · <a href="https://arxiv.org/html/2606.28276v4#A7.T3">表 G.3 · 从中间状态开始</a> · <a href="companies/nv.html#simfoundry">NVIDIA 企业专题</a></div></section>
+</section>
+<section id="real2sim" class="use-case"><h3>从人类示范到机器人技能</h3>
+<p>人拿起一只碗，视频里能看到碗从何处移到何处，手指却常被碗沿挡住。换成指长、关节位置不同的机械手，照着画面弯曲手指，碗可能根本没有离开桌面。仿真可以检验两种假设：怎样调整手指才能重现这次抓取？如果只规定碗和手在各阶段应满足的关系，机器人能否自己找到另一种抓法？</p>
+<nav class="reportToc" aria-label="从演示到技能的工作"><a href="#rialto">RialTo · 现实场景进入仿真</a><a href="#dexmimicgen">DexMimicGen · 少量示范生成轨迹</a><a href="#videosim2real">Video2Sim2Real · 单段人类视频</a><a href="#robosnap">RoboSnap · 单张图像建场景</a><a href="#dexone2many">Dex-One2Many · 一段示范，多种行为</a><a href="#demo2skill">Demo2Skill · 技能库与真机</a></nav>
+<section class="reportPart" id="rialto"><h4>2024 年 · RialTo：先把真实场景搬进仿真</h4>
+<p>RialTo 先在真实环境中采集示范。研究者扫描现场，将真实示范训练出的点云策略迁入仿真。训练时，教师策略可以直接读取物体位姿，在物体移动、受到外力干扰时反复练习。部署前，再把教师的行为蒸馏给依靠点云观测的学生策略。</p>
+<figure><img src="assets/simulation-media/real2sim/rialto-teaser.webp" loading="lazy" alt="RialTo 将真实场景重建到仿真，再进行策略训练和真机执行"><figcaption>RialTo 的 real-to-sim-to-real 流程。真实场景的几何和视觉信息进入仿真，策略在仿真里探索，再回到真实场景。</figcaption></figure>
+<p>开抽屉的实验单独比较了两种资产选择。用目标抽屉的重建模型训练，回到原场景的成功率为 90%。换成 Objaverse 中的四款抽屉随机训练，成功率为 10%。这组对照考察的是同一只抽屉上的部署效果。换一款抽屉后，哪种训练方式更好，还需要跨场景测试。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2403.03949v1">RialTo · 图 1–4、图 7 的抽屉对照</a> · <a href="https://arxiv.org/abs/2403.03949">论文摘要</a></div></section>
+<section class="reportPart" id="dexmimicgen"><h4>2024–2025 · DexMimicGen：从几十条示范生成 2.1 万条双臂轨迹</h4>
+<p>双手交接时，接物的手必须先握稳，递物的手才能松开。DexMimicGen 把遥操作示范拆成子任务，分别变换两条手臂相对物体的轨迹，在交接等阶段施加同步或先后约束。仿真器执行重新组合的动作，保留成功示范。</p>
+<figure><video controls playsinline preload="none" poster="assets/simulation-media/real2sim/dexmimicgen-teaser.webp" aria-label="DexMimicGen 的双臂示范和仿真轨迹生成"><source src="https://dexmimicgen.github.io/resources/full-overview.mp4" type="video/mp4"></source></video><figcaption>DexMimicGen 项目录像。少量人类示范被拆成子任务，再在不同初始状态下合成为双臂轨迹。</figcaption></figure>
+<p>九项仿真任务共用 60 条源示范生成约 2.1 万条轨迹。真机分拣另做了一组小规模对照。研究者分别用 4 条原始示范和 40 条扩增示范训练 Diffusion Policy，在红、蓝两种目标杯上各测试 10 次，成功率分别为 0% 和 90%。这里已有机器人动作记录，后面的工作还要从人类视频中恢复这些动作。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2410.24185v1">DexMimicGen 原文 · 图 1、3、4、6</a> · <a href="https://dexmimicgen.github.io/">项目页与任务录像</a> · <a href="https://arxiv.org/html/2503.14734v1">GR00T N1 · 仿真数据来源</a></div></section>
+<section class="reportPart" id="videosim2real"><h4>2026 年 6 月 · Video2Sim2Real：一段人类视频怎样变成真机动作</h4>
+<p>Video2Sim2Real 直接把输入压缩到一段人类操作视频。系统先用现成的视觉模型得到手和物体的运动先验，再构造数字孪生。它没有把整条人手轨迹当作必须精确复现的答案，而是找出物体相对运动发生变化的关键帧，在仿真里优化对应的机器人构型，再用模仿学习承担整体几何误差，用手指层面的残差强化学习处理局部接触误差。</p>
+<figure><img src="assets/simulation-media/real2sim/videosim2real-teaser.webp" loading="lazy" alt="Video2Sim2Real 从人类视频、仿真数字孪生到真实机器人执行"><figcaption>Video2Sim2Real 图 1。每项操作从一段人类示范开始，分别生成机器人轨迹并训练策略。</figcaption></figure>
+<p>七项真机任务各测试 10 次，物体在示范位置附近小范围移动。固定手指残差策略，用 FoundationPose 估计物体位姿时共成功 11/70，换成从点云预测关键手位的策略后为 67/70。逐项看，拉托盘两者都是 10/10，抓苹果放入碗中却从 0/10 提高到 10/10。托盘允许接触点偏移，抓苹果时手掌偏离就可能使手指无法包住物体。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2606.08828v1">Video2Sim2Real · 表 2、附录 E.4–E.6</a> · <a href="https://arxiv.org/abs/2606.08828">论文摘要与补充材料</a></div></section>
+<section class="reportPart" id="robosnap"><h4>2026 年 7 月 · RoboSnap：单张 RGB 图像也可以生成可交互场景</h4>
+<p>RoboSnap 把 real-to-sim 的入口从多视角扫描缩到单张 RGB 图像。它把场景拆成两个层次。与机器人接触的前景物体使用碰撞感知的几何优化，背景则用 3D Gaussian Splatting 保留真实外观。这样做的目的很明确：接触区域需要物理稳定，远处背景需要视觉相似，两者不必用同一种表示。</p>
+<figure><video controls playsinline preload="none" poster="assets/simulation-media/real2sim/robosnap-teaser.webp" aria-label="RoboSnap 从真实场景生成可交互仿真并回放轨迹"><source src="https://robosnap.github.io/static/robosnap/videos/replay/scene09_ours_5x.mp4" type="video/mp4"></source></video><figcaption>RoboSnap 的轨迹回放。仿真场景保留背景外观，同时对交互物体重新处理碰撞几何。</figcaption></figure>
+<p>四个真机实验台上，作者为每项任务采集 30 条真实示范，每种策略每项试验 30 次。只用真实示范微调 π₀.₅，平均成功率为 32.7%。按 60% 真实示范、20% 合成示范和 20% 增强仿真示范采样，成功率升至 41.7%。这里的单张图像用于建场景，表现最好的训练配比仍包含真实示范。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2607.06699v1">RoboSnap · 表 2、图 5–8</a> · <a href="https://robosnap.github.io/">项目页与轨迹回放视频</a></div></section>
+<section class="reportPart" id="dexone2many"><h4>2026 年 10 月 · Dex-One2Many：一段示范，多种初始状态和抓取方式</h4>
+<p>以移动易拉罐为例，罐子换了起点，手指沿原路径闭合就会抓空。Dex-One2Many 用视觉语言模型从视频提取分阶段的物体关系，把这些关系写成仿真里的初始条件和奖励。训练时可以改变罐子的位置、目标位置及抓取姿态。研究者仍需准备物体模型，并指定哪些区域可供抓取或操作。</p>
+<figure><video controls playsinline preload="none" poster="assets/simulation-media/real2sim/dexone-teaser.webp" aria-label="Dex-One2Many 从一段人类视频学习并在不同配置下执行灵巧操作"><source src="https://dex-one2many.github.io/static/videos/method_video.mp4" type="video/mp4"></source></video><figcaption>Dex-One2Many 方法录像。人类视频提供任务关系，仿真负责探索未在视频中出现的构型。</figcaption></figure>
+
+<p>五项任务采用 UR3 和 Wuji 1 灵巧手做真机测试。每项按原布局试 10 次，另用未在示范中出现的起点和目标位置试 20 次。新布局下，各任务仿真成功率为 85%–100%，真机为 60%–85%，已测基线均不超过 15%。论文还在仿真中比较了四种机械臂与手的组合。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2610.12470v1">Dex-One2Many 原文 · 图 1–6、附录 E</a> · <a href="https://dex-one2many.github.io/">项目页与任务视频</a></div></section>
+<section class="reportPart" id="demo2skill"><h4>2026 年 11 月 · Demo2Skill：从人类示范到可调用的灵巧技能</h4>
+<p>Demo2Skill 从第一视角视频重建可编辑的场景。以螺母为例，静态画面只能约束外形，转动时沿螺杆前进的距离还取决于螺距。Agent 在 Blender 中比较不同视角下的几何形状，再到 MuJoCo 中测试运动关系。随后，它根据每一步实际产生的接触状态，调整下一步的手腕位姿和手指关节目标。</p>
+<figure><video controls playsinline preload="none" poster="assets/simulation-media/real2sim/demo2skill-teaser.webp" aria-label="Demo2Skill 从人类视频到仿真和真机技能的总览"><source src="https://orangerangeangenge.github.io/Demo2Skill/assets/Demo2Skill_30s_seamless_replay_1080p.mp4?v=public-v18" type="video/mp4"></source></video><figcaption>Demo2Skill 项目总览。人类示范、可交互仿真、机器人动作和技能复用被串成一条流程。</figcaption></figure>
+<figure><img src="assets/simulation-media/real2sim/demo2skill-method.webp" loading="lazy" alt="Demo2Skill 的 real-to-sim 与技能生成流程"><figcaption>论文项目页给出的流程图。视觉修正和物理验证共同决定场景是否可用，接触修正后才保留动作程序。</figcaption></figure>
+<p>在同一组 12 段 EgoDex 视频上，Do as I Do 在仿真中完成 6 段，Demo2Skill 完成 10 段。换用 Wuji、Shadow 和 Sharpa 三种仿真手，完成数均为 10/12。另一组实验把四项技能放到 61 种随机配置中反复修正，可完成的配置从 11 种增至 55 种。这个数字反映了修正过程中覆盖范围的变化。<sub>0.5</sub> 每项任务只用 500 条仿真轨迹微调，真机每项 11 次，三项任务成功率分别为 72.7%、45.5% 和 54.5%。给 Qwen 27B 加入薄壁碗抓取技能后，完整拆叠任务从 1/11 提高到 8/11。</p>
+<h5>真机上，直接调用技能和微调策略分别测了什么？</h5><p>给 Qwen 27B 的指令是把蓝碗放到黄盘上。使用通用五指捏取程序时，11 次有 3 次抓住碗，只有 1 次完成搬运。提供针对薄碗沿的抓取程序后，11 次有 9 次抓住，8 次完成。两组最大的差异出现在抓取阶段。</p><figure><video controls playsinline preload="none" poster="assets/simulation-media/real2sim/qwen-clip.webp" aria-label="Demo2Skill 将生成的技能接入 Qwen 27B 完成拆叠碗任务"><source src="https://orangerangeangenge.github.io/Demo2Skill/assets/qwen-unstack-3x.mp4" type="video/mp4"></source></video><figcaption>Qwen 27B 真机对照，作者以 3 倍速播放。两组分别使用薄碗沿抓取技能和通用抓取技能。</figcaption></figure>
+<p>另一组实验考察仿真数据能否用于微调视觉策略。每项任务用 500 条成功仿真轨迹微调 π₀.₅，随后各做 11 次真机试验。抓取放置成功 8 次，双手倾倒成功 5 次，手内按压喷雾器成功 6 次。Qwen 实验直接调用动作程序，π₀.₅ 实验则更新模型参数。两组任务和训练条件不同，无法据此比较两种方法的优劣。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2611.39453v1">Demo2Skill · 表 3、图 5–8 与第 4.6 节</a> · <a href="https://orangerangeangenge.github.io/Demo2Skill/">项目页、总览片和真机视频</a> · <a href="https://github.com/OrangeRangeAngeNge/Demo2Skill">代码仓库</a></div></section>
+<section class="reportPart" id="real2sim-map"><h4>各项实验对示范和真机数据的要求</h4>
+<div class="reportTable"><table class="protocols"><caption>各行采用不同任务与试验条件，成功率仅供行内比较。</caption><thead><tr><th>工作</th><th>输入</th><th>仿真承担的任务</th><th>真机证据</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://arxiv.org/abs/2403.03949">RialTo</a></th><td data-label="输入">扫描或多视角真实场景</td><td data-label="仿真用途">重建场景、RL 探索、教师策略蒸馏</td><td data-label="真机结果">目标抽屉重建与通用资产，90% 和 10%</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/abs/2410.24185">DexMimicGen</a></th><td data-label="输入">少量双臂遥操作示范</td><td data-label="仿真用途">子任务变换、碰撞筛选、轨迹扩增</td><td data-label="真机结果">分拣任务，原始与扩增示范分别为 0% 和 90%</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/abs/2606.08828">Video2Sim2Real</a></th><td data-label="输入">单段人类操作视频</td><td data-label="仿真用途">关键帧优化、模仿学习、残差 RL</td><td data-label="真机结果">七项局部扰动任务，67/70</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/abs/2607.06699">RoboSnap</a></th><td data-label="输入">单张 RGB 图像</td><td data-label="仿真用途">交互层几何、视觉背景、轨迹回放和数据生成</td><td data-label="真机结果">π₀.₅ 混合训练，32.7% 升至 41.7%</td></tr>
+<tr><th scope="row"><a href="#dexone2many">Dex-One2Many</a></th><td data-label="输入">人类视频与物体模型</td><td data-label="仿真用途">按阶段关系训练策略</td><td data-label="真机结果">新布局下各任务 60%–85%</td></tr><tr><th scope="row"><a href="https://arxiv.org/abs/2611.39453">Demo2Skill</a></th><td data-label="输入">第一视角人类视频</td><td data-label="仿真用途">场景代码、接触修正、技能程序、VLA 训练数据</td><td data-label="真机结果">Qwen 搬碗，通用与专用抓取分别为 1/11 和 8/11</td></tr>
+</tbody></table></div>
+<p>若重点关注手指接触误差，可以对读 SPIDER 和 Do as I Do。前者从已有三维运动和物体网格出发，以并行物理仿真修正接触。后者从单目视频估计手和物体的运动，再搜索可行的机器人动作。Demo2Skill 在表 2 和表 3 分别与它们比较，两个表使用不同数据集。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2606.19333v1">Do as I Do</a> · <a href="https://arxiv.org/html/2606.12604v1">EgoEngine</a> · <a href="https://arxiv.org/html/2511.09484v1">SPIDER</a> · <a href="https://arxiv.org/html/2609.28660v1">Morphometric Imitation</a></div></section>
+</section></article>
+<footer><a href="#top" aria-label="返回专题开头">回到专题开头 ↑</a>　<a href="index.html#timeline">返回双线时间轴</a></footer>
+</main><script src="assets/benchmark-tasks.js"></script><script src="assets/task-browser.js"></script></body></html>

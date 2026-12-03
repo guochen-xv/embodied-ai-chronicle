@@ -1,0 +1,7086 @@
+{
+  "asOf": "2026-11-30",
+  "companies": [
+    {
+      "id": "xs",
+      "name": "自变量机器人 X Square Robot",
+      "categories": {
+        "成立与组织": [
+          "K83"
+        ],
+        "融资与上市": [
+          "K82",
+          "M-xs-seriesa"
+        ],
+        "产品与研究": [
+          "K61",
+          "K62",
+          "K63",
+          "2607.20033",
+          "M-xs-walloss"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://www.x2robot.com",
+        "https://x2robot.com/about",
+        "https://x2robot.com/news/68ad93da9d9a1f1ecd40a44c",
+        "https://robotscope.net/companies/x-square-robot/"
+      ]
+    },
+    {
+      "id": "gx",
+      "name": "星海图 Galaxea AI",
+      "categories": {
+        "成立与组织": [
+          "K85"
+        ],
+        "融资与上市": [
+          "K86",
+          "K87"
+        ],
+        "产品与研究": [
+          "2509.00576"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://www.galaxea-ai.com/en",
+        "https://www.galaxea-ai.com/zh/company.html",
+        "https://www.galaxea-ai.com/zh/news.html",
+        "https://www.galaxea-ai.com/zh/leadership.html"
+      ]
+    },
+    {
+      "id": "gal",
+      "name": "银河通用 Galbot",
+      "categories": {
+        "成立与组织": [
+          "K59"
+        ],
+        "融资与上市": [
+          "K81",
+          "K88",
+          "M-gal-fund25"
+        ],
+        "产品与研究": [
+          "D24"
+        ],
+        "客户与使用": [
+          "K60"
+        ]
+      },
+      "waic": [
+        2025,
+        2026
+      ],
+      "sources": [
+        "https://www.galbot.com",
+        "https://www.galbot.com/about/",
+        "https://www.news.cn/digital/20250623/00657ee2fbde4b4d8c005ea667b31737/c.html",
+        "https://www.gasgoo.com/robot/data/196-%E5%8C%97%E4%BA%AC%E9%93%B6%E6%B2%B3%E9%80%9A%E7%94%A8%E6%9C%BA%E5%99%A8%E4%BA%BA%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8/"
+      ]
+    },
+    {
+      "id": "agi",
+      "name": "智元机器人 AGIBOT",
+      "categories": {
+        "成立与组织": [
+          "K55"
+        ],
+        "融资与上市": [],
+        "产品与研究": [
+          "K56",
+          "K57",
+          "M-agi-818"
+        ],
+        "客户与使用": [
+          "K58"
+        ]
+      },
+      "waic": [
+        2024,
+        2025,
+        2026
+      ],
+      "sources": [
+        "https://www.agibot.com/news/newsroom/post-134",
+        "https://www.agibot.com.cn/about/company",
+        "https://www.agibot.com.cn/news/company/post-27",
+        "https://www.agibot.com.cn/"
+      ]
+    },
+    {
+      "id": "era",
+      "name": "星动纪元 RobotEra",
+      "categories": {
+        "成立与组织": [
+          "D04"
+        ],
+        "融资与上市": [
+          "D14",
+          "D22"
+        ],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2024,
+        2026
+      ],
+      "sources": [
+        "https://www.robotera.com",
+        "https://www.robotera.com/",
+        "https://wrc.cie.org.cn/expo/company/438.html"
+      ]
+    },
+    {
+      "id": "psi",
+      "name": "灵初智能 PsiBot",
+      "categories": {
+        "成立与组织": [
+          "D08"
+        ],
+        "融资与上市": [
+          "D19"
+        ],
+        "产品与研究": [
+          "D21"
+        ],
+        "客户与使用": [
+          "D25"
+        ]
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.psibot.ai/",
+        "https://www.psibot.ai/about-us_zh/",
+        "https://www.psibot.ai/%E7%81%B5%E5%88%9D%E6%99%BA%E8%83%BD%E8%8E%B7%E5%9B%BD%E6%8A%95%E5%85%88%E5%AF%BC%E3%80%81%E4%BA%AC%E8%A5%BF%E7%91%9E%E7%93%B4%E6%8A%95%E8%B5%84%EF%BC%8C%E5%8A%A0%E7%A0%81%E5%85%B7%E8%BA%AB%E6%99%BA-2/",
+        "https://www.psibot.ai/%E7%81%B5%E5%88%9D%E6%99%BA%E8%83%BD%E5%B7%B2%E5%AE%8C%E6%88%90%E8%BF%87%E4%BA%BF%E7%BE%8E%E5%85%83%E8%9E%8D%E8%B5%84%EF%BC%8C%E4%BA%A7%E4%B8%9A%E9%BE%99%E5%A4%B4%E8%81%9A%E5%8A%9B%E5%8A%A0%E6%8C%81/"
+      ]
+    },
+    {
+      "id": "spirit",
+      "name": "千寻智能 Spirit AI",
+      "categories": {
+        "成立与组织": [
+          "M-spirit-start"
+        ],
+        "融资与上市": [
+          "M-spirit-angel"
+        ],
+        "产品与研究": [],
+        "客户与使用": [
+          "M-spirit-catl"
+        ]
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.spirit-ai.com/product",
+        "https://www.spirit-ai.com/news/8",
+        "https://www.spirit-ai.com/news/34",
+        "https://www.spirit-ai.com/cn/about"
+      ]
+    },
+    {
+      "id": "alpha",
+      "name": "智平方 AI² Robotics",
+      "categories": {
+        "成立与组织": [
+          "M-alpha-start"
+        ],
+        "融资与上市": [
+          "M-alpha-fund"
+        ],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2025
+      ],
+      "sources": [
+        "https://www.ai2robotics.com/",
+        "https://ai2robotics.com/about/",
+        "https://ai2robotics.com/%E6%9C%80%E5%83%8F%E7%89%B9%E6%96%AF%E6%8B%89%E6%99%BA%E5%B9%B3%E6%96%B9%E5%9C%A87%E8%BD%AE%E8%9E%8D%E8%B5%84%E5%90%8E%E5%8F%88%E5%AE%8C%E6%88%905%E8%BD%AEb%E8%BD%AE/"
+      ]
+    },
+    {
+      "id": "astri",
+      "name": "星尘智能 Astribot",
+      "categories": {
+        "成立与组织": [
+          "M-astri-start"
+        ],
+        "融资与上市": [
+          "M-astri-fund"
+        ],
+        "产品与研究": [
+          "K91"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://www.astribot.com/",
+        "https://www.yicai.com/news/102212959.html",
+        "https://www.chinaventure.com.cn/news/114-20261013-393585.html"
+      ]
+    },
+    {
+      "id": "noe",
+      "name": "穹彻智能 Noematrix",
+      "categories": {
+        "成立与组织": [
+          "M-noe-start"
+        ],
+        "融资与上市": [
+          "M-noe-strategic"
+        ],
+        "产品与研究": [
+          "K90"
+        ],
+        "客户与使用": []
+      },
+      "waic": [
+        2024,
+        2025,
+        2026
+      ],
+      "sources": [
+        "https://www.noematrix.ai/noematrix-brain",
+        "https://www.noematrix.ai/news/noematrix_pre-a",
+        "https://www.noematrix.ai/news/Noematrix-A%20series%202026",
+        "https://www.noematrix.ai/about",
+        "https://www.noematrix.ai/news/Noematrix-A%2B%2B"
+      ]
+    },
+    {
+      "id": "simate",
+      "name": "硅基伙伴 Simate",
+      "categories": {
+        "成立与组织": [
+          "D28"
+        ],
+        "融资与上市": [
+          "D29"
+        ],
+        "产品与研究": [
+          "K89"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://mate-robot.cn/",
+        "https://svtr.ai/orgs/simate",
+        "https://pitchhub.36kr.com/project/4024431024792705"
+      ]
+    },
+    {
+      "id": "dex",
+      "name": "跨维智能 DexForce",
+      "categories": {
+        "成立与组织": [
+          "K67"
+        ],
+        "融资与上市": [
+          "M-dex-seriesb"
+        ],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://www.dexforce.com",
+        "https://dexforce.com/about",
+        "https://dexforce.com/news/dexforce-series-b-funding",
+        "https://dexforce.com/news/dexforce-reuters-feature"
+      ]
+    },
+    {
+      "id": "unit",
+      "name": "宇树科技 Unitree",
+      "categories": {
+        "成立与组织": [
+          "K65"
+        ],
+        "融资与上市": [],
+        "产品与研究": [
+          "P-unit-h1",
+          "P-unit-g1",
+          "P-unit-g1mp",
+          "P-unit-data",
+          "P-unit-r1",
+          "P-unit-h2",
+          "P-unit-vla",
+          "K66",
+          "P-unit-h2x"
+        ],
+        "客户与使用": []
+      },
+      "waic": [
+        2022,
+        2024,
+        2025,
+        2026
+      ],
+      "sources": [
+        "https://www.unitree.com/g1",
+        "https://www.unitree.com/operate/company/",
+        "https://www.unitree.com/cn/about/",
+        "https://www.unitree.com/h1",
+        "https://www.youtube.com/watch?v=FuNFr7V7KFQ",
+        "https://www.youtube.com/watch?v=OTWHXTu09wE",
+        "https://www.unitree.com/R1",
+        "https://www.unitree.com/H2",
+        "https://github.com/unitreerobotics/unifolm-vla",
+        "https://www.unitree.com/about",
+        "https://www.unitree.com/H2-X"
+      ]
+    },
+    {
+      "id": "lim",
+      "name": "逐际动力 LimX Dynamics",
+      "categories": {
+        "成立与组织": [
+          "M-lim-start"
+        ],
+        "融资与上市": [
+          "K64",
+          "M-lim-seriesb"
+        ],
+        "产品与研究": [
+          "D09",
+          "D15",
+          "M-lim-cosa"
+        ],
+        "客户与使用": []
+      },
+      "waic": [
+        2024,
+        2026
+      ],
+      "sources": [
+        "https://www.limxdynamics.com",
+        "https://limxdynamics.com/zh/about",
+        "https://limxdynamics.com/zh/news/BK000014",
+        "https://www.limxdynamics.com/about",
+        "http://www.limx.cn/zh/about"
+      ]
+    },
+    {
+      "id": "eng",
+      "name": "众擎机器人 EngineAI",
+      "categories": {
+        "成立与组织": [
+          "M-eng-start"
+        ],
+        "融资与上市": [
+          "M-eng-seriesb"
+        ],
+        "产品与研究": [
+          "K76",
+          "2611.06768"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://www.engineai.com.cn",
+        "https://www.engineai.com.cn/about-news-media/55.html",
+        "https://www.engineai.com.cn/about-news-media/42.html",
+        "https://www.engineai.com.cn/about-us.html"
+      ]
+    },
+    {
+      "id": "boost",
+      "name": "加速进化 Booster Robotics",
+      "categories": {
+        "成立与组织": [
+          "M-boost-start"
+        ],
+        "融资与上市": [
+          "M-boost-fund"
+        ],
+        "产品与研究": [
+          "D23"
+        ],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.booster.tech",
+        "https://www.cnfin.com/xxqg/detail/20261113/4495321_1.html",
+        "https://www.booster.tech/cn/about-us/"
+      ]
+    },
+    {
+      "id": "ub",
+      "name": "优必选 UBTECH",
+      "categories": {
+        "成立与组织": [
+          "K79"
+        ],
+        "融资与上市": [
+          "K69",
+          "K70"
+        ],
+        "产品与研究": [],
+        "客户与使用": [
+          "D07",
+          "D11"
+        ]
+      },
+      "waic": [],
+      "sources": [
+        "https://www.ubtrobot.com/cn/humanoid/solutions/industry",
+        "https://www.ubtrobot.com/cn/about/company-profile",
+        "https://www.ubtrobot.com/cn/humanoid/products/walker-s1",
+        "https://www.ubtrobot.com/cn"
+      ]
+    },
+    {
+      "id": "four",
+      "name": "傅利叶 Fourier",
+      "categories": {
+        "成立与组织": [
+          "M-four-start"
+        ],
+        "融资与上市": [
+          "M-four-fund"
+        ],
+        "产品与研究": [
+          "M-four-gr1",
+          "M-four-gr3"
+        ],
+        "客户与使用": [
+          "M-four-gr1ship"
+        ]
+      },
+      "waic": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "sources": [
+        "https://www.fftai.com",
+        "https://www.nbd.com.cn/articles/2026-02-03/4247896.html",
+        "https://finance.sina.com.cn/tech/it/2026-11-27/doc-inkaenef3221807.shtml",
+        "https://static.cninfo.com.cn/finalpage/2025-06-27/1223998765.PDF",
+        "https://vc.pedaily.cn/company/32672.html"
+      ]
+    },
+    {
+      "id": "agx",
+      "name": "松灵 AgileX Robotics",
+      "categories": {
+        "成立与组织": [
+          "M-agx-start"
+        ],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://www.agilex.ai",
+        "https://new.agilex.ai/about",
+        "https://global.agilex.ai/pages/about-agilex-robotics",
+        "https://www.agilex.ai/"
+      ]
+    },
+    {
+      "id": "dob",
+      "name": "越疆 DOBOT",
+      "categories": {
+        "成立与组织": [
+          "K80"
+        ],
+        "融资与上市": [
+          "K72",
+          "K73"
+        ],
+        "产品与研究": [
+          "M-dob-atom"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://www.dobot-robots.com",
+        "https://www.dobot.cn/news/blog/1299.html",
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1223/11485372/sehk24120100080_c.pdf",
+        "https://www.dobot.cn/"
+      ]
+    },
+    {
+      "id": "pax",
+      "name": "帕西尼 PaXini",
+      "categories": {
+        "成立与组织": [
+          "M-pax-start"
+        ],
+        "融资与上市": [
+          "K84"
+        ],
+        "产品与研究": [
+          "K68"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://paxini.com",
+        "https://product-resources.paxini.com/zh/introduce",
+        "https://paxini.com/cn/about"
+      ]
+    },
+    {
+      "id": "link",
+      "name": "灵心巧手 Linker Hand",
+      "categories": {
+        "成立与组织": [
+          "M-link-start"
+        ],
+        "融资与上市": [
+          "D10"
+        ],
+        "产品与研究": [
+          "D12"
+        ],
+        "客户与使用": [
+          "M-link-customers"
+        ]
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.linkerbot.cn/",
+        "https://www.cls.cn/detail/2288571",
+        "https://www.jiemian.com/article/14137504.html"
+      ]
+    },
+    {
+      "id": "mech",
+      "name": "梅卡曼德 Mech-Mind",
+      "categories": {
+        "成立与组织": [
+          "M-mech-start"
+        ],
+        "融资与上市": [
+          "M-mech-fund"
+        ],
+        "产品与研究": [
+          "M-mech-lnx"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://www.mech-mind.com",
+        "https://mech-mind.com.cn/about/about-us.html",
+        "https://cn.technode.com/post/2022-06-21/mech-mind-c-plus/",
+        "http://sh.news.cn/20261015/ed9164a4027d4c4abee45defdb251633/c.html"
+      ]
+    },
+    {
+      "id": "qian",
+      "name": "千觉机器人 Xense Robotics",
+      "categories": {
+        "成立与组织": [
+          "M-qian-start"
+        ],
+        "融资与上市": [
+          "M-qian-angel",
+          "M-qian-prea",
+          "M-qian-strategic"
+        ],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.xenserobotics.com/zh/product/392224/detail/20",
+        "https://www.xenserobotics.com/article/387/detail/7",
+        "https://xenserobotics.com/zh/article/387/detail/6",
+        "https://xenserobotics.com/zh/aboutus/38",
+        "https://www.xenserobotics.com/zh/article/387/detail/50"
+      ]
+    },
+    {
+      "id": "dai",
+      "name": "戴盟机器人 Daimon Robotics",
+      "categories": {
+        "成立与组织": [
+          "M-dai-operations"
+        ],
+        "融资与上市": [
+          "M-dai-angel",
+          "M-dai-seriesa",
+          "M-dai-strategic"
+        ],
+        "产品与研究": [
+          "M-dai-tactile",
+          "M-dai-infinity"
+        ],
+        "客户与使用": []
+      },
+      "waic": [
+        2025,
+        2026
+      ],
+      "sources": [
+        "https://www.dmrobot.com/devices/dm-tac-w2.html",
+        "https://www.dmrobot.com/about.html",
+        "https://www.qbitai.com/2025/11/355226.html",
+        "https://www.dmrobot.com/news/218.html"
+      ]
+    },
+    {
+      "id": "tash",
+      "name": "他山科技 TaShan",
+      "categories": {
+        "成立与组织": [
+          "M-tash-start"
+        ],
+        "融资与上市": [
+          "M-tash-fund"
+        ],
+        "产品与研究": [
+          "M-tash-data"
+        ],
+        "客户与使用": []
+      },
+      "waic": [
+        2025,
+        2026
+      ],
+      "sources": [
+        "https://www.imrobotic.com/video/detail/2351.html",
+        "http://cn.tashantec.com/",
+        "http://www.news.cn/tech/20260710/849daf41608941d28ebdb2e403127fbb/c.html"
+      ]
+    },
+    {
+      "id": "pi",
+      "name": "Physical Intelligence",
+      "categories": {
+        "成立与组织": [
+          "K17"
+        ],
+        "融资与上市": [
+          "K19",
+          "K21"
+        ],
+        "产品与研究": [
+          "K18",
+          "K20",
+          "K22",
+          "K99",
+          "2410.24164",
+          "2504.16054",
+          "2506.07339",
+          "2511.14759",
+          "2604.15483"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://www.pi.website/blog/pi0",
+        "https://www.reuters.com/technology/artificial-intelligence/robot-ai-startup-physical-intelligence-raises-400-mln-bezos-openai-2024-11-04/",
+        "https://sequoiacap.com/companies/physical-intelligence",
+        "https://pitchbook.com/news/articles/robotics-ai-physical-intelligence-bezos"
+      ]
+    },
+    {
+      "id": "gen",
+      "name": "Generalist",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [
+          "K31"
+        ],
+        "产品与研究": [
+          "K29",
+          "K30",
+          "K32",
+          "G00",
+          "G01",
+          "G15"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://generalistai.com/blog/gen-1.5",
+        "https://generalistai.com/blog/gen-0",
+        "https://generalistai.com/blog/accelerating-the-next-phase-of-physical-ai"
+      ]
+    },
+    {
+      "id": "fig",
+      "name": "Figure",
+      "categories": {
+        "成立与组织": [
+          "M-fig-start"
+        ],
+        "融资与上市": [
+          "M-fig-seriesa",
+          "M-fig-seriesb",
+          "K34"
+        ],
+        "产品与研究": [
+          "P-fig-01",
+          "P-fig-02",
+          "K33",
+          "P-fig-03",
+          "P-fig-hel02",
+          "K36",
+          "P-fig-hel25",
+          "P-fig-ret",
+          "P-fig-04"
+        ],
+        "客户与使用": [
+          "M-fig-bmwagreement",
+          "K35",
+          "K78",
+          "P-fig-bmw03"
+        ]
+      },
+      "waic": [],
+      "sources": [
+        "https://www.figure.ai/news/production-at-bmw",
+        "https://www.figure.ai/master-plan",
+        "https://www.parkway.vc/portfolio/figure",
+        "https://www.youtube.com/watch?v=Sq1QZB5baNw",
+        "https://www.prnewswire.com/news-releases/figure-unveils-figure-02-its-second-generation-humanoid-setting-new-standards-in-ai-and-robotics-302214889.html",
+        "https://www.figure.ai/news/helix",
+        "https://www.figure.ai/news/introducing-figure-03",
+        "https://www.figure.ai/news/helix-02",
+        "https://www.figure.ai/news/f-03-at-bmw",
+        "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+        "https://www.figure.ai/news/f-02-decommission",
+        "https://x.com/adcock_brett/status/2113291696725516506"
+      ]
+    },
+    {
+      "id": "sun",
+      "name": "Sunday Robotics",
+      "categories": {
+        "成立与组织": [
+          "M-sun-start"
+        ],
+        "融资与上市": [
+          "D20"
+        ],
+        "产品与研究": [
+          "D17",
+          "P-sun-act2"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://www.sunday.ai/",
+        "https://www.globenewswire.com/news-release/2025/11/19/3191274/0/en/sunday-launches-memo-the-robot-that-actually-learns-your-home.html",
+        "https://www.sunday.ai/blog/series-b",
+        "https://www.sunday.ai/blog/no-robot-data",
+        "https://www.sunday.ai/blog/act-2-preview"
+      ]
+    },
+    {
+      "id": "sk",
+      "name": "Skild AI",
+      "categories": {
+        "成立与组织": [
+          "K23"
+        ],
+        "融资与上市": [
+          "K24",
+          "K25"
+        ],
+        "产品与研究": [
+          "K26",
+          "K27",
+          "K28",
+          "S01"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://www.skild.ai/blogs/s1",
+        "https://www.skild.ai/blogs/announcing-our-300m-series-a",
+        "https://www.skild.ai/blogs/series-c"
+      ]
+    },
+    {
+      "id": "xdof",
+      "name": "XDOF",
+      "categories": {
+        "成立与组织": [
+          "M-xdof-start"
+        ],
+        "融资与上市": [
+          "K49"
+        ],
+        "产品与研究": [
+          "M-xdof-abc"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://www.xdof.ai/blog/abc-130k",
+        "https://www.xdof.ai/blog/announcing-xdof",
+        "https://techcrunch.com/2026/06/17/collecting-robot-training-data-is-dirty-unglamorous-work-some-ai-labs-are-already-paying-xdof-to-do-it/"
+      ]
+    },
+    {
+      "id": "agius",
+      "name": "Agility Robotics",
+      "categories": {
+        "成立与组织": [
+          "M-agius-start"
+        ],
+        "融资与上市": [
+          "K39",
+          "M-agius-seriesb"
+        ],
+        "产品与研究": [
+          "M-agius-digit"
+        ],
+        "客户与使用": [
+          "K37",
+          "K38"
+        ]
+      },
+      "waic": [],
+      "sources": [
+        "https://www.agilityrobotics.com/content/digit-moves-over-100k-totes",
+        "https://www.agilityrobotics.com/content/agility-robotics-raises-150m-series-b-led-by-dcvc-and-playground-global",
+        "https://investors.gxo.com/news-releases/news-release-details/gxo-signs-industry-first-multi-year-agreement-agility-robotics/",
+        "https://www.agilityrobotics.com/company-overview"
+      ]
+    },
+    {
+      "id": "bd",
+      "name": "Boston Dynamics",
+      "categories": {
+        "成立与组织": [
+          "M-bd-start"
+        ],
+        "融资与上市": [],
+        "产品与研究": [
+          "M-bd-sell"
+        ],
+        "客户与使用": [
+          "D01",
+          "D03",
+          "D13",
+          "M-bd-nfi"
+        ]
+      },
+      "waic": [],
+      "sources": [
+        "https://bostondynamics.com/products/stretch/",
+        "https://bostondynamics.com/news/boston-dynamics-stretch-robot-now-available-for-commercial-purchase/",
+        "https://bostondynamics.com/news/dhl-supply-chain-to-invest-15-million-to-further-automate-warehousing-in-north-america-via-boston-dynamics-collaboration/",
+        "https://bostondynamics.com/about/",
+        "https://www.hyundai.com/worldwide/en/newsroom/detail/0000000106"
+      ]
+    },
+    {
+      "id": "app",
+      "name": "Apptronik",
+      "categories": {
+        "成立与组织": [
+          "M-app-start"
+        ],
+        "融资与上市": [
+          "M-app-seriesa",
+          "M-app-extension"
+        ],
+        "产品与研究": [
+          "M-app-apollo"
+        ],
+        "客户与使用": [
+          "D26"
+        ]
+      },
+      "waic": [],
+      "sources": [
+        "https://apptronik.com",
+        "https://apptronik.com/news-collection/apptronik-unveils-apollo",
+        "https://www.prweb.com/releases/Apptronik_Secures_14_6M_to_Accelerate_Commercialization_of_General_Purpose_Robots/prweb18754478.htm",
+        "https://spinoff.nasa.gov/Humanoid_Robots_Assist_Assembly_Lines"
+      ]
+    },
+    {
+      "id": "one",
+      "name": "1X",
+      "categories": {
+        "成立与组织": [
+          "M-one-start"
+        ],
+        "融资与上市": [
+          "M-one-seriesb"
+        ],
+        "产品与研究": [
+          "D16",
+          "M-one-beta"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://www.1x.tech/discover/neo-home-robot",
+        "https://www.1x.tech/discover/1x-rasies-23-5m-in-series-a2-funding-led-by-open-ai",
+        "https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding",
+        "https://www.1x.tech/about"
+      ]
+    },
+    {
+      "id": "dyna",
+      "name": "Dyna Robotics",
+      "categories": {
+        "成立与组织": [
+          "K44"
+        ],
+        "融资与上市": [
+          "K45"
+        ],
+        "产品与研究": [
+          "K93"
+        ],
+        "客户与使用": [
+          "K46",
+          "K98"
+        ]
+      },
+      "waic": [],
+      "sources": [
+        "https://www.dyna.co/dyna-2.1",
+        "https://www.prnewswire.com/news-releases/dyna-robotics-unveils-dyna-1-the-first-commercial-ready-robot-foundation-model-offering-fully-autonomous-round-the-clock-dexterity-302441437.html",
+        "https://www.prnewswire.com/news-releases/dyna-robotics-raises-23-5-million-to-commercialize-embodied-ai-with-low-cost-robots-302410263.html",
+        "https://www.prnewswire.com/news-releases/dyna-robotics-raises-120-million-to-advance-robotic-foundation-models-on-the-path-to-physical-artificial-general-intelligence-302556817.html"
+      ]
+    },
+    {
+      "id": "dexterity",
+      "name": "Dexterity",
+      "categories": {
+        "成立与组织": [
+          "M-dexterity-start"
+        ],
+        "融资与上市": [],
+        "产品与研究": [
+          "M-dexterity-fedex"
+        ],
+        "客户与使用": [
+          "M-dexterity-japan"
+        ]
+      },
+      "waic": [],
+      "sources": [
+        "https://dexterity.ai",
+        "https://www.therobotreport.com/dexterity-partners-with-fedex-to-debut-trailer-loading-robots/",
+        "https://www.sumitomocorp.com/en/jp/news/release/2022/group/16030",
+        "https://dexterity.ai/about/"
+      ]
+    },
+    {
+      "id": "neoai",
+      "name": "Google DeepMind",
+      "categories": {
+        "成立与组织": [
+          "D02",
+          "M-neoai-formation"
+        ],
+        "融资与上市": [],
+        "产品与研究": [
+          "K12",
+          "K13",
+          "K14",
+          "K15",
+          "K16",
+          "K40",
+          "1603.02199",
+          "1605.07157",
+          "1806.10293",
+          "2010.14406",
+          "2204.01691",
+          "2205.06175",
+          "2207.05608",
+          "2209.07753",
+          "2212.06817",
+          "2303.03378",
+          "2307.15818",
+          "2310.08864",
+          "M-dai-infinity",
+          "M-shadow-dexee"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+        "https://blog.google/innovation-and-ai/products/google-deepmind-rt2-robotics-vla-model/",
+        "https://deepmind.google/blog/announcing-google-deepmind/",
+        "https://deepmind.google/about/",
+        "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/"
+      ]
+    },
+    {
+      "id": "nv",
+      "name": "NVIDIA",
+      "categories": {
+        "成立与组织": [
+          "M-nv-start"
+        ],
+        "融资与上市": [],
+        "产品与研究": [
+          "K28",
+          "K41",
+          "2210.03094"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://developer.nvidia.com/isaac/gr00t",
+        "https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/",
+        "https://www.nvidia.com/content/dam/en-zz/Solutions/about-nvidia/corporate-nvidia-in-brief.pdf"
+      ]
+    },
+    {
+      "id": "hf",
+      "name": "Hugging Face",
+      "categories": {
+        "成立与组织": [
+          "M-hf-start"
+        ],
+        "融资与上市": [
+          "M-hf-fund"
+        ],
+        "产品与研究": [
+          "2506.01844",
+          "D05"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://huggingface.co/blog/smolvla",
+        "https://cdn-uploads.huggingface.co/production/uploads/640e21ef3c82bd463ee5a76d/V4QU-B-6YBONb-8K_lSpj.gif",
+        "https://huggingface.co/blog/series-c",
+        "https://salesforceventures.com/perspectives/welcome-hugging-face/",
+        "https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition"
+      ]
+    },
+    {
+      "id": "touchgel",
+      "name": "GelSight",
+      "categories": {
+        "成立与组织": [
+          "M-touchgel-start"
+        ],
+        "融资与上市": [
+          "M-touchgel-fund"
+        ],
+        "产品与研究": [
+          "K95",
+          "M-touchgel-mini"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://www.gelsight.com/products/gelsightmini/",
+        "https://gelsight.com/resource-center/videos/",
+        "https://www.gelsight.com/introducing-the-gelsight-mini-a-human-resolution-tactile-sensor-for-engineers-and-scientists/",
+        "https://www.therobotreport.com/gelsight-announces-gelsight-mini-tactile-sensor/",
+        "https://www.prnewswire.com/news-releases/gelsight-inc-closes-venture-financing-300051141.html",
+        "https://www.gelsight.com/about/"
+      ]
+    },
+    {
+      "id": "xela",
+      "name": "XELA Robotics",
+      "categories": {
+        "成立与组织": [
+          "M-xela-start"
+        ],
+        "融资与上市": [
+          "M-xela-invest"
+        ],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://xelarobotics.com/products/",
+        "https://xelarobotics.com/press-release/rogers-investment-advisors-leads-fsr-angel-1-lps-investment-in-xela-robotics-expansion-to-drive-global-ambitions/",
+        "https://xelarobotics.com/press-release/xela-robotics-receives-further-strategic-backing-from-existing-investor-fsr-angel-1-lps/",
+        "https://xelarobotics.com/about/",
+        "https://xelarobotics.com/company-profile/"
+      ]
+    },
+    {
+      "id": "contact",
+      "name": "Contactile",
+      "categories": {
+        "成立与组织": [
+          "M-contact-start"
+        ],
+        "融资与上市": [
+          "M-contact-seed"
+        ],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://contactile.com/videos/",
+        "https://www.armhub.com.au/press-releases/advanced-robotic-touch-in-propel-air-finals",
+        "https://www.prnewswire.com/news-releases/contactile-raises-us2-5-million-to-accelerate-development-of-tactile-sensor-technology-for-robotic-dexterity-301536115.html",
+        "https://contactile.com/about-contactile/",
+        "https://contactile.com/contactile-raises-seed-funding/"
+      ]
+    },
+    {
+      "id": "shadow",
+      "name": "Shadow Robot",
+      "categories": {
+        "成立与组织": [
+          "M-shadow-start"
+        ],
+        "融资与上市": [],
+        "产品与研究": [
+          "M-shadow-dexee"
+        ],
+        "客户与使用": [
+          "M-shadow-fraunhofer"
+        ]
+      },
+      "waic": [],
+      "sources": [
+        "https://www.shadowrobot.com/",
+        "https://shadowrobot.com/aria-announces-funded-projects-with-shadow-robot-company/",
+        "https://www.einpresswire.com/article-pdf/951231482/shadow-robot-and-fraunhofer-iff-partner-to-explore-tactile-driven-robotic-manipulation-in-manufacturing",
+        "https://shadowrobot.com/our-story/",
+        "https://techspark.co/blog/2022/01/27/25-years-strong-for-a-robotics-company-with-a-human-approach/"
+      ]
+    },
+    {
+      "id": "robotiq",
+      "name": "Robotiq",
+      "categories": {
+        "成立与组织": [
+          "M-robotiq-start"
+        ],
+        "融资与上市": [
+          "M-robotiq-fund"
+        ],
+        "产品与研究": [
+          "M-robotiq-finger"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://robotiq.com/products",
+        "https://www.therobotreport.com/robotiq-brings-sense-touch-physical-ai-fingertips-2f-grippers/",
+        "https://blog.robotiq.com/hubfs/Robotiq%20Raises%20Can$31%20Million%20in%20Funding%20from%20Battery%20Ventures.pdf",
+        "https://blog.robotiq.com/hubfs/ENG-Press-Kit-Robotiq-2022.pdf"
+      ]
+    },
+    {
+      "id": "sanct",
+      "name": "Sanctuary AI",
+      "categories": {
+        "成立与组织": [
+          "M-sanct-start"
+        ],
+        "融资与上市": [
+          "M-sanct-seriesa"
+        ],
+        "产品与研究": [
+          "M-sanct-phoenix"
+        ],
+        "客户与使用": [
+          "M-sanct-pilot"
+        ]
+      },
+      "waic": [],
+      "sources": [
+        "https://sanctuary.ai/",
+        "https://sanctuary.ai/news/sanctuary-ai-closes-75-million-series-a-funding/",
+        "https://sanctuary.ai/news/sanctuary-ai-deploys-first-humanoid-general-purpose-robot-commercially/"
+      ]
+    },
+    {
+      "id": "touchlab",
+      "name": "Touchlab",
+      "categories": {
+        "成立与组织": [
+          "M-touchlab-start"
+        ],
+        "融资与上市": [
+          "M-touchlab-seed"
+        ],
+        "产品与研究": [],
+        "客户与使用": [
+          "M-touchlab-hospital"
+        ]
+      },
+      "waic": [],
+      "sources": [
+        "https://www.touchlab.io/",
+        "https://www.eit.europa.eu/news-events/news/eit-digital-supported-touchlab-gives-robots-human-touch",
+        "https://tech.eu/2022/02/23/giving-robots-the-power-of-human-touch-lands-scottish-startup-with-48-million-from-octopus-ventures/",
+        "https://www.touchlab.io/about"
+      ]
+    },
+    {
+      "id": "flex",
+      "name": "非夕科技 Flexiv",
+      "categories": {
+        "成立与组织": [
+          "M-flex-start"
+        ],
+        "融资与上市": [
+          "M-flex-seriesc"
+        ],
+        "产品与研究": [
+          "M-noe-start",
+          "M-flex-rizon"
+        ],
+        "客户与使用": [
+          "M-flex-kurabo"
+        ]
+      },
+      "waic": [
+        2022
+      ],
+      "sources": [
+        "https://www.flexiv.com/",
+        "https://www.flexiv.cn/history",
+        "https://www.flexiv.cn/about"
+      ]
+    },
+    {
+      "id": "jaka",
+      "name": "节卡机器人 JAKA",
+      "categories": {
+        "成立与组织": [
+          "M-jaka-start"
+        ],
+        "融资与上市": [
+          "M-jaka-seriesd"
+        ],
+        "产品与研究": [
+          "M-jaka-zu"
+        ],
+        "客户与使用": [
+          "M-jaka-packs"
+        ]
+      },
+      "waic": [
+        2022,
+        2026
+      ],
+      "sources": [
+        "https://www.jaka.com/",
+        "https://www.jaka.com/zh/about",
+        "https://www.jaka.com/zh/newsDetail/505",
+        "https://www.jaka.com/zh/newsDetail/322"
+      ]
+    },
+    {
+      "id": "dh",
+      "name": "大寰机器人 DH-Robotics",
+      "categories": {
+        "成立与组织": [
+          "M-dh-start"
+        ],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.dh-robotics.com/15016.html",
+        "https://www.x-techcon.com/article/167382.html",
+        "https://www.dh-robotics.com/category/company-news",
+        "https://www.worldrobotconference.com/uploads/exuser2024/video/bpr38k.pdf",
+        "https://www.dh-robotics.com/about",
+        "https://www.szvup.com/Html/fhq/zfqy/zfqy/rfqy/14070.html"
+      ]
+    },
+    {
+      "id": "vita",
+      "name": "纬钛机器人",
+      "categories": {
+        "成立与组织": [
+          "M-vita-start"
+        ],
+        "融资与上市": [
+          "M-vita-angel"
+        ],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://vit.ai/product/vt-gripper",
+        "https://www.aibangbots.com/a/11040",
+        "https://www.vit.ai/",
+        "https://vc.pedaily.cn/company/715790.html"
+      ]
+    },
+    {
+      "id": "huaw",
+      "name": "华威科",
+      "categories": {
+        "成立与组织": [
+          "M-huaw-start"
+        ],
+        "融资与上市": [
+          "M-huaw-invest"
+        ],
+        "产品与研究": [
+          "M-huaw-sensor",
+          "M-huaw-tipdex"
+        ],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://wrc.cie.org.cn/profile/robot/download/2026/07/21/20260721161130000873_20260721161130A221.pdf",
+        "https://wrc.cie.org.cn/expo/product/1415.html",
+        "https://arxiv.org/html/2611.25683v1",
+        "https://www.sensorexpert.com.cn/article/435549.html",
+        "https://jxt.hubei.gov.cn/bmdt/qyfc/202408/t20240826_5315069.shtml",
+        "https://news.hubeidaily.net/mobile/c_3899714.html",
+        "https://news.qq.com/rain/a/20260909A06ILC00"
+      ]
+    },
+    {
+      "id": "tach",
+      "name": "途见科技",
+      "categories": {
+        "成立与组织": [
+          "M-tach-start"
+        ],
+        "融资与上市": [
+          "M-tach-fund"
+        ],
+        "产品与研究": [
+          "M-tach-snap"
+        ],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.tachin.com/zh",
+        "https://www.tachin.com/zh/about",
+        "https://news.qq.com/rain/a/20260923A0B75H00",
+        "https://www.zhidx.com/p/555645.html"
+      ]
+    },
+    {
+      "id": "mx",
+      "name": "墨现科技",
+      "categories": {
+        "成立与组织": [
+          "M-mx-start"
+        ],
+        "融资与上市": [
+          "M-mx-fund"
+        ],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.moxiantech.com/product-specification",
+        "https://www.chinaventure.com.cn/news/113-20261010-393559.html",
+        "https://www.aibangbots.com/a/13144",
+        "https://www.moxiantech.com/"
+      ]
+    },
+    {
+      "id": "ke",
+      "name": "擎朗智能 KEENON",
+      "categories": {
+        "成立与组织": [
+          "M-ke-start"
+        ],
+        "融资与上市": [],
+        "产品与研究": [
+          "M-ke-service"
+        ],
+        "客户与使用": []
+      },
+      "waic": [
+        2023,
+        2026
+      ],
+      "sources": [
+        "https://www.keenon.com/",
+        "https://www.worldrobotconference.com/uploads/exfile/video/avpnra.pdf",
+        "https://www.keenon.cn/about",
+        "https://www.keenon.com/zh-cn/about",
+        "https://www.tmtpost.com/7533843.html"
+      ]
+    },
+    {
+      "id": "cl",
+      "name": "达闼 CloudMinds",
+      "categories": {
+        "成立与组织": [
+          "M-cl-start"
+        ],
+        "融资与上市": [
+          "M-cl-seriesc"
+        ],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2022,
+        2023,
+        2024
+      ],
+      "sources": [
+        "https://www.cloudminds.com/",
+        "https://www.dataarobotics.com/zh/about/history/id/37",
+        "https://www.sh.chinanews.com.cn/swzx/2023-08-29/115415.shtml"
+      ]
+    },
+    {
+      "id": "deep",
+      "name": "云深处 DEEP Robotics",
+      "categories": {
+        "成立与组织": [
+          "M-deep-start"
+        ],
+        "融资与上市": [
+          "M-deep-fund"
+        ],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2022,
+        2025,
+        2026
+      ],
+      "sources": [
+        "https://www.deeprobotics.cn/",
+        "https://www.deeprobotics.cn/en/news/detail/42.html",
+        "https://www.deeprobotics.cn/en/about.html"
+      ]
+    },
+    {
+      "id": "lej",
+      "name": "乐聚机器人 Leju",
+      "categories": {
+        "成立与组织": [
+          "M-lej-start"
+        ],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2024,
+        2025,
+        2026
+      ],
+      "sources": [
+        "https://www.lejurobot.com/",
+        "https://www.lejurobot.com/zh",
+        "https://vc.pedaily.cn/company/16595.html"
+      ]
+    },
+    {
+      "id": "tes",
+      "name": "Tesla",
+      "categories": {
+        "成立与组织": [
+          "M-tes-start"
+        ],
+        "融资与上市": [],
+        "产品与研究": [
+          "P-tes-concept",
+          "P-tes-proto22",
+          "P-tes-gen1",
+          "P-tes-sort",
+          "P-tes-gen2",
+          "P-tes-nav",
+          "P-tes-hand",
+          "P-tes-25",
+          "P-tes-gen3",
+          "P-tes-line",
+          "P-tes-q3"
+        ],
+        "客户与使用": []
+      },
+      "waic": [
+        2023,
+        2024
+      ],
+      "sources": [
+        "https://www.tesla.com/AI",
+        "https://eletric-vehicles.com/tesla/tesla-signs-first-optimus-purchase-pact-for-up-to-10000-robots/",
+        "https://techcrunch.com/2024/07/23/former-tesla-humanoid-head-launches-a-robotics-startup/",
+        "https://en.wikipedia.org/wiki/Tesla,_Inc.",
+        "https://www.youtube.com/watch?v=j0z4FweCy4M",
+        "https://www.youtube.com/watch?v=ODSJsviD_SU",
+        "https://www.youtube.com/watch?v=XiQkeWOFwmk",
+        "https://www.youtube.com/watch?v=D2vj0WcvH5c",
+        "https://www.youtube.com/watch?v=cpraXaw7dyc",
+        "https://www.youtube.com/watch?v=DrNcXgoFv20",
+        "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf#page=6",
+        "https://www.youtube.com/watch?v=VGPlvmMjPtE&t=4715",
+        "https://x.com/Tesla_Optimus/status/1862116407594377698",
+        "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf#page=8",
+        "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q1-2026-Update.pdf#page=6"
+      ]
+    },
+    {
+      "id": "any",
+      "name": "ANYbotics",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [
+          "M-any-seriesb"
+        ],
+        "产品与研究": [
+          "M-any-anymalx"
+        ],
+        "客户与使用": [
+          "M-any-petrobras"
+        ]
+      },
+      "waic": [],
+      "sources": [
+        "https://www.anybotics.com/robotics/anymal/",
+        "https://www.anybotics.com/news/anybotics-secures-50m-series-b-funding/",
+        "https://www.anybotics.com/news/anymal-x-commercial-launch-sprint-conference/"
+      ]
+    },
+    {
+      "id": "franka",
+      "name": "Franka Robotics",
+      "categories": {
+        "成立与组织": [
+          "M-franka-start",
+          "M-franka-acquired"
+        ],
+        "融资与上市": [],
+        "产品与研究": [
+          "M-franka-fr3"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://franka.de/research",
+        "https://franka.de/news/franka-emika-released-industry-certified-next-generation-robot-franka-production-3",
+        "https://www.agile-robots.com/en/news/detail/franka-robotics-celebrates-production-of-1000th-franka-research-3-robot/",
+        "https://franka.de/news/franka-emika-appoints-former-google-executive-alwin-mahler-as-ceo",
+        "https://franka.de/company"
+      ]
+    },
+    {
+      "id": "pal",
+      "name": "PAL Robotics",
+      "categories": {
+        "成立与组织": [
+          "M-pal-start"
+        ],
+        "融资与上市": [],
+        "产品与研究": [
+          "M-pal-arm"
+        ],
+        "客户与使用": []
+      },
+      "waic": [],
+      "sources": [
+        "https://pal-robotics.com/robot/tiago/",
+        "https://pal-robotics.com/news/press-release-pal-robotics-20-years-anniversary/",
+        "https://roboticsandautomationnews.com/2026/09/26/pal-robotics-launches-standalone-tiago-pro-arm-for-manipulation-and-physical-ai-research/105165/",
+        "https://pal-robotics.com/who-we-are/"
+      ]
+    },
+    {
+      "id": "abb",
+      "name": "ABB Robotics",
+      "categories": {
+        "成立与组织": [
+          "M-abb-softbank"
+        ],
+        "融资与上市": [],
+        "产品与研究": [
+          "K06"
+        ],
+        "客户与使用": [
+          "M-abb-sus"
+        ]
+      },
+      "waic": [
+        2022
+      ],
+      "sources": [
+        "https://www.abb.com/global/en/areas/robotics",
+        "https://new.abb.com/news/detail/95133/prsrl-abb-invests-in-scalable-robotics-to-enhance-portfolio-of-user-friendly-welding-systems",
+        "https://www.therobotreport.com/sus-corporation-deploys-abbs-yumi-cobots-to-better-manage-lead-times/",
+        "https://library.e.abb.com/public/47d1bd9b257a4b6ea4777f54ac28c90a/ABB%20Review%2004-2024%2050%20years%20of%20Robotics%20EN.pdf?x-sign=FOfzftAJh1X%2BD%2B2y7YsOGAf7IEysYMK4iKUYDpUZ6tBZJbDOtXq5U8lpB9Xvbrzj",
+        "https://new.abb.com/products/robotics/pt/events/50-anos-de-inovacao"
+      ]
+    },
+    {
+      "id": "fan",
+      "name": "FANUC",
+      "categories": {
+        "成立与组织": [
+          "K04"
+        ],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": [
+          "K05"
+        ]
+      },
+      "waic": [],
+      "sources": [
+        "https://crx.fanucamerica.com/",
+        "https://www.fanuc.co.jp/en/profile/history/",
+        "https://www.fanuc.co.jp/en/ir/annualreport/pdf/integratedreport2025_e.pdf"
+      ]
+    },
+    {
+      "id": "org-7e1577e984",
+      "name": "京东物流",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2022
+      ],
+      "sources": [
+        "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+      ]
+    },
+    {
+      "id": "org-f8dd3e02df",
+      "name": "微创医疗",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2022
+      ],
+      "sources": [
+        "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+      ]
+    },
+    {
+      "id": "org-bc5abc09bf",
+      "name": "扩博智能",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2023
+      ],
+      "sources": [
+        "https://www.chinadaily.com.cn/a/202307/20/WS64b89876a31035260b81781d.html"
+      ]
+    },
+    {
+      "id": "org-a8100d425f",
+      "name": "商汤科技",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2023
+      ],
+      "sources": [
+        "https://www.chinadaily.com.cn/a/202307/20/WS64b89876a31035260b81781d.html"
+      ]
+    },
+    {
+      "id": "org-f56d747c27",
+      "name": "人形机器人（上海）有限公司",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2024,
+        2025
+      ],
+      "sources": [
+        "https://www.cls.cn/detail/2097220"
+      ]
+    },
+    {
+      "id": "org-d7ac3b9ab4",
+      "name": "中电科机器人",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2024
+      ],
+      "sources": [
+        "https://www.shobserver.cn/wx/detail.do?id=768876"
+      ]
+    },
+    {
+      "id": "kepler",
+      "name": "开普勒",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [
+          "M-kepler-k2"
+        ],
+        "客户与使用": []
+      },
+      "waic": [
+        2024,
+        2025,
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html",
+        "https://www.prnasia.com/story/464734-1.shtml",
+        "https://www.prnasia.com/story/505189-1.shtml"
+      ]
+    },
+    {
+      "id": "org-0a9a997153",
+      "name": "卓益得",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2024
+      ],
+      "sources": [
+        "https://news.qq.com/rain/a/20240706A03ES600"
+      ]
+    },
+    {
+      "id": "org-2d64971450",
+      "name": "清宝机器人",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2024
+      ],
+      "sources": [
+        "https://news.qq.com/rain/a/20240706A03ES600"
+      ]
+    },
+    {
+      "id": "org-ce561770e0",
+      "name": "巨蟹智能",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2024
+      ],
+      "sources": [
+        "https://news.qq.com/rain/a/20240706A03ES600"
+      ]
+    },
+    {
+      "id": "org-69995de0f2",
+      "name": "钛虎机器人",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2024
+      ],
+      "sources": [
+        "https://news.qq.com/rain/a/20240706A03ES600"
+      ]
+    },
+    {
+      "id": "noetix",
+      "name": "松延动力",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [
+          "M-noetix-seriesb"
+        ],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2024,
+        2025,
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html",
+        "https://noetixrobotics.com/news/media/212",
+        "https://www.noetixrobotics.com/news/brand-news?lv="
+      ]
+    },
+    {
+      "id": "org-bc03677231",
+      "name": "傲鲨智能",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2024
+      ],
+      "sources": [
+        "https://news.qq.com/rain/a/20240706A03ES600"
+      ]
+    },
+    {
+      "id": "org-5622c3afaf",
+      "name": "施耐德电气",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2024
+      ],
+      "sources": [
+        "https://www.shobserver.cn/wx/detail.do?id=768876"
+      ]
+    },
+    {
+      "id": "org-514b505db6",
+      "name": "群核科技",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2025
+      ],
+      "sources": [
+        "https://developer.cloud.tencent.com/article/2548975"
+      ]
+    },
+    {
+      "id": "org-eaf87eb8fe",
+      "name": "强脑科技",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2025
+      ],
+      "sources": [
+        "https://developer.cloud.tencent.com/article/2548975"
+      ]
+    },
+    {
+      "id": "org-85cabe0cca",
+      "name": "北京人形",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2025
+      ],
+      "sources": [
+        "https://developer.cloud.tencent.com/article/2548975"
+      ]
+    },
+    {
+      "id": "org-5753553a2a",
+      "name": "优理奇",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2025,
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-29a2efc1be",
+      "name": "魔法原子",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2025,
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-cdcf5cc520",
+      "name": "优艾智合",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-70c6f617fc",
+      "name": "苏度科技",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-676988fec2",
+      "name": "悟通感控",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.x-techcon.com/article/167382.html"
+      ]
+    },
+    {
+      "id": "org-5dd8b726b2",
+      "name": "一目科技",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.x-techcon.com/article/167382.html"
+      ]
+    },
+    {
+      "id": "org-9b7729233c",
+      "name": "深涌智能",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.sohu.com/a/1050729890_621617"
+      ]
+    },
+    {
+      "id": "org-c56527f57d",
+      "name": "纽娲机器人",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.sohu.com/a/1050729890_621617"
+      ]
+    },
+    {
+      "id": "org-f24ff819b7",
+      "name": "临界点",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.x-techcon.com/article/167382.html"
+      ]
+    },
+    {
+      "id": "org-853010eded",
+      "name": "矩阵超智",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-84c37fa5c2",
+      "name": "青心意创",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-973fc8560a",
+      "name": "中科慧灵",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-afa734b729",
+      "name": "PND Botics",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-1c790d1726",
+      "name": "动易科技",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-78c750a7b4",
+      "name": "浩海星空",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-f07813b0d0",
+      "name": "超维动力",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-ee3fe8ea6c",
+      "name": "极智嘉",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-5c38d0d039",
+      "name": "零次方",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-f33f9ae29a",
+      "name": "天链",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-88596fb6c5",
+      "name": "睿尔曼",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-b3b3d25818",
+      "name": "鹿明",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-a3ecc45eb9",
+      "name": "五八智能",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-0213fcbfa6",
+      "name": "智身科技",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-451fca82e3",
+      "name": "晨昏线",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-1be0f0afb5",
+      "name": "灵境智源",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-863f4d5983",
+      "name": "中科第五纪",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-906d37013e",
+      "name": "速腾聚创",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-e1cc5598b4",
+      "name": "傲意科技",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    },
+    {
+      "id": "org-dea05aaa74",
+      "name": "中科硅纪",
+      "categories": {
+        "成立与组织": [],
+        "融资与上市": [],
+        "产品与研究": [],
+        "客户与使用": []
+      },
+      "waic": [
+        2026
+      ],
+      "sources": [
+        "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "K83",
+      "date": "2023-12",
+      "title": "王潜在深圳创办团队",
+      "source": "https://www.sohu.com/a/950267717_122014422",
+      "orgIds": [
+        "xs"
+      ],
+      "category": "成立与组织",
+      "page": "K83"
+    },
+    {
+      "id": "K82",
+      "date": "2026-01-12",
+      "title": "公布近期完成 10 亿元人民币 A++ 轮",
+      "source": "https://finance.sina.com.cn/jjxw/2026-01-12/doc-inhfzcpa0123326.shtml",
+      "orgIds": [
+        "xs"
+      ],
+      "category": "融资与上市",
+      "page": "K82"
+    },
+    {
+      "id": "K61",
+      "date": "2026-07-22",
+      "title": "HOST 论文 v1，单个人类视频用于机器人技能获取",
+      "source": "https://arxiv.org/abs/2607.20033",
+      "orgIds": [
+        "xs"
+      ],
+      "category": "产品与研究",
+      "page": "2607.20033"
+    },
+    {
+      "id": "K62",
+      "date": "2026-09-02",
+      "title": "TwinDEX 将可穿戴采集端与机器执行端配对",
+      "source": "https://www.x2robot.com/about",
+      "orgIds": [
+        "xs"
+      ],
+      "category": "产品与研究",
+      "page": "K62"
+    },
+    {
+      "id": "K63",
+      "date": "2026-10-13",
+      "title": "X2Real 检验真机与模拟评测对齐",
+      "source": "https://www.x2robot.com/about",
+      "orgIds": [
+        "xs"
+      ],
+      "category": "产品与研究",
+      "page": "K63"
+    },
+    {
+      "id": "2607.20033",
+      "date": "2026-07-22",
+      "title": "HOST:Robots Acquire Manipulation Skills in Seconds from a Single Human Video",
+      "source": "https://arxiv.org/abs/2607.20033v1",
+      "orgIds": [
+        "xs"
+      ],
+      "category": "产品与研究",
+      "page": "2607.20033"
+    },
+    {
+      "id": "K85",
+      "date": "2023-09",
+      "title": "创办团队成立机器人公司",
+      "source": "https://www.sohu.com/a/986329298_120321309",
+      "orgIds": [
+        "gx"
+      ],
+      "category": "成立与组织",
+      "page": "K85"
+    },
+    {
+      "id": "K86",
+      "date": "2026-02-11",
+      "title": "B 轮约 10 亿元人民币，累计近 30 亿元",
+      "source": "https://finance.sina.com.cn/roll/2026-02-11/doc-inhmmmmp4792530.shtml",
+      "orgIds": [
+        "gx"
+      ],
+      "category": "融资与上市",
+      "page": "K86"
+    },
+    {
+      "id": "K87",
+      "date": "2026-04-02",
+      "title": "披露 B+ 轮约 20 亿元人民币，最新估值超 200 亿元",
+      "source": "https://finance.sina.com.cn/roll/2026-04-02/doc-inhtavkc4453641.shtml",
+      "orgIds": [
+        "gx"
+      ],
+      "category": "融资与上市",
+      "page": "K87"
+    },
+    {
+      "id": "K59",
+      "date": "2023-05",
+      "title": "在北京创立具身大模型与通用机器人业务",
+      "source": "https://finance.sina.com.cn/wm/2026-03-02/doc-inhppxww8400302.shtml",
+      "orgIds": [
+        "gal"
+      ],
+      "category": "成立与组织",
+      "page": "K59"
+    },
+    {
+      "id": "K60",
+      "date": "2026-09-28",
+      "title": "披露上海老百姓大药房门店的人机协作拣货",
+      "source": "https://mp.weixin.qq.com/s/jFPDTeeajsbifXMe_T8j_A",
+      "orgIds": [
+        "gal"
+      ],
+      "category": "客户与使用",
+      "page": "K60"
+    },
+    {
+      "id": "K81",
+      "date": "2026-03-02",
+      "title": "宣布新一轮 25 亿元人民币融资",
+      "source": "https://finance.sina.com.cn/wm/2026-03-02/doc-inhppxww8400302.shtml",
+      "orgIds": [
+        "gal"
+      ],
+      "category": "融资与上市",
+      "page": "K81"
+    },
+    {
+      "id": "K88",
+      "date": "2025-12",
+      "title": "回顾披露一轮超 3 亿美元融资",
+      "source": "https://finance.sina.com.cn/wm/2026-03-02/doc-inhppxww8400302.shtml",
+      "orgIds": [
+        "gal"
+      ],
+      "category": "融资与上市",
+      "page": "K88"
+    },
+    {
+      "id": "K55",
+      "date": "2023-02",
+      "title": "智元成立，后续建设整机、数采与训练基地",
+      "source": "https://www.agibot.com/about",
+      "orgIds": [
+        "agi"
+      ],
+      "category": "成立与组织",
+      "page": "K55"
+    },
+    {
+      "id": "K56",
+      "date": "2024-12",
+      "title": "智元开放真机操作数据",
+      "source": "https://www.agibot.com/about",
+      "orgIds": [
+        "agi"
+      ],
+      "category": "产品与研究",
+      "page": "K56"
+    },
+    {
+      "id": "K57",
+      "date": "2026-10-29",
+      "title": "发布 GO-3 Preview 与基准评测结果",
+      "source": "https://www.agibot.com/news/newsroom/post-133",
+      "orgIds": [
+        "agi"
+      ],
+      "category": "产品与研究",
+      "page": "K57"
+    },
+    {
+      "id": "K58",
+      "date": "2026-11-06",
+      "title": "六台机器人到便利店上班",
+      "source": "https://www.agibot.com/news/newsroom/post-134",
+      "orgIds": [
+        "agi"
+      ],
+      "category": "客户与使用",
+      "page": "K58"
+    },
+    {
+      "id": "K89",
+      "date": "2026-09-29",
+      "title": "报道列为当季 RoboDojo 榜单参与团队",
+      "source": "https://news.qq.com/rain/a/20260929A096MD00",
+      "orgIds": [
+        "simate"
+      ],
+      "category": "产品与研究",
+      "page": "K89"
+    },
+    {
+      "id": "K67",
+      "date": "2021",
+      "title": "成立，发展生成式世界模型与机器人视觉",
+      "source": "https://www.dexforce.com/about",
+      "orgIds": [
+        "dex"
+      ],
+      "category": "成立与组织",
+      "page": "K67"
+    },
+    {
+      "id": "K65",
+      "date": "2016",
+      "title": "团队创立公司，先开展足式机器人研发",
+      "source": "https://www.unitree.com/about",
+      "orgIds": [
+        "unit"
+      ],
+      "category": "成立与组织",
+      "page": "K65"
+    },
+    {
+      "id": "K66",
+      "date": "2026-02-13",
+      "title": "宇树在自家工厂测试 UnifoLM-X1-0",
+      "source": "https://www.unitree.com/about",
+      "orgIds": [
+        "unit"
+      ],
+      "category": "产品与研究",
+      "page": "K66"
+    },
+    {
+      "id": "K64",
+      "date": "2026-07-14",
+      "title": "完成近 2 亿美元 Pre-IPO 轮，过去半年累计 4 亿美元",
+      "source": "https://www.limxdynamics.com/zh/news/BK000063",
+      "orgIds": [
+        "lim"
+      ],
+      "category": "融资与上市",
+      "page": "K64"
+    },
+    {
+      "id": "K76",
+      "date": "2026-11-04",
+      "title": "参与 PyRUA-REAL，将交互经验存为可执行技能",
+      "source": "https://arxiv.org/abs/2611.06768",
+      "orgIds": [
+        "eng"
+      ],
+      "category": "产品与研究",
+      "page": "2611.06768"
+    },
+    {
+      "id": "2611.06768",
+      "date": "2026-11-04",
+      "title": "PyRUA-REAL: Robot Exploration and Adaptive Learning through RSI in the Real World",
+      "source": "https://arxiv.org/abs/2611.06768v1",
+      "orgIds": [
+        "eng"
+      ],
+      "category": "产品与研究",
+      "page": "2611.06768"
+    },
+    {
+      "id": "K69",
+      "date": "2023-12-28",
+      "title": "港股全球发售结果，每股 90 港元",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1228/2023122801642.pdf",
+      "orgIds": [
+        "ub"
+      ],
+      "category": "融资与上市",
+      "page": "K69"
+    },
+    {
+      "id": "K70",
+      "date": "2023-12-29",
+      "title": "港股 09880 首日交易",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1228/2023122801642.pdf",
+      "orgIds": [
+        "ub"
+      ],
+      "category": "融资与上市",
+      "page": "K69"
+    },
+    {
+      "id": "K71",
+      "date": "2026-08-28",
+      "title": "全尺寸具身智能人形机器人产品及服务收入 5.903 亿元人民币",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801691.pdf",
+      "orgIds": [
+        "ub"
+      ],
+      "category": "经营披露",
+      "page": "K71"
+    },
+    {
+      "id": "K79",
+      "date": "2012-03-31",
+      "title": "在深圳注册为有限公司",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1219/2023121900021.pdf",
+      "orgIds": [
+        "ub"
+      ],
+      "category": "成立与组织",
+      "page": "K79"
+    },
+    {
+      "id": "K72",
+      "date": "2024-12-20",
+      "title": "港股全球发售结果，毛额 7.52 亿港元",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1220/2024122001962.pdf",
+      "orgIds": [
+        "dob"
+      ],
+      "category": "融资与上市",
+      "page": "K72"
+    },
+    {
+      "id": "K73",
+      "date": "2024-12-23",
+      "title": "港股 02432 首日交易",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1220/2024122001962.pdf",
+      "orgIds": [
+        "dob"
+      ],
+      "category": "融资与上市",
+      "page": "K72"
+    },
+    {
+      "id": "K74",
+      "date": "2026-07-08",
+      "title": "披露半年度具身智能业务进展",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0708/2026070800061.pdf",
+      "orgIds": [
+        "dob"
+      ],
+      "category": "经营披露",
+      "page": "K74"
+    },
+    {
+      "id": "K75",
+      "date": "2026-08-24",
+      "title": "中报里的具身业务占多少？",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400904.pdf",
+      "orgIds": [
+        "dob"
+      ],
+      "category": "经营披露",
+      "page": "K75"
+    },
+    {
+      "id": "K80",
+      "date": "2015-07-30",
+      "title": "在深圳设立有限公司",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/1213/2024121300029.pdf",
+      "orgIds": [
+        "dob"
+      ],
+      "category": "成立与组织",
+      "page": "K80"
+    },
+    {
+      "id": "K68",
+      "date": "2026-11-30",
+      "title": "多维触觉传感、DexH 手与配套数据业务",
+      "source": "https://paxini.com/cn/about",
+      "orgIds": [
+        "pax"
+      ],
+      "category": "产品与研究",
+      "page": "K68"
+    },
+    {
+      "id": "K84",
+      "date": "2026-08-03",
+      "title": "报道新获约 10 亿元人民币战略融资、累计 35 亿元",
+      "source": "https://finance.sina.com.cn/wm/2026-08-03/doc-inikzkkm6222569.shtml",
+      "orgIds": [
+        "pax"
+      ],
+      "category": "融资与上市",
+      "page": "K84"
+    },
+    {
+      "id": "K90",
+      "date": "2026-09-29",
+      "title": "报道 RoboRSI 用多角色 agent 细化技能与执行程序",
+      "source": "https://news.qq.com/rain/a/20260929A096MD00",
+      "orgIds": [
+        "noe"
+      ],
+      "category": "产品与研究",
+      "page": "K89"
+    },
+    {
+      "id": "K91",
+      "date": "2026-09-29",
+      "title": "SmoothRL 在异步执行中只用实际执行的动作更新策略",
+      "source": "https://news.qq.com/rain/a/20260929A096MD00",
+      "orgIds": [
+        "astri"
+      ],
+      "category": "产品与研究",
+      "page": "K89"
+    },
+    {
+      "id": "K17",
+      "date": "2024",
+      "title": "团队开始建设跨本体策略与自有数据",
+      "source": "https://techcrunch.com/2026/01/30/physical-intelligence-stripe-veteran-lachy-grooms-latest-bet-is-building-silicon-valleys-buzziest-robot-brains/",
+      "orgIds": [
+        "pi"
+      ],
+      "category": "成立与组织",
+      "page": "K17"
+    },
+    {
+      "id": "K18",
+      "date": "2024-10-31",
+      "title": "π₀ 将 VLM 与连续动作流匹配专家结合",
+      "source": "https://www.pi.website/blog/pi0",
+      "orgIds": [
+        "pi"
+      ],
+      "category": "产品与研究",
+      "page": "2410.24164"
+    },
+    {
+      "id": "K19",
+      "date": "2024-11-04",
+      "title": "披露约 4 亿美元一轮融资",
+      "source": "https://www.reuters.com/technology/artificial-intelligence/robot-ai-startup-physical-intelligence-raises-400-mln-bezos-openai-2024-11-04/",
+      "orgIds": [
+        "pi"
+      ],
+      "category": "融资与上市",
+      "page": "K19"
+    },
+    {
+      "id": "K20",
+      "date": "2025-02-04",
+      "title": "开放 π₀、π₀-FAST 与训练代码",
+      "source": "https://www.pi.website/blog/openpi",
+      "orgIds": [
+        "pi"
+      ],
+      "category": "产品与研究",
+      "page": "K20"
+    },
+    {
+      "id": "K21",
+      "date": "2026-01-30",
+      "title": "采访报道累计融资逾 10 亿美元、估值 56 亿美元",
+      "source": "https://techcrunch.com/2026/01/30/physical-intelligence-stripe-veteran-lachy-grooms-latest-bet-is-building-silicon-valleys-buzziest-robot-brains/",
+      "orgIds": [
+        "pi"
+      ],
+      "category": "融资与上市",
+      "page": "K21"
+    },
+    {
+      "id": "K22",
+      "date": "2026-10-13",
+      "title": "Pi API beta 支持上传数据、微调与托管推理",
+      "source": "https://www.pi.website/blog/api-beta",
+      "orgIds": [
+        "pi"
+      ],
+      "category": "产品与研究",
+      "page": "K22"
+    },
+    {
+      "id": "K99",
+      "date": "2025-11-18",
+      "title": "π*₀.₆ 通过 RECAP 使用在轨数据与人工遥操作纠错",
+      "source": "https://arxiv.org/abs/2511.14759v1",
+      "orgIds": [
+        "pi"
+      ],
+      "category": "产品与研究",
+      "page": "2511.14759"
+    },
+    {
+      "id": "2410.24164",
+      "date": "2024-10-31",
+      "title": "π₀ 把语言接到连续动作",
+      "source": "https://arxiv.org/abs/2410.24164v1",
+      "orgIds": [
+        "pi"
+      ],
+      "category": "产品与研究",
+      "page": "2410.24164"
+    },
+    {
+      "id": "2504.16054",
+      "date": "2025-04-22",
+      "title": "π₀.₅: a Vision-Language-Action Model with Open-World Generalization",
+      "source": "https://arxiv.org/abs/2504.16054v1",
+      "orgIds": [
+        "pi"
+      ],
+      "category": "产品与研究",
+      "page": "2504.16054"
+    },
+    {
+      "id": "2506.07339",
+      "date": "2025-06-09",
+      "title": "Real-Time Execution of Action Chunking Flow Policies",
+      "source": "https://arxiv.org/abs/2506.07339v1",
+      "orgIds": [
+        "pi"
+      ],
+      "category": "产品与研究",
+      "page": "2506.07339"
+    },
+    {
+      "id": "2511.14759",
+      "date": "2025-11-18",
+      "title": "π*₀.₆: a VLA That Learns From Experience",
+      "source": "https://arxiv.org/abs/2511.14759v1",
+      "orgIds": [
+        "pi"
+      ],
+      "category": "产品与研究",
+      "page": "2511.14759"
+    },
+    {
+      "id": "2604.15483",
+      "date": "2026-04-16",
+      "title": "未来图像如何改变现在的动作？",
+      "source": "https://arxiv.org/abs/2604.15483v1",
+      "orgIds": [
+        "pi"
+      ],
+      "category": "产品与研究",
+      "page": "2604.15483"
+    },
+    {
+      "id": "K29",
+      "date": "2025-11-04",
+      "title": "GEN-0 公布规模实验与 27 万小时物理交互数据",
+      "source": "https://generalistai.com/blog/gen-0",
+      "orgIds": [
+        "gen"
+      ],
+      "category": "产品与研究",
+      "page": "G00"
+    },
+    {
+      "id": "K30",
+      "date": "2026-04-02",
+      "title": "GEN-1 在选定包装等任务研究可靠性和速度",
+      "source": "https://generalistai.com/blog/gen-1",
+      "orgIds": [
+        "gen"
+      ],
+      "category": "产品与研究",
+      "page": "G01"
+    },
+    {
+      "id": "K31",
+      "date": "2026-06-04",
+      "title": "新融资 4 亿美元，累计超过 5 亿美元",
+      "source": "https://generalistai.com/blog/accelerating-the-next-phase-of-physical-ai",
+      "orgIds": [
+        "gen"
+      ],
+      "category": "融资与上市",
+      "page": "K31"
+    },
+    {
+      "id": "K32",
+      "date": "2026-08-19",
+      "title": "GEN-1.5 研究单次示范和少步梯度适配",
+      "source": "https://generalistai.com/blog/gen-1.5",
+      "orgIds": [
+        "gen"
+      ],
+      "category": "产品与研究",
+      "page": "G15"
+    },
+    {
+      "id": "G00",
+      "date": "2025-11-04",
+      "title": "机器人基础模型的规模曲线",
+      "source": "https://generalistai.com/blog/gen-0",
+      "orgIds": [
+        "gen"
+      ],
+      "category": "产品与研究",
+      "page": "G00"
+    },
+    {
+      "id": "G01",
+      "date": "2026-04-02",
+      "title": "GEN-1",
+      "source": "https://generalistai.com/blog/gen-1",
+      "orgIds": [
+        "gen"
+      ],
+      "category": "产品与研究",
+      "page": "G01"
+    },
+    {
+      "id": "G15",
+      "date": "2026-08-19",
+      "title": "看一次示范，能教会什么？",
+      "source": "https://generalistai.com/blog/gen-1.5",
+      "orgIds": [
+        "gen"
+      ],
+      "category": "产品与研究",
+      "page": "G15"
+    },
+    {
+      "id": "K33",
+      "date": "2025-02-20",
+      "title": "Helix 让两台 Figure 02 共用一套上肢策略",
+      "source": "https://www.figure.ai/news/helix",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "产品与研究",
+      "page": "K33"
+    },
+    {
+      "id": "K34",
+      "date": "2025-09-16",
+      "title": "Figure 的 C 轮与估值",
+      "source": "https://www.figure.ai/news/series-c",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "融资与上市",
+      "page": "K34"
+    },
+    {
+      "id": "K35",
+      "date": "2025-11-19",
+      "title": "Figure 02 在 BMW 工厂完成了哪些装夹工作？",
+      "source": "https://www.figure.ai/news/production-at-bmw",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "客户与使用",
+      "page": "K35"
+    },
+    {
+      "id": "K36",
+      "date": "2026-09-03",
+      "title": "与 Nscale 签署最多 10 万 GPU 的合作",
+      "source": "https://www.figure.ai/news/figure-and-nscale-sign-strategic-partnership",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "产品与研究",
+      "page": "K36"
+    },
+    {
+      "id": "K78",
+      "date": "2026-02-27",
+      "title": "客户回看工厂里的九万件钣金",
+      "source": "https://www.press.bmwgroup.com/global/article/detail/T0455864EN/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "客户与使用",
+      "page": "K78"
+    },
+    {
+      "id": "K23",
+      "date": "2023",
+      "title": "成立，目标是跨本体机器人模型",
+      "source": "https://www.skild.ai/blogs/series-c",
+      "orgIds": [
+        "sk"
+      ],
+      "category": "成立与组织",
+      "page": "K23"
+    },
+    {
+      "id": "K24",
+      "date": "2024-07-09",
+      "title": "宣布 A 轮 3 亿美元",
+      "source": "https://www.skild.ai/blogs/announcing-our-300m-series-a",
+      "orgIds": [
+        "sk"
+      ],
+      "category": "融资与上市",
+      "page": "K24"
+    },
+    {
+      "id": "K25",
+      "date": "2026-01-14",
+      "title": "宣布 C 轮 14 亿美元；公告称估值逾 140 亿美元",
+      "source": "https://www.skild.ai/blogs/series-c",
+      "orgIds": [
+        "sk"
+      ],
+      "category": "融资与上市",
+      "page": "K25"
+    },
+    {
+      "id": "K26",
+      "date": "2026-08-18",
+      "title": "S1 用示范上下文引导机器人",
+      "source": "https://www.skild.ai/blogs/s1",
+      "orgIds": [
+        "sk"
+      ],
+      "category": "产品与研究",
+      "page": "S01"
+    },
+    {
+      "id": "K27",
+      "date": "2026-09-23",
+      "title": "在仿真中自我对弈训练足球等动态行为",
+      "source": "https://www.skild.ai/blogs/physical-self-play",
+      "orgIds": [
+        "sk"
+      ],
+      "category": "产品与研究",
+      "page": "K27"
+    },
+    {
+      "id": "K28",
+      "date": "2026-11",
+      "title": "与 NVIDIA 发布 Steel 仿真求解器",
+      "source": "https://www.skild.ai/blogs/steel",
+      "orgIds": [
+        "sk",
+        "nv"
+      ],
+      "category": "产品与研究",
+      "page": "K28"
+    },
+    {
+      "id": "S01",
+      "date": "2026-08-18",
+      "title": "S1",
+      "source": "https://www.skild.ai/blogs/s1",
+      "orgIds": [
+        "sk"
+      ],
+      "category": "产品与研究",
+      "page": "S01"
+    },
+    {
+      "id": "K49",
+      "date": "2026-06-17",
+      "title": "披露已筹 7,000 万美元，为模型公司采集数据",
+      "source": "https://techcrunch.com/2026/06/17/collecting-robot-training-data-is-dirty-unglamorous-work-some-ai-labs-are-already-paying-xdof-to-do-it/",
+      "orgIds": [
+        "xdof"
+      ],
+      "category": "融资与上市",
+      "page": "K49"
+    },
+    {
+      "id": "K37",
+      "date": "2024-06-27",
+      "title": "与 GXO 签多年 RaaS 协议，在 SPANX 仓搬箱",
+      "source": "https://www.agilityrobotics.com/content/gxo-signs-industry-first-multi-year-agreement-with-agility-robotics",
+      "orgIds": [
+        "agius"
+      ],
+      "category": "客户与使用",
+      "page": "K37"
+    },
+    {
+      "id": "K38",
+      "date": "2025-11-20",
+      "title": "报告商业部署累计搬运超过 10 万个周转箱",
+      "source": "https://www.agilityrobotics.com/content/digit-moves-over-100k-totes",
+      "orgIds": [
+        "agius"
+      ],
+      "category": "客户与使用",
+      "page": "K38"
+    },
+    {
+      "id": "K39",
+      "date": "2026-11-05",
+      "title": "业务合并后以 AGLT 交易",
+      "source": "https://www.agilityrobotics.com/content/agility-becomes-first-u-s-publicly-listed-pure-play-humanoid-robotics-company-begins-trading-today-on-nasdaq-as-aglt",
+      "orgIds": [
+        "agius"
+      ],
+      "category": "融资与上市",
+      "page": "K39"
+    },
+    {
+      "id": "K44",
+      "date": "2024-09",
+      "title": "启动机器人模型与客户部署",
+      "source": "https://www.dyna.co/news/series-a",
+      "orgIds": [
+        "dyna"
+      ],
+      "category": "成立与组织",
+      "page": "K44"
+    },
+    {
+      "id": "K45",
+      "date": "2025-09-15",
+      "title": "A 轮 1.2 亿美元",
+      "source": "https://www.dyna.co/news/series-a",
+      "orgIds": [
+        "dyna"
+      ],
+      "category": "融资与上市",
+      "page": "K45"
+    },
+    {
+      "id": "K46",
+      "date": "2026-05-20",
+      "title": "披露商业现场十个月的部署经验",
+      "source": "https://www.dyna.co/news/robotics-bubble",
+      "orgIds": [
+        "dyna"
+      ],
+      "category": "客户与使用",
+      "page": "K46"
+    },
+    {
+      "id": "K93",
+      "date": "2025-04",
+      "title": "Dyna-1 在餐巾折叠等限定任务连续运行",
+      "source": "https://www.dyna.co/news/robotics-bubble",
+      "orgIds": [
+        "dyna"
+      ],
+      "category": "产品与研究",
+      "page": "K93"
+    },
+    {
+      "id": "K98",
+      "date": "2026-09-29",
+      "title": "Dyna-2.1 与 Taku 将供料、跨步骤执行等纳入工作流",
+      "source": "https://www.dyna.co/dyna-2.1",
+      "orgIds": [
+        "dyna"
+      ],
+      "category": "客户与使用",
+      "page": "K98"
+    },
+    {
+      "id": "K12",
+      "date": "2016-03-07",
+      "title": "发布规模化真机抓取研究",
+      "source": "https://arxiv.org/abs/1603.02199",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "1603.02199"
+    },
+    {
+      "id": "K13",
+      "date": "2018-06-27",
+      "title": "QT-Opt 报告跨物体抓取结果",
+      "source": "https://arxiv.org/abs/1806.10293",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "1806.10293"
+    },
+    {
+      "id": "K14",
+      "date": "2022-12-13",
+      "title": "RT-1 多任务操作公开",
+      "source": "https://arxiv.org/abs/2212.06817",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "2212.06817"
+    },
+    {
+      "id": "K15",
+      "date": "2023-07-28",
+      "title": "公开 RT-2 研究",
+      "source": "https://arxiv.org/abs/2307.15818",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "2307.15818"
+    },
+    {
+      "id": "K16",
+      "date": "2023-10-03",
+      "title": "Google DeepMind 公布 Open X-Embodiment 与 RT-X",
+      "source": "https://deepmind.google/blog/scaling-up-learning-across-many-different-robot-types/",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "2310.08864"
+    },
+    {
+      "id": "K40",
+      "date": "2025-03-12",
+      "title": "Gemini Robotics 与 Robotics-ER 发布",
+      "source": "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "K40"
+    },
+    {
+      "id": "1603.02199",
+      "date": "2016-03-07",
+      "title": "Learning Hand-Eye Coordination for Robotic Grasping with Deep Learning and Large-Scale Data Collection",
+      "source": "https://arxiv.org/abs/1603.02199v1",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "1603.02199"
+    },
+    {
+      "id": "1605.07157",
+      "date": "2016-05-23",
+      "title": "Unsupervised Learning for Physical Interaction through Video Prediction",
+      "source": "https://arxiv.org/abs/1605.07157v1",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "1605.07157"
+    },
+    {
+      "id": "1806.10293",
+      "date": "2018-06-27",
+      "title": "58 万次抓取之后",
+      "source": "https://arxiv.org/abs/1806.10293v1",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "1806.10293"
+    },
+    {
+      "id": "2010.14406",
+      "date": "2020-10-27",
+      "title": "Transporter Networks: Rearranging the Visual World for Robotic Manipulation",
+      "source": "https://arxiv.org/abs/2010.14406v1",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "2010.14406"
+    },
+    {
+      "id": "2204.01691",
+      "date": "2022-04-04",
+      "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+      "source": "https://arxiv.org/abs/2204.01691v1",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "2204.01691"
+    },
+    {
+      "id": "2205.06175",
+      "date": "2022-05-12",
+      "title": "A Generalist Agent",
+      "source": "https://arxiv.org/abs/2205.06175v1",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "2205.06175"
+    },
+    {
+      "id": "2207.05608",
+      "date": "2022-07-12",
+      "title": "Inner Monologue: Embodied Reasoning through Planning with Language Models",
+      "source": "https://arxiv.org/abs/2207.05608v1",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "2207.05608"
+    },
+    {
+      "id": "2209.07753",
+      "date": "2022-09-16",
+      "title": "Code as Policies: Language Model Programs for Embodied Control",
+      "source": "https://arxiv.org/abs/2209.07753v1",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "2209.07753"
+    },
+    {
+      "id": "2212.06817",
+      "date": "2022-12-13",
+      "title": "一套策略，数百种指令",
+      "source": "https://arxiv.org/abs/2212.06817v1",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "2212.06817"
+    },
+    {
+      "id": "2303.03378",
+      "date": "2023-03-06",
+      "title": "PaLM-E: An Embodied Multimodal Language Model",
+      "source": "https://arxiv.org/abs/2303.03378v1",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "2303.03378"
+    },
+    {
+      "id": "2307.15818",
+      "date": "2023-07-28",
+      "title": "把网页知识带进机器人",
+      "source": "https://arxiv.org/abs/2307.15818v1",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "2307.15818"
+    },
+    {
+      "id": "2310.08864",
+      "date": "2023-10-13",
+      "title": "跨实验室共享机器人的经验",
+      "source": "https://arxiv.org/abs/2310.08864v1",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "2310.08864"
+    },
+    {
+      "id": "K41",
+      "date": "2025-03-18",
+      "title": "GTC 发布 GR00T N1、合成数据流程与仿真合作",
+      "source": "https://nvidianews.nvidia.com/news/nvidia-isaac-gr00t-n1-open-humanoid-robot-foundation-model-simulation-frameworks",
+      "orgIds": [
+        "nv"
+      ],
+      "category": "产品与研究",
+      "page": "2503.14734"
+    },
+    {
+      "id": "2210.03094",
+      "date": "2022-10-06",
+      "title": "VIMA: General Robot Manipulation with Multimodal Prompts",
+      "source": "https://arxiv.org/abs/2210.03094v1",
+      "orgIds": [
+        "nv"
+      ],
+      "category": "产品与研究",
+      "page": "2210.03094"
+    },
+    {
+      "id": "K95",
+      "date": "2026-11-30",
+      "title": "光学触觉传感与表面计量产品已在公司目录公开",
+      "source": "https://gelsight.com/",
+      "orgIds": [
+        "touchgel"
+      ],
+      "category": "产品与研究",
+      "page": "K95"
+    },
+    {
+      "id": "K04",
+      "date": "1972",
+      "title": "数控部门由富士通独立",
+      "source": "https://www.fanuc.co.jp/en/profile/history/",
+      "orgIds": [
+        "fan"
+      ],
+      "category": "成立与组织",
+      "page": "K04"
+    },
+    {
+      "id": "K05",
+      "date": "1974",
+      "title": "FANUC 机器人开发并装入自家工厂",
+      "source": "https://www.fanuc.co.jp/en/profile/history/",
+      "orgIds": [
+        "fan"
+      ],
+      "category": "客户与使用",
+      "page": "K05"
+    },
+    {
+      "id": "K06",
+      "date": "1974",
+      "title": "电驱机械臂进入车间",
+      "source": "https://ifr.org/robot-history",
+      "orgIds": [
+        "abb"
+      ],
+      "category": "产品与研究",
+      "page": "K06"
+    },
+    {
+      "id": "2506.01844",
+      "date": "2025-06-02",
+      "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
+      "source": "https://arxiv.org/abs/2506.01844v1",
+      "orgIds": [
+        "hf"
+      ],
+      "category": "产品与研究",
+      "page": "2506.01844"
+    },
+    {
+      "id": "2509.00576",
+      "date": "2025-08-30",
+      "title": "Galaxea Open-World Dataset and G0 Dual-System VLA Model",
+      "source": "https://arxiv.org/abs/2509.00576v1",
+      "orgIds": [
+        "gx"
+      ],
+      "category": "产品与研究",
+      "page": "2509.00576"
+    },
+    {
+      "id": "D01",
+      "date": "2022-01-26",
+      "title": "DHL／Boston Dynamics · 多年商业协议",
+      "source": "https://www.dhl.com/us-en/home/press/press-archive/2022/dhl-supply-chain-to-invest-usd15-million-to-further-automate-warehousing-via-boston-dynamics-collaboration.html",
+      "orgIds": [
+        "bd"
+      ],
+      "category": "客户与使用",
+      "page": "D01"
+    },
+    {
+      "id": "D02",
+      "date": "2023-01",
+      "title": "Everyday Robots／Alphabet · 技术并入",
+      "source": "https://x.company/projects/everyday-robots/",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "成立与组织",
+      "page": "D02"
+    },
+    {
+      "id": "D03",
+      "date": "2023-01-31",
+      "title": "DHL／Boston Dynamics · 客户确认商用",
+      "source": "https://www.dhl.com/us-en/home/press/press-archive/2023/dhl-supply-chain-achieves-first-commercial-deployment-of-boston-dynamics-stretch-robot.html",
+      "orgIds": [
+        "bd"
+      ],
+      "category": "客户与使用",
+      "page": "D03"
+    },
+    {
+      "id": "D04",
+      "date": "2023-08",
+      "title": "星动纪元 RobotEra · 成立月回溯",
+      "source": "https://mp.weixin.qq.com/s/2pRbdI-0mgjE-MDvAPypKg",
+      "orgIds": [
+        "era"
+      ],
+      "category": "成立与组织",
+      "page": "D04"
+    },
+    {
+      "id": "D05",
+      "date": "2024-01-26",
+      "title": "Hugging Face · 仓库创建",
+      "source": "https://api.github.com/repos/huggingface/lerobot",
+      "orgIds": [
+        "hf"
+      ],
+      "category": "产品与研究",
+      "page": "D05"
+    },
+    {
+      "id": "D07",
+      "date": "2024-05-31",
+      "title": "东风柳汽／优必选 · 示范合作签约",
+      "source": "https://www.dflzm.com.cn/index.php/news/newsinfo/1851/218",
+      "orgIds": [
+        "ub"
+      ],
+      "category": "客户与使用",
+      "page": "D07"
+    },
+    {
+      "id": "D08",
+      "date": "2024",
+      "title": "灵初智能 PsiBot · 成立年回溯",
+      "source": "https://www.psibot.ai/about-us_zh/",
+      "orgIds": [
+        "psi"
+      ],
+      "category": "成立与组织",
+      "page": "D08"
+    },
+    {
+      "id": "D09",
+      "date": "2025-02-17",
+      "title": "逐际动力 · 创始人访谈",
+      "source": "https://mp.weixin.qq.com/s/EbRn7u5ueUfCpgcQOGJV2g",
+      "orgIds": [
+        "lim"
+      ],
+      "category": "产品与研究",
+      "page": "D09"
+    },
+    {
+      "id": "D10",
+      "date": "2025-04-08",
+      "title": "灵心巧手 Linker Hand · 种子融资报道",
+      "source": "https://mp.weixin.qq.com/s/bCOLLbEfpEtmaiukblWgRA",
+      "orgIds": [
+        "link"
+      ],
+      "category": "融资与上市",
+      "page": "D10"
+    },
+    {
+      "id": "D11",
+      "date": "2025-04-24",
+      "title": "优必选 · 采购合同／已收预付款",
+      "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0427/2025042700001.pdf",
+      "orgIds": [
+        "ub"
+      ],
+      "category": "客户与使用",
+      "page": "D11"
+    },
+    {
+      "id": "D12",
+      "date": "2025-04-28",
+      "title": "灵心巧手 Linker Hand · 仓库创建",
+      "source": "https://api.github.com/repos/linker-bot/linkerhand-urdf",
+      "orgIds": [
+        "link"
+      ],
+      "category": "产品与研究",
+      "page": "D12"
+    },
+    {
+      "id": "D13",
+      "date": "2025-05-13",
+      "title": "DHL／Boston Dynamics · 扩张意向",
+      "source": "https://group.dhl.com/en/media-relations/press-releases/2025/dhl-group-signs-mou-with-boston-dynamics-and-accelerates-cross-business-automation-strategy.html",
+      "orgIds": [
+        "bd"
+      ],
+      "category": "客户与使用",
+      "page": "D13"
+    },
+    {
+      "id": "D14",
+      "date": "2025-07-07",
+      "title": "星动纪元 RobotEra · A 轮",
+      "source": "https://mp.weixin.qq.com/s/2pRbdI-0mgjE-MDvAPypKg",
+      "orgIds": [
+        "era"
+      ],
+      "category": "融资与上市",
+      "page": "D14"
+    },
+    {
+      "id": "D15",
+      "date": "2025-07-30",
+      "title": "逐际动力 · 开放预订",
+      "source": "https://mp.weixin.qq.com/s/h21ltRYYVwdUtAyrJ5aexw",
+      "orgIds": [
+        "lim"
+      ],
+      "category": "产品与研究",
+      "page": "D15"
+    },
+    {
+      "id": "D16",
+      "date": "2025-10-28",
+      "title": "1X · NEO 开放订购",
+      "source": "https://www.1x.tech/discover/neo-home-robot",
+      "orgIds": [
+        "one"
+      ],
+      "category": "产品与研究",
+      "page": "D16"
+    },
+    {
+      "id": "D17",
+      "date": "2025-11-19",
+      "title": "Sunday 同时公开 Memo、采集手套与 ACT-1",
+      "source": "https://www.sunday.ai/blog/no-robot-data",
+      "orgIds": [
+        "sun"
+      ],
+      "category": "产品与研究",
+      "page": "D17"
+    },
+    {
+      "id": "D19",
+      "date": "2026-03-10",
+      "title": "灵初智能 PsiBot · 多轮合计",
+      "source": "https://mp.weixin.qq.com/s/042PDo9v-zz4DkIO3ZkXJg",
+      "orgIds": [
+        "psi"
+      ],
+      "category": "融资与上市",
+      "page": "D19"
+    },
+    {
+      "id": "D20",
+      "date": "2026-03-12",
+      "title": "Sunday 融资后公布 Memo 家庭测试计划",
+      "source": "https://www.sunday.ai/blog/series-b",
+      "orgIds": [
+        "sun"
+      ],
+      "category": "融资与上市",
+      "page": "D20"
+    },
+    {
+      "id": "D21",
+      "date": "2026-04-10",
+      "title": "灵初智能 PsiBot · 模型与首批数据开放",
+      "source": "https://www.psibot.ai/%E7%81%B5%E5%88%9D%E6%99%BA%E8%83%BD%E6%96%B0%E4%B8%80%E4%BB%A3%E5%85%B7%E8%BA%AB%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83%EF%BC%8C%E5%85%A8%E7%90%83%E6%9C%80%E5%A4%A7%E4%BA%BA%E7%B1%BB%E6%89%8B%E9%83%A8/",
+      "orgIds": [
+        "psi"
+      ],
+      "category": "产品与研究",
+      "page": "D21"
+    },
+    {
+      "id": "D22",
+      "date": "2026-04-27",
+      "title": "星动纪元 RobotEra · 融资宣布",
+      "source": "https://mp.weixin.qq.com/s/ysyX1YOq59pXe9Gs8nI5xw?click_id=17&scene=1",
+      "orgIds": [
+        "era"
+      ],
+      "category": "融资与上市",
+      "page": "D22"
+    },
+    {
+      "id": "D23",
+      "date": "2026-08-26",
+      "title": "加速进化 Booster Robotics · 开发生态现场记录",
+      "source": "https://mp.weixin.qq.com/s/XAGdPjdPpm3K6PBYT9CG0w",
+      "orgIds": [
+        "boost"
+      ],
+      "category": "产品与研究",
+      "page": "D23"
+    },
+    {
+      "id": "D24",
+      "date": "2026-09-30",
+      "title": "银河通用 · 研究合作／获奖",
+      "source": "https://mp.weixin.qq.com/s/B_IU4PSYifAol1XoATZ6EA",
+      "orgIds": [
+        "gal"
+      ],
+      "category": "产品与研究",
+      "page": "D24"
+    },
+    {
+      "id": "D25",
+      "date": "2026-11-03",
+      "title": "灵初智能／恒岩科技／李宁 · 供应商披露试运行",
+      "source": "https://www.psibot.ai/%e4%b8%9a%e5%86%85%e9%a2%86%e5%85%88%ef%bc%81%e7%89%a9%e6%b5%81%e6%8b%a3%e9%80%89%e5%9c%ba%e6%99%af%e8%90%bd%e5%9c%b0%ef%bc%8c%e7%81%b5%e5%88%9d%e6%99%ba%e8%83%bd%e5%85%a5%e9%a9%bb%e6%9d%8e%e5%ae%81/",
+      "orgIds": [
+        "psi"
+      ],
+      "category": "客户与使用",
+      "page": "D25"
+    },
+    {
+      "id": "D26",
+      "date": "2025-03-18",
+      "title": "Mercedes-Benz／Apptronik · 客户公开试验与投资意向",
+      "source": "https://group.mercedes-benz.com/company/production/production-network/mbdfc-humanoid-robots.html",
+      "orgIds": [
+        "app"
+      ],
+      "category": "客户与使用",
+      "page": "D26"
+    },
+    {
+      "id": "D28",
+      "date": "2026-05-15",
+      "title": "Simate／上海初光跃迁智能科技有限公司 · 工商日期线索",
+      "source": "https://pitchhub.36kr.com/project/4024431024792705",
+      "orgIds": [
+        "simate"
+      ],
+      "category": "成立与组织",
+      "page": "D28"
+    },
+    {
+      "id": "D29",
+      "date": "2026-10",
+      "title": "Simate／上海初光跃迁智能科技有限公司 · 种子轮报道",
+      "source": "https://pitchhub.36kr.com/project/4024431024792705",
+      "orgIds": [
+        "simate"
+      ],
+      "category": "融资与上市",
+      "page": "D29"
+    },
+    {
+      "id": "M-dai-operations",
+      "date": "2023",
+      "title": "公司回顾团队于深圳正式运营",
+      "source": "https://www.dmrobot.com/about.html",
+      "orgIds": [
+        "dai"
+      ],
+      "category": "成立与组织",
+      "page": "M-dai-operations"
+    },
+    {
+      "id": "M-qian-start",
+      "date": "2024-05",
+      "title": "千觉在上海成立",
+      "source": "https://xenserobotics.com/zh/article/387/detail/6",
+      "orgIds": [
+        "qian"
+      ],
+      "category": "成立与组织",
+      "page": "M-qian-start"
+    },
+    {
+      "id": "M-qian-angel",
+      "date": "2024-10-11",
+      "title": "宣布完成数千万元人民币天使轮",
+      "source": "https://xenserobotics.com/zh/article/387/detail/6",
+      "orgIds": [
+        "qian"
+      ],
+      "category": "融资与上市",
+      "page": "M-qian-angel"
+    },
+    {
+      "id": "M-qian-prea",
+      "date": "2025-10-20",
+      "title": "披露亿元人民币 Pre-A 轮融资",
+      "source": "https://www.xenserobotics.com/article/387/detail/7",
+      "orgIds": [
+        "qian"
+      ],
+      "category": "融资与上市",
+      "page": "M-qian-prea"
+    },
+    {
+      "id": "M-qian-strategic",
+      "date": "2026-09-19",
+      "title": "披露连续两轮数亿元人民币战略融资",
+      "source": "https://www.xenserobotics.com/zh/article/387/detail/50",
+      "orgIds": [
+        "qian"
+      ],
+      "category": "融资与上市",
+      "page": "M-qian-strategic"
+    },
+    {
+      "id": "M-dai-angel",
+      "date": "2025-08-15",
+      "title": "公布超 1 亿元人民币 Angel++ 轮融资",
+      "source": "https://www.globenewswire.com/news-release/2025/08/15/3134416/0/en/daimon-robotics-secures-over-rmb-100-million-in-angel-round-financing-ushering-in-a-new-era-of-tactile-dexterity-in-robotics.html",
+      "orgIds": [
+        "dai"
+      ],
+      "category": "融资与上市",
+      "page": "M-dai-angel"
+    },
+    {
+      "id": "M-dai-tactile",
+      "date": "2025-11-21",
+      "title": "媒体报道新一代单色光视触觉方案",
+      "source": "https://www.qbitai.com/2025/11/355226.html",
+      "orgIds": [
+        "dai"
+      ],
+      "category": "产品与研究",
+      "page": "M-dai-tactile"
+    },
+    {
+      "id": "M-dai-seriesa",
+      "date": "2026-06-04",
+      "title": "公布亿元人民币 A 轮融资",
+      "source": "https://www.dmrobot.com/news/34.html",
+      "orgIds": [
+        "dai"
+      ],
+      "category": "融资与上市",
+      "page": "M-dai-seriesa"
+    },
+    {
+      "id": "M-dai-infinity",
+      "date": "2026-04",
+      "title": "联合公布含触觉数据集 Daimon-Infinity",
+      "source": "https://www.dmrobot.com/news/34.html",
+      "orgIds": [
+        "dai",
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "M-dai-infinity"
+    },
+    {
+      "id": "M-dai-strategic",
+      "date": "2026-08-11",
+      "title": "公布蚂蚁集团领投的数亿元人民币战略融资",
+      "source": "https://www.dmrobot.com/en/news/34.html",
+      "orgIds": [
+        "dai"
+      ],
+      "category": "融资与上市",
+      "page": "M-dai-strategic"
+    },
+    {
+      "id": "M-four-start",
+      "date": "2015",
+      "title": "傅利叶团队成立",
+      "source": "https://www.tmtpost.com/7650333.html",
+      "orgIds": [
+        "four"
+      ],
+      "category": "成立与组织",
+      "page": "M-four-start"
+    },
+    {
+      "id": "M-four-gr1",
+      "date": "2023-07-06",
+      "title": "傅利叶在 WAIC 开幕式发布 GR-1",
+      "source": "https://www.sh.chinanews.com.cn/chanjing/2023-07-06/113764.shtml",
+      "orgIds": [
+        "four"
+      ],
+      "category": "产品与研究",
+      "page": "M-four-gr1"
+    },
+    {
+      "id": "M-four-gr1ship",
+      "date": "2023-11-03",
+      "title": "公司称 GR-1 开始陆续交付",
+      "source": "https://company.cnstock.com/company/scp_gsxw/202311/5145727.htm",
+      "orgIds": [
+        "four"
+      ],
+      "category": "客户与使用",
+      "page": "M-four-gr1ship"
+    },
+    {
+      "id": "M-four-fund",
+      "date": "2025-01",
+      "title": "宣布完成近 8 亿元人民币 E 系列融资",
+      "source": "https://www.tmtpost.com/7650333.html",
+      "orgIds": [
+        "four"
+      ],
+      "category": "融资与上市",
+      "page": "M-four-fund"
+    },
+    {
+      "id": "M-four-gr3",
+      "date": "2025-08-06",
+      "title": "发布面向陪伴护理的 GR-3",
+      "source": "https://www.tmtpost.com/7650333.html",
+      "orgIds": [
+        "four"
+      ],
+      "category": "产品与研究",
+      "page": "M-four-gr3"
+    },
+    {
+      "id": "M-fig-start",
+      "date": "2022",
+      "title": "Brett Adcock 在加州创立 Figure",
+      "source": "https://research.contrary.com/report/figure",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "成立与组织",
+      "page": "M-fig-start"
+    },
+    {
+      "id": "M-fig-seriesa",
+      "date": "2023-05-24",
+      "title": "媒体披露 7,000 万美元融资",
+      "source": "https://techcrunch.com/2023/05/24/2546360/",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "融资与上市",
+      "page": "M-fig-seriesa"
+    },
+    {
+      "id": "M-vita-start",
+      "date": "2024-01",
+      "title": "纬钛机器人在上海成立",
+      "source": "https://www.everpinecapital.com/view.php?id=173",
+      "orgIds": [
+        "vita"
+      ],
+      "category": "成立与组织",
+      "page": "M-vita-start"
+    },
+    {
+      "id": "M-vita-angel",
+      "date": "2025-04-15",
+      "title": "投资方披露天使与天使加轮合计近亿元人民币",
+      "source": "https://www.everpinecapital.com/view.php?id=173",
+      "orgIds": [
+        "vita"
+      ],
+      "category": "融资与上市",
+      "page": "M-vita-angel"
+    },
+    {
+      "id": "M-tach-start",
+      "date": "2020",
+      "title": "途见团队在北京创立",
+      "source": "https://www.tachin.com/zh/about",
+      "orgIds": [
+        "tach"
+      ],
+      "category": "成立与组织",
+      "page": "M-tach-start"
+    },
+    {
+      "id": "M-tach-snap",
+      "date": "2026-09-23",
+      "title": "公开快拆式 TachinGlove Snap 采集手套",
+      "source": "https://news.qq.com/rain/a/20260923A0B75H00",
+      "orgIds": [
+        "tach"
+      ],
+      "category": "产品与研究",
+      "page": "M-tach-snap"
+    },
+    {
+      "id": "M-tach-fund",
+      "date": "2026-09-30",
+      "title": "披露亿元级人民币 Pre-A++ 轮",
+      "source": "https://xinwen.bjd.com.cn/content/s6abcb1f1e4b039a8e2f1c3cd.html",
+      "orgIds": [
+        "tach"
+      ],
+      "category": "融资与上市",
+      "page": "M-tach-fund"
+    },
+    {
+      "id": "M-mx-start",
+      "date": "2021",
+      "title": "墨现科技成立",
+      "source": "https://editor-api.cls.cn/api/audit/article?id=2501362",
+      "orgIds": [
+        "mx"
+      ],
+      "category": "成立与组织",
+      "page": "M-mx-start"
+    },
+    {
+      "id": "M-mx-fund",
+      "date": "2026-10-10",
+      "title": "媒体披露新获数千万元人民币股权融资",
+      "source": "https://editor-api.cls.cn/api/audit/article?id=2501362",
+      "orgIds": [
+        "mx"
+      ],
+      "category": "融资与上市",
+      "page": "M-mx-fund"
+    },
+    {
+      "id": "M-huaw-start",
+      "date": "2011",
+      "title": "华威科成立",
+      "source": "https://news.hubeidaily.net/mobile/c_3899714.html",
+      "orgIds": [
+        "huaw"
+      ],
+      "category": "成立与组织",
+      "page": "M-huaw-start"
+    },
+    {
+      "id": "M-huaw-sensor",
+      "date": "2025-12-19",
+      "title": "公开两款触觉传感器",
+      "source": "https://finance.sina.com.cn/roll/2025-12-19/doc-inhcipum2326228.shtml",
+      "orgIds": [
+        "huaw"
+      ],
+      "category": "产品与研究",
+      "page": "M-huaw-sensor"
+    },
+    {
+      "id": "M-huaw-tipdex",
+      "date": "2026-11-19",
+      "title": "武汉大学与华威科发表 TipDex-VTLA",
+      "source": "https://arxiv.org/html/2611.25683v1",
+      "orgIds": [
+        "huaw"
+      ],
+      "category": "产品与研究",
+      "page": "M-huaw-tipdex"
+    },
+    {
+      "id": "M-tash-start",
+      "date": "2017",
+      "title": "他山科技成立",
+      "source": "http://cn.tashantec.com/",
+      "orgIds": [
+        "tash"
+      ],
+      "category": "成立与组织",
+      "page": "M-tash-start"
+    },
+    {
+      "id": "M-tash-fund",
+      "date": "2026-07-10",
+      "title": "披露数亿元人民币 B 轮融资",
+      "source": "http://www.news.cn/tech/20260710/849daf41608941d28ebdb2e403127fbb/c.html",
+      "orgIds": [
+        "tash"
+      ],
+      "category": "融资与上市",
+      "page": "M-tash-fund"
+    },
+    {
+      "id": "M-spirit-start",
+      "date": "2024-01",
+      "title": "千寻智能成立",
+      "source": "https://www.spirit-ai.com/cn/about",
+      "orgIds": [
+        "spirit"
+      ],
+      "category": "成立与组织",
+      "page": "M-spirit-start"
+    },
+    {
+      "id": "M-alpha-start",
+      "date": "2023-04",
+      "title": "智平方成立",
+      "source": "https://ai2robotics.com/about/",
+      "orgIds": [
+        "alpha"
+      ],
+      "category": "成立与组织",
+      "page": "M-alpha-start"
+    },
+    {
+      "id": "M-alpha-fund",
+      "date": "2026-02-23",
+      "title": "披露五轮 B 系列合计超 10 亿元人民币",
+      "source": "https://ai2robotics.com/%E6%9C%80%E5%83%8F%E7%89%B9%E6%96%AF%E6%8B%89%E6%99%BA%E5%B9%B3%E6%96%B9%E5%9C%A87%E8%BD%AE%E8%9E%8D%E8%B5%84%E5%90%8E%E5%8F%88%E5%AE%8C%E6%88%905%E8%BD%AEb%E8%BD%AE/",
+      "orgIds": [
+        "alpha"
+      ],
+      "category": "融资与上市",
+      "page": "M-alpha-fund"
+    },
+    {
+      "id": "M-astri-start",
+      "date": "2022",
+      "title": "星尘智能在深圳成立",
+      "source": "https://www.astribot.com/",
+      "orgIds": [
+        "astri"
+      ],
+      "category": "成立与组织",
+      "page": "M-astri-start"
+    },
+    {
+      "id": "M-astri-fund",
+      "date": "2025-11-18",
+      "title": "媒体报道完成数亿元人民币 A++ 轮融资",
+      "source": "https://finance.sina.com.cn/roll/2025-11-18/doc-infxusin2954953.shtml",
+      "orgIds": [
+        "astri"
+      ],
+      "category": "融资与上市",
+      "page": "M-astri-fund"
+    },
+    {
+      "id": "M-dex-seriesb",
+      "date": "2026-06-30",
+      "title": "跨维公布 10 亿元人民币 B 轮融资",
+      "source": "https://dexforce.com/news/dexforce-series-b-funding",
+      "orgIds": [
+        "dex"
+      ],
+      "category": "融资与上市",
+      "page": "M-dex-seriesb"
+    },
+    {
+      "id": "M-eng-start",
+      "date": "2023-10",
+      "title": "众擎在深圳成立",
+      "source": "https://www.engineai.com.cn/about-us.html",
+      "orgIds": [
+        "eng"
+      ],
+      "category": "成立与组织",
+      "page": "M-eng-start"
+    },
+    {
+      "id": "M-eng-seriesb",
+      "date": "2026-04-10",
+      "title": "宣布 2 亿美元 B 轮融资",
+      "source": "https://www.engineai.com.cn/about-news-media/55.html",
+      "orgIds": [
+        "eng"
+      ],
+      "category": "融资与上市",
+      "page": "M-eng-seriesb"
+    },
+    {
+      "id": "M-boost-start",
+      "date": "2023",
+      "title": "加速进化成立",
+      "source": "https://www.booster.tech/cn/about-us/",
+      "orgIds": [
+        "boost"
+      ],
+      "category": "成立与组织",
+      "page": "M-boost-start"
+    },
+    {
+      "id": "M-agx-start",
+      "date": "2016",
+      "title": "松灵机器人创立",
+      "source": "https://new.agilex.ai/about",
+      "orgIds": [
+        "agx"
+      ],
+      "category": "成立与组织",
+      "page": "M-agx-start"
+    },
+    {
+      "id": "M-pax-start",
+      "date": "2021",
+      "title": "帕西尼感知科技成立",
+      "source": "https://product-resources.paxini.com/zh/introduce",
+      "orgIds": [
+        "pax"
+      ],
+      "category": "成立与组织",
+      "page": "M-pax-start"
+    },
+    {
+      "id": "M-link-start",
+      "date": "2023",
+      "title": "灵心巧手成立",
+      "source": "https://news.qq.com/rain/a/20250811A06WWL00",
+      "orgIds": [
+        "link"
+      ],
+      "category": "成立与组织",
+      "page": "M-link-start"
+    },
+    {
+      "id": "M-mech-start",
+      "date": "2016",
+      "title": "梅卡曼德由清华校友团队创办",
+      "source": "https://mech-mind.com.cn/about/about-us.html",
+      "orgIds": [
+        "mech"
+      ],
+      "category": "成立与组织",
+      "page": "M-mech-start"
+    },
+    {
+      "id": "M-mech-fund",
+      "date": "2022-06-21",
+      "title": "媒体报道梅卡曼德完成 C+ 轮融资",
+      "source": "https://cn.technode.com/post/2022-06-21/mech-mind-c-plus/",
+      "orgIds": [
+        "mech"
+      ],
+      "category": "融资与上市",
+      "page": "M-mech-fund"
+    },
+    {
+      "id": "M-mech-lnx",
+      "date": "2026-11-25",
+      "title": "发布 Mech-Eye LNX-7000 系列",
+      "source": "https://www.mech-mind.com/news/news/008.html",
+      "orgIds": [
+        "mech"
+      ],
+      "category": "产品与研究",
+      "page": "M-mech-lnx"
+    },
+    {
+      "id": "M-agi-818",
+      "date": "2024-08-18",
+      "title": "智元在发布会上公开五款商用人形机器人",
+      "source": "https://www.agibot.com.cn/news/company/post-27",
+      "orgIds": [
+        "agi"
+      ],
+      "category": "产品与研究",
+      "page": "M-agi-818"
+    },
+    {
+      "id": "M-gal-fund25",
+      "date": "2025-06-23",
+      "title": "媒体报道银河通用完成 11 亿元人民币融资",
+      "source": "https://www.news.cn/digital/20250623/00657ee2fbde4b4d8c005ea667b31737/c.html",
+      "orgIds": [
+        "gal"
+      ],
+      "category": "融资与上市",
+      "page": "M-gal-fund25"
+    },
+    {
+      "id": "M-dob-atom",
+      "date": "2025-06-30",
+      "title": "越疆披露名古屋发布会的 Atom 与 CR 30H",
+      "source": "https://www.dobot.cn/news/blog/1299.html",
+      "orgIds": [
+        "dob"
+      ],
+      "category": "产品与研究",
+      "page": "M-dob-atom"
+    },
+    {
+      "id": "M-cl-start",
+      "date": "2015",
+      "title": "达闼成立",
+      "source": "https://dataarobotics.com/zh/",
+      "orgIds": [
+        "cl"
+      ],
+      "category": "成立与组织",
+      "page": "M-cl-start"
+    },
+    {
+      "id": "M-cl-seriesc",
+      "date": "2023-08-29",
+      "title": "披露 C 轮已交割超 10 亿元人民币",
+      "source": "https://www.sh.chinanews.com.cn/swzx/2023-08-29/115415.shtml",
+      "orgIds": [
+        "cl"
+      ],
+      "category": "融资与上市",
+      "page": "M-cl-seriesc"
+    },
+    {
+      "id": "M-jaka-start",
+      "date": "2014",
+      "title": "节卡在上海创立",
+      "source": "https://www.jaka.com/zh/newsDetail/321",
+      "orgIds": [
+        "jaka"
+      ],
+      "category": "成立与组织",
+      "page": "M-jaka-start"
+    },
+    {
+      "id": "M-jaka-seriesd",
+      "date": "2022-07-20",
+      "title": "披露 D 轮交割，约合 10 亿元人民币",
+      "source": "https://www.jaka.com/zh/newsDetail/505",
+      "orgIds": [
+        "jaka"
+      ],
+      "category": "融资与上市",
+      "page": "M-jaka-seriesd"
+    },
+    {
+      "id": "M-ke-start",
+      "date": "2010",
+      "title": "上海擎朗智能成立",
+      "source": "https://www.keenon.cn/about",
+      "orgIds": [
+        "ke"
+      ],
+      "category": "成立与组织",
+      "page": "M-ke-start"
+    },
+    {
+      "id": "M-flex-start",
+      "date": "2016",
+      "title": "非夕团队成立",
+      "source": "https://www.flexiv.cn/about",
+      "orgIds": [
+        "flex"
+      ],
+      "category": "成立与组织",
+      "page": "M-flex-start"
+    },
+    {
+      "id": "M-dh-start",
+      "date": "2016",
+      "title": "大寰机器人创办",
+      "source": "https://www.worldrobotconference.com/uploads/exuser2024/video/bpr38k.pdf",
+      "orgIds": [
+        "dh"
+      ],
+      "category": "成立与组织",
+      "page": "M-dh-start"
+    },
+    {
+      "id": "M-deep-start",
+      "date": "2017",
+      "title": "云深处创办",
+      "source": "https://www.deeprobotics.cn/en/about.html",
+      "orgIds": [
+        "deep"
+      ],
+      "category": "成立与组织",
+      "page": "M-deep-start"
+    },
+    {
+      "id": "M-deep-fund",
+      "date": "2025-07-08",
+      "title": "媒体披露云深处完成近 5 亿元人民币融资",
+      "source": "https://www.news.cn/digital/20250708/406d9757c77f40a0b48f63046f3aa2de/c.html",
+      "orgIds": [
+        "deep"
+      ],
+      "category": "融资与上市",
+      "page": "M-deep-fund"
+    },
+    {
+      "id": "M-lej-start",
+      "date": "2016-03-24",
+      "title": "乐聚发行人前身成立",
+      "source": "https://reportdocs.static.szse.cn/UpFiles/rasinfodisc1/202605/RAS_202605_19180544DFB8865D3044E7A8A069E84A57AA0E.pdf",
+      "orgIds": [
+        "lej"
+      ],
+      "category": "成立与组织",
+      "page": "M-lej-start"
+    },
+    {
+      "id": "M-xdof-start",
+      "date": "2024-10",
+      "title": "XDOF 团队成立",
+      "source": "https://dealroom.co/news/135015-xdof-raises-70m-to-build-the-data-pipelines-for-training-robots/",
+      "orgIds": [
+        "xdof"
+      ],
+      "category": "成立与组织",
+      "page": "M-xdof-start"
+    },
+    {
+      "id": "M-xdof-abc",
+      "date": "2026-06",
+      "title": "ABC 项目公开双臂遥操作数据与训练评估",
+      "source": "https://arxiv.org/abs/2606.27375v1",
+      "orgIds": [
+        "xdof"
+      ],
+      "category": "产品与研究",
+      "page": "M-xdof-abc"
+    },
+    {
+      "id": "M-agius-start",
+      "date": "2015",
+      "title": "Agility Robotics 创立",
+      "source": "https://investors.agilityrobotics.com/news-releases/news-release-details/agility-robotics-go-public-through-merger-churchill-capital-corp",
+      "orgIds": [
+        "agius"
+      ],
+      "category": "成立与组织",
+      "page": "M-agius-start"
+    },
+    {
+      "id": "M-agius-seriesb",
+      "date": "2022-04-22",
+      "title": "宣布 1.5 亿美元 B 轮融资",
+      "source": "https://www.agilityrobotics.com/content/agility-robotics-raises-150m-series-b-led-by-dcvc-and-playground-global",
+      "orgIds": [
+        "agius"
+      ],
+      "category": "融资与上市",
+      "page": "M-agius-seriesb"
+    },
+    {
+      "id": "M-agius-digit",
+      "date": "2023-03-20",
+      "title": "发布新一代仓储人形机器人 Digit",
+      "source": "https://www.agilityrobotics.com/content/agility-robotics-launches-next-generation-of-digit-worlds-first-human-centric-multi-purpose-robot-made-for-logistics-work",
+      "orgIds": [
+        "agius"
+      ],
+      "category": "产品与研究",
+      "page": "M-agius-digit"
+    },
+    {
+      "id": "M-bd-sell",
+      "date": "2022-03-28",
+      "title": "宣布 Stretch 开放商业购买",
+      "source": "https://bostondynamics.com/news/boston-dynamics-stretch-robot-now-available-for-commercial-purchase/",
+      "orgIds": [
+        "bd"
+      ],
+      "category": "产品与研究",
+      "page": "M-bd-sell"
+    },
+    {
+      "id": "M-bd-nfi",
+      "date": "2022-08-30",
+      "title": "公布与 NFI 的 1,000 万美元 Stretch 部署交易",
+      "source": "https://bostondynamics.com/news/nfi-to-deploy-boston-dynamics-stretch-robot-in-10-million-deal/",
+      "orgIds": [
+        "bd"
+      ],
+      "category": "客户与使用",
+      "page": "M-bd-nfi"
+    },
+    {
+      "id": "M-app-start",
+      "date": "2016",
+      "title": "Apptronik 从机器人实验室起步",
+      "source": "https://www.prweb.com/releases/Apptronik_Secures_14_6M_to_Accelerate_Commercialization_of_General_Purpose_Robots/prweb18754478.htm",
+      "orgIds": [
+        "app"
+      ],
+      "category": "成立与组织",
+      "page": "M-app-start"
+    },
+    {
+      "id": "M-app-apollo",
+      "date": "2023-08-23",
+      "title": "首次公开 Apollo 人形平台",
+      "source": "https://apptronik.com/news-collection/apptronik-unveils-apollo",
+      "orgIds": [
+        "app"
+      ],
+      "category": "产品与研究",
+      "page": "M-app-apollo"
+    },
+    {
+      "id": "M-app-seriesa",
+      "date": "2025-02-13",
+      "title": "公布 3.5 亿美元 A 轮融资",
+      "source": "https://apptronik.com/news-collection/apptronik-raises-350-million-in-series-a-funding",
+      "orgIds": [
+        "app"
+      ],
+      "category": "融资与上市",
+      "page": "M-app-seriesa"
+    },
+    {
+      "id": "M-app-extension",
+      "date": "2026-02-11",
+      "title": "披露新增 5.2 亿美元 A 轮扩展融资",
+      "source": "https://apptronik.com/news-collection/apptronik-closes-over-935-million-series-a",
+      "orgIds": [
+        "app"
+      ],
+      "category": "融资与上市",
+      "page": "M-app-extension"
+    },
+    {
+      "id": "M-sun-start",
+      "date": "2024-04",
+      "title": "Tony Zhao 和 Cheng Chi 在公寓启动 Sunday",
+      "source": "https://www.linkedin.com/posts/sundayrobotics_it-started-with-tony-and-cheng-in-their-apartment-activity-7397391922585092097-91f7",
+      "orgIds": [
+        "sun"
+      ],
+      "category": "成立与组织",
+      "page": "M-sun-start"
+    },
+    {
+      "id": "M-one-start",
+      "date": "2014",
+      "title": "1X 前身创立",
+      "source": "https://valinor.no/en/investments/halodi-robotics/",
+      "orgIds": [
+        "one"
+      ],
+      "category": "成立与组织",
+      "page": "M-one-start"
+    },
+    {
+      "id": "M-one-seriesb",
+      "date": "2024-01-13",
+      "title": "1X 公布 1 亿美元 B 轮融资",
+      "source": "https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding",
+      "orgIds": [
+        "one"
+      ],
+      "category": "融资与上市",
+      "page": "M-one-seriesb"
+    },
+    {
+      "id": "M-one-beta",
+      "date": "2024-08-30",
+      "title": "公开家用人形机器人 NEO Beta",
+      "source": "https://www.1x.tech/discover/announcement-1x-unveils-neo-beta-a-humanoid-robot-for-the-home",
+      "orgIds": [
+        "one"
+      ],
+      "category": "产品与研究",
+      "page": "M-one-beta"
+    },
+    {
+      "id": "M-dexterity-japan",
+      "date": "2022-09-30",
+      "title": "住友商事披露日本仓储机器人独家分销协议",
+      "source": "https://www.sumitomocorp.com/en/jp/news/release/2022/group/16030",
+      "orgIds": [
+        "dexterity"
+      ],
+      "category": "客户与使用",
+      "page": "M-dexterity-japan"
+    },
+    {
+      "id": "M-dexterity-fedex",
+      "date": "2023-09-26",
+      "title": "公开与 FedEx 的拖车装载机器人演示",
+      "source": "https://www.therobotreport.com/dexterity-partners-with-fedex-to-debut-trailer-loading-robots/",
+      "orgIds": [
+        "dexterity"
+      ],
+      "category": "产品与研究",
+      "page": "M-dexterity-fedex"
+    },
+    {
+      "id": "M-neoai-formation",
+      "date": "2023-04-20",
+      "title": "Google 宣布整合 DeepMind 与 Google Brain",
+      "source": "https://deepmind.google/blog/announcing-google-deepmind/",
+      "orgIds": [
+        "neoai"
+      ],
+      "category": "成立与组织",
+      "page": "M-neoai-formation"
+    },
+    {
+      "id": "M-nv-start",
+      "date": "1993-04-05",
+      "title": "NVIDIA 成立",
+      "source": "https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/",
+      "orgIds": [
+        "nv"
+      ],
+      "category": "成立与组织",
+      "page": "M-nv-start"
+    },
+    {
+      "id": "M-hf-fund",
+      "date": "2022-05-09",
+      "title": "Hugging Face 公布 1 亿美元融资",
+      "source": "https://huggingface.co/blog/series-c",
+      "orgIds": [
+        "hf"
+      ],
+      "category": "融资与上市",
+      "page": "M-hf-fund"
+    },
+    {
+      "id": "M-touchgel-start",
+      "date": "2011-07",
+      "title": "GelSight 创立",
+      "source": "https://www.prnewswire.com/news-releases/gelsight-inc-closes-venture-financing-300051141.html",
+      "orgIds": [
+        "touchgel"
+      ],
+      "category": "成立与组织",
+      "page": "M-touchgel-start"
+    },
+    {
+      "id": "M-touchgel-mini",
+      "date": "2022-09-21",
+      "title": "推出 GelSight Mini 触觉传感器",
+      "source": "https://www.gelsight.com/introducing-the-gelsight-mini-a-human-resolution-tactile-sensor-for-engineers-and-scientists/",
+      "orgIds": [
+        "touchgel"
+      ],
+      "category": "产品与研究",
+      "page": "M-touchgel-mini"
+    },
+    {
+      "id": "M-xela-start",
+      "date": "2018",
+      "title": "XELA 从早稻田大学研究团队衍生",
+      "source": "https://xelarobotics.com/about/",
+      "orgIds": [
+        "xela"
+      ],
+      "category": "成立与组织",
+      "page": "M-xela-start"
+    },
+    {
+      "id": "M-xela-invest",
+      "date": "2026-05-11",
+      "title": "披露现有投资方追加战略投资",
+      "source": "https://xelarobotics.com/press-release/xela-robotics-receives-further-strategic-backing-from-existing-investor-fsr-angel-1-lps/",
+      "orgIds": [
+        "xela"
+      ],
+      "category": "融资与上市",
+      "page": "M-xela-invest"
+    },
+    {
+      "id": "M-contact-start",
+      "date": "2019",
+      "title": "Contactile 从新南威尔士大学衍生",
+      "source": "https://www.armhub.com.au/press-releases/advanced-robotic-touch-in-propel-air-finals",
+      "orgIds": [
+        "contact"
+      ],
+      "category": "成立与组织",
+      "page": "M-contact-start"
+    },
+    {
+      "id": "M-contact-seed",
+      "date": "2022-05-04",
+      "title": "宣布完成 250 万美元种子轮",
+      "source": "https://www.prnewswire.com/news-releases/contactile-raises-us2-5-million-to-accelerate-development-of-tactile-sensor-technology-for-robotic-dexterity-301536115.html",
+      "orgIds": [
+        "contact"
+      ],
+      "category": "融资与上市",
+      "page": "M-contact-seed"
+    },
+    {
+      "id": "M-shadow-start",
+      "date": "1997",
+      "title": "Shadow Robot Company 成立",
+      "source": "https://www.einpresswire.com/article-pdf/951231482/shadow-robot-and-fraunhofer-iff-partner-to-explore-tactile-driven-robotic-manipulation-in-manufacturing",
+      "orgIds": [
+        "shadow"
+      ],
+      "category": "成立与组织",
+      "page": "M-shadow-start"
+    },
+    {
+      "id": "M-shadow-dexee",
+      "date": "2024-05-09",
+      "title": "与 Google DeepMind 合作公开 DEX-EE 灵巧手",
+      "source": "https://shadowrobot.com/shadow-robot-unveils-the-worlds-most-robust-dexterous-robot-hand-developed-in-partnership-with-google-deepmind/",
+      "orgIds": [
+        "shadow",
+        "neoai"
+      ],
+      "category": "产品与研究",
+      "page": "M-shadow-dexee"
+    },
+    {
+      "id": "M-robotiq-start",
+      "date": "2008",
+      "title": "Robotiq 成立",
+      "source": "https://www.therobotreport.com/robotiq-brings-sense-touch-physical-ai-fingertips-2f-grippers/",
+      "orgIds": [
+        "robotiq"
+      ],
+      "category": "成立与组织",
+      "page": "M-robotiq-start"
+    },
+    {
+      "id": "M-robotiq-finger",
+      "date": "2026-01-27",
+      "title": "公开面向 2F 夹爪的触觉指尖",
+      "source": "https://www.therobotreport.com/robotiq-brings-sense-touch-physical-ai-fingertips-2f-grippers/",
+      "orgIds": [
+        "robotiq"
+      ],
+      "category": "产品与研究",
+      "page": "M-robotiq-finger"
+    },
+    {
+      "id": "M-sanct-start",
+      "date": "2018",
+      "title": "Sanctuary AI 在加拿大创立",
+      "source": "https://sanctuary.ai/news/sanctuary-ai-closes-75-million-series-a-funding/",
+      "orgIds": [
+        "sanct"
+      ],
+      "category": "成立与组织",
+      "page": "M-sanct-start"
+    },
+    {
+      "id": "M-sanct-seriesa",
+      "date": "2022-03-02",
+      "title": "公布 7,550 万加元 A 轮融资",
+      "source": "https://sanctuary.ai/news/sanctuary-ai-closes-75-million-series-a-funding/",
+      "orgIds": [
+        "sanct"
+      ],
+      "category": "融资与上市",
+      "page": "M-sanct-seriesa"
+    },
+    {
+      "id": "M-sanct-pilot",
+      "date": "2023-03-07",
+      "title": "披露首个零售场所商业试点",
+      "source": "https://sanctuary.ai/news/sanctuary-ai-deploys-first-humanoid-general-purpose-robot-commercially/",
+      "orgIds": [
+        "sanct"
+      ],
+      "category": "客户与使用",
+      "page": "M-sanct-pilot"
+    },
+    {
+      "id": "M-sanct-phoenix",
+      "date": "2023-05-16",
+      "title": "公开 Phoenix 人形机器人",
+      "source": "https://sanctuary.ai/news/sanctuary-ai-unveils-phoenix-a-humanoid-general-purpose-robot-designed-for-work/",
+      "orgIds": [
+        "sanct"
+      ],
+      "category": "产品与研究",
+      "page": "M-sanct-phoenix"
+    },
+    {
+      "id": "M-touchlab-start",
+      "date": "2018",
+      "title": "Touchlab 创立",
+      "source": "https://www.businessinsider.com/pitch-deck-touchlab-used-to-raise-help-robots-feel-2022-2",
+      "orgIds": [
+        "touchlab"
+      ],
+      "category": "成立与组织",
+      "page": "M-touchlab-start"
+    },
+    {
+      "id": "M-touchlab-hospital",
+      "date": "2023-06-15",
+      "title": "研究机构公开触觉遥操作机器人医院试点",
+      "source": "https://thenationalrobotarium.com/healthcare-robot-with-sense-of-touch-could-reduce-infection-spread/",
+      "orgIds": [
+        "touchlab"
+      ],
+      "category": "客户与使用",
+      "page": "M-touchlab-hospital"
+    },
+    {
+      "id": "M-any-seriesb",
+      "date": "2023-05-16",
+      "title": "ANYbotics 宣布 5,000 万美元 B 轮融资",
+      "source": "https://www.anybotics.com/news/anybotics-secures-50m-series-b-funding/",
+      "orgIds": [
+        "any"
+      ],
+      "category": "融资与上市",
+      "page": "M-any-seriesb"
+    },
+    {
+      "id": "M-any-petrobras",
+      "date": "2023-11-22",
+      "title": "披露 Petrobras 投资 400 万美元试用六台 ANYmal X",
+      "source": "https://www.anybotics.com/news/petrobras-and-anybotics-join-efforts-to-automate-offshore-fpso-inspections/",
+      "orgIds": [
+        "any"
+      ],
+      "category": "客户与使用",
+      "page": "M-any-petrobras"
+    },
+    {
+      "id": "M-franka-start",
+      "date": "2016",
+      "title": "Franka 创办",
+      "source": "https://franka.de/company",
+      "orgIds": [
+        "franka"
+      ],
+      "category": "成立与组织",
+      "page": "M-franka-start"
+    },
+    {
+      "id": "M-franka-acquired",
+      "date": "2023-11-20",
+      "title": "被 Agile Robots 收购后更名为 Franka Robotics",
+      "source": "https://franka.de/news/franka-emika-renames-to-franka-robotics-gmbh-following-the-acquisition-by-agile-robots-ag",
+      "orgIds": [
+        "franka"
+      ],
+      "category": "成立与组织",
+      "page": "M-franka-acquired"
+    },
+    {
+      "id": "M-franka-fr3",
+      "date": "2025-02-13",
+      "title": "披露第 1,000 台 Franka Research 3 下线",
+      "source": "https://www.agile-robots.com/en/news/detail/franka-robotics-celebrates-production-of-1000th-franka-research-3-robot/",
+      "orgIds": [
+        "franka"
+      ],
+      "category": "产品与研究",
+      "page": "M-franka-fr3"
+    },
+    {
+      "id": "M-pal-start",
+      "date": "2004",
+      "title": "PAL Robotics 创立",
+      "source": "https://pal-robotics.com/news/press-release-pal-robotics-20-years-anniversary/",
+      "orgIds": [
+        "pal"
+      ],
+      "category": "成立与组织",
+      "page": "M-pal-start"
+    },
+    {
+      "id": "M-pal-arm",
+      "date": "2026-09-26",
+      "title": "公开独立 TIAGo Pro Arm 操作平台",
+      "source": "https://roboticsandautomationnews.com/2026/09/26/pal-robotics-launches-standalone-tiago-pro-arm-for-manipulation-and-physical-ai-research/105165/",
+      "orgIds": [
+        "pal"
+      ],
+      "category": "产品与研究",
+      "page": "M-pal-arm"
+    },
+    {
+      "id": "M-abb-sus",
+      "date": "2023-11-15",
+      "title": "报道日本 SUS 使用 YuMi 协作机器人",
+      "source": "https://www.therobotreport.com/sus-corporation-deploys-abbs-yumi-cobots-to-better-manage-lead-times/",
+      "orgIds": [
+        "abb"
+      ],
+      "category": "客户与使用",
+      "page": "M-abb-sus"
+    },
+    {
+      "id": "M-noe-start",
+      "date": "2023-11",
+      "title": "非夕孵化穹彻智能",
+      "source": "https://www.noematrix.ai/news/noematrix_pre-a",
+      "orgIds": [
+        "noe",
+        "flex"
+      ],
+      "category": "成立与组织",
+      "page": "M-noe-start"
+    },
+    {
+      "id": "M-noe-strategic",
+      "date": "2026-06-18",
+      "title": "披露新一轮数亿元人民币融资",
+      "source": "https://www.noematrix.ai/about",
+      "orgIds": [
+        "noe"
+      ],
+      "category": "融资与上市",
+      "page": "M-noe-strategic"
+    },
+    {
+      "id": "M-flex-seriesc",
+      "date": "2025-06",
+      "title": "非夕披露完成亿级美元 C 轮融资",
+      "source": "https://www.flexiv.cn/history",
+      "orgIds": [
+        "flex"
+      ],
+      "category": "融资与上市",
+      "page": "M-flex-seriesc"
+    },
+    {
+      "id": "M-lim-seriesb",
+      "date": "2026-02",
+      "title": "完成 2 亿美元 B 轮融资",
+      "source": "http://www.limx.cn/zh/about",
+      "orgIds": [
+        "lim"
+      ],
+      "category": "融资与上市",
+      "page": "M-lim-seriesb"
+    },
+    {
+      "id": "M-lim-cosa",
+      "date": "2026-01",
+      "title": "公开具身智能体操作系统 LimX COSA",
+      "source": "http://www.limx.cn/zh/about",
+      "orgIds": [
+        "lim"
+      ],
+      "category": "产品与研究",
+      "page": "M-lim-cosa"
+    },
+    {
+      "id": "M-tes-start",
+      "date": "2003-07",
+      "title": "Tesla 在加州创办",
+      "source": "https://analytics.forbesmiddleeast.com/industry/transport/nearly-two-decades-of-tesla",
+      "orgIds": [
+        "tes"
+      ],
+      "category": "成立与组织",
+      "page": "M-tes-start"
+    },
+    {
+      "id": "M-kepler-k2",
+      "date": "2024-10-17",
+      "title": "开普勒披露先行者 K2 在 GITEX 首次公开亮相",
+      "source": "https://www.prnasia.com/story/464734-1.shtml",
+      "orgIds": [
+        "kepler"
+      ],
+      "category": "产品与研究",
+      "page": "M-kepler-k2"
+    },
+    {
+      "id": "M-noetix-seriesb",
+      "date": "2026-03-02",
+      "title": "松延动力宣布 B 轮累计近 10 亿元人民币",
+      "source": "https://www.ncsti.gov.cn/kjdt/scyq/wlkxc/wldt/202603/t20260304_239752.html",
+      "orgIds": [
+        "noetix"
+      ],
+      "category": "融资与上市",
+      "page": "M-noetix-seriesb"
+    },
+    {
+      "id": "M-dh-pgt",
+      "date": "2026-07",
+      "title": "大寰与戴盟在 WAIC 展示联合开发的 PGT 视触觉夹爪",
+      "source": "https://www.x-techcon.com/article/167382.html",
+      "orgIds": [
+        "dh",
+        "dai"
+      ],
+      "category": "展会展示",
+      "page": "M-dh-pgt"
+    },
+    {
+      "id": "M-bd-start",
+      "date": "1992",
+      "title": "Marc Raibert 创办 Boston Dynamics",
+      "source": "https://bostondynamics.com/about/",
+      "orgIds": [
+        "bd"
+      ],
+      "category": "成立与组织",
+      "page": "M-bd-start"
+    },
+    {
+      "id": "M-hf-start",
+      "date": "2016",
+      "title": "Hugging Face 团队创立",
+      "source": "https://salesforceventures.com/perspectives/welcome-hugging-face/",
+      "orgIds": [
+        "hf"
+      ],
+      "category": "成立与组织",
+      "page": "M-hf-start"
+    },
+    {
+      "id": "M-dexterity-start",
+      "date": "2017",
+      "title": "Dexterity 创立",
+      "source": "https://www.sumitomocorp.com/en/jp/news/release/2022/group/16030",
+      "orgIds": [
+        "dexterity"
+      ],
+      "category": "成立与组织",
+      "page": "M-dexterity-start"
+    },
+    {
+      "id": "M-lim-start",
+      "date": "2022",
+      "title": "逐际动力在深圳成立",
+      "source": "http://www.limx.cn/zh/about",
+      "orgIds": [
+        "lim"
+      ],
+      "category": "成立与组织",
+      "page": "M-lim-start"
+    },
+    {
+      "id": "M-robotiq-fund",
+      "date": "2018-12-11",
+      "title": "披露来自 Battery Ventures 的 3,100 万加元融资",
+      "source": "https://blog.robotiq.com/hubfs/Robotiq%20Raises%20Can$31%20Million%20in%20Funding%20from%20Battery%20Ventures.pdf",
+      "orgIds": [
+        "robotiq"
+      ],
+      "category": "融资与上市",
+      "page": "M-robotiq-fund"
+    },
+    {
+      "id": "M-touchlab-seed",
+      "date": "2022-02-23",
+      "title": "媒体披露由 Octopus Ventures 投资的融资",
+      "source": "https://tech.eu/2022/02/23/giving-robots-the-power-of-human-touch-lands-scottish-startup-with-48-million-from-octopus-ventures/",
+      "orgIds": [
+        "touchlab"
+      ],
+      "category": "融资与上市",
+      "page": "M-touchlab-seed"
+    },
+    {
+      "id": "M-touchgel-fund",
+      "date": "2015-03-17",
+      "title": "GelSight 披露完成风险投资融资",
+      "source": "https://www.prnewswire.com/news-releases/gelsight-inc-closes-venture-financing-300051141.html",
+      "orgIds": [
+        "touchgel"
+      ],
+      "category": "融资与上市",
+      "page": "M-touchgel-fund"
+    },
+    {
+      "id": "M-huaw-invest",
+      "date": "2026-07",
+      "title": "慕思股份披露七月完成对华威科的战略投资",
+      "source": "https://stock.10jqka.com.cn/20261125/c682191420.shtml",
+      "orgIds": [
+        "huaw"
+      ],
+      "category": "融资与上市",
+      "page": "M-huaw-invest"
+    },
+    {
+      "id": "M-boost-fund",
+      "date": "2025-11-17",
+      "title": "媒体披露加速进化新获超亿元人民币融资",
+      "source": "https://www.tmtpost.com/7767620.html",
+      "orgIds": [
+        "boost"
+      ],
+      "category": "融资与上市",
+      "page": "M-boost-fund"
+    },
+    {
+      "id": "M-flex-kurabo",
+      "date": "2025-01",
+      "title": "非夕与日本 KURABO 建立战略合作",
+      "source": "https://www.flexiv.cn/history",
+      "orgIds": [
+        "flex"
+      ],
+      "category": "客户与使用",
+      "page": "M-flex-kurabo"
+    },
+    {
+      "id": "M-flex-rizon",
+      "date": "2019-04",
+      "title": "Rizon 自适应机器人在汉诺威首次公开亮相",
+      "source": "https://www.flexiv.cn/history",
+      "orgIds": [
+        "flex"
+      ],
+      "category": "产品与研究",
+      "page": "M-flex-rizon"
+    },
+    {
+      "id": "M-jaka-zu",
+      "date": "2024-04-23",
+      "title": "披露 Zu 20 在汉诺威工业展发布",
+      "source": "https://www.jaka.com/zh/newsDetail/309",
+      "orgIds": [
+        "jaka"
+      ],
+      "category": "产品与研究",
+      "page": "M-jaka-zu"
+    },
+    {
+      "id": "M-xs-walloss",
+      "date": "2026-11-24",
+      "title": "媒体报道 WALL-OSS-1.0 发布",
+      "source": "http://finance.people.com.cn/n1/2026/1124/c1004-40839728.html",
+      "orgIds": [
+        "xs"
+      ],
+      "category": "产品与研究",
+      "page": "M-xs-walloss"
+    },
+    {
+      "id": "M-spirit-angel",
+      "date": "2024-08",
+      "title": "公司回顾种子与天使轮合计近 2 亿元人民币",
+      "source": "https://www.spirit-ai.com/news/8",
+      "orgIds": [
+        "spirit"
+      ],
+      "category": "融资与上市",
+      "page": "M-spirit-angel"
+    },
+    {
+      "id": "M-spirit-catl",
+      "date": "2026-08-12",
+      "title": "公开报道 Moz1 在宁德时代电池 PACK 产线作业",
+      "source": "https://kw.beijing.gov.cn/ztzl/rdzt/kjrmt/202608/t20260812_4819478.html",
+      "orgIds": [
+        "spirit"
+      ],
+      "category": "客户与使用",
+      "page": "M-spirit-catl"
+    },
+    {
+      "id": "M-link-customers",
+      "date": "2025-08-11",
+      "title": "采访列出荣耀、富士康与高校等客户",
+      "source": "https://news.qq.com/rain/a/20250811A06WWL00",
+      "orgIds": [
+        "link"
+      ],
+      "category": "客户与使用",
+      "page": "M-link-customers"
+    },
+    {
+      "id": "M-ke-service",
+      "date": "2022",
+      "title": "发布医疗配送 X 系列与工业配送 S 系列",
+      "source": "https://www.worldrobotconference.com/uploads/exuser2024/video/p6tywt.pdf",
+      "orgIds": [
+        "ke"
+      ],
+      "category": "产品与研究",
+      "page": "M-ke-service"
+    },
+    {
+      "id": "M-any-anymalx",
+      "date": "2022-09-28",
+      "title": "宣布防爆巡检机器人 ANYmal X 开放商业订购",
+      "source": "https://www.anybotics.com/news/anymal-x-commercial-launch-sprint-conference/",
+      "orgIds": [
+        "any"
+      ],
+      "category": "产品与研究",
+      "page": "M-any-anymalx"
+    },
+    {
+      "id": "M-tash-data",
+      "date": "2026-07-10",
+      "title": "报道两处触觉数采中心已落地",
+      "source": "http://www.news.cn/tech/20260710/849daf41608941d28ebdb2e403127fbb/c.html",
+      "orgIds": [
+        "tash"
+      ],
+      "category": "产品与研究",
+      "page": "M-tash-fund"
+    },
+    {
+      "id": "M-abb-softbank",
+      "date": "2025-10-08",
+      "title": "ABB 宣布签署向软银出售机器人部门的协议",
+      "source": "https://www.abb.com/global/en/news/129685/abb-to-divest-robotics-division-to-softbank-group",
+      "orgIds": [
+        "abb"
+      ],
+      "category": "成立与组织",
+      "page": "M-abb-softbank"
+    },
+    {
+      "id": "M-xs-seriesa",
+      "date": "2025-05-12",
+      "title": "披露数亿元人民币 A 轮融资",
+      "source": "https://x2robot.com/news/68ad93da9d9a1f1ecd40a44c",
+      "orgIds": [
+        "xs"
+      ],
+      "category": "融资与上市",
+      "page": "M-xs-seriesa"
+    },
+    {
+      "id": "M-shadow-fraunhofer",
+      "date": "2026-10-21",
+      "title": "披露与 Fraunhofer IFF 合作开展触觉机器人研究",
+      "source": "https://www.einpresswire.com/article-pdf/951231482/shadow-robot-and-fraunhofer-iff-partner-to-explore-tactile-driven-robotic-manipulation-in-manufacturing",
+      "orgIds": [
+        "shadow"
+      ],
+      "category": "客户与使用",
+      "page": "M-shadow-fraunhofer"
+    },
+    {
+      "id": "M-jaka-packs",
+      "date": "2015",
+      "title": "为乳制品行业打造礼盒装奶包装系统",
+      "source": "https://www.jaka.com/zh/newsDetail/321",
+      "orgIds": [
+        "jaka"
+      ],
+      "category": "客户与使用",
+      "page": "M-jaka-packs"
+    },
+    {
+      "id": "M-fig-bmwagreement",
+      "date": "2024-01",
+      "title": "Figure 与 BMW 公布商业合作协议",
+      "source": "https://research.contrary.com/report/figure",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "客户与使用",
+      "page": "M-fig-bmwagreement"
+    },
+    {
+      "id": "M-fig-seriesb",
+      "date": "2024-02",
+      "title": "Figure 完成 6.75 亿美元 B 轮融资",
+      "source": "https://research.contrary.com/report/figure",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "融资与上市",
+      "page": "M-fig-seriesb"
+    },
+    {
+      "id": "P-fig-01",
+      "date": "2024-03-13",
+      "title": "Figure 01 在桌前听懂请求，递出苹果",
+      "source": "https://www.youtube.com/watch?v=Sq1QZB5baNw",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "产品与研究",
+      "page": "P-fig-01"
+    },
+    {
+      "id": "P-fig-02",
+      "date": "2024-08-06",
+      "title": "Figure 02 发布，第四代手上机",
+      "source": "https://www.prnewswire.com/news-releases/figure-unveils-figure-02-its-second-generation-humanoid-setting-new-standards-in-ai-and-robotics-302214889.html",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "产品与研究",
+      "page": "P-fig-02"
+    },
+    {
+      "id": "P-fig-03",
+      "date": "2025-10-09",
+      "title": "Figure 03 把相机装进手掌",
+      "source": "https://www.figure.ai/news/introducing-figure-03",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "产品与研究",
+      "page": "P-fig-03"
+    },
+    {
+      "id": "P-fig-hel02",
+      "date": "2026-01-27",
+      "title": "Helix 02 把行走、平衡和双手操作接在一起",
+      "source": "https://www.figure.ai/news/helix-02",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "产品与研究",
+      "page": "P-fig-hel02"
+    },
+    {
+      "id": "P-fig-bmw03",
+      "date": "2026-06-30",
+      "title": "Figure 03 回到 BMW，这次做物流排序",
+      "source": "https://www.figure.ai/news/f-03-at-bmw",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "客户与使用",
+      "page": "P-fig-bmw03"
+    },
+    {
+      "id": "P-fig-hel25",
+      "date": "2026-09-17",
+      "title": "Helix 2.5 在 30 户未见住宅测试三项家务",
+      "source": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "产品与研究",
+      "page": "P-fig-hel25"
+    },
+    {
+      "id": "P-fig-ret",
+      "date": "2026-09-30",
+      "title": "Figure 退役大部分 F.02",
+      "source": "https://www.figure.ai/news/f-02-decommission",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "产品与研究",
+      "page": "P-fig-ret"
+    },
+    {
+      "id": "P-fig-04",
+      "date": "2026-10-22",
+      "title": "Figure 04 在全员会上露出轮廓",
+      "source": "https://x.com/adcock_brett/status/2113291696725516506",
+      "orgIds": [
+        "fig"
+      ],
+      "category": "产品与研究",
+      "page": "P-fig-04"
+    },
+    {
+      "id": "P-tes-concept",
+      "date": "2021-08-19",
+      "title": "Tesla 在 AI Day 提出 Tesla Bot",
+      "source": "https://www.youtube.com/watch?v=j0z4FweCy4M",
+      "orgIds": [
+        "tes"
+      ],
+      "category": "产品与研究",
+      "page": "P-tes-concept"
+    },
+    {
+      "id": "P-tes-proto22",
+      "date": "2022-09-30",
+      "title": "Optimus 的早期原型走上 AI Day 舞台",
+      "source": "https://www.youtube.com/watch?v=ODSJsviD_SU",
+      "orgIds": [
+        "tes"
+      ],
+      "category": "产品与研究",
+      "page": "P-tes-proto22"
+    },
+    {
+      "id": "P-tes-gen1",
+      "date": "2023-05-16",
+      "title": "Tesla 展示多台原型与手臂动作学习",
+      "source": "https://www.youtube.com/watch?v=XiQkeWOFwmk",
+      "orgIds": [
+        "tes"
+      ],
+      "category": "产品与研究",
+      "page": "P-tes-gen1"
+    },
+    {
+      "id": "P-tes-sort",
+      "date": "2023-09-24",
+      "title": "Optimus 根据颜色分拣桌上的积木",
+      "source": "https://www.youtube.com/watch?v=D2vj0WcvH5c",
+      "orgIds": [
+        "tes"
+      ],
+      "category": "产品与研究",
+      "page": "P-tes-sort"
+    },
+    {
+      "id": "P-tes-gen2",
+      "date": "2023-12-13",
+      "title": "Optimus Gen 2 换手，演示拿放鸡蛋",
+      "source": "https://www.youtube.com/watch?v=cpraXaw7dyc",
+      "orgIds": [
+        "tes"
+      ],
+      "category": "产品与研究",
+      "page": "P-tes-gen2"
+    },
+    {
+      "id": "P-tes-nav",
+      "date": "2024-10-18",
+      "title": "Optimus 在陌生空间导航并对接充电站",
+      "source": "https://www.youtube.com/watch?v=DrNcXgoFv20",
+      "orgIds": [
+        "tes"
+      ],
+      "category": "产品与研究",
+      "page": "P-tes-nav"
+    },
+    {
+      "id": "P-tes-q3",
+      "date": "2026-10-21",
+      "title": "Fremont 开始生产 Optimus，Tesla 解释自有机队的训练用途",
+      "source": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf#page=6",
+      "orgIds": [
+        "tes"
+      ],
+      "category": "产品与研究",
+      "page": "P-tes-q3"
+    },
+    {
+      "id": "P-sun-act2",
+      "date": "2026-07-17",
+      "title": "ACT-2 在未见住宅叠衣，公布 785 次尝试",
+      "source": "https://www.sunday.ai/blog/act-2-preview",
+      "orgIds": [
+        "sun"
+      ],
+      "category": "产品与研究",
+      "page": "P-sun-act2"
+    },
+    {
+      "id": "P-unit-h1",
+      "date": "2023-08-15",
+      "title": "宇树发布首款通用人形平台 H1",
+      "source": "https://www.unitree.com/h1",
+      "orgIds": [
+        "unit"
+      ],
+      "category": "产品与研究",
+      "page": "P-unit-h1"
+    },
+    {
+      "id": "P-unit-g1",
+      "date": "2024-05-13",
+      "title": "G1 发布，把人形研究平台做小",
+      "source": "https://www.unitree.com/g1",
+      "orgIds": [
+        "unit"
+      ],
+      "category": "产品与研究",
+      "page": "P-unit-g1"
+    },
+    {
+      "id": "P-unit-g1mp",
+      "date": "2024-08-19",
+      "title": "宇树公开 G1 量产版",
+      "source": "https://www.youtube.com/watch?v=FuNFr7V7KFQ",
+      "orgIds": [
+        "unit"
+      ],
+      "category": "产品与研究",
+      "page": "P-unit-g1mp"
+    },
+    {
+      "id": "P-unit-data",
+      "date": "2024-11-12",
+      "title": "宇树公开 G1 操作数据与采集链路",
+      "source": "https://www.youtube.com/watch?v=OTWHXTu09wE",
+      "orgIds": [
+        "unit"
+      ],
+      "category": "产品与研究",
+      "page": "P-unit-data"
+    },
+    {
+      "id": "P-unit-r1",
+      "date": "2025-07-25",
+      "title": "R1 以 5,900 美元起进入轻量人形产品线",
+      "source": "https://www.unitree.com/R1",
+      "orgIds": [
+        "unit"
+      ],
+      "category": "产品与研究",
+      "page": "P-unit-r1"
+    },
+    {
+      "id": "P-unit-h2",
+      "date": "2025-10-20",
+      "title": "宇树 H2 延续全尺寸双足路线",
+      "source": "https://www.unitree.com/H2",
+      "orgIds": [
+        "unit"
+      ],
+      "category": "产品与研究",
+      "page": "P-unit-h2"
+    },
+    {
+      "id": "P-unit-vla",
+      "date": "2026-01-29",
+      "title": "宇树开放 UnifoLM-VLA-0 的权重和训练代码",
+      "source": "https://github.com/unitreerobotics/unifolm-vla",
+      "orgIds": [
+        "unit"
+      ],
+      "category": "产品与研究",
+      "page": "P-unit-vla"
+    },
+    {
+      "id": "P-unit-h2x",
+      "date": "2026-10-21",
+      "title": "H2-X 公布，下一代全尺寸平台区分静置和行走续航",
+      "source": "https://www.unitree.com/H2-X",
+      "orgIds": [
+        "unit"
+      ],
+      "category": "产品与研究",
+      "page": "P-unit-h2x"
+    },
+    {
+      "id": "P-tes-25",
+      "date": "2025-11-06",
+      "title": "Tesla 股东大会同场谈到 Optimus 2.5 和第三代",
+      "source": "https://www.youtube.com/watch?v=VGPlvmMjPtE&t=4715",
+      "orgIds": [
+        "tes"
+      ],
+      "category": "产品与研究",
+      "page": "P-tes-25"
+    },
+    {
+      "id": "P-tes-hand",
+      "date": "2024-11-28",
+      "title": "Optimus 新手演示接住抛来的网球",
+      "source": "https://x.com/Tesla_Optimus/status/1862116407594377698",
+      "orgIds": [
+        "tes"
+      ],
+      "category": "产品与研究",
+      "page": "P-tes-hand"
+    },
+    {
+      "id": "P-tes-gen3",
+      "date": "2026-01-28",
+      "title": "Tesla 披露 Gen 3 面向量产的设计目标",
+      "source": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf#page=8",
+      "orgIds": [
+        "tes"
+      ],
+      "category": "产品与研究",
+      "page": "P-tes-gen3"
+    },
+    {
+      "id": "P-tes-line",
+      "date": "2026-04-22",
+      "title": "Fremont 和得州的 Optimus 产线仍在建设",
+      "source": "https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q1-2026-Update.pdf#page=6",
+      "orgIds": [
+        "tes"
+      ],
+      "category": "产品与研究",
+      "page": "P-tes-line"
+    }
+  ],
+  "editions": {
+    "2022": {
+      "year": 2022,
+      "dates": "09-01/09-03",
+      "title": "力反馈遥操作、书法演示与定点操作",
+      "references": [
+        {
+          "title": "“智联世界 元生无界”，2022世界人工智能大会今天开幕！",
+          "url": "https://app.sheitc.sh.gov.cn/zxxx/693329.htm"
+        },
+        {
+          "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+          "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+        }
+      ],
+      "records": [
+        {
+          "company": "达闼 CloudMinds",
+          "id": "cl",
+          "item": "Cloud Ginger 2.0 与京剧展演",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "节卡机器人 JAKA",
+          "id": "jaka",
+          "item": "冰激凌工作站",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "非夕科技 Flexiv",
+          "id": "flex",
+          "item": "主从力反馈遥操作与数据采集",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "ABB Robotics",
+          "id": "abb",
+          "item": "机械臂模仿书法",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "宇树科技 Unitree",
+          "id": "unit",
+          "item": "四足互动",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "云深处 DEEP Robotics",
+          "id": "deep",
+          "item": "绝影 X20 避障、爬楼",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "京东物流",
+          "id": "org-7e1577e984",
+          "item": "智能快递车",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "微创医疗",
+          "id": "org-f8dd3e02df",
+          "item": "图迈四臂腔镜手术机器人",
+          "role": "现场报道",
+          "source": {
+            "title": "唱京剧、照顾老人、测核酸……本届世界人工智能大会上的机器人啥都会",
+            "url": "http://news.cyol.com/gb/articles/2022-09/02/content_deezOf07E.html"
+          },
+          "eventIds": []
+        }
+      ]
+    },
+    "2023": {
+      "year": 2023,
+      "dates": "07-06/07-08",
+      "title": "人形首发与配送产品同场",
+      "references": [
+        {
+          "title": "直击2023世界人工智能大会：最新AI成果集体亮相 机器人展台人气火爆-证券日报网",
+          "url": "http://www.zqrb.cn/finance/hongguanjingji/2023-07-07/A1688657861595.html"
+        },
+        {
+          "title": "2023世界人工智能大会重磅发布：傅利叶智能GR-1通用人形机器人问世-中新社上海",
+          "url": "https://www.sh.chinanews.com.cn/chanjing/2023-07-06/113764.shtml"
+        },
+        {
+          "title": "Automatons, for the people, shine at conference - Chinadaily.com.cn",
+          "url": "https://www.chinadaily.com.cn/a/202307/20/WS64b89876a31035260b81781d.html"
+        }
+      ],
+      "records": [
+        {
+          "company": "达闼 CloudMinds",
+          "id": "cl",
+          "item": "小姜及 RobotGPT",
+          "role": "现场报道",
+          "source": {
+            "title": "直击2023世界人工智能大会：最新AI成果集体亮相 机器人展台人气火爆-证券日报网",
+            "url": "http://www.zqrb.cn/finance/hongguanjingji/2023-07-07/A1688657861595.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "Tesla",
+          "id": "tes",
+          "item": "Tesla Bot 实物展示",
+          "role": "现场报道",
+          "source": {
+            "title": "直击2023世界人工智能大会：最新AI成果集体亮相 机器人展台人气火爆-证券日报网",
+            "url": "http://www.zqrb.cn/finance/hongguanjingji/2023-07-07/A1688657861595.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "擎朗智能 KEENON",
+          "id": "ke",
+          "item": "T2 Pro、W3 配送机器人",
+          "role": "现场报道",
+          "source": {
+            "title": "直击2023世界人工智能大会：最新AI成果集体亮相 机器人展台人气火爆-证券日报网",
+            "url": "http://www.zqrb.cn/finance/hongguanjingji/2023-07-07/A1688657861595.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "傅利叶 Fourier",
+          "id": "four",
+          "item": "通用人形 GR-1 在大会发布",
+          "role": "现场报道",
+          "source": {
+            "title": "2023世界人工智能大会重磅发布：傅利叶智能GR-1通用人形机器人问世-中新社上海",
+            "url": "https://www.sh.chinanews.com.cn/chanjing/2023-07-06/113764.shtml"
+          },
+          "eventIds": [
+            "M-four-gr1"
+          ]
+        },
+        {
+          "company": "扩博智能",
+          "id": "org-bc5abc09bf",
+          "item": "Clobotics 风机叶片内部巡检爬行机器人",
+          "role": "现场报道",
+          "source": {
+            "title": "Automatons, for the people, shine at conference - Chinadaily.com.cn",
+            "url": "https://www.chinadaily.com.cn/a/202307/20/WS64b89876a31035260b81781d.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "商汤科技",
+          "id": "org-a8100d425f",
+          "item": "元萝卜象棋与围棋机器人",
+          "role": "现场报道",
+          "source": {
+            "title": "Automatons, for the people, shine at conference - Chinadaily.com.cn",
+            "url": "https://www.chinadaily.com.cn/a/202307/20/WS64b89876a31035260b81781d.html"
+          },
+          "eventIds": []
+        }
+      ]
+    },
+    "2024": {
+      "year": 2024,
+      "dates": "07-04/07-07",
+      "title": "共享控制的人形阵列与双臂折衣",
+      "references": [
+        {
+          "title": "【WAIC】展商名录｜WAIC 2024参展企业名单公布！",
+          "url": "https://www.sheitc.sh.gov.cn/zxxx/20240624/d334aeaca947423b9218946c5575298b.html"
+        },
+        {
+          "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+          "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+        },
+        {
+          "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+          "url": "https://news.qq.com/rain/a/20240706A03ES600"
+        }
+      ],
+      "records": [
+        {
+          "company": "人形机器人（上海）有限公司",
+          "id": "org-f56d747c27",
+          "item": "青龙",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "智元机器人 AGIBOT",
+          "id": "agi",
+          "item": "远征 A2",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "傅利叶 Fourier",
+          "id": "four",
+          "item": "GR-1",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "中电科机器人",
+          "id": "org-d7ac3b9ab4",
+          "item": "电科机器人一号",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "星动纪元 RobotEra",
+          "id": "era",
+          "item": "星动1号",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "开普勒",
+          "id": "kepler",
+          "item": "先行者 K1",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "乐聚机器人 Leju",
+          "id": "lej",
+          "item": "夸父四代",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "宇树科技 Unitree",
+          "id": "unit",
+          "item": "H1",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "达闼 CloudMinds",
+          "id": "cl",
+          "item": "海睿统一控制阵列动作",
+          "role": "现场联合展示",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "卓益得",
+          "id": "org-0a9a997153",
+          "item": "X02-LITE",
+          "role": "现场联合展示",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "清宝机器人",
+          "id": "org-2d64971450",
+          "item": "人形机器人",
+          "role": "现场联合展示",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "巨蟹智能",
+          "id": "org-ce561770e0",
+          "item": "小蟹",
+          "role": "现场联合展示",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "钛虎机器人",
+          "id": "org-69995de0f2",
+          "item": "瑶光",
+          "role": "现场联合展示",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "松延动力",
+          "id": "noetix",
+          "item": "Song",
+          "role": "现场联合展示",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "逐际动力 LimX Dynamics",
+          "id": "lim",
+          "item": "双足 P1 现场展示",
+          "role": "现场报道",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "Tesla",
+          "id": "tes",
+          "item": "Optimus Gen 2",
+          "role": "现场报道",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "傲鲨智能",
+          "id": "org-bc03677231",
+          "item": "启元 ETH 01",
+          "role": "现场报道",
+          "source": {
+            "title": "人形机器人先锋，列阵WAIC 2024！_腾讯新闻",
+            "url": "https://news.qq.com/rain/a/20240706A03ES600"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "穹彻智能 Noematrix",
+          "id": "noe",
+          "item": "双臂展开、识别并折叠柔性衣物",
+          "role": "现场报道",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "施耐德电气",
+          "id": "org-5622c3afaf",
+          "item": "睿动 IOT 魔方机器人",
+          "role": "现场报道",
+          "source": {
+            "title": "共商人工智能未来，世博展览馆再掀AI热潮",
+            "url": "https://www.shobserver.cn/wx/detail.do?id=768876"
+          },
+          "eventIds": []
+        }
+      ]
+    },
+    "2025": {
+      "year": 2025,
+      "dates": "07-26/07-29",
+      "title": "集成商展台、工业应用与触觉",
+      "references": [
+        {
+          "title": "人工智能大会7月26日举行 知识共创阵容系历届之最 展览展示面积首破7万平方米",
+          "url": "https://www.shanghai.gov.cn/nw4411/20250627/3220fdea33f8465bbb84d3e77ea32f57.html"
+        },
+        {
+          "title": "东浩兰生会展集团股份有限公司",
+          "url": "https://www.dlg-expo.com/Home/NewsDate/390?typeid=0"
+        },
+        {
+          "title": "《WAIC世界人工智能大会展商名录》（PDF文件） | AI工具集",
+          "url": "https://ai-bot.cn/ai-tutorials-2025072301/"
+        },
+        {
+          "title": "打拳击、煮咖啡、做康复训练......最大规模人形机器人亮相WAIC",
+          "url": "https://www.cls.cn/detail/2097220"
+        }
+      ],
+      "records": [
+        {
+          "company": "宇树科技 Unitree",
+          "id": "unit",
+          "item": "G1 拳击",
+          "role": "现场报道",
+          "source": {
+            "title": "打拳击、煮咖啡、做康复训练......最大规模人形机器人亮相WAIC",
+            "url": "https://www.cls.cn/detail/2097220"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "智平方 AI² Robotics",
+          "id": "alpha",
+          "item": "冰品、饮料服务与码垛",
+          "role": "现场报道",
+          "source": {
+            "title": "打拳击、煮咖啡、做康复训练......最大规模人形机器人亮相WAIC",
+            "url": "https://www.cls.cn/detail/2097220"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "傅利叶 Fourier",
+          "id": "four",
+          "item": "康复训练系统",
+          "role": "现场报道",
+          "source": {
+            "title": "打拳击、煮咖啡、做康复训练......最大规模人形机器人亮相WAIC",
+            "url": "https://www.cls.cn/detail/2097220"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "人形机器人（上海）有限公司",
+          "id": "org-f56d747c27",
+          "item": "国地中心青龙矩阵",
+          "role": "现场报道",
+          "source": {
+            "title": "打拳击、煮咖啡、做康复训练......最大规模人形机器人亮相WAIC",
+            "url": "https://www.cls.cn/detail/2097220"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "戴盟机器人 Daimon Robotics",
+          "id": "dai",
+          "item": "华为生态展台，Sparky 1 与 Daimon One",
+          "role": "合作方展台",
+          "source": {
+            "title": "新闻动态-戴盟（深圳）机器人科技有限公司",
+            "url": "https://www.dmrobot.com/news/233.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "穹彻智能 Noematrix",
+          "id": "noe",
+          "item": "通用操作能力与应用方案",
+          "role": "企业会后或现场自述",
+          "source": {
+            "title": "穹彻智能亮相2025世界人工智能大会：展示“软硬兼修”的技术与产品，打通从技术到应用的“任督二脉” | 穹彻智能",
+            "url": "https://www.noematrix.ai/news/Noematrix-WAIC-2025"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "他山科技 TaShan",
+          "id": "tash",
+          "item": "触觉产品展台采访",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC2025｜他山科技展示机器人触觉技术新成果-机器人在线视频频道！",
+            "url": "https://www.imrobotic.com/video/detail/2351.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "云深处 DEEP Robotics",
+          "id": "deep",
+          "item": "C1216",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "群核科技",
+          "id": "org-514b505db6",
+          "item": "C901，SpatialVerse 空间仿真",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "松延动力",
+          "id": "noetix",
+          "item": "E109",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "强脑科技",
+          "id": "org-eaf87eb8fe",
+          "item": "B127",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "智元机器人 AGIBOT",
+          "id": "agi",
+          "item": "C101",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "银河通用 Galbot",
+          "id": "gal",
+          "item": "B616",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "北京人形",
+          "id": "org-85cabe0cca",
+          "item": "C110",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "优理奇",
+          "id": "org-5753553a2a",
+          "item": "C1525（指南写作“优里奇”）",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "乐聚机器人 Leju",
+          "id": "lej",
+          "item": "C1520",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "开普勒",
+          "id": "kepler",
+          "item": "C126",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "魔法原子",
+          "id": "org-29a2efc1be",
+          "item": "B410",
+          "role": "展位指南",
+          "source": {
+            "title": "2025 WAIC探展攻略 | 具身智能篇-腾讯云开发者社区-腾讯云",
+            "url": "https://developer.cloud.tencent.com/article/2548975"
+          },
+          "eventIds": []
+        }
+      ]
+    },
+    "2026": {
+      "year": 2026,
+      "dates": "07-17/07-20",
+      "title": "触觉数采设备与多机工作流",
+      "references": [
+        {
+          "title": "WAIC 2026: Must-see exhibits_Participate and Explore",
+          "url": "https://english.shanghai.gov.cn/en-ParticipateExplore/20260717/36193160d9d94efb9c0aa5fa4fbed5fd.html"
+        },
+        {
+          "title": "展商名录｜WAIC 2026参展企业名单公布！_工业机器人-机器人在线",
+          "url": "https://www.imrobotic.com/news/detail/37628.html"
+        },
+        {
+          "title": "2026世界人工智能大会机器人亮点纷呈-新华网",
+          "url": "https://www.news.cn/photo/20260718/0e1550682c864824bbda0ab73cdb09f9/c.html"
+        },
+        {
+          "title": "International visitors impressed by embodied AI at WAIC 2026",
+          "url": "https://english.shanghai.gov.cn/en-ExpressNewsClips-Videos-WhatsNew/20260722/9e01b49240254863ba60af71deaa3d21.html"
+        }
+      ],
+      "records": [
+        {
+          "company": "智元机器人 AGIBOT",
+          "id": "agi",
+          "item": "远征 A3 打乒乓；同一展台另有茶艺表演",
+          "role": "现场报道",
+          "source": {
+            "title": "2026世界人工智能大会机器人亮点纷呈-新华网",
+            "url": "https://www.news.cn/photo/20260718/0e1550682c864824bbda0ab73cdb09f9/c.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "傅利叶 Fourier",
+          "id": "four",
+          "item": "GR Nano",
+          "role": "现场报道",
+          "source": {
+            "title": "2026世界人工智能大会机器人亮点纷呈-新华网",
+            "url": "https://www.news.cn/photo/20260718/0e1550682c864824bbda0ab73cdb09f9/c.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "宇树科技 Unitree",
+          "id": "unit",
+          "item": "GD-01",
+          "role": "现场报道",
+          "source": {
+            "title": "2026世界人工智能大会机器人亮点纷呈-新华网",
+            "url": "https://www.news.cn/photo/20260718/0e1550682c864824bbda0ab73cdb09f9/c.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "银河通用 Galbot",
+          "id": "gal",
+          "item": "拆垛、搬运、码放",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "乐聚机器人 Leju",
+          "id": "lej",
+          "item": "工厂生产线演示",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "节卡机器人 JAKA",
+          "id": "jaka",
+          "item": "重载机器人",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "优艾智合",
+          "id": "org-cdcf5cc520",
+          "item": "隙锋与移动机器人协同",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "擎朗智能 KEENON",
+          "id": "ke",
+          "item": "XMAN-R1 与挪瓦咖啡联合演示",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "苏度科技",
+          "id": "org-70c6f617fc",
+          "item": "四机协作装配电池模组",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "开普勒",
+          "id": "kepler",
+          "item": "麒麟四足",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "魔法原子",
+          "id": "org-29a2efc1be",
+          "item": "叠盒封胶",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "千觉机器人 Xense Robotics",
+          "id": "qian",
+          "item": "XTac UMI G1、VTLA；双臂折盒、耳机装配、与得物合作鞋垫取放",
+          "role": "企业会后或现场自述",
+          "source": {
+            "title": "触觉原生破局具身智能，千觉机器人WAIC 2026打造全栈触觉生态闭环-公司动态-新闻动态-千觉机器人",
+            "url": "https://www.xenserobotics.com/zh/article/387/detail/26"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "戴盟机器人 Daimon Robotics",
+          "id": "dai",
+          "item": "水果装盒、笔袋收纳、空包质检与操作数采",
+          "role": "企业会后或现场自述",
+          "source": {
+            "title": "新闻动态-戴盟（深圳）机器人科技有限公司",
+            "url": "https://www.dmrobot.com/news/219.html"
+          },
+          "eventIds": [
+            "M-dh-pgt"
+          ]
+        },
+        {
+          "company": "穹彻智能 Noematrix",
+          "id": "noe",
+          "item": "具身模型与操作场景",
+          "role": "企业会后或现场自述",
+          "source": {
+            "title": "穹彻智能亮相2026世界人工智能大会：让模型理解世界，让智能进入现实 | 穹彻智能",
+            "url": "https://www.noematrix.ai/news/Noematrix-WAIC2026"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "他山科技 TaShan",
+          "id": "tash",
+          "item": "TS-ECHO 指套",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "纬钛机器人",
+          "id": "vita",
+          "item": "VT-TacUMI-90 夹爪",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "华威科",
+          "id": "huaw",
+          "item": "UMI 触觉数采夹爪",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "途见科技",
+          "id": "tach",
+          "item": "TachinGlove 手套",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "墨现科技",
+          "id": "mx",
+          "item": "Bending 手套",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "悟通感控",
+          "id": "org-676988fec2",
+          "item": "THD500Y 全掌力手套",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "一目科技",
+          "id": "org-5dd8b726b2",
+          "item": "视触觉夹爪辅助移液",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "大寰机器人 DH-Robotics",
+          "id": "dh",
+          "item": "触觉夹爪与末端产品；PGT 与戴盟合作",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          },
+          "eventIds": [
+            "M-dh-pgt"
+          ]
+        },
+        {
+          "company": "星动纪元 RobotEra",
+          "id": "era",
+          "item": "H3-A501",
+          "role": "展位指南",
+          "source": {
+            "title": "投后企业动态：2026WAIC逛展指南（璞跃生态版）_上海世博中心_机器人_人工智能",
+            "url": "https://www.sohu.com/a/1050729890_621617"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "加速进化 Booster Robotics",
+          "id": "boost",
+          "item": "H3-C210",
+          "role": "展位指南",
+          "source": {
+            "title": "投后企业动态：2026WAIC逛展指南（璞跃生态版）_上海世博中心_机器人_人工智能",
+            "url": "https://www.sohu.com/a/1050729890_621617"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "灵心巧手 Linker Hand",
+          "id": "link",
+          "item": "H3-B122，预告 O30、L30 Pro",
+          "role": "展位指南",
+          "source": {
+            "title": "WAIC 2026现场见！中科英智投后企业逛展指南",
+            "url": "https://laoyaoba.com/n/1064786"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "深涌智能",
+          "id": "org-9b7729233c",
+          "item": "李卓，物理 AI 初创路演预告",
+          "role": "论坛日程",
+          "source": {
+            "title": "投后企业动态：2026WAIC逛展指南（璞跃生态版）_上海世博中心_机器人_人工智能",
+            "url": "https://www.sohu.com/a/1050729890_621617"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "纽娲机器人",
+          "id": "org-c56527f57d",
+          "item": "杨睿刚，论坛日程",
+          "role": "论坛日程",
+          "source": {
+            "title": "投后企业动态：2026WAIC逛展指南（璞跃生态版）_上海世博中心_机器人_人工智能",
+            "url": "https://www.sohu.com/a/1050729890_621617"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "逐际动力 LimX Dynamics",
+          "id": "lim",
+          "item": "TRON2 模块化多形态本体",
+          "role": "现场报道",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "临界点",
+          "id": "org-f24ff819b7",
+          "item": "OmniPicker 3 集成华威科电子皮肤",
+          "role": "现场报道",
+          "source": {
+            "title": "WAIC上的触觉赛道：抢占灵巧手之外的另一大订单入口 - 科技区角",
+            "url": "https://www.x-techcon.com/article/167382.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "矩阵超智",
+          "id": "org-853010eded",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "松延动力",
+          "id": "noetix",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "青心意创",
+          "id": "org-84c37fa5c2",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "中科慧灵",
+          "id": "org-973fc8560a",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "PND Botics",
+          "id": "org-afa734b729",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "动易科技",
+          "id": "org-1c790d1726",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "浩海星空",
+          "id": "org-78c750a7b4",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "超维动力",
+          "id": "org-f07813b0d0",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "灵初智能 PsiBot",
+          "id": "psi",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "优理奇",
+          "id": "org-5753553a2a",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "极智嘉",
+          "id": "org-ee3fe8ea6c",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "零次方",
+          "id": "org-5c38d0d039",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "天链",
+          "id": "org-f33f9ae29a",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "睿尔曼",
+          "id": "org-88596fb6c5",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "鹿明",
+          "id": "org-b3b3d25818",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "云深处 DEEP Robotics",
+          "id": "deep",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "五八智能",
+          "id": "org-a3ecc45eb9",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "智身科技",
+          "id": "org-0213fcbfa6",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "晨昏线",
+          "id": "org-451fca82e3",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "灵境智源",
+          "id": "org-1be0f0afb5",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "中科第五纪",
+          "id": "org-863f4d5983",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "速腾聚创",
+          "id": "org-906d37013e",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "傲意科技",
+          "id": "org-e1cc5598b4",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "中科硅纪",
+          "id": "org-dea05aaa74",
+          "item": "走访报道列为参与展示方，具体型号待核",
+          "role": "现场报道列名",
+          "source": {
+            "title": "走访100+机器人展台：拐点已至，具身智能进入千行百业｜WAIC 2026 | 雷峰网",
+            "url": "https://www.leiphone.com/category/robot/s4U35M5M7H9WA1eT.html"
+          },
+          "eventIds": []
+        },
+        {
+          "company": "千寻智能 Spirit AI",
+          "id": "spirit",
+          "item": "Moz1 在展区收拾物品，报道具名 Spirit v1.6",
+          "role": "现场报道",
+          "source": {
+            "title": "遇见独角兽｜千寻智能在 WAIC 展示 Moz1 与 Spirit v1.6",
+            "url": "https://kw.beijing.gov.cn/ztzl/rdzt/kjrmt/202608/t20260812_4819478.html"
+          },
+          "eventIds": []
+        }
+      ]
+    }
+  },
+  "eventGroups": [
+    {
+      "page": "1603.02199",
+      "title": "Google 把多台机械臂的抓取经验用于同一套策略",
+      "records": [
+        "1603.02199",
+        "K12"
+      ]
+    },
+    {
+      "page": "1806.10293",
+      "title": "QT-Opt 从 58 万次抓取中学到了什么？",
+      "records": [
+        "1806.10293",
+        "K13"
+      ]
+    },
+    {
+      "page": "2212.06817",
+      "title": "RT-1 把数百种语言指令接到同一套机器人策略",
+      "records": [
+        "2212.06817",
+        "K14"
+      ]
+    },
+    {
+      "page": "2307.15818",
+      "title": "RT-2 把网页知识带进机器人",
+      "records": [
+        "2307.15818",
+        "K15"
+      ]
+    },
+    {
+      "page": "2310.08864",
+      "title": "Open X-Embodiment 与 RT-X 把多家实验室的数据放到一起",
+      "records": [
+        "2310.08864",
+        "K16"
+      ]
+    },
+    {
+      "page": "K69",
+      "title": "优必选在港上市，从发售价到首日交易",
+      "records": [
+        "K69",
+        "K70"
+      ]
+    },
+    {
+      "page": "2410.24164",
+      "title": "Physical Intelligence 发布 π₀，语言指令连到连续动作",
+      "records": [
+        "2410.24164",
+        "K18"
+      ]
+    },
+    {
+      "page": "K72",
+      "title": "越疆在港上市，发售结果与挂牌首日",
+      "records": [
+        "K72",
+        "K73"
+      ]
+    },
+    {
+      "page": "2503.14734",
+      "title": "NVIDIA 在 GTC 发布 GR00T N1",
+      "records": [
+        "2503.14734",
+        "K41"
+      ]
+    },
+    {
+      "page": "G00",
+      "title": "GEN-0 的规模实验，哪些收益已经在真机上出现？",
+      "records": [
+        "G00",
+        "K29"
+      ]
+    },
+    {
+      "page": "2511.14759",
+      "title": "Physical Intelligence 用执行经验和人工纠错更新 π*₀.₆",
+      "records": [
+        "2511.14759",
+        "K99"
+      ]
+    },
+    {
+      "page": "G01",
+      "title": "GEN-1 在包装任务上检验可靠性与速度",
+      "records": [
+        "G01",
+        "K30"
+      ]
+    },
+    {
+      "page": "M-tash-fund",
+      "title": "他山科技披露 B 轮融资与两处触觉数采中心",
+      "records": [
+        "M-tash-fund",
+        "M-tash-data"
+      ]
+    },
+    {
+      "page": "2607.20033",
+      "title": "自变量 HOST 从一段人类视频获取操作技能",
+      "records": [
+        "2607.20033",
+        "K61"
+      ]
+    },
+    {
+      "page": "S01",
+      "title": "Skild S1 用示范上下文指定长任务",
+      "records": [
+        "S01",
+        "K26"
+      ]
+    },
+    {
+      "page": "G15",
+      "title": "GEN-1.5 看一次示范后，机器人能学会什么？",
+      "records": [
+        "G15",
+        "K32"
+      ]
+    },
+    {
+      "page": "K89",
+      "title": "RoboDojo 同季记录，三个团队怎样利用执行反馈？",
+      "records": [
+        "K89",
+        "K90",
+        "K91"
+      ]
+    },
+    {
+      "page": "2611.06768",
+      "title": "PyRUA-REAL 把真机交互经验保存为可执行技能",
+      "records": [
+        "2611.06768",
+        "K76"
+      ]
+    },
+    {
+      "page": "2611.31535",
+      "title": "两项独立工作怎样把语言目标落实到三维动作？",
+      "records": [
+        "2611.31535",
+        "2611.31126"
+      ]
+    }
+  ]
+}
