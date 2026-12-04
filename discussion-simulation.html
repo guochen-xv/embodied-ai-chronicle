@@ -110,7 +110,7 @@
 </article>
 <article id="applications"><h2>仿真应用</h2>
 <p>一套仿真环境可以生成示范，供模仿学习使用。它也可以让策略反复试错，学习零件接触后怎样调整位姿。已有策略还可以在上机之前进入仿真环境，检查它会在哪一步失败。人类操作视频还提供了另一种起点。通过重建物体、校正接触，研究者可以在仿真里试验人手的动作如何迁移到机器人。</p>
-<nav class="reportToc" aria-label="仿真应用内容"><a href="#demonstrations">生成训练数据</a><a href="#transfer">训练控制策略</a><a href="#evaluation">上机前评测</a><a href="#real2sim">从人类示范到机器人技能</a></nav>
+<nav class="reportToc" aria-label="仿真应用内容"><a href="#demonstrations">生成训练数据</a><a href="#transfer">训练控制策略</a><a href="#evaluation">上机前评测</a><a href="#real2sim">从人类示范到机器人技能</a><a href="#executable-worlds">可执行仿真场景的构建与检验</a></nav>
 <section id="demonstrations" class="use-case"><h3>生成训练数据</h3>
 <section class="reportPart" id="mimicgen"><h4>2023–2025 · MimicGen 从一段示范里保留什么</h4>
 <p>装配三件式零件时，零件挪了位置，原样回放整条轨迹会抓空。MimicGen 把人工示范切成若干段，分别记录末端相对当前操作物体的运动。换一组初始位姿后，系统把各段变换到新物体的坐标系，连接各段，在仿真里执行，并保留成功轨迹。这样可以重复使用一段抓取或对齐动作，前提是任务仍可按原来的步骤完成。</p>
@@ -226,6 +226,22 @@
 </tbody></table></div>
 <p>若重点关注手指接触误差，可以对读 SPIDER 和 Do as I Do。前者从已有三维运动和物体网格出发，以并行物理仿真修正接触。后者从单目视频估计手和物体的运动，再搜索可行的机器人动作。Demo2Skill 在表 2 和表 3 分别与它们比较，两个表使用不同数据集。</p>
 <div class="reportRefs"><a href="https://arxiv.org/html/2606.19333v1">Do as I Do</a> · <a href="https://arxiv.org/html/2606.12604v1">EgoEngine</a> · <a href="https://arxiv.org/html/2511.09484v1">SPIDER</a> · <a href="https://arxiv.org/html/2609.28660v1">Morphometric Imitation</a></div></section>
+</section>
+<section id="executable-worlds" class="use-case"><h3>可执行仿真场景的构建与检验</h3>
+<p>RialTo 和 RoboSnap 已经把真实场景带入仿真。两篇 2026 年 11 月的工作进一步用 Agent 组织场景构建和验证。Real2Worlds2Real 检验这些场景能否改进真机策略。EnRealWorld 则给生成场景施加干预，检验物体在新条件下怎样运动。</p>
+<section class="reportPart" id="real2worlds2real"><h4>Real2Worlds2Real：从重建场景到真机策略</h4>
+<p>系统先从图像或录像重建任务场景，再改变物体、布局和背景，生成能执行同类任务的仿真变体。若输入包含物体运动，Agent 可以试跑不同摩擦、质量等参数，把仿真轨迹与原录像对齐后再校准。建好的场景用于生成示范和训练策略，仿真回合的失败也用于决定下一轮补什么数据、怎么改策略。</p>
+<div class="films"><figure><video controls playsinline preload="none" poster="assets/simulation-media/real2sim/r2w-post-real.webp" aria-label="作者对照录像 · 真机叠杯。"><source src="https://real2worlds2real.github.io/assets/media/pair/cup_real.mp4?v=20261126" type="video/mp4"></video><figcaption>作者对照录像 · 真机叠杯。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/real2sim/r2w-post-twin.webp" aria-label="作者对照录像 · 同一任务的数字孪生。"><source src="https://real2worlds2real.github.io/assets/media/pair/cup_twin.mp4?v=20261126" type="video/mp4"></video><figcaption>作者对照录像 · 同一任务的数字孪生。</figcaption></figure></div>
+<p>表 1(a) 对比了场景质量对真机策略更新的影响。每项任务先用 60 条真机示范训练同一个 ACT 初始策略，各组再用等量数据和同一种残差强化学习方法更新。装齿轮时，在作者重建的场景中更新后，真机成功 28/30 次。使用 SimFoundry 重建时为 12/30，追加真机交互数据的组为 26/30。作者指出，SimFoundry 的资产缺少齿轮齿形，轴间距也有偏差。这会改变装配时哪些姿态能够对准。</p>
+<p>图 4(b) 另测场景多样性。固定 Diffusion Policy 和 1,000 条仿真示范，把训练场景从 10 个增至 1,000 个，策略在 100 个未见仿真场景中的叠杯表现上升。这个实验证明的是该任务的仿真泛化收益。真机装配的证据来自表 1 的另一组实验。</p>
+<figure><img src="assets/simulation-media/real2sim/r2w-fig.webp" loading="lazy" alt="Real2Worlds2Real 图 3。从实景重建到可执行仿真变体，几何和物理参数都可以根据测试结果修改。"><figcaption>Real2Worlds2Real 图 3。从实景重建到可执行仿真变体，几何和物理参数都可以根据测试结果修改。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2611.31098v2#S4.T1">论文 v2 · 真机对照表 1</a> · <a href="https://arxiv.org/html/2611.31098v2#S4.F4">图 4 · 示范量与场景数量</a> · <a href="https://real2worlds2real.github.io/">项目页与演示</a></div></section>
+<section class="reportPart" id="enrealworld"><h4>EnRealWorld：用物理干预检验生成场景</h4>
+<p>EnRealWorld 可以从视频、文字或图纸构建场景。Manager 把需求整理成可检验的条件，Engineer 创建或修改仿真，Researcher 独立决定施加什么干预。比如单看桌上静止的碗，无法知道它是否受重力作用。把碗移出桌沿后释放，才能检验它是否落地。门的动画能正常播放，也要另测遇到障碍物时是否会发生碰撞。</p>
+<figure><video controls playsinline preload="none" poster="assets/simulation-media/real2sim/enreal-poster.webp" aria-label="Video2World 折布案例。左为 DROID 原录像，右为 EnRealWorld 生成的可执行仿真。"><source src="https://zihanguo1024.github.io/EnRealWorld/assets/v2w/gpt/03_droid-cloth-fold/pair.mp4" type="video/mp4"></video><figcaption>Video2World 折布案例。左为 DROID 原录像，右为 EnRealWorld 生成的可执行仿真。</figcaption></figure>
+<figure><img src="assets/simulation-media/real2sim/enreal-fig.webp" loading="lazy" alt="EnRealWorld 图 5。比较桌面内外释放碗的落点，以及启用碰撞后门遇到障碍物的响应。"><figcaption>EnRealWorld 图 5。比较桌面内外释放碗的落点，以及启用碰撞后门遇到障碍物的响应。</figcaption></figure>
+<p>在 PhysCodeGym 的 43 项干预测试上，使用同一个 GPT-6.1 Sol，加入 EnRealWorld 后构建失败数由 19 降至 6，平均物理评分由 0.321 升至 0.416。在 Video2World 的 39 项任务上，完整系统为 53.55 分，单独使用基础 Agent 为 46.00 分。两组分数衡量的是生成世界的可执行性和行为，论文的实验没有训练或测试迁移到真机的机器人策略。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2611.36327v1#S4.T4">论文 · 物理干预测试表 4</a> · <a href="https://arxiv.org/html/2611.36327v1#S4.T5">表 5 · Video2World 消融</a> · <a href="https://zihanguo1024.github.io/EnRealWorld/#video2world">项目页 · 仿真与参考录像对照</a></div></section>
 </section></article>
 <footer><a href="#top" aria-label="返回专题开头">回到专题开头 ↑</a>　<a href="index.html#timeline">返回双线时间轴</a></footer>
 </main><script src="assets/benchmark-tasks.js"></script><script src="assets/task-browser.js"></script></body></html>

@@ -110,4 +110,9 @@
   }
   document.addEventListener('click',forward,true);
   document.addEventListener('auxclick',forward,true);
+
+  // All site pages load this script, including reports opened as local files.
+  const viewer = document.createElement('script');
+  viewer.src = new URL('image-viewer.js', document.currentScript.src);
+  document.head.append(viewer);
 })();

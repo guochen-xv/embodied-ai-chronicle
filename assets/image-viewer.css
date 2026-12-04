@@ -1,0 +1,63 @@
+.imageViewerThumbnail { cursor:zoom-in }
+.imageViewerThumbnail:focus-visible { outline:2px solid var(--rust, #a5472c); outline-offset:4px }
+body:has(> .imageViewer[open]) { overflow:hidden }
+
+dialog.imageViewer {
+  box-sizing:border-box;
+  position:fixed;
+  inset:0;
+  width:min(96vw, 1600px);
+  height:92dvh;
+  max-width:none;
+  max-height:none;
+  margin:auto;
+  padding:0;
+  color:#eeeeea;
+  background:#202320;
+  border:1px solid #5a5e56;
+  box-shadow:0 16px 60px #0006;
+}
+.imageViewer::backdrop { background:#121512bf }
+.imageViewerFrame { height:100%; display:flex; flex-direction:column }
+.imageViewer .imageViewerBar {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px clamp(9px, 2vw, 22px);
+  border-bottom:1px solid #4a4f47;
+}
+.imageViewer .imageViewerBar h2 {
+  flex:1;
+  margin:0;
+  font:600 15px/1.4 system-ui, sans-serif;
+  letter-spacing:normal;
+}
+.imageViewerBar button {
+  color:inherit;
+  background:transparent;
+  border:1px solid #70756c;
+  padding:4px 10px;
+  min-height:38px;
+  font:500 13px/1.2 system-ui, sans-serif;
+  cursor:pointer;
+}
+.imageViewerBar button[aria-pressed="true"] { background:#eeeeea; color:#202320 }
+.imageViewerBar button:last-child { min-width:38px; font-size:23px }
+.imageViewerBar button:focus-visible { outline:2px solid #eeb79f; outline-offset:2px }
+.imageViewerStage { flex:1; min-height:0; min-width:0; overflow:auto; background:#141714 }
+.imageViewerStage img { display:block; width:100%; height:100%; object-fit:contain }
+.imageViewerNaturalSize .imageViewerStage img {
+  width:auto;
+  height:auto;
+  max-width:none;
+  margin:auto;
+}
+.imageViewer .imageViewerCaption {
+  margin:0;
+  padding:8px clamp(9px, 2vw, 22px);
+  max-height:16vh;
+  overflow:auto;
+  color:#eeeeea;
+  font:13px/1.5 system-ui, sans-serif;
+  border-top:1px solid #4a4f47;
+}
