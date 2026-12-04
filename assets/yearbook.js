@@ -701,17 +701,18 @@ window.YEARBOOK = {
       "id": "annal-demonstrations",
       "anchor": "2402.10329",
       "period": "2024 年 2–3 月",
-      "title": "UMI 手持示范与目标机器人数据",
+      "title": "UMI 与 DROID：手持示范和真机数据",
       "lane": "a",
       "members": [
         "2402.10329",
-        "2403.12945",
-        "K50",
-        "K56",
-        "K62"
+        "2403.12945"
       ],
-      "lead": "2024 年 2 月公开的 Universal Manipulation Interface（UMI）允许操作者手持夹爪在真实环境中完成任务。腕部视野、末端运动与夹爪开合同时被记录，采集时无需在每个场景布置机械臂。同期的 DROID 则将机器人带入多处真实环境，直接记录机器人执行。",
+      "lead": "2024 年 2 月，UMI 用便携式夹爪记录腕部画面、末端轨迹和开口宽度，再训练策略在目标机器人上执行。3 月公开的 DROID 则统一真机平台，在数百个场景采集机器人观测与动作。",
       "links": [
+        [
+          "discussion-data.html",
+          "数采专题 · 机器人示范数据"
+        ],
         [
           "discussion-scaling.html#human",
           "人类示范与真机适配预算"
@@ -735,8 +736,8 @@ window.YEARBOOK = {
       ],
       "sections": [
         [
-          "示范端与执行端",
-          "手持装置可以在住宅、办公室等场所重复使用，但人的手臂与目标机械臂有不同的可达空间。将示范用于控制前，仍须对齐相机、工具中心点和夹爪动作，并处理执行延迟。对接触任务，末端几何和夹持方式还会改变同一条轨迹的实际结果。",
+          "UMI：同一策略怎样适配真机时序",
+          "摆杯实验中，操作员用手持夹爪采集示范，机器人策略预测相对末端位姿和开口宽度。在动态投掷中，控制策略不变，取消延迟补偿后，成功率由 105/120 降至 69/120。",
           [
             {
               "src": "https://umi-gripper.github.io/videos/task_cup_arrangement_1x_compressed.mp4",
@@ -748,20 +749,14 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "DROID 将机械臂带到采集现场",
-          "DROID 直接记录机器人在真实场景中的观测和动作。手持 UMI 减少了搬运、布置机器人的工作，但也把动作标定和复现留到了部署阶段。两条路径对接触力、遮挡和执行延迟的记录条件不同。",
+          "DROID：标准化设备进入不同场景",
+          "DROID 的 13 家机构在 564 个场景记录约 7.6 万条真机轨迹。与手持数据相比，轨迹包含机械臂执行后的实际状态；采集成本也包括设备搬运、标定与复位。",
           [
             {
               "type": "img",
-              "src": "assets/umi-hardware.webp",
-              "caption": "UMI 手持装置，腕部相机随夹爪运动。",
-              "source": "https://umi-gripper.github.io/"
-            },
-            {
-              "src": "assets/droid.webp",
-              "caption": "DROID 数据采集平台。机械臂、外部相机和腕部相机一同进入实际使用场景。",
-              "source": "https://droid-dataset.github.io/",
-              "type": "img"
+              "src": "assets/yearbook-media/teaching-droidfig.webp",
+              "caption": "DROID 图 1。移动桌承载机械臂与相机，操作者通过手柄控制末端运动。",
+              "source": "https://arxiv.org/html/2403.12945v1"
             }
           ]
         ]

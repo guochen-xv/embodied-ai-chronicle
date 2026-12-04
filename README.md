@@ -10,7 +10,7 @@
 - [企业专题](companies/index.html) · 研究团队、产品迭代、演示与客户记录
 - [具身 Agent](discussion-agents.html) · [世界模型](discussion-world-models.html) · [强化学习](discussion-rl.html)
 - [规模实验](discussion-scaling.html) · [上下文学习](discussion-icl.html) · [跨机械臂泛化](discussion-arms.html)
-- [触觉](discussion-tactile.html) · [仿真与评测](discussion-simulation.html) · [企业比较](discussion-companies.html)
+- [数据采集](discussion-data.html) · [触觉](discussion-tactile.html) · [仿真与评测](discussion-simulation.html) · [企业比较](discussion-companies.html)
 
 ## 本地运行
 

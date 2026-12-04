@@ -201,7 +201,7 @@ function timeline(){
  let last=-1,lastDate='';let mobile=currentList.map(e=>{let i=idEra(e),mark=i===last?'':`<div class="mobileRange" data-era="${i}">${eras[i].name} · ${eras[i].period}<small>${esc(eras[i].note)}</small></div>`;last=i;const dateLabel=e.date===lastDate?'':'<time class="mobileDate">'+shortDate(e)+'</time>';lastDate=e.date;return mark+dateLabel+`<div class="mobRow ${e.lane}">${node(e)}${editionButton(e)}${e.expo&&e.expo===route.expo?'<div data-mobile-expo></div>':''}</div>`}).join('');
  return `<div class="wrap">${route.company?profile(directory[route.company]):cover()}<section class="timelineSec" id="atlas"><div class="timelineHead"><div class="sectionbar"><div class="sectiontitle"><h2>${curated?'历史年鉴':route.company?'公司时间轴':'事件时间轴'}</h2><div class="legend"><span><i class="dot"></i>学术</span><span><i class="dot i"></i>产业</span></div></div><div class="toolbar">${curated?'':orgMenu()+selectTopics()+'<a class="plain" href="#timeline">返回年鉴 ↗</a>'}<div class="nearPan"><button class="control" data-pan="-1" aria-label="向前浏览时间轴">←</button><button class="control" data-pan="1" aria-label="向后浏览时间轴">→</button></div></div></div>${eraBar(currentList)}</div>${currentList.length?'<p class="eraLens" id="eraLens">'+eraLens(firstEra)+'</p>':''}
  <div id="relInfo" aria-live="polite"></div>${currentList.length?`<div class="axis-scroll" tabindex="0" aria-label="双轨时间轴，左右方向键浏览"><div class="axis-track">${track}</div></div><div class="mobileSeq">${mobile}</div>`:empty()}
- <div data-desktop-expo></div><div class="axisfoot"><div><span id="eraCaption"></span></div><div class="desktopNav"><span>← → 方向键横向浏览</span></div></div></section>${route.company?'':`<section class="section discussionShelf" aria-labelledby="discussion-heading"><h2 id="discussion-heading">专题讨论</h2><a href="discussion-arms.html"><img src="assets/famulus.webp" loading="lazy" alt=""><div><small>工业操作 · 六轴机械臂</small><h3>具身研究有必要追求跨机械臂泛化吗？</h3><p>从六轴的“甜点区”出发，讨论为什么更值得研究从人类示范到一款机械臂的迁移。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-world-models.html"><img src="assets/wm-g1.jpg" loading="lazy" alt=""><div><small>世界模型 · 操作与全身控制</small><h3>机器人怎样用世界模型？</h3><p>比较世界模型在机器人规划、策略训练和仿真评测中的作用。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-rl.html"><img src="assets/rl/grasp.webp" loading="lazy" alt=""><div><small>强化学习 · 真机操作</small><h3>从真机试错到 VLA 后训练</h3><p>从抓取与插接实验，读到 RECAP 的分轮更新、RL Token 的在线控制器和世界模型中的试错。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-scaling.html"><img src="assets/research/generalist-real_robot_success_rate_scaling.webp" loading="lazy" alt=""><div><small>Scaling · 机器人操作</small><h3>扩大训练规模，何时能提高真机成功率？</h3><p>对读预训练误差与真机实验，比较数据量、任务覆盖和目标机器人适配预算。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-icl.html"><img src="assets/icl-study/gen-robot.webp" loading="lazy" alt=""><div><small>上下文学习 · 机器人操作</small><h3>机器人如何从一段示范中学习？</h3><p>从选对目标、跟随指定路径到完成整道工序，比较一段示范能教给机器人什么。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-agents.html"><img src="assets/agent-recover.webp" loading="lazy" alt=""><div><small>具身 Agent · 技能、轨迹与真机</small><h3>GPT-6 Astra 前后的具身 Agent 研究</h3><p>从技能选择、执行记忆与 VLA 编排，到跨任务评测和降低推理开销的蒸馏实验。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-tactile.html"><img src="assets/research-media/touch/gorig-5.webp" loading="lazy" alt=""><div><small>触觉 · 感知与控制</small><h3>触觉何时改变机器人的动作？</h3><p>从 2026 年的真机对照看触觉预训练、接触预测与动作修正。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-simulation.html"><img src="assets/simulation-media/kitchen.webp" loading="lazy" alt=""><div><small>机器人仿真</small><h3>Benchmark 与仿真应用</h3><p>查阅六套操作基准的任务与协议，比较仿真在数采、策略训练和上机评测中的实验结果。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-companies.html"><img src="assets/bmw.webp" loading="lazy" alt=""><div><small>产业研究 · 中美企业</small><h3>具身公司比较：技术路线、资本与部署</h3><p>对照模型的真机试验、整机的客户作业和数采商的交付记录，逐轮核对同行资本披露。</p></div><span aria-hidden="true">↗</span></a></section>`}</div>`;
+ <div data-desktop-expo></div><div class="axisfoot"><div><span id="eraCaption"></span></div><div class="desktopNav"><span>← → 方向键横向浏览</span></div></div></section>${route.company?'':`<section class="section discussionShelf" aria-labelledby="discussion-heading"><h2 id="discussion-heading">专题讨论</h2><a href="discussion-arms.html"><img src="assets/famulus.webp" loading="lazy" alt=""><div><small>工业操作 · 六轴机械臂</small><h3>具身研究有必要追求跨机械臂泛化吗？</h3><p>从六轴的“甜点区”出发，讨论为什么更值得研究从人类示范到一款机械臂的迁移。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-world-models.html"><img src="assets/wm-g1.jpg" loading="lazy" alt=""><div><small>世界模型 · 操作与全身控制</small><h3>机器人怎样用世界模型？</h3><p>比较世界模型在机器人规划、策略训练和仿真评测中的作用。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-rl.html"><img src="assets/rl/grasp.webp" loading="lazy" alt=""><div><small>强化学习 · 真机操作</small><h3>从真机试错到 VLA 后训练</h3><p>从抓取与插接实验，读到 RECAP 的分轮更新、RL Token 的在线控制器和世界模型中的试错。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-data.html"><img src="assets/collection-media/television.webp" loading="lazy" alt=""><div><small>数采专题 · 机器人示范数据</small><h3>机器人示范数据：从遥操作到人类视频</h3><p>拖动示教、遥操作、手持示范与人类视频生成。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-scaling.html"><img src="assets/research/generalist-real_robot_success_rate_scaling.webp" loading="lazy" alt=""><div><small>Scaling · 机器人操作</small><h3>扩大训练规模，何时能提高真机成功率？</h3><p>对读预训练误差与真机实验，比较数据量、任务覆盖和目标机器人适配预算。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-icl.html"><img src="assets/icl-study/gen-robot.webp" loading="lazy" alt=""><div><small>上下文学习 · 机器人操作</small><h3>机器人如何从一段示范中学习？</h3><p>从选对目标、跟随指定路径到完成整道工序，比较一段示范能教给机器人什么。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-agents.html"><img src="assets/agent-recover.webp" loading="lazy" alt=""><div><small>具身 Agent · 技能、轨迹与真机</small><h3>GPT-6 Astra 前后的具身 Agent 研究</h3><p>从技能选择、执行记忆与 VLA 编排，到跨任务评测和降低推理开销的蒸馏实验。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-tactile.html"><img src="assets/research-media/touch/gorig-5.webp" loading="lazy" alt=""><div><small>触觉 · 感知与控制</small><h3>触觉何时改变机器人的动作？</h3><p>从 2026 年的真机对照看触觉预训练、接触预测与动作修正。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-simulation.html"><img src="assets/simulation-media/kitchen.webp" loading="lazy" alt=""><div><small>机器人仿真</small><h3>Benchmark 与仿真应用</h3><p>查阅六套操作基准的任务与协议，比较仿真在数采、策略训练和上机评测中的实验结果。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-companies.html"><img src="assets/bmw.webp" loading="lazy" alt=""><div><small>产业研究 · 中美企业</small><h3>具身公司比较：技术路线、资本与部署</h3><p>对照模型的真机试验、整机的客户作业和数采商的交付记录，逐轮核对同行资本披露。</p></div><span aria-hidden="true">↗</span></a></section>`}</div>`;
 }
 function drawConnections(){
  const track=document.querySelector('.axis-track');if(!track||isMobile()||isYearbook(route))return;
@@ -476,6 +476,40 @@ function article(e){
  ${relations.length?`<section class="module"><h3>双线证据</h3>${relations.map(r=>`<details><summary>${esc(r.kind)}</summary><p>${esc(r.why)}。${esc(r.limit)}。</p>${cross(e.id===r.p?r.c:r.p)}</details>`).join('')}</section>`:''}</aside></div>
  ${e.id.startsWith('WAIC')?`<p><a class="backlink" href="atlas.html#waic-${e.date.slice(0,4)}">查看本届参展方、展品与逐条来源 ↗</a></p>`:researchIds.has(e.id)?`<p><a class="backlink" href="research.html#ev-${encodeURIComponent(e.id)}">查看这一节点的研究增补 ↗</a></p>`:''}<div class="articleFoot"><div>${prev?`<a href="${readURL(prev.id)}"><small>← 上一篇 · ${shortDate(prev)}</small>${esc(prev.title)}</a>`:''}</div><a class="backlink" href="${back}" data-back>回到${route.from==='index'?'索引':'时间轴'}</a><div>${next?`<a href="${readURL(next.id)}"><small>下一篇 · ${shortDate(next)} →</small>${esc(next.title)}</a>`:''}</div></div></article>`;
 }
+function returnToTimeline(report) {
+ if(route.view!=='timeline'||!report)return false;
+ const list=main.querySelector(isMobile()?'.mobileSeq':'.axis-track');
+ if(!list)return false;
+ const findCard=id=>list.querySelector('[data-event="'+CSS.escape(id)+'"]');
+ let card=findCard(report.id);
+ if(!card&&isYearbook(route)){
+  const chapters=[...(owners.get(canonical(report.id))||[])];
+  const chapter=chapters.find(item=>item.id===opener?.dataset.event)||chapters[0];
+  if(chapter)card=findCard(chapter.id);
+ }else if(!card&&report.yearbook){
+  card=findCard(canonical(report.primary.id));
+ }
+ if(!card)return false;
+ const bounds=card.getBoundingClientRect();
+ const top=siteHeader.offsetHeight+main.querySelector('.timelineHead').offsetHeight;
+ const box=main.querySelector('.axis-scroll');
+ const track=box.getBoundingClientRect();
+ if(card!==opener||bounds.top<top||bounds.bottom>innerHeight||
+    (!isMobile()&&(bounds.left<track.left||bounds.right>track.right))){
+  if(isMobile()){
+   const date=card.closest('.mobRow').previousElementSibling;
+   const target=date?.matches('.mobileDate')?date:card;
+   window.scrollBy({top:target.getBoundingClientRect().top-top-12,behavior:'instant'});
+  }else{
+   main.querySelector('.timelineSec').scrollIntoView({block:'start',behavior:'instant'});
+   box.scrollTo({left:card.closest('.col').offsetLeft,behavior:'instant'});
+   card.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+  }
+ }
+ updateEra(idEra(byId.get(card.dataset.event)));
+ card.focus({preventScroll:true});
+ return true;
+}
 function render(restore=null){
  const previous=route, next=parse(), event=byId.get(next.id);
  if(next.view==='read' && next.id==='annal-figure-c'){location.replace('discussion-companies.html'+location.search+'#figure');return;}
@@ -516,7 +550,9 @@ function render(restore=null){
  }
  if(closing&&backgroundRoute&&key(backgroundRoute)===key(route)){
   backgroundRoute=route;
-  (opener?.isConnected?opener:main).focus({preventScroll:true});
+  if(!returnToTimeline(byId.get(previous.id))){
+   (opener?.isConnected?opener:main).focus({preventScroll:true});
+  }
   opener=null;
   return;
  }
