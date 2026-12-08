@@ -63,13 +63,13 @@
 <nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
 </div></header>
 <main id="top">
-<header><div class="topicMeta"><small>仿真专题 · 机器人操作 · 资料截至 2026 年 11 月 30 日</small><div class="topicLinks"><a href="discussion-world-models.html#uses">世界模型专题</a></div></div>
+<header><div class="topicMeta"><small>仿真专题 · 机器人操作 · 2026 年 12 月补充</small><div class="topicLinks"><a href="discussion-world-models.html#uses">世界模型专题</a></div></div>
 <h1>机器人仿真</h1>
 <nav class="module-links" aria-label="专题模块"><a href="#benchmarks">Benchmark · 操作基准</a><a href="#applications">仿真应用</a></nav>
 </header>
 <article id="benchmarks"><h2>Benchmark · 操作基准</h2>
 <p>CALVIN 让机械臂连续执行五条指令，RoboDojo 则能给一次尚未完成的叠碗操作记部分分数。比较模型前，先看基准给机器人布置了什么任务、换了哪些初始条件，以及怎样判定成功。</p>
-<nav class="reportToc" aria-label="Benchmark 内容"><a href="#protocols">六套基准的评测协议</a><a href="#robodojo">RoboDojo 的评分与演示</a><a href="#libero-robustness">LIBERO-Plus 的扰动设计</a><a href="#task-directory">任务录像与完整目录</a></nav>
+<nav class="reportToc" aria-label="Benchmark 内容"><a href="#protocols">六套基准的评测协议</a><a href="#robodojo">RoboDojo 的评分与演示</a><a href="#libero-robustness">LIBERO-Plus 的扰动设计</a><a href="#task-directory">任务录像与完整目录</a><a href="#robosimready">RoboSimReady 的资产评测</a></nav>
 <section class="reportPart" id="protocols"><h3>评测协议对照</h3>
 <div class="reportTable"><table class="protocols"><caption>操作基准的训练与评测协议。次数对应所引论文或代码配置。</caption><thead><tr><th>基准 / 版本</th><th>本体与动作</th><th>训练与测试划分</th><th>计分与真机对照</th></tr></thead><tbody>
 <tr><th scope="row"><a href="https://github.com/mees/calvin">CALVIN</a><br>2021<br><a class="task-jump" href="#tasks-cal">查看任务</a></th><td data-label="动作">固定 Franka 单臂，常用末端相对位姿与夹爪动作。</td><td data-label="划分">经典 ABC→D 用三个场景训练，在第四个场景测试。由 34 项技能组成五步语言指令链。</td><td data-label="计分">官方脚本测试 1,000 条指令链。报告连续完成 1–5 步的比例和平均长度。判据读取仿真状态。</td></tr>
@@ -107,6 +107,17 @@
 <div class="catalog-paging"><span aria-live="polite" data-field="status"></span><label>每页 <select data-field="size"><option value="20">20 项</option><option value="100">100 项</option><option value="all">全部</option></select></label><button type="button" data-field="previous">上一页</button><button type="button" data-field="next">下一页</button></div>
 <ol class="catalog-list" data-field="list"></ol>
 <noscript>交互目录需要启用 JavaScript。可从上表中的基准名称进入官方任务清单。</noscript></section>
+<section class="reportPart" id="robosimready"><h3>12 月 1 日 · RoboSimReady：场景能加载以后，机器人能做什么？</h3>
+<p>RoboSimReady 测的是 Agent 生成的仿真资产。三个评测组分别要求根据房间视频复建可交互场景、根据照片或视频重建物体、根据两段外部相机录像复现真机示范。MuJoCo 和 Isaac Sim 使用相同的输入和验收原则，各自对生成资产进行测试。官方目录收录 325 个案例。</p>
+<figure><img src="assets/simulation-media/robosimready-protocol.webp" loading="lazy" alt="RoboSimReady 图 2。三行分别是场景、物体和示范，图中分列必过检查与分项计分。"><figcaption>RoboSimReady 图 2。三行分别是场景、物体和示范，图中分列必过检查与分项计分。</figcaption></figure>
+<p>场景通过加载后，机械臂还要找到目标，抓住把手并实际拉开门。论文第 6.1 节统计，在可加载的公开场景中，机器人触达目标的比例为 67–71%；两个引擎合计 3,213 次开门尝试中仅 89 次成功。握住后仍拉不开时，作者发现 71% 的失败尝试只使关节移动了不到全行程的 2%。单看房间外观或机器人能否抵达门前，很难发现这类关节问题。</p>
+<div class="films">
+<figure><video controls playsinline preload="none" poster="https://robosimready.github.io/assets/video/tracks/scene-sim.webp" aria-label="场景组 · 作者展示生成的仿真厨房。"><source src="https://robosimready.github.io/assets/video/tracks/scene-sim.mp4" type="video/mp4"></video><figcaption>场景组 · 作者展示生成的仿真厨房。</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="https://robosimready.github.io/assets/video/tracks/demo-sim.webp" aria-label="示范组 · 作者展示机器人轨迹在仿真中的重放。"><source src="https://robosimready.github.io/assets/video/tracks/demo-sim.mp4" type="video/mp4"></video><figcaption>示范组 · 作者展示机器人轨迹在仿真中的重放。</figcaption></figure>
+</div>
+<p>表 2 给每次构建 45 分钟，最高综合分为 43.4/100，来自 Claude Opus 5.5 的 MuJoCo 组。综合分为三组指标的平均值。生成资产能否改善真实机械臂的策略，可对照本页 Real2Worlds2Real 的独立真机试验。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2612.00957v1#S5.T2">论文表 2 · 分组评分与预算</a> · <a href="https://arxiv.org/html/2612.00957v1#S6.SS1">§6.1 · 接触、关节与轨迹重放失败</a> · <a href="https://robosimready.github.io/explore.html#atlas">官方完整目录 · 325 个案例</a> · <a href="#real2worlds2real">Real2Worlds2Real 的真机试验</a></div>
+</section>
 </article>
 <article id="applications"><h2>仿真应用</h2>
 <p>一套仿真环境可以生成示范，供模仿学习使用。它也可以让策略反复试错，学习零件接触后怎样调整位姿。已有策略还可以在上机之前进入仿真环境，检查它会在哪一步失败。人类操作视频还提供了另一种起点。通过重建物体、校正接触，研究者可以在仿真里试验人手的动作如何迁移到机器人。</p>
@@ -228,6 +239,8 @@
 <div class="reportRefs"><a href="https://arxiv.org/html/2606.19333v1">Do as I Do</a> · <a href="https://arxiv.org/html/2606.12604v1">EgoEngine</a> · <a href="https://arxiv.org/html/2511.09484v1">SPIDER</a> · <a href="https://arxiv.org/html/2609.28660v1">Morphometric Imitation</a></div></section>
 </section>
 <section id="executable-worlds" class="use-case"><h3>可执行仿真场景的构建与检验</h3>
+<div class="reportRefs"><a href="#robosimready">RoboSimReady · 生成资产的独立验收基准</a></div>
+
 <p>RialTo 和 RoboSnap 已经把真实场景带入仿真。两篇 2026 年 11 月的工作进一步用 Agent 组织场景构建和验证。Real2Worlds2Real 检验这些场景能否改进真机策略。EnRealWorld 则给生成场景施加干预，检验物体在新条件下怎样运动。</p>
 <section class="reportPart" id="real2worlds2real"><h4>Real2Worlds2Real：从重建场景到真机策略</h4>
 <p>系统先从图像或录像重建任务场景，再改变物体、布局和背景，生成能执行同类任务的仿真变体。若输入包含物体运动，Agent 可以试跑不同摩擦、质量等参数，把仿真轨迹与原录像对齐后再校准。建好的场景用于生成示范和训练策略，仿真回合的失败也用于决定下一轮补什么数据、怎么改策略。</p>

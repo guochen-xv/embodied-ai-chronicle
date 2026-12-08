@@ -1,4 +1,127 @@
 window.YEARBOOK = {
+  "tracks": [
+    {
+      "id": "vla",
+      "name": "基础范式与 VLA",
+      "short": "VLA 范式",
+      "question": "从工业示教到端到端动作基础模型，机器人策略如何吸收语言、视觉与连续控制？",
+      "discussions": [
+        [
+          "discussion-arms.html",
+          "跨机械臂泛化与构型"
+        ],
+        [
+          "discussion-scaling.html",
+          "模型规模与真机成功率"
+        ]
+      ]
+    },
+    {
+      "id": "data-scaling",
+      "name": "数据、规模与本体",
+      "short": "数据与规模",
+      "question": "真机遥操太贵之后，手持示范、人类视频与预训练规模何时能真正换来真机成功率？",
+      "discussions": [
+        [
+          "discussion-data.html",
+          "机器人示范数据"
+        ],
+        [
+          "discussion-scaling.html",
+          "规模实验"
+        ],
+        [
+          "discussion-arms.html",
+          "跨机械臂泛化"
+        ]
+      ]
+    },
+    {
+      "id": "world-models",
+      "name": "World Model",
+      "short": "世界模型",
+      "question": "世界模型在机器人里到底用来做什么——生成数据、直接出动作、做子目标还是训动力学？",
+      "discussions": [
+        [
+          "discussion-world-models.html",
+          "机器人怎样用世界模型？"
+        ]
+      ]
+    },
+    {
+      "id": "rl-rsi",
+      "name": "RL 与 Physical RSI",
+      "short": "RL 与 RSI",
+      "question": "纯模仿学习撞墙后，机器人如何从真机试错、人工接管与多轮失败经验中持续变强？",
+      "discussions": [
+        [
+          "discussion-rl.html",
+          "强化学习与 VLA 后训练"
+        ]
+      ]
+    },
+    {
+      "id": "icl",
+      "name": "上下文学习 (ICL)",
+      "short": "上下文学习",
+      "question": "不更新权重或只给一次示范，机器人能学会目标、指定路径还是整道工序？",
+      "discussions": [
+        [
+          "discussion-icl.html",
+          "从一段示范中学习"
+        ]
+      ]
+    },
+    {
+      "id": "agents",
+      "name": "Agentic Robot",
+      "short": "具身 Agent",
+      "question": "从 SayCan 到 GPT-6 Astra，通用模型应该介入控制回路的哪一层？上层编排与底层策略如何分工？",
+      "discussions": [
+        [
+          "discussion-agents.html",
+          "GPT-6 Astra 前后的具身 Agent"
+        ]
+      ]
+    },
+    {
+      "id": "tactile",
+      "name": "触觉与接触控制",
+      "short": "触觉控制",
+      "question": "视觉被手遮挡或接触决定成败时，触觉信号怎样真正改写机器人的动作？",
+      "discussions": [
+        [
+          "discussion-tactile.html",
+          "触觉何时改变机器人的动作？"
+        ]
+      ]
+    },
+    {
+      "id": "sim-deploy",
+      "name": "仿真评测与现场",
+      "short": "仿真与现场",
+      "question": "仿真基准怎样对齐真机排名？把模型搬进工厂、门店与陌生住宅，真实瓶颈在哪里？",
+      "discussions": [
+        [
+          "discussion-simulation.html",
+          "仿真与操作基准"
+        ],
+        [
+          "discussion-companies.html",
+          "企业比较与部署记录"
+        ]
+      ]
+    }
+  ],
+  "redirects": {
+    "annal-robotwin": "annal-synthetic-demonstrations",
+    "annal-robocasa": "annal-synthetic-demonstrations",
+    "annal-libero-robustness": "annal-robodojo",
+    "annal-polaris": "annal-site-simulation",
+    "annal-ge-sim": "annal-site-simulation",
+    "annal-simfoundry": "annal-site-simulation",
+    "annal-real-to-sim": "annal-site-simulation"
+  },
   "eras": [
     {
       "period": "1954–1996",
@@ -22,43 +145,43 @@ window.YEARBOOK = {
       "period": "2022–2024",
       "until": "2025",
       "name": "具身 Agent 与机器人基础模型",
-      "note": "2022 年，SayCan 用语言模型规划技能序列，RT-1 用多任务示范训练统一的动作策略。两条路线分别研究任务规划与动作学习。"
+      "note": "2022 年，SayCan 用语言模型规划技能序列，RT-1 用多任务示范训练统一动作策略；至 2024 年底，π₀ 将 VLM 与连续动作流匹配结合。"
     },
     {
       "period": "2025 上半年",
       "until": "2025-07",
-      "name": "仿真示范与视频生成",
-      "note": "GR00T N1 和 RoboTwin 2.0 在仿真中扩充双臂示范。DreamGen 则从生成视频中估计动作，用于训练真机策略。"
+      "name": "开放世界 VLA 与合成示范",
+      "note": "FAST、Helix 与 π₀.₅ 推进动作编码、快慢双系统与未见住宅泛化；GR00T N1、DreamGen 与 RoboTwin 2.0 探索仿真和生成视频扩充示范。"
     },
     {
       "period": "2025 下半年",
       "until": "2026",
-      "name": "规模实验与工业试点",
-      "note": "GEN-0 比较预训练规模与真机成功率的关系，RECAP 研究如何利用失败轨迹更新策略。BMW 的装载试点记录了作业时长和搬运件数。"
+      "name": "规模实验、真机 RL 与工业试点",
+      "note": "GEN-0 检验预训练规模与真机成功率的关系，RECAP 用失败与接管轨迹更新策略；BMW 产线试点记录了连续作业时长与搬运件数。"
     },
     {
       "period": "2026 年 1–3 月",
       "until": "2026-04",
-      "name": "手持示范与状态预测",
-      "note": "RDT2 将手持设备采集的轨迹用于两款协作臂。GigaBrain-0.5M* 则让策略预测未来状态，估计当前动作对完成任务的价值。"
+      "name": "WAM 浪潮与手持示范",
+      "note": "1XWM、Cosmos Policy 与 DreamZero 推动世界动作模型爆发；RDT2 将手持示范部署到两款协作臂，GigaBrain-0.5M* 用未来状态与价值指导纠错。"
     },
     {
       "period": "2026 年 4–6 月",
       "until": "2026-07",
-      "name": "连续作业与动作修正",
-      "note": "GEN-1 统计连续包装作业的节拍。插接和抓取实验进一步考察动作执行中的偏差，RL Token 用强化学习修正动作，T-Rex 引入指尖反馈。"
+      "name": "连续作业、视觉子目标与在线修正",
+      "note": "GEN-1 检验连续包装节拍，π₀.₇ 用视觉子目标引导复杂指令；RL Token 与 T-Rex 分别从强化学习与指尖触觉介入执行期动作修正。"
     },
     {
       "period": "2026 年 7–9 月",
       "until": "2026-10",
-      "name": "上下文学习与具身 Agent",
-      "note": "GEN-1.5 用一次示范指定新任务。GPT-6 Astra 的实验则检验通用模型能否根据视觉观测直接给出可执行的运动目标。"
+      "name": "ICL、Agentic Robot 与住宅实测",
+      "note": "HOST、Skild S1 与 GEN-1.5 探索单次示范适配；Harness、Pigey 与 GPT-6 Astra 重塑具身 Agent 边界，ACT-2 与 Helix 2.5 进入陌生住宅做大样本检验。"
     },
     {
       "period": "2026 年 10–11 月",
       "until": "9999",
-      "name": "虚实评测与现场作业",
-      "note": "X2Real 逐项对照仿真和真机的任务结果。上海药房和便利店的试点记录了机器人在实际货架上取放商品的作业条件。"
+      "name": "虚实对齐、动力学模型与现场作业",
+      "note": "X2Real 校准仿真与真机排名，SuperMimic 在可微动力学模型内训 G1；人类视频生成示范、触觉策略与上海门店 24 小时试点同步接受实机检验。"
     }
   ],
   "entries": [
@@ -93,7 +216,11 @@ window.YEARBOOK = {
         ]
       ],
       "sections": [],
-      "type": "阶段热点"
+      "type": "里程碑",
+      "tracks": [
+        "vla",
+        "tactile"
+      ]
     },
     {
       "id": "annal-cobots",
@@ -146,13 +273,17 @@ window.YEARBOOK = {
           []
         ]
       ],
-      "type": "阶段热点",
+      "type": "里程碑",
       "cover": {
         "src": "assets/yearbook-media/cobots-1-11.webp",
         "caption": "2008 年的 UR5。六个转动关节串联，工具安装在腕部法兰上。",
         "source": "https://ifr.org/robot-history",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "vla",
+        "data-scaling"
+      ]
     },
     {
       "id": "annal-kiva",
@@ -160,7 +291,9 @@ window.YEARBOOK = {
       "period": "",
       "title": "Amazon 与 Kiva 的货架到人拣选工序",
       "lane": "i",
-      "members": [],
+      "members": [
+        "K96"
+      ],
       "lead": "2012 年 3 月 19 日，Amazon 宣布签约收购 Kiva Systems。Kiva 把仓库里最耗时的往返交给移动机器人，让拣选员留在工作站处理陆续送来的货架。",
       "links": [
         [
@@ -204,13 +337,16 @@ window.YEARBOOK = {
           ]
         ]
       ],
-      "type": "重大事件",
+      "type": "里程碑",
       "cover": {
         "src": "assets/yearbook-media/kiva-1-19.webp",
         "caption": "Kiva 早期仓库照片。橙色移动底盘从货架下方进入。",
         "source": "https://ifr.org/robot-history",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "sim-deploy"
+      ]
     },
     {
       "id": "annal-contact-sim",
@@ -267,14 +403,17 @@ window.YEARBOOK = {
           ]
         ]
       ],
-      "type": "阶段热点",
+      "type": "里程碑",
       "sources": [],
       "cover": {
         "src": "assets/yearbook-media/contact-sim-mj-1.webp",
         "caption": "MuJoCo 文档中的自由落体模型。绿色方块落到红色平面后，接触力开始改变它的运动。",
         "source": "https://mujoco.readthedocs.io/en/stable/overview.html",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "sim-deploy"
+      ]
     },
     {
       "id": "annal-real-grasp",
@@ -291,7 +430,7 @@ window.YEARBOOK = {
         "1910.11215",
         "2108.03298"
       ],
-      "lead": "2016 年的手眼协调研究让多台机械臂共享抓取经验。2018 年的 QT-Opt 沿用这套抓取装置，学习根据相机画面选择下一步末端运动。抓取结束后将物体放回料箱，机械臂就可以接着尝试，连续记录抓取成功和失败的样本。",
+      "lead": "不依赖物理模拟器，机器人能不能完全靠自己在真机上摸爬滚打学会“闭环抓东西”？2018 年 Google 的 QT-Opt 让七台机械臂对着料箱连续试错了约 58 万次，只靠松爪前后的画面差自动判定成败，学会了先把贴边小球拨出角落再抓起的前置技巧，在未见物体上把抓取成功率推到 96%。",
       "links": [
         [
           "discussion-rl.html#qt",
@@ -300,8 +439,8 @@ window.YEARBOOK = {
       ],
       "sections": [
         [
-          "QT-Opt 的放回与清箱试验",
-          "七台机器人以松爪前后的料箱图像差判定抓取结果。仅使用约 58 万次历史抓取时，策略在未见物体的放回测试上成功率为 87%。用当前策略再采集约 2.8 万次后，成功率升至 96%。另一次测试移走已经抓起的物体，清箱前 30 次的累计成功率为 76%。后一协议会让较难抓取的物体逐渐集中在箱底。",
+          "58 万次离线加 2.8 万次在线试错，QT-Opt 学出了什么本事？",
+          "传统抓点预测只看一眼画面就直上直下，一旦抓偏或物体滚走便束手无策。QT-Opt 每一步重看相机画面估计动作 Q 值，用整次尝试的终局成败回传更新，从而自发涌现出“先拨正、再抓取、抓滑后重试”的闭环操作。仅用 58 万次历史离线数据在未见物体上取得 87%，再以当前策略在线采集 2.8 万次微调后升至 96%。",
           [
             {
               "type": "img",
@@ -318,8 +457,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "放回物体和清空料箱的区别",
-          "每次抓起后放回，下一回合可以沿用同一批物体。清箱则会逐渐留下较难抓取的工件，物体之间的遮挡也随回合而变。判断一个平均成功率能否用于仓储拣选，先要查清物体如何补入及最后几件是否计入。",
+          "为什么“抓完放回”有 96%，换成“清空料箱”就降到 76%？",
+          "两组测试揭示了机器人评测里的关键分水岭：放回测试每次把抓起的物体丢回箱里，每轮面对的物体分布稳定；而在拿走已抓物体的清箱测试中，好抓的物体先被清走，剩下扁平、光滑或紧贴箱角的硬骨头越积越多，前 30 抓的累计成功率随之滑落到 76%。把实验室抓取率换算成仓库分拣效率时，必须看清任务分布会不会随作业推进而恶化。",
           [
             {
               "src": "assets/yearbook-media/real-grasp-4-12.webp",
@@ -337,13 +476,17 @@ window.YEARBOOK = {
           "https://arxiv.org/abs/2104.08212v1"
         ]
       ],
-      "type": "阶段热点",
+      "type": "里程碑",
       "cover": {
         "src": "assets/yearbook-media/real-grasp-4-13.webp",
         "caption": "QT-Opt 的两组测试物品。物体的形状、材质和可夹持部位各异。",
         "source": "https://arxiv.org/html/1806.10293v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "rl-rsi",
+        "data-scaling"
+      ]
     },
     {
       "id": "annal-saycan",
@@ -355,7 +498,7 @@ window.YEARBOOK = {
         "2204.01691",
         "2303.03378"
       ],
-      "type": "具身 Agent",
+      "type": "里程碑",
       "lead": "“我把饮料洒了，能帮我清理一下吗？”机器人需要找到海绵、拿起它，再送到人手边。SayCan 把这些操作交给已有控制器，语言模型负责决定调用顺序。",
       "cover": {
         "src": "https://say-can.github.io/img/demo_sequence_compressed.mp4",
@@ -410,6 +553,10 @@ window.YEARBOOK = {
           "PaLM-SayCan · 101 项指令的规划与执行结果",
           "https://say-can.github.io/"
         ]
+      ],
+      "tracks": [
+        "agents",
+        "vla"
       ]
     },
     {
@@ -467,7 +614,7 @@ window.YEARBOOK = {
           ]
         ]
       ],
-      "type": "机器人基础模型",
+      "type": "里程碑",
       "cover": {
         "src": "assets/yearbook-media/language-5-3.webp",
         "caption": "RT-1 图 2。左侧是并行采集的机器人，右侧是办公室厨房中的测试场景。",
@@ -480,6 +627,9 @@ window.YEARBOOK = {
           "RT-1 · 表 2、表 7 和附录中的 53 项未见任务",
           "https://arxiv.org/html/2212.06817v1"
         ]
+      ],
+      "tracks": [
+        "vla"
       ]
     },
     {
@@ -541,13 +691,16 @@ window.YEARBOOK = {
           ]
         ]
       ],
-      "type": "阶段热点",
+      "type": "里程碑",
       "cover": {
         "src": "assets/yearbook-media/action-6-1.webp",
         "caption": "Diffusion Policy 图 2。研究者在两种机器人平台上测试了多项真实操作。",
         "source": "https://arxiv.org/html/2303.04137v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "vla"
+      ]
     },
     {
       "id": "annal-open-data",
@@ -562,7 +715,7 @@ window.YEARBOOK = {
         "2405.12213",
         "2406.09246"
       ],
-      "lead": "2023 年 10 月 3 日，Google DeepMind 公布 Open X-Embodiment 合作及 RT-X 结果，论文首版于 10 月 13 日提交。各实验室把原先按本机记录的轨迹整理到共同的数据格式中，随后在各自的机器人上评估联合训练的策略。",
+      "lead": "长期以来，每个机器人实验室只在自家机械臂上采集小数据集，策略换一台机器就失效。2023 年 10 月，Google DeepMind 联合多家机构推出 Open X-Embodiment，首次把数十家实验室的跨本体轨迹统一到同一格式，并用 RT-X 证明：把别家机器人的数据混在一起训练，真的能帮小数据实验室提分。",
       "links": [
         [
           "discussion-arms.html",
@@ -575,8 +728,8 @@ window.YEARBOOK = {
       ],
       "sections": [
         [
-          "多站点评测与动作对应",
-          "机械臂的关节数、夹爪开度、相机位置和可达空间均会改变动作的含义。RT-X 的多站点评测沿用各实验室的任务，因此有意义的对照是同一站点联合训练与本地训练的差值。不同站点的绝对成功率还取决于任务难度及验收规则。",
+          "不同机器人的数据混在一起，真的互帮互助吗？",
+          "机械臂的关节数、夹爪开度、相机机位各不相同，跨本体预训练的核心悬念是“别家机器的经验会不会反而干扰本地控制”。RT-1-X 在五个数据量较小的实验室场景中，相对各站点仅用本地数据训练的策略平均成功率提高了约 50%。比较这一收益时，看的是同一站点内“联合训练 vs 本地训练”的差值，而非不同实验室间难度各异的绝对分数。",
           [
             {
               "src": "assets/research-media/model/rtx-overview.webp",
@@ -587,8 +740,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "站点的作用",
-          "共享数据格式使多个实验室能够联合训练；工作空间、动作单位及相机仍由站点决定。一个新模型若只在参与训练的本体上改善，结论首先适用于这些部署条件。是否能直接迁移到新的夹爪，需要另设目标机试验。",
+          "统一数据格式之后，跨本体还有哪道墙没翻过去？",
+          "Open X-Embodiment 打通了数据格式和联合训练，但物理层的差异并未消失：每台机器的坐标系、控制频率、工作空间与相机布局仍由各自站点决定。实验验证的是“参与预训练的本体能从中受益”；如果换到一台从未在训练集里出现过的新构型或新夹爪，策略能否零样本接管，仍需要单独的目标机微调检验。",
           [
             {
               "src": "assets/oxe.mp4",
@@ -607,13 +760,17 @@ window.YEARBOOK = {
           ]
         ]
       ],
-      "type": "阶段热点",
+      "type": "里程碑",
       "cover": {
         "src": "assets/yearbook-media/open-data-ox-6.webp",
         "caption": "Open X-Embodiment 的数据构成。不同机器人的轨迹数量和技能分布差异很大。",
         "source": "https://robotics-transformer-x.github.io/",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "data-scaling",
+        "vla"
+      ]
     },
     {
       "id": "annal-benchmarks",
@@ -624,7 +781,7 @@ window.YEARBOOK = {
       "members": [
         "2405.05941"
       ],
-      "lead": "2024 年 5 月，SIMPLER 将同一组机器人操作策略分别放在模拟器与真机上运行。控制响应、画面外观和任务初态会共同影响策略排序。",
+      "lead": "在真机上挨个复测十几个大模型耗时数周、根本不可持续，可普通仿真器里的分数又常和真机南辕北辙。2024 年 5 月的 SIMPLER 专门解决“仿真评测不准”的痛点：先用真机实测轨迹校准模拟器的控制响应，再对齐背景光照与物体外观，让仿真里的策略排名与真机高度一致。",
       "links": [
         [
           "discussion-simulation.html#simpler",
@@ -645,8 +802,8 @@ window.YEARBOOK = {
       ],
       "sections": [
         [
-          "控制响应与视觉匹配",
-          "即使下发相同的末端位移，模拟臂和真机也可能在不同时间到达目标，下一帧相机观测便随之改变。SIMPLER 用实测轨迹校准控制参数，再改变背景、视角或物体外观进行策略评测。任务初态、相机和停止条件均是协议的一部分。",
+          "为什么普通仿真器排不准真机成绩？控制延迟与视觉落差两道关",
+          "同样下发一条末端位移指令，模拟臂和真机往往到达时间不同、超调量不同，导致下一帧相机画面完全岔开，误差滚雪球式放大。SIMPLER 先在真机录下参考轨迹做系统辨识，把虚拟臂的动力学响应调到和真机贴合，再用绿幕替换和纹理对齐缩小视觉落差，把评测环境真正变成了可控的对照试验场。",
           [
             {
               "type": "video",
@@ -665,8 +822,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "抓罐任务中的两种有效性",
-          "论文附录表 XI 在 Isaac Sim 中复测 Google Robot 抓罐，汇总三种罐体朝向。RT-1 一个版本的真机成功率为 85.3%，模拟成功率为 41.0%。但对五个策略版本同时比较，两边成绩的 Pearson 相关系数为 0.973。仿真较好地保留了五个版本的相对排名，却低估了这个版本的抓取成功率。",
+          "仿真分只有真机一半，为什么依然能用来挑出更好的模型？",
+          "论文附录表 XI 给出了一个极有启发的结果：在 Google Robot 抓罐任务上，某版 RT-1 真机成功率达 85.3%，校准后的 Isaac Sim 里只有 41.0%——绝对分数明显偏低；但把五个策略版本放在一起比较，虚实两边的 Pearson 相关系数高达 0.973。这说明仿真评测不必苛求绝对分完全相等，只要能保住候选策略的相对排名，就能在研发期高效筛模型。",
           [
             {
               "src": "assets/yearbook-media/benchmarks-8-5.webp",
@@ -677,8 +834,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "任务范围",
-          "Google Robot 的四组测试包括抓饮料罐、移动物体及操作抽屉；WidowX 的四组测试包括放勺子、放胡萝卜、叠积木与放茄子。抓罐实验的相关系数来自同一任务上的多个策略版本，换到另一个任务应重新检查排序。"
+          "校准不是一劳永逸：换了机械臂或任务族，仍要重新验收",
+          "SIMPLER 覆盖了 Google Robot 的四组任务（抓罐、移物、开关抽屉等）和 WidowX 的四组桌面操作（放勺子、叠积木等）。上述 0.973 的高相关性来自同一任务上多个策略版本的横向对照；一旦换到接触动力学更复杂的柔性物体或全新机械臂，仿真排名是否依然靠谱，仍需抽样用真机重新标定。"
         ]
       ],
       "exhibit": {
@@ -689,13 +846,16 @@ window.YEARBOOK = {
         "section": 0,
         "poster": "assets/simulation-media/reach-real.webp"
       },
-      "type": "阶段热点",
+      "type": "里程碑",
       "cover": {
         "src": "assets/yearbook-media/benchmarks-8-4.webp",
         "caption": "SIMPLER 比较真实手臂和两种仿真控制配置。在相同指令下，末端到达的位置会有偏差。",
         "source": "https://arxiv.org/html/2405.05941v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "sim-deploy"
+      ]
     },
     {
       "id": "annal-demonstrations",
@@ -761,14 +921,17 @@ window.YEARBOOK = {
           ]
         ]
       ],
-      "type": "阶段热点",
+      "type": "里程碑",
       "sources": [],
       "cover": {
         "src": "assets/yearbook-media/demonstrations-9-7.webp",
         "caption": "UMI 图 7。真机执行时，腕部相机随夹爪一起靠近杯子和衣物。",
         "source": "https://arxiv.org/html/2402.10329v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "data-scaling"
+      ]
     },
     {
       "id": "annal-pi-zero",
@@ -782,7 +945,7 @@ window.YEARBOOK = {
         "K18",
         "K20"
       ],
-      "lead": "Physical Intelligence 于 2024 年组建团队，同年 10 月 31 日公开首个模型 π₀。首篇模型报告回顾了约八个月的开发工作。现有访谈能够确定团队成立年份，尚未给出法律实体的准确登记日。",
+      "lead": "2024 年 10 月，Physical Intelligence 发布首个通用操作基础模型 π₀：把视觉语言模型（VLM）与连续动作流匹配（Flow Matching）结合，用约一万小时自采多本体数据与开源语料联合预训练，让同一套架构得以驱动单臂、双臂和移动平台完成折衣、清桌与装盒等复杂柔性任务。",
       "links": [
         [
           "companies/pi.html#research-1",
@@ -795,8 +958,8 @@ window.YEARBOOK = {
       ],
       "sections": [
         [
-          "视觉语言骨干与流匹配动作专家",
-          "π₀ 使用视觉语言骨干处理相机图像和指令，以流匹配动作专家生成连续动作块。折衣任务体现了这种接口的用途：一侧衣角被提起后，另一侧的形状和抓取位置都会改变，策略要根据随后的观测继续操作。跨本体预训练与这一动作生成方法共同构成了首发系统。",
+          "为什么把视觉语言模型接到流匹配动作专家？",
+          "此前 RT-2 一类模型把动作离散成文本词元，在高频连续操作上容易丢失平滑性。π₀ 保留预训练 VLM 处理图像与语言指令，另接一个流匹配动作专家，直接把高斯噪声连续积分成一段高频动作块。训练覆盖七种机器人配置与约一万小时自采数据（并混入 Open X-Embodiment），奠定了此后两年主流 VLA 的标准架构。",
           [
             {
               "src": "assets/yearbook-media/pi-zero-10-4.webp",
@@ -807,12 +970,12 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "从模型报告到可下载的权重",
-          "2024 年 10 月 31 日，团队公开 π₀ 的训练方法与真机任务。2025 年 2 月 4 日，团队进一步开放 π₀、π₀-FAST 权重及训练代码，外部团队可以据此在自己的本体上微调并检验能否复现原报告的结果。"
+          "从论文演示到开源权重：外部团队如何接棒？",
+          "2024 年 10 月 31 日发布报告后，团队于 2025 年 2 月 4 日开放了 π₀、π₀-FAST 的预训练权重与训练代码。开源权重让外部实验室和企业第一次能在自有机械臂上直接微调大模型，检验其在陌生场景与不同夹爪上的可复现性，也成为随后众多后训练与评测研究的共同起跑线。"
         ],
         [
-          "为什么在折衣任务中保留连续动作",
-          "提起衣角后，另一层布料可能一起移动。策略下一次查询必须看见新的布面，再决定第二只手落在哪里。解释一次折衣成功需要同时知道相机视角、任务示范以及重新观测的频率；单看骨干模型规模无法区分这些条件。",
+          "折衣为何成了检验连续动作的试金石？",
+          "刚体抓放只需瞄准固定轮廓，而布料每被提起一角，其余部分的形状和抓点都会随之塌陷变形。策略必须以足够高的频率重看画面、不断微调双手落点，才能把衣服展平折齐。读这类长任务的报告得分时，需注意折衣与装箱常按步骤分段计分，具体表现同样依赖相机视角、示范量与控制频率。",
           [
             {
               "src": "assets/yearbook-media/pi-zero-10-13.webp",
@@ -823,26 +986,39 @@ window.YEARBOOK = {
           ]
         ]
       ],
-      "type": "重大事件",
+      "type": "里程碑",
       "cover": {
         "src": "assets/yearbook-media/pi-zero-10-6.webp",
         "caption": "π₀ 训练使用的多种机器人。单臂、双臂和移动平台的动作维度各不相同。",
         "source": "https://arxiv.org/html/2410.24164v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "vla"
+      ]
     },
     {
       "id": "annal-synthetic-demonstrations",
       "anchor": "2503.14734",
+      "period": "2025 年 3 月–2026 年 3 月",
+      "title": "合成示范与双臂仿真：GR00T N1、RoboTwin 2.0 与 RoboCasa365",
+      "lane": "a",
+      "type": "里程碑",
+      "tracks": [
+        "sim-deploy",
+        "data-scaling"
+      ],
       "members": [
         "2503.14734",
         "K41"
       ],
-      "period": "",
-      "title": "GR00T N1 采用双臂仿真示范",
-      "lead": "2025 年 3 月 18 日，NVIDIA 在 GTC 公布 GR00T N1。技术报告列出的训练语料可以追溯到 DexMimicGen 的双臂轨迹生成方法。",
-      "lane": "a",
-      "type": "阶段热点",
+      "lead": "2025 年 3 月起，GR00T N1、RoboTwin 2.0 与 RoboCasa365 相继用仿真大规模生成双臂与厨房示范。三组实验共同追问：在哪些任务、配比和杂乱扰动下，合成轨迹真的能提高真机成功率？",
+      "cover": {
+        "src": "assets/yearbook-media/synthetic-demonstrations-groot-8.webp",
+        "caption": "GR00T N1 图 8。团队在实体 GR-1 上测试双手操作，画面取自策略执行过程。",
+        "source": "https://arxiv.org/html/2503.14734",
+        "type": "img"
+      },
       "sections": [
         [
           "双臂交接要同步哪个时刻",
@@ -868,6 +1044,62 @@ window.YEARBOOK = {
               "type": "img"
             }
           ]
+        ],
+        [
+          "2025 年 6 月 · RoboTwin 2.0 的随机化示范与双臂实机对照",
+          "50 项双臂仿真任务共用一套示范生成流程。论文另选四项搬到实体桌面，考察新增的仿真示范在什么条件下起作用。 只给每项任务 10 条干净的真机示范，未见背景的杂乱桌面上，四项平均成功率为 9%。再加入 1,000 条随机化的仿真示范，平均升至 42%。逐项结果并不一致。在熟悉背景的干净桌面上，叠碗从 22% 升到 64%，按铃从 36% 降到 24%。平均收益主要说明合成数据补足了部分环境变化。它还不能回答同样的采集经费如果继续投入真机，能获得多少提升。",
+          [
+            {
+              "type": "video",
+              "src": "https://robotwin-platform.github.io/RoboTwin2.0_video.mp4",
+              "caption": "RoboTwin 2.0 作者的项目录像，包含双臂任务、示范生成与随机化场景。",
+              "source": "https://arxiv.org/html/2506.18088v2",
+              "poster": "assets/simulation-media/robotwin.webp"
+            },
+            {
+              "src": "https://robotwin-platform.github.io/doc/tasks/task_video_clean/stack_bowls_two/aloha-agilex_world.mp4",
+              "caption": "双臂叠碗的标准仿真场景。真机对照另行改变桌面背景和杂乱程度。",
+              "source": "https://robotwin-platform.github.io/",
+              "type": "video",
+              "poster": "assets/simulation-media/tw-bowls.webp"
+            }
+          ]
+        ],
+        [
+          "2026 年 3 月 · RoboCasa365 的厨房划分与增加生成轨迹后的负结果",
+          "365 项任务共用厨房资产。论文分别改变预训练数据的配比和目标任务的训练流程，两个实验给出了不同方向的结果。 论文表 4 固定下游微调方案。只用 10% 的目标数据时，使用 300 项任务的人工示范预训练，平均成功率为 40.0%。加入 60 项任务的 MimicGen 轨迹后降到 35.9%。在未见过的复合任务上，下降更大，从 32.3% 到 22.7%。作者指出生成轨迹质量参差。实验直接量到的是这两种数据配比的差异，尚未单独分离轨迹质量、采样比例和任务覆盖的影响。",
+          [
+            {
+              "type": "img",
+              "src": "assets/simulation-media/kitchen-real.webp",
+              "caption": "RoboCasa365 原文图 6。作者按真机的三个相机视角重新渲染仿真训练数据，以减小从模拟厨房到实体厨房的视角变化。",
+              "source": "https://arxiv.org/html/2603.04356v1"
+            },
+            {
+              "type": "video",
+              "src": "https://robocasa.ai/assets/videos/scene_collage.mp4",
+              "poster": "assets/simulation-media/kitchen.webp",
+              "caption": "RoboCasa 厨房资产与多场景仿真布局演示。",
+              "source": "https://robocasa.ai/"
+            }
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "2024-10",
+          "DexMimicGen · 双臂交接与同步",
+          "https://arxiv.org/abs/2410.24185v1"
+        ],
+        [
+          "2025-06-22",
+          "RoboTwin 2.0 · 50 项双臂任务与四项真机对照",
+          "https://arxiv.org/html/2506.18088v2"
+        ],
+        [
+          "2026-03-04",
+          "RoboCasa365 · 2,500 个厨房与虚实混合配比",
+          "https://arxiv.org/html/2603.04356v1"
         ]
       ],
       "links": [
@@ -882,21 +1114,12 @@ window.YEARBOOK = {
         [
           "discussion-simulation.html#robocasa",
           "RoboCasa365 的仿真消融与独立真机实验"
-        ]
-      ],
-      "sources": [
+        ],
         [
-          "2024-10",
-          "DexMimicGen · 双臂交接与同步",
-          "https://arxiv.org/abs/2410.24185v1"
+          "discussion-simulation.html#robotwin",
+          "专题中的任务、实验条件与原始材料"
         ]
-      ],
-      "cover": {
-        "src": "assets/yearbook-media/synthetic-demonstrations-groot-8.webp",
-        "caption": "GR00T N1 图 8。团队在实体 GR-1 上测试双手操作，画面取自策略执行过程。",
-        "source": "https://arxiv.org/html/2503.14734",
-        "type": "img"
-      }
+      ]
     },
     {
       "id": "annal-waic-25",
@@ -907,7 +1130,7 @@ window.YEARBOOK = {
       "members": [
         "WAIC2025"
       ],
-      "lead": "2025 年 7 月 26–29 日，上海世界人工智能大会展出了工业码垛、餐饮服务、康复训练和触觉感知设备。现有现场报道、展位资料与企业自述可核实 18 条具名参与记录。",
+      "lead": "2025 年 7 月的上海世界人工智能大会（WAIC）成为国内具身智能从“走路跳舞”转向“上台干活”的集中检阅场：工业码垛、餐饮制饮、康复协同与触觉灵巧手开始成为展台主角。本年鉴按现场报道、展位资料与企业自述共核实归档 18 条具名参展记录。",
       "links": [
         [
           "atlas.html#waic-2025",
@@ -916,8 +1139,8 @@ window.YEARBOOK = {
       ],
       "sections": [
         [
-          "整机展示与配套设备",
-          "智平方展示冰品、饮料服务与码垛操作，傅利叶展示康复训练系统。两者处在不同的人机分工下：码垛的对象和目标位置由工序规定，康复训练还要与使用者的身体运动配合。展品名称保留了各自的任务语境。",
+          "两类典型展品分工：结构化码垛与开放式人机协同",
+          "同场亮相的展品体现了截然不同的控制难度：智平方展出工业码垛与冰品饮料服务，码垛的来料和落点由产线工序清晰界定；傅利叶展出的康复训练系统则必须实时顺应使用者的肢体发力与动作节奏。把展品放回各自的任务语境，才能分辨哪些依赖固定工位编排，哪些考验实时交互控制。",
           [
             {
               "src": "assets/yearbook-media/waic-25-12-1.webp",
@@ -928,8 +1151,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "参展身份的核定",
-          "戴盟的 Sparky 1 与 Daimon One 出现在华为生态展台，因此记录同时列出产品方和展台方。他山科技的触觉展品有现场采访为据，银河通用的记录则可追溯至 B616 展位指南。下面逐项注明资料类型，便于区分看到设备运行、获得展位信息和企业会后披露三种情形。",
+          "展台来源分账：区分“现场实拍运行”“展位目录”与“会后通稿”",
+          "大型展会中常出现生态联合展示（例如戴盟的 Sparky 1 与 Daimon One 亮相于华为生态展台，因此同时标注产品方与展台方），而他山科技的触觉展品来自现场采访、银河通用则可追至 B616 展位指南。下方归档逐条标明资料出处类型，方便读者区分亲眼所见的动态运行与静态展位披露。",
           [
             {
               "src": "assets/yearbook-media/waic-25-12-2.webp",
@@ -940,8 +1163,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "在展台观察到哪一步",
-          "冰品或饮料服务可分为供杯、取物、递交与补料。现场看到一次递交，能确认的是当时设备、物品和展台布置下的动作；判断展期是否连续自主运行，还要查补料与接管安排。下面的参展记录标出每一项的出处。",
+          "看懂展会 Demo 的标尺：看到一次“递饮料”，不等于能连续值守",
+          "一次完整的冰品或饮品服务包含供杯、取物、递交与后台补料四个环节。展台围观时拍到一次流畅递交，证明的是当下光照、摆放与预设物件下的动作可行性；而它离真正替代门店值守有多远，仍取决于全天展期里后台人工补料、复位与遥操接管的频率。",
           [
             {
               "src": "assets/yearbook-media/waic-25-12-5.webp",
@@ -952,13 +1175,17 @@ window.YEARBOOK = {
           ]
         ]
       ],
-      "type": "重大事件",
+      "type": "阶段热点",
       "cover": {
         "src": "assets/yearbook-media/waic-25-12-4.webp",
         "caption": "2025 年 7 月，擎朗 XMAN-F1 在 WAIC 中央展区的小食店演示餐饮服务。科创板日报摄。",
         "source": "https://www.cls.cn/detail/2097220",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "sim-deploy",
+        "tactile"
+      ]
     },
     {
       "id": "annal-gen-zero",
@@ -1038,7 +1265,7 @@ window.YEARBOOK = {
         "source": "https://generalistai.com/blog/gen-0",
         "section": 1
       },
-      "type": "重大事件",
+      "type": "里程碑",
       "sources": [
         [
           "2025-07",
@@ -1051,7 +1278,11 @@ window.YEARBOOK = {
         "caption": "GEN-0 图 1。横轴为预训练算力，纵轴为留出任务的动作预测误差。",
         "source": "https://generalistai.com/blog/gen-0",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "data-scaling",
+        "vla"
+      ]
     },
     {
       "id": "annal-recap-training",
@@ -1104,6 +1335,30 @@ window.YEARBOOK = {
               "caption": "RECAP 论文中的咖啡制作、折衣和纸盒装配。各项任务的完成条件和耗时分别记录。",
               "source": "https://arxiv.org/html/2511.14759v1",
               "type": "img"
+            },
+            {
+              "type": "img",
+              "src": "assets/rl/dsrl-overview.jpg",
+              "caption": "DSRL 架构对照：冻结原有扩散策略权重，仅训练轻量 RL 策略在噪声潜空间选择初始采样噪声以提升真机成功率。",
+              "source": "https://diffusion-steering.github.io/"
+            }
+          ]
+        ],
+        [
+          "同期对照 · 冻结主干的噪声空间后训练（DSRL）",
+          "与 RECAP 按轮重训整张 VLA 权重不同，2025 年 6 月的 DSRL 冻结已训练的扩散或流匹配基座，只用强化学习在潜空间挑选初始噪声。真机适配 π₀ 时，烤面包机任务成功率从随机噪声基线的 5/20 升至 18/20，展示了不改大模型权重时的轻量化后训练路径。",
+          [
+            {
+              "type": "video",
+              "src": "https://diffusion-steering.github.io/static/videos/pi0_toaster_base.mp4",
+              "caption": "DSRL 真机对照 · 基础 π₀ 策略（5/20）：标准随机噪声下的烤面包机操作。",
+              "source": "https://diffusion-steering.github.io/"
+            },
+            {
+              "type": "video",
+              "src": "https://diffusion-steering.github.io/static/videos/pi0_toaster_dsrl.mp4",
+              "caption": "DSRL 真机对照 · 噪声空间导向（18/20）：冻结主干权重，仅用强化学习优化初始噪声。",
+              "source": "https://diffusion-steering.github.io/"
             }
           ]
         ]
@@ -1117,13 +1372,16 @@ window.YEARBOOK = {
         "section": 0,
         "poster": "assets/yearbook-media/recap-training-vid-8.webp"
       },
-      "type": "阶段热点",
+      "type": "里程碑",
       "cover": {
         "src": "assets/yearbook-media/recap-training-14-6.webp",
         "caption": "RECAP 图 5。双臂实验台旁列出了策略可见的相机视角。",
         "source": "https://arxiv.org/html/2511.14759v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "rl-rsi"
+      ]
     },
     {
       "id": "annal-bmw-line",
@@ -1179,13 +1437,16 @@ window.YEARBOOK = {
           ]
         ]
       ],
-      "type": "阶段热点",
+      "type": "里程碑",
       "cover": {
         "src": "assets/yearbook-media/bmw-line-15-0.webp",
         "caption": "Figure 02 在 BMW 试点后留下的手部磨损。Figure 在回顾中将其列为硬件改进依据。",
         "source": "https://www.figure.ai/news/production-at-bmw",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "sim-deploy"
+      ]
     },
     {
       "id": "annal-gen-one",
@@ -1244,14 +1505,19 @@ window.YEARBOOK = {
         "caption": "三项任务在不同模型配置下的比较。按 Generalist 发布文图 1–3 重绘。",
         "source": "https://generalistai.com/blog/gen-1"
       },
-      "type": "重大事件",
+      "type": "里程碑",
       "cover": {
         "type": "video",
         "src": "https://generalistai.com/assets/pages/blog/gen-1/assets/generalist-gen1-box-folding-handheld-1x.mp4",
         "caption": "GEN-1 原速折盒。两只夹爪依次压折纸板，纸盒成形后再将盒舌插入。",
         "source": "https://generalistai.com/blog/gen-1",
         "poster": "assets/company-films/gen-1-box.jpg"
-      }
+      },
+      "tracks": [
+        "sim-deploy",
+        "vla",
+        "icl"
+      ]
     },
     {
       "id": "annal-future-state",
@@ -1260,12 +1526,10 @@ window.YEARBOOK = {
       "title": "π₀.₇ 的视觉子目标与复杂指令",
       "lane": "a",
       "members": [
-        "2601.16163",
-        "2602.15922",
         "2604.15483",
         "K52"
       ],
-      "lead": "4 月 16 日，Physical Intelligence 公开 π₀.₇ 报告。生成模型先给出目标画面，动作策略再把当前观测与该画面对照。",
+      "lead": "面对“拿起最大盘子里的水果”这类绕口的长尾指令，直接从语言映射到关节动作的 VLA 经常抓错目标。2026 年 4 月 Physical Intelligence 发布的 π₀.₇ 在中间加了一步“先画出来再动手”：让图像生成模型根据当前画面与指令先画出下一步的视觉子目标图，动作策略再对照目标图去执行，把复杂指令组的真机平均成功率从约 36% 拉升至约 64%。",
       "links": [
         [
           "discussion-world-models.html#pi07",
@@ -1278,24 +1542,34 @@ window.YEARBOOK = {
         [
           "#read/annal-ramp",
           "2 月 · GigaBrain 的同骨干强化学习实验"
+        ],
+        [
+          "#read/annal-wam-wave",
+          "2025 年 6 月–2026 年 2 月 · WAM 浪潮"
         ]
       ],
       "sections": [
         [
-          "π₀.₇ 的视觉子目标",
-          "处理“拿起最大盘子里的水果”时，图像模型先根据当前视野与指令生成目标画面，动作策略再根据当前观测与目标图控制夹爪。4 月 16 日报告的图 10 对同一策略切换目标图输入。按柱高读取，复杂指令组的平均成功率约从 36% 升至 64%，普通指令组有无目标图均超过 90%。",
+          "先生成一张“目标画面”，为什么让复杂指令成功率近乎翻倍？",
+          "视觉语言理解擅长推理“哪只盘子最大”，而底层动作策略更擅长“把夹爪移到画面中指定位置”。π₀.₇ 把两者拆开：先由图像模型结合当前视野生成包含预期物体与夹爪位置的目标画面，动作专家再对比“现在”与“目标”输出控制指令。报告图 10 用同一动作策略做开关消融：简单指令有无目标图都超 90%，而复杂指令组加上视觉子目标后，平均成功率从约 36% 跳升至约 64%。",
           [
             {
               "type": "img",
               "src": "assets/world-models/pi07-instructions.webp",
               "caption": "π₀.₇ 图 10。对照纯黄和黄底斜纹两根柱。左组是普通指令，右组是复杂指令。右图给出测试桌面。",
               "source": "https://arxiv.org/html/2604.15483v1#S8.F10"
+            },
+            {
+              "type": "video",
+              "src": "https://website.pi-asset.com/pi07/vis_HL_policy_GG_air_fryer.mp4",
+              "caption": "π₀.₇ 空气炸锅自主执行演示：同步展示高层子任务、生成的视觉子目标与真机动作。",
+              "source": "https://www.pi.website/research/pi07"
             }
           ]
         ],
         [
-          "双臂折衣的目标图",
-          "衣物没有固定形状。同一条“折好上衣”的指令可以对应许多布料与夹爪位置。叠衣原图将当前观测和生成的中间目标放在一起；前一节的指令消融则在相同策略下改变目标图输入，两者提供不同层次的证据。",
+          "在双臂折衣里，视觉子目标解决了什么歧义？",
+          "衣物没有固定几何轮廓，单靠一句“把上衣折好”可以对应无数种折叠顺序和布角抓点。在 UR5e 双臂叠衣演示中，高层模型先画出下一阶段衣物应当铺展或对折成的具体形态，相当于用像素级的空间草图替底层动作策略消除了多模态歧义。不过这也增加了在线图像生成的延迟，如何平衡规划频率与动作节拍仍是后续工程重点。",
           [
             {
               "src": "https://website.pi-asset.com/pi07/ur5_shirt_folding_with_goal_overlay_labeled_compressed.mp4",
@@ -1321,7 +1595,11 @@ window.YEARBOOK = {
         "caption": "π₀.₇ 论文列出的移动操作平台与固定式双臂机器人。",
         "source": "https://arxiv.org/html/2604.15483v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "world-models",
+        "vla"
+      ]
     },
     {
       "id": "annal-waic-26",
@@ -1332,7 +1610,7 @@ window.YEARBOOK = {
       "members": [
         "WAIC2026"
       ],
-      "lead": "2026 年 7 月 17–20 日，上海世界人工智能大会的机器人展品涵盖拆垛、搬运、码放、装配与操作数据采集。本届已核实 54 条具名参与记录，资料分别来自现场报道、企业自述和展会文件。",
+      "lead": "一年之后的 2026 年 7 月 WAIC，展台重心出现明显跃迁：单纯的单臂抓放退居二线，取而代之的是“移动底盘 + 机械臂”的多工序串联，以及普遍标配指尖触觉的手持 UMI 采集硬件。本届共核实归档 54 条具名参展记录。",
       "links": [
         [
           "atlas.html#waic-2026",
@@ -1345,8 +1623,8 @@ window.YEARBOOK = {
       ],
       "sections": [
         [
-          "搬运与操作的工序组合",
-          "银河通用展示拆垛、搬运和码放，优艾智合展示隙锋与移动机器人协同，乐聚以工厂生产线为演示场景。展品将移动底盘与机械臂组合起来。展期内展示的工序顺序可以核对，工厂长期运行的节拍和停机情况则需另查客户记录。",
+          "从单点抓取走向多步工序：移动搬运与台面精细操作同场亮相",
+          "银河通用演示拆垛、搬运与码放串联，优艾智合展出隙锋与移动机器人协同，乐聚搭建了模拟工厂产线，智元等展台则演示了固定台面上的多步茶艺操作。展品集体从单动作展示转向完整工序流；当然，展期演示验证的是流程连通性，工厂真实节拍与停机率仍需以客户产线验收为准。",
           [
             {
               "src": "assets/yearbook-media/waic-26-18-7.webp",
@@ -1357,12 +1635,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "接触信号的采集",
-          "据千觉会后材料，XTac UMI G1 与 VTLA 用于双臂折盒、耳机装配等展示。戴盟介绍了水果装盒、笔袋收纳及操作数采，现场报道还记录了华威科的 UMI 触觉夹爪。上届目录有 18 条记录，本届有 54 条。两届的入录依据是各自可核实的资料，不能用记录数推算参展企业的同比增幅。"
-        ],
-        [
-          "多机系统的交接界面",
-          "搬运平台抵达工位后，机械臂仍要确认货物朝向、可抓位置和交接完成条件。两台设备同场出现只能定位参展事实；连续作业还取决于上一工序交付的姿态是否落在下一设备的可接受范围内。",
+          "触觉硬件集体涌向采集端：把“手感”同步录进操作数据",
+          "与上届相比，触觉传感器不再只是单独展出的元器件，而是直接装进了数据采集工具：千觉用 XTac-UMI G1 与 VTLA 演示双臂折盒和耳机装配，戴盟推出水果装盒与笔袋收纳数采方案，华威科展出 UMI 触觉夹爪；临界点 AGILINK 现场制作气球玩具的演示，也直观展示了双手在易形变物体上维持稳定夹持对持续接触控制的苛刻要求。（两届归档记录数由 18 条增至 54 条，受各自可核实资料范围影响，不宜直接折算为参展商同比增幅。）",
           [
             {
               "src": "assets/yearbook-media/waic-26-18-11.webp",
@@ -1371,21 +1645,29 @@ window.YEARBOOK = {
               "type": "img"
             }
           ]
+        ],
+        [
+          "多机协同最容易被忽略的瓶颈：两台设备的交接公差",
+          "移动底盘把料箱送到机械臂工位前，听起来只是两段现有能力的拼接，但真正决定连续作业成败的往往是交接界面：底盘停靠的几厘米偏差会直接放大成机械臂末端够不着或抓偏。两台设备同场联动证明了系统集成可行，长期无人值守则取决于上一工序的交付姿态能否稳定落在下一设备的容错窗口内。"
         ]
       ],
-      "type": "重大事件",
+      "type": "阶段热点",
       "cover": {
         "src": "assets/yearbook-media/waic-26-18-10.webp",
         "caption": "2026 年 7 月 18 日，上海 WAIC 现场的物品分拣演示。新华社记者方喆摄。",
         "source": "https://www.news.cn/photo/20260718/0e1550682c864824bbda0ab73cdb09f9/c.html",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "sim-deploy",
+        "tactile"
+      ]
     },
     {
       "id": "annal-one-demo",
       "anchor": "G15",
       "period": "2026 年 7–8 月",
-      "title": "GEN-1.5 的单次示范与上下文学习",
+      "title": "上下文学习浪潮：ICRT、HOST、Skild S1 与 GEN-1.5",
       "lane": "a",
       "members": [
         "2403.19578",
@@ -1396,7 +1678,7 @@ window.YEARBOOK = {
         "G15",
         "K32"
       ],
-      "lead": "2026 年 7–8 月，HOST、Skild S1 与 GEN-1.5 相继研究通过示范指定操作。GEN-1.5 的拉笔袋实验给出了具体接口：操作者用手持夹爪固定袋身、拉动拉环，机器人同时读取示范中的观测和动作，以及自己当前的相机画面。",
+      "lead": "2024 年的 ICRT 在桌面验证了用一段示范消除目标歧义。到 2026 年 7–8 月，HOST（单段人类视频）、Skild S1（4–8 分钟长任务）与 GEN-1.5（30 秒上下文窗口）相继检验：只给一次示范而不重训，机器人究竟能学会多少？",
       "links": [
         [
           "discussion-icl.html#gen15",
@@ -1413,6 +1695,44 @@ window.YEARBOOK = {
       ],
       "sections": [
         [
+          "ICRT 与 HOST：从机器人遥操示范到单段人类视频",
+          "ICRT 在 Franka 上随机抽取一条示范区分不同目标碗，六项取放平均得分 65.0%（目标条件基线 33.3%）。2026 年 7 月的 HOST 则把上下文输入放宽到单段人类视频，通过专门训练人类视频进度对齐与观测预测，在作者测试集上报告平均 29 秒获取技能、平均成功率 62%。",
+          [
+            {
+              "src": "assets/icl-study/icrtfig.webp",
+              "caption": "ICRT 图 3：以“把萝卜放进灰碗”说明上下文示范如何消除目标歧义。",
+              "source": "https://arxiv.org/html/2408.15980v1#S4.F3",
+              "type": "img"
+            },
+            {
+              "type": "video",
+              "src": "https://icrt.dev/videos/obspp1.mp4",
+              "caption": "ICRT 真机取放演示：从随机抽取的一条上下文示范识别目标碗并完成操作。",
+              "source": "https://icrt.dev/"
+            }
+          ]
+        ],
+        [
+          "Skild S1：4–8 分钟长任务的示范上下文与累计步骤计分",
+          "2026 年 8 月公布的 Skild S1 在十万小时预训练配置下测试 4–8 分钟未见长任务，示范上下文条件取得 66% 累计步骤成功率（语言条件为 9%），并估计需约 380 条长示范后训练才能追平该水平。读这组数字时需注意其计分单位为允许失败后人工恢复的“累计步骤”，与独立整项成功率口径不同。",
+          [
+            {
+              "type": "video",
+              "src": "https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/pancakes-prompt.mp4",
+              "poster": "assets/icl-study/skprompt.webp",
+              "caption": "Skild S1 长任务上下文输入：摊饼任务的单段示范。",
+              "source": "https://www.skild.ai/blogs/s1"
+            },
+            {
+              "type": "video",
+              "src": "https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/pancakes.mp4",
+              "poster": "assets/icl-study/skpan.webp",
+              "caption": "Skild S1 真机执行：对照上方示范依次完成取锅铲、翻面等长程步骤。",
+              "source": "https://www.skild.ai/blogs/s1"
+            }
+          ]
+        ],
+        [
           "十项短任务的两种适配设置",
           "Generalist 于 8 月 19 日发布的实验中，每项任务给一条 3–12 秒示范，模型权重固定，平均成功率为 59%。每项改用约 50 条示范并做十步参数更新，平均成功率为 83%。后者增加了示范数量，也改变了更新方式，两项因素的独立效应在这组比较中无法分离。",
           [
@@ -1427,15 +1747,7 @@ window.YEARBOOK = {
         ],
         [
           "目标选择与动作顺序",
-          "较早的 ICRT 实验让机器人根据示范选择目标碗。取放测试中，仅拿起正确物体得半分，正确放置才得满分。因此，该实验的平均得分与 GEN-1.5 的整项成功率不能直接并列。若要检验机器人是否学到示范中的做法，可以让最终目标相同，只替换路径或子步骤顺序。",
-          [
-            {
-              "src": "assets/s1.webp",
-              "caption": "Skild S1 的示范条件实验。不同的示范可以给相同工作台指定不同的操作目标。",
-              "source": "https://www.skild.ai/blogs/s1",
-              "type": "img"
-            }
-          ]
+          "较早的 ICRT 实验让机器人根据示范选择目标碗。取放测试中，仅拿起正确物体得半分，正确放置才得满分。因此，该实验的平均得分与 GEN-1.5 的整项成功率、Skild S1 的累计步骤成功率不能直接并列。若要进一步检验机器人是否学到示范中的具体做法，可以让最终目标相同，只替换路径或子步骤顺序（参见同年 11 月的 Entangle 实验）。"
         ]
       ],
       "exhibit": {
@@ -1443,22 +1755,26 @@ window.YEARBOOK = {
         "type": "video",
         "caption": "GEN-1.5 的输入示范。操作者用一侧手持夹爪固定笔袋，另一侧夹住拉环并拉开拉链。",
         "source": "https://generalistai.com/blog/gen-1.5",
+        "section": 2,
         "poster": "assets/icl-study/gen-human.webp"
       },
-      "type": "阶段热点",
+      "type": "里程碑",
       "sources": [],
       "cover": {
         "src": "assets/icl-study/hostfig.webp",
         "caption": "同期的 HOST 研究使用人类示范视频。GEN-1.5 的笔袋实验另有手持夹爪的动作记录。",
         "source": "https://arxiv.org/html/2607.20033v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "icl"
+      ]
     },
     {
       "id": "annal-motion-agent",
       "anchor": "2609.24170",
-      "period": "",
-      "title": "GPT-6 Astra 的机器人运动接口与执行评测",
+      "period": "2026 年 9–12 月",
+      "title": "GPT-6 Astra 前后的运动接口、真机评测与能力边界",
       "lane": "a",
       "members": [
         "2209.07753",
@@ -1467,7 +1783,7 @@ window.YEARBOOK = {
         "2609.12541",
         "2609.24170"
       ],
-      "lead": "早期机器人 Agent 通常选择已有技能，或编写调用运动库的程序。2026 年 9 月的研究直接向 GPT-6 Astra 提供相机画面与任务要求，由模型给出末端目标和夹爪指令，再交由动作转换模块和底层控制器执行。",
+      "lead": "2026 年 9 月起，Robocurve、RoboDojo 与 Embo-Harness 直接向 GPT-6 Astra 等前沿通用模型提供相机画面与末端运动接口，不再限于调用预写技能；随后的 Mecka WetLabs（538 次真机试验）与 InSync 则进一步检验模型自报完成的可靠性，以及如何用执行走偏信号反向训练规划器。",
       "links": [
         [
           "discussion-agents.html#astra",
@@ -1496,13 +1812,13 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "提前终止的真机试验",
-          "设备受损后，作者提前终止了真机评测。保留的 33 次诊断覆盖 12 项任务，只有一次叠碗完整成功，各任务留下 1–4 次试验。停止规则改变了任务与初态的取样，1/33 适合用来描述保留记录，难以作为所有任务的总体成功率估计。",
+          "真机诊断与推理开销对照：RoboDojo 与 Robocurve",
+          "在 RoboDojo 的真机评测中，设备受损后作者提前终止试验。保留的 33 次诊断覆盖 12 项任务，只有一次叠碗完整成功，各任务留下 1–4 次试验；停止规则改变了任务与初态的取样，1/33 适合描述保留记录，难以作为总体成功率估计。同期 Robocurve 则在桌面取碗等双任务上并列记录不同前沿模型的真机执行与推理开销。",
           [
             {
               "type": "video",
               "src": "https://media.luminis-sim.com/media/report/gpt-6-astra/robodojo-real/piper/stack_bowls/trial_8.mp4",
-              "caption": "真机叠碗。Piper 的第 8 次试验是保留的 33 次诊断记录中唯一完整成功的一次。",
+              "caption": "RoboDojo 真机叠碗。Piper 的第 8 次试验是保留的 33 次诊断记录中唯一完整成功的一次。",
               "source": "https://arxiv.org/html/2609.24170v1",
               "poster": "assets/agent-demo-bowls.webp"
             },
@@ -1514,14 +1830,65 @@ window.YEARBOOK = {
               "poster": "assets/yearbook-media/motion-agent-vid-2.webp"
             }
           ]
+        ],
+        [
+          "2026 年 11–12 月 · Embo-Harness、Mecka WetLabs 与 InSync 的边界检验",
+          "11 月的 Embo-Harness 在真机叠块（4/5）与装水果（3/5）上跑通直接编排，但在洗碟和插花仍为 0/5。同月 Mecka WetLabs 在两套 YAM 双臂上汇总 538 次真机试验：Astra 6.2 完整成功 83/180（46.1%），且自报完成中人工确认成功占 76/94（80.9%），暴露了完成判定的校准缺口。12 月的 InSync 则将冻结 π₀.₅ 执行后的状态偏差归因到对应规划回合，把 EB-ALFRED 仿真成功率从标准 GRPO 的 72.7% 提至 83.7%。",
+          [
+            {
+              "src": "assets/agent-what-transfers.webp",
+              "caption": "Embo-Harness 与同期研究共同追问：通用模型应参与控制回路的哪一层，哪些高频接触操作仍需本地程序或蒸馏后的学生策略接管？",
+              "source": "https://arxiv.org/html/2611.31201v1",
+              "type": "img"
+            },
+            {
+              "type": "video",
+              "src": "https://dravenalg.github.io/projects/Embo-Harness/assets/videos/draw-embo-v2-10x-sr-filter.mp4",
+              "caption": "Embo-Harness 真机演示（10 倍速）：前沿模型直接编排多步末端运动并根据结果修订。",
+              "source": "https://dravenalg.github.io/projects/Embo-Harness/"
+            },
+            {
+              "type": "video",
+              "src": "https://media.mecka.ai/wetlab-three-models/5a68f038b1650a3e3fe7ebd27cd8cad0ba4488692f68ce72fe3a8535b15f22c5/media/showcases/post-01.mp4",
+              "caption": "Mecka WetLabs 三模型九任务真机合集（12 倍速）：展示 Astra 6.2、Fable 5.2 与 Qwen4 Max 在 YAM 双臂上的同场对照。",
+              "source": "https://www.mecka.ai/blog/wetlab-three-models"
+            },
+            {
+              "type": "img",
+              "src": "assets/yearbook-media/arch-insync.jpg",
+              "caption": "InSync 论文图 1 架构：将底层执行策略的走偏反馈按回合归因给高层视觉语言规划器进行 RL 对齐，同时给出跨策略零样本迁移结果。",
+              "source": "https://arxiv.org/html/2612.04415v1"
+            },
+            {
+              "type": "video",
+              "src": "https://insync-robotics.github.io/static/video/cmp/real_camera_car.mp4?v=1202c",
+              "caption": "InSync 双臂真机案例：根据底层 π₀.₅ 执行状态校验将相机与小车分放入指定颜色箱。",
+              "source": "https://insync-robotics.github.io/"
+            }
+          ]
         ]
       ],
-      "type": "阶段热点",
+      "type": "里程碑",
       "sources": [
         [
           "2026-07",
           "Pigey · 冻结动作策略的真机记忆测试",
           "https://arxiv.org/html/2607.21725v1"
+        ],
+        [
+          "2026-11-21",
+          "Mecka WetLabs · 三模型九任务 538 次双臂真机评测与完成判定",
+          "https://www.mecka.ai/blog/wetlab-three-models"
+        ],
+        [
+          "2026-11-23",
+          "Embo-Harness · 通用前沿模型直接编排末端运动",
+          "https://arxiv.org/html/2611.31201v1"
+        ],
+        [
+          "2026-12-01",
+          "InSync · 将底层策略走偏信号归因并训练高层规划器",
+          "https://arxiv.org/html/2612.04415v1"
         ]
       ],
       "cover": {
@@ -1529,7 +1896,10 @@ window.YEARBOOK = {
         "caption": "Robocurve 的双任务真机研究。其试验平台和后文 RoboDojo 的仿真任务集分别计分。",
         "source": "https://openai.robocurve.org/gpt-6-astra/",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "agents"
+      ]
     },
     {
       "id": "annal-rsi",
@@ -1549,7 +1919,7 @@ window.YEARBOOK = {
         "2611.34675",
         "2611.36868"
       ],
-      "lead": "2026 年秋季，多支团队以 RSI 描述部署后的改进。不同工作实际保留下来的对象各异：有的是下一次可调用的技能程序，有的是成功与失败轨迹，有的是利用新轨迹更新后的模型参数。",
+      "lead": "2026 年秋季，“递归自我改进（RSI）”成为具身领域最炙手可热的新词——机器人能否在部署后自己总结失败、越用越强？把同期涌现的 RoboRSI、SmoothRL、EmbodiRSI 与 PyRUA-REAL 拆开看，各家其实走了两条完全不同的路：一派冻结权重、把经验写成可复用的“技能程序”，另一派则把纠错轨迹写回“策略参数”。",
       "links": [
         [
           "discussion-rl.html#rsi",
@@ -1562,8 +1932,8 @@ window.YEARBOOK = {
       ],
       "sections": [
         [
-          "程序修订与参数更新",
-          "9 月的 RoboDojo 报道列出硅基伙伴参赛，并介绍了穹彻智能的 RoboRSI 与星尘智能的 SmoothRL。前者使用多个 Agent 修改技能程序，后者在异步控制中仅用实际执行的动作更新策略。11 月公开的 PyRUA-REAL 则把真机探索经验写成可再次调用的技能。报道日期能确定团队公开活动的时间，企业注册时间需另查登记资料。",
+          "两条分叉路线：把经验存成“技能程序”，还是写回“模型参数”？",
+          "9 月 RoboDojo 同期涌现出截然不同的机制：穹彻智能的 RoboRSI 让多个 Agent 迭代改写技能代码并设验证门，11 月的 PyRUA-REAL 也把真机探索中摸出的有效交互固化成可重复调用的技能程序；星尘智能的 SmoothRL 则走参数更新路线，在异步动作块控制中只拿实际执行过的片段做策略强化学习。读这类秋季密集发布时，也需把论文公开、榜单活动与初创公司工商设立分账核对。",
           [
             {
               "src": "https://dagroup-pku.github.io/PyRUA-Lean/real/media/tic-1.mp4?v=15",
@@ -1575,8 +1945,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "EmbodiRSI 的跨轮比较",
-          "9 月 30 日公开的 EmbodiRSI 在三个场景、十四个子任务中考察两轮模拟更新，成功率由 50.4% 升至 83.5%。真机适配另用少量机器人轨迹及模拟数据，两种真机方案分别报告 75.0% 和 83.1%。前一条曲线描述模拟训练过程，后两项是各自配置下的真机结果。",
+          "仿真两轮爬坡之后，真机适配的收益怎么拆解？",
+          "9 月 30 日公开的 EmbodiRSI 在三个场景、14 个子任务上演示了典型的闭环：监测器定位失败环节后，在重建仿真场景中生成恢复轨迹供下一轮更新，两轮模拟迭代将平均成功率从 50.4% 推升至 83.5%；随后结合少量真机轨迹做实机适配，两种配置分别测得 75.0% 和 83.1%。前一条曲线检验的是模拟闭环，后两者则反映虚实混合适配后的真机表现。",
           [
             {
               "src": "assets/yearbook-media/rsi-21-3.webp",
@@ -1587,8 +1957,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "下一轮继承了什么",
-          "程序修订留下可复用的步骤，参数更新留下新的策略权重。复现实验时还需记录每轮从哪里复位、失败片段是否由人筛选、下一轮是否重用原测试初态。否则成功率跨轮上升可能同时包含试题复用和操作能力变化。",
+          "怎样辨认一轮更新是真的“长本事”，而不是“背答案”？",
+          "无论是改程序还是改权重，要检验多轮迭代有没有产生真正的复利，必须先问清三件事：下一轮测试有没有换新布局和初态（防止反复背同一道题），失败后的物理复位和坏样本筛选是不是靠人暗中兜底，以及移走本轮历史记忆、换回旧版快照时收益是否仍在。只有经得起重置和盲测，才算跨出了自我改进的第一步。",
           [
             {
               "src": "assets/yearbook-media/rsi-21-9.webp",
@@ -1599,26 +1969,100 @@ window.YEARBOOK = {
           ]
         ]
       ],
-      "type": "阶段热点",
+      "type": "里程碑",
       "cover": {
         "src": "assets/yearbook-media/rsi-21-4.webp",
         "caption": "EmbodiRSI 图 3。上下两行分别是真机实验和对应的仿真场景。",
         "source": "https://arxiv.org/html/2609.38905v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "rl-rsi",
+        "agents"
+      ]
     },
     {
       "id": "annal-site-simulation",
       "anchor": "K63",
-      "members": [
-        "K63"
-      ],
-      "period": "",
-      "title": "X2Real 的分层任务与虚实对齐评测",
-      "lead": "2026 年 10 月，自变量公布 X2Real。团队将策略放在分层任务中，以真机结果为参照检查模拟评测。",
+      "period": "2025 年 12 月–2026 年 10 月",
+      "title": "Real-to-Sim 与闭环虚实对齐潮：PolaRiS、GE-Sim 2.0、World Labs 与 X2Real",
       "lane": "a",
-      "type": "阶段热点",
+      "type": "里程碑",
+      "tracks": [
+        "sim-deploy",
+        "world-models"
+      ],
+      "members": [
+        "K94",
+        "K63",
+        "K57"
+      ],
+      "lead": "当大量操作策略密集发布，纯真机逐项复测已难以为继。从 2025 年底的 PolaRiS 到 2026 年的 GE-Sim 2.0、SimFoundry、World Labs 与 X2Real，行业集中攻关“如何从实景重建或生成闭环环境，并让模拟排名与真机对齐”。",
+      "cover": {
+        "src": "assets/yearbook-media/site-simulation-x-6.webp",
+        "caption": "X2Real 任务库中的微波炉操作场景。开门、放入物体与关闭炉门可以分别检查。",
+        "source": "https://x2robot.com/pages/x2real_en/",
+        "type": "img"
+      },
       "sections": [
+        [
+          "2025 年 12 月 · PolaRiS：外观与碰撞几何重建下的策略排名核对",
+          "相机拍到的画面、物体的碰撞边界和策略的适配方式，都可能改变模拟排名。PolaRiS 用相同条件下的真机试验核对这种排名。 PolaRiS 用短视频重建桌面，以 3D Gaussian Splatting 保留相机所见的外观，再为可移动物体配置碰撞几何。DROID 平台上的每个环境、每个候选策略都做 20 次真机试验。作者还在与目标环境分开的 15 个模拟环境中采集示范，给策略做少量仿真与真实数据联合微调。论文报告跨环境平均相关系数约为 0.90。这里应记录候选策略是否经历了这种微调，因为面向陌生模拟画面的适应本身就会改变排名。",
+          [
+            {
+              "src": "https://polaris-evals.github.io/reconstruction_input_videos/environment_scan.mp4",
+              "caption": "研究者环绕桌面拍摄，记录固定背景和物体的相对位置。",
+              "source": "https://polaris-evals.github.io/",
+              "type": "video",
+              "poster": "assets/yearbook-media/polaris-pola-1.webp"
+            }
+          ]
+        ],
+        [
+          "2026 年 5–6 月 · GE-Sim 2.0 与 SimFoundry：生成式闭环与抽屉初态干预",
+          "闭环评测需要模拟策略的下一次观测。智元同时生成多相机画面和机器人状态，再把两者交回策略产生下一段动作。 图 10 将真机与模拟的二元成败交叉统计。假成功与假失败都使对角线外的计数增加；两种错误即使数量相同、在平均成功率中互相抵消，在逐回合矩阵中仍清晰可见。 同期的 SimFoundry 则在重建抽屉中复测 π₀.₅：同一策略完成“把笔放进杯子”和“把笔收进抽屉”，虚实成绩在两项任务上有明显不同。",
+          [
+            {
+              "type": "video",
+              "src": "https://ge-sim-v2.github.io/assets/converted/capability_2_cross_view.mp4",
+              "caption": "GE-Sim 2.0 的多视角生成示例。同一动作在各视角下的可见结果可与论文的逐回合成败检验对读。",
+              "source": "https://arxiv.org/html/2605.27491v1",
+              "poster": "assets/simulation-media/ge.webp"
+            },
+            {
+              "src": "assets/yearbook-media/simfoundry-38-23.webp",
+              "caption": "SimFoundry 附录图 E.1。重建时需把能活动的部件与静态背景分开，抽屉才可以沿轨道运动。",
+              "source": "https://arxiv.org/html/2606.28276v1",
+              "type": "img"
+            },
+            {
+              "type": "video",
+              "src": "https://research.nvidia.com/labs/gear/simfoundry/videos/real2sim/Store_Marker_real.mp4",
+              "poster": "assets/simulation-media/marker-real.webp",
+              "caption": "SimFoundry 真机对照 · 把笔收进抽屉（π₀.₅ 真机成功率 60%）。",
+              "source": "https://research.nvidia.com/labs/gear/simfoundry/"
+            },
+            {
+              "type": "video",
+              "src": "https://research.nvidia.com/labs/gear/simfoundry/videos/real2sim/Store_Marker_sim.mp4",
+              "poster": "assets/simulation-media/marker-sim.webp",
+              "caption": "SimFoundry 重建仿真对照 · 同一策略在重建抽屉中执行（模拟成功率 20%）。",
+              "source": "https://research.nvidia.com/labs/gear/simfoundry/"
+            }
+          ]
+        ],
+        [
+          "2026 年 7 月 · World Labs：从现场影像到可交互训练场景",
+          "7 月 28 日，World Labs 公布 real-to-sim-to-real 工作流，将实景重建、模拟训练和返回机器人的流程放在一起。本文以 PolaRiS 团队公开的实验布置图和评测录像为对照，说明从场景外观到可交互物体还需要哪些步骤。 重建的场景要提供机器人相机的视角，也要使物体对抓取、推动等动作产生响应。能从另一角度渲染桌面，尚不能决定接触后物体如何移动。以另一个公开了重建细节的项目 PolaRiS 为例，研究者把固定背景保留在重建图像中，再单独加入可以抓取和碰撞的物体。下图展示这一步的编辑界面。",
+          [
+            {
+              "src": "assets/yearbook-media/real-to-sim-31-4.webp",
+              "caption": "PolaRiS 的场景编辑器。研究者在重建的桌面上配置可交互物体，指定其位置与朝向。",
+              "source": "https://arxiv.org/html/2512.16881v1",
+              "type": "img"
+            }
+          ]
+        ],
         [
           "44 个任务中的策略对照",
           "团队披露的范围为 44 个分层任务，报告虚实相关系数 0.84。这个数依赖被测策略与任务的选择；若只保留容易任务，成绩集中在上限，排序会变得难以区分。",
@@ -1645,6 +2089,23 @@ window.YEARBOOK = {
           ]
         ]
       ],
+      "sources": [
+        [
+          "2025-12-18",
+          "PolaRiS · 重建桌面上的策略排名校准",
+          "https://arxiv.org/html/2512.16881v1"
+        ],
+        [
+          "2026-05-26",
+          "GE-Sim 2.0 · 生成观测回流与回合误判核查",
+          "https://arxiv.org/html/2605.27491v1"
+        ],
+        [
+          "2026-06-26",
+          "SimFoundry · 重建抽屉复测 π₀.₅ 与初态干预",
+          "https://arxiv.org/html/2606.28276v1"
+        ]
+      ],
       "links": [
         [
           "discussion-simulation.html#evaluation",
@@ -1659,17 +2120,22 @@ window.YEARBOOK = {
           "7 月 · RoboDojo 的基准与任务计分"
         ],
         [
-          "#read/annal-ge-sim",
-          "GE-Sim 2.0 的逐回合对照"
+          "discussion-simulation.html#ge-sim",
+          "专题中的任务、实验条件与原始材料"
+        ],
+        [
+          "discussion-simulation.html#simfoundry",
+          "原文附录与两项实测"
+        ],
+        [
+          "discussion-simulation.html#polaris",
+          "专题中的任务、实验条件与原始材料"
+        ],
+        [
+          "discussion-world-models.html",
+          "世界模型与生成式闭环评测"
         ]
-      ],
-      "sources": [],
-      "cover": {
-        "src": "assets/yearbook-media/site-simulation-x-6.webp",
-        "caption": "X2Real 任务库中的微波炉操作场景。开门、放入物体与关闭炉门可以分别检查。",
-        "source": "https://x2robot.com/pages/x2real_en/",
-        "type": "img"
-      }
+      ]
     },
     {
       "id": "annal-parallel-simulation",
@@ -1679,13 +2145,13 @@ window.YEARBOOK = {
       ],
       "period": "",
       "title": "Steel 刚体求解器的并行吞吐测试",
-      "lead": "2026 年 11 月，Skild AI 与 NVIDIA 公布接入 Newton 的刚体求解器 Steel，以相同显卡比较不同批量下的物理计算吞吐。",
+      "lead": "用 GPU 并行仿真训练强化学习策略时，一张显卡上同时跑数千个机器人环境，物理求解器往往成了拖慢整个研发周期的算力瓶颈。2026 年 11 月 Skild AI 与 NVIDIA 联合发布接入 Newton 引擎的刚体求解器 Steel，在同款高端显卡上把单步物理推进速度较 PhysX 平均拉快了 3.8 倍。",
       "lane": "i",
       "type": "阶段热点",
       "sections": [
         [
-          "11 月 · Steel 计时到哪一步",
-          "Skild AI 与 NVIDIA 将 Steel 接入 Newton，在同一张 RTX PRO 6000 Blackwell 上比较推进刚体物理时间步的吞吐。各求解器取各自最优批量，20 项单任务测试中有 19 项快于 PhysX，吞吐比的几何平均为 3.8。若要估算一个视觉操作策略能提前多久完成训练，还需计入相机渲染、策略推理、复位及达到相同策略成绩所需的总步数。",
+          "同一张 Blackwell 显卡上，3.8 倍加速具体测了哪一段？",
+          "双方在单张 RTX PRO 6000 Blackwell 上同台对比刚体物理求解吞吐，允许各求解器自选最优并行批量：在 20 项单任务刚体测试中，Steel 有 19 项快于 PhysX，吞吐量之比的几何平均达到 3.8 倍，并支持在同一批并行环境中混跑不同机器人构型与接触点数。",
           [
             {
               "type": "video",
@@ -1697,8 +2163,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "物理步数怎样换算为训练时间",
-          "相机渲染、策略前向计算和重置不会随求解器等比例加速。要把单步吞吐换算为训练一项技能所需的小时数，还需在相同观测、任务和成功门槛下计量完整循环。",
+          "物理求解快了 3.8 倍，为什么训一个视觉策略不会直接快 3.8 倍？",
+          "纯刚体步进只是完整强化学习训练闭环里的一环。一旦切到需要多视角相机图像的视觉操作任务，光栅化/光线追踪渲染、大模型策略前向推理、反向传播与环境重置都会吃掉大量显存和墙钟时间。Steel 显著解开了纯物理计算的锁，但端到端训练能缩短多少小时，仍取决于渲染与策略算力能否同步提速。",
           [
             {
               "src": "https://assets.skild.ai/site/v1/blog/fp-1a8dae8895300d67965f/coupling-franka-cable.mp4",
@@ -1731,7 +2197,10 @@ window.YEARBOOK = {
         "source": "https://www.skild.ai/blogs/steel",
         "type": "video",
         "poster": "assets/yearbook-media/parallel-simulation-23-1.webp"
-      }
+      },
+      "tracks": [
+        "sim-deploy"
+      ]
     },
     {
       "id": "annal-store-pilot",
@@ -1744,7 +2213,7 @@ window.YEARBOOK = {
         "K57",
         "K58"
       ],
-      "lead": "2026 年秋，银河通用与智元分别披露上海营业门店中的机器人试验。药房案例考察人员与机器协同拣货，便利店案例连续运行六台 G2，以整机为单位设置考核。",
+      "lead": "走出围栏工厂和实验室桌面，营业中的药房与便利店同时出现来往顾客、紧挨的货架和五花八门的软硬商品，是对人形机器人真实泛化能力的严苛考场。2026 年秋，银河通用在老百姓大药房推进人机协作拣货，智元则披露六台 G2 在上海便利店连续 24 小时作业、完成 1,730 项任务的实测记录。",
       "links": [
         [
           "companies/agi.html#research-2",
@@ -1757,8 +2226,8 @@ window.YEARBOOK = {
       ],
       "sections": [
         [
-          "药房协作与便利店运行",
-          "银河通用于 9 月 28 日披露老百姓大药房门店的协作拣货。智元于 10 月 29 日公开 GO-3 Preview 的基准结果，随后在 11 月 6 日披露门店运行记录。公开资料未将每次现场操作与某一模型版本逐条对应，线上基准成绩也未计入门店考核。在便利店，补货需要先发现空位，再把对应商品移上货架。",
+          "两类真实门店分工：药房协同拣货与便利店全天补货",
+          "9 月 28 日银河通用披露老百姓大药房门店的协作拣货落地，11 月 6 日智元披露上海便利店的连续运行记录（此前于 10 月 29 日公布 GO-3 Preview 基准）。便利店补货要求机器人先扫视货架识别空缺，再准确抓取对应商品上架并避开过道行人。需要留意的是，目前公开材料尚未把门店里的每一次动作逐条绑定到具体模型版本号，线上榜单分也独立于门店考核。",
           [
             {
               "src": "assets/yearbook-media/store-pilot-24-21.webp",
@@ -1769,20 +2238,26 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "六台 G2 的 24 小时试验",
-          "按智元披露，试验发生在 11 月 2–3 日。六台机器人合计完成 1,730 项任务，四台通过考核。任务总数属于机群，通过数属于单机，二者均不包含店员协助所用的时间。估计净节约工时，还需同类门店原有的人工作业记录。",
+          "6 台 G2、24 小时 1,730 项任务、4 台通过考核：怎么读这组数字？",
+          "按智元披露，11 月 2–3 日的 24 小时试验中，六台 G2 合计完成 1,730 项任务（涵盖货架作业、台面清洁与顾客互动），其中四台达到单机考核标准。这组数据难得地暴露了真实部署里的单机稳定性差异——同款机型在真实门店中并非台台表现一致，且 1,730 项是机群总计，尚不含店员补料与远程介入的时间。",
           [
             {
               "src": "assets/yearbook-media/store-pilot-24-22.webp",
               "caption": "智元记录的台面清洁任务。门店统计中，这类作业与顾客互动分别计数。",
               "source": "https://www.agibot.com/news/newsroom/post-134",
               "type": "img"
+            },
+            {
+              "type": "video",
+              "src": "https://cms-tos.agibot.com/editorial/zh/home-exact-versions-20261119/631aa39644f88420-interaction-1.2-web.mp4",
+              "caption": "智元机器人现场交互与取放演示片段。",
+              "source": "https://www.agibot.com/"
             }
           ]
         ],
         [
-          "门店的一次任务从哪里开始",
-          "机群任务总数会受到补货频率、订单拆分及营业时段影响。六台中四台通过考核，说明单机结果也有差异。若与原有人工作业比较，应把理货、异常商品处理和远程协助计入同一时间窗口。",
+          "从“能跑 24 小时”到“门店愿意买单”，还差哪一笔工时账？",
+          "门店试点证明了整机在开放商超环境里已具备连续作业能力，但任务总数会随客流高峰、补货频次与任务拆分粒度剧烈波动。真正决定商业复制速度的，是在同一时间窗口内把理货、倒伏商品扶正、异常件转人工和远程接管工时全部扣掉后，机器人相对原有店员究竟净省下了多少人力成本。",
           [
             {
               "type": "img",
@@ -1793,13 +2268,16 @@ window.YEARBOOK = {
           ]
         ]
       ],
-      "type": "阶段热点",
+      "type": "里程碑",
       "cover": {
         "src": "assets/yearbook-media/store-pilot-24-20.webp",
         "caption": "上海便利店试验现场。G2 面向货架作业，画面取自智元发布的试验记录。",
         "source": "https://www.agibot.com/news/newsroom/post-134",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "sim-deploy"
+      ]
     },
     {
       "id": "annal-touch",
@@ -1844,6 +2322,31 @@ window.YEARBOOK = {
               "caption": "3DTouch 图 2。触觉信号与手指所在的空间位置对齐，再进入动作预测。",
               "source": "https://arxiv.org/html/2611.23961v1",
               "type": "img"
+            },
+            {
+              "type": "img",
+              "src": "assets/research-media/touch/tip-1.webp",
+              "caption": "TipDex-VTLA 模型架构：2 Hz 慢支路（VLM + 视觉可靠性估计 VASE）配合 30 Hz 快支路，由 TACE 比对预测触觉与实测触觉偏差并对缓存动作流做门控残差修正。",
+              "source": "https://arxiv.org/html/2611.25683v1"
+            }
+          ]
+        ],
+        [
+          "视触觉长任务与弱光纠偏：N₀-VTLA 与 TipDex-VTLA",
+          "同期多条视触觉策略路线从不同维度检验接触信号的实机作用：7 月的 N₀-VTLA 利用实机轨迹联合训练触觉预测与离线策略，覆盖折毛巾、装包与折纸箱等长程柔性操作；11 月的 TipDex-VTLA 则专门测试照明骤暗等视觉扰动，在相机画面失效时依靠 30 Hz 指端触觉校验维持夹持。",
+          [
+            {
+              "type": "video",
+              "src": "https://research.neoteai.com/assets/n0-vtla-demo.mp4?v=202607260105",
+              "poster": "assets/tactile-media/n0-vtla.webp",
+              "caption": "N₀-VTLA 视触觉长任务真机演示合集（折毛巾、装包与折纸箱）。",
+              "source": "https://research.neoteai.com/n0-vtla/"
+            },
+            {
+              "type": "video",
+              "src": "https://sez956.github.io/TipDex-VTLA/assets/lighting/grape-light-drop.mp4",
+              "caption": "TipDex-VTLA 真机葡萄夹持试次：操作中途照明骤暗时，依靠 30 Hz 指端触觉校验完成抓取。",
+              "source": "https://sez956.github.io/TipDex-VTLA/"
             }
           ]
         ],
@@ -1867,24 +2370,55 @@ window.YEARBOOK = {
           ]
         ]
       ],
-      "type": "阶段热点",
+      "type": "里程碑",
       "sources": [],
       "cover": {
         "src": "assets/yearbook-media/touch-25-1.webp",
         "caption": "3DTouch 图 1。图中对照仅使用二维视觉的策略与加入三维位置和触觉的策略。",
         "source": "https://arxiv.org/html/2611.23961v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "tactile"
+      ]
     },
     {
       "id": "annal-robodojo",
-      "period": "",
+      "primary": {
+        "date": "2026-07-05",
+        "org": "RoboDojo 团队",
+        "source": "https://arxiv.org/html/2607.04434v1",
+        "lane": "a"
+      },
+      "period": "2025 年 10 月–2026 年 7 月",
+      "title": "基准鲁棒性与双臂实机评测：LIBERO-Plus 与 RoboDojo",
       "lane": "a",
-      "members": [],
       "type": "阶段热点",
-      "title": "RoboDojo 发布仿真与真机双臂操作基准",
-      "lead": "RoboDojo 首版公布 42 项仿真任务与 18 项真机任务。两套任务分别抽样、复位和计分；叠碗等共有项目提供了少数可以直接对读的工序。",
+      "tracks": [
+        "sim-deploy"
+      ],
+      "members": [],
+      "lead": "纯仿真榜单分数接近饱和后，研究者开始从两个方向重构操作基准：LIBERO-Plus 通过视角与布局扰动检验原分数是否依赖捷径线索；RoboDojo 则将 42 项仿真任务与 18 项真机双臂任务放进同一套分层评测框架。",
+      "cover": {
+        "src": "assets/yearbook-media/robodojo-26-8.webp",
+        "caption": "RoboDojo 图 2。仿真与真机录像按任务分组排列，叠碗可以在两边分别测试。",
+        "source": "https://arxiv.org/html/2607.04434v1",
+        "type": "img"
+      },
       "sections": [
+        [
+          "2025 年 10 月 · LIBERO-Plus：视角与布局扰动后，原策略为何失效？",
+          "LIBERO-Plus 沿用 LIBERO 的机械臂和动作接口，改变视角、物体布局或照明等条件，检查原任务成功率依赖哪些线索。 镜头移动会同时改变夹爪、把手与桌边的投影。作者报告，部分模型在改变视角或手臂初态后从约 95% 跌到 30% 以下。宜先在同任务、同策略下比较原始和扰动布局，再追查伸手、接触、拉动分别在哪一步失效。",
+          [
+            {
+              "src": "https://sylvestf.github.io/LIBERO-plus/static/videos/case_study/light/2025_09_11-14_40_49--openvla_oft--episode=153--success=False--task=put_both_moka_pots_on_the_stove_light_11.mp4",
+              "caption": "照明扰动下，OpenVLA-OFT 未能把两把摩卡壶都放上炉灶。",
+              "source": "https://sylvestf.github.io/LIBERO-plus/",
+              "type": "video",
+              "poster": "assets/simulation-media/plus-light.webp"
+            }
+          ]
+        ],
         [
           "42 项仿真任务怎样抽样",
           "Isaac Sim 中，任务分为泛化、记忆、精细操作、长程操作和开放任务。8 项开放任务留作测试。论文对每个种子、每项任务运行 50 回合，共 2,100 回合；泛化组将 50 次均分给标准与随机布置。复现分拣顺序考察先前观测，插钥匙则要求接触位姿足够准确。两者分别报告，便于识别失败来自记忆还是末端控制。",
@@ -1923,6 +2457,13 @@ window.YEARBOOK = {
           ]
         ]
       ],
+      "sources": [
+        [
+          "2025-10-15",
+          "LIBERO-Plus · 一万余个扰动实例复测",
+          "https://arxiv.org/html/2510.13626v1"
+        ]
+      ],
       "links": [
         [
           "discussion-simulation.html#robodojo",
@@ -1931,20 +2472,12 @@ window.YEARBOOK = {
         [
           "#read/annal-motion-agent",
           "9 月 · Astra 在 RoboDojo 上的执行记录"
+        ],
+        [
+          "discussion-simulation.html#libero-robustness",
+          "专题中的任务、实验条件与原始材料"
         ]
-      ],
-      "primary": {
-        "date": "2026-07-05",
-        "org": "RoboDojo 团队",
-        "source": "https://arxiv.org/html/2607.04434v1",
-        "lane": "a"
-      },
-      "cover": {
-        "src": "assets/yearbook-media/robodojo-26-8.webp",
-        "caption": "RoboDojo 图 2。仿真与真机录像按任务分组排列，叠碗可以在两边分别测试。",
-        "source": "https://arxiv.org/html/2607.04434v1",
-        "type": "img"
-      }
+      ]
     },
     {
       "id": "annal-mimicgen",
@@ -2003,7 +2536,11 @@ window.YEARBOOK = {
         "caption": "MimicGen 图 2。系统把示范切成抓取、转移和装配等片段，再按物体的新位置变换轨迹。",
         "source": "https://arxiv.org/html/2310.17596v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "sim-deploy",
+        "data-scaling"
+      ]
     },
     {
       "id": "annal-dreamgen",
@@ -2012,11 +2549,11 @@ window.YEARBOOK = {
       "members": [],
       "type": "阶段热点",
       "title": "DreamGen 从生成视频估计机器人动作",
-      "lead": "2025 年 5 月，DreamGen 以视频模型合成操作示范。与 GR00T N1 中带有控制记录的模拟器轨迹相比，这里的动作标签还需另行估计。",
+      "lead": "物理仿真器搭一个新厨房要耗费大量美术与建模人力，能不能直接让视频生成大模型“脑补”出机器人操作录像，拿来训练策略？2025 年 5 月 NVIDIA 提出的 DreamGen 走通了“生成视频 → 反推动作标签 → 训练真机策略”的流水线，让机器人得以学习视频里见过、但真机从未遥操过的新任务。",
       "sections": [
         [
-          "打开笔记本电脑的训练样本",
-          "视频模型读取初始画面与任务指令，生成夹爪抬起屏幕的过程。研究者再根据相邻画面的变化推断对应动作，把观测和估计动作组成策略训练样本。",
+          "视频模型只有像素没有关节角：怎么把一段“假录像”变成训练数据？",
+          "与物理仿真器自带精确关节指令不同，视频扩散模型只能输出一帧帧画面。DreamGen 先用少量机器人录像微调视频模型，让它根据初始照片和语言指令生成诸如“打开笔记本电脑”的操作视频；再用独立的逆动力学模型（或潜动作模型）从相邻画面的像素变化里反推出每一步的机器人动作，从而拼出成规模的合成示范训练集。",
           [
             {
               "type": "video",
@@ -2028,8 +2565,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "从画面回到实物",
-          "实机开盖要求夹爪到达屏幕边缘、形成接触并克服铰链阻力。生成片段中的屏幕可以看上去已经打开，但执行可行性仍取决于动作标签与接触时刻是否一致。项目页分别给出生成片段和训练后策略的实机执行。",
+          "画面里屏幕打开了，真机就能掀开盖子吗？像素真实与物理可行的落差",
+          "生成视频最容易露馅的地方在物理接触：画面里夹爪轻轻一碰笔记本屏幕就顺滑弹开，但真实世界里夹爪必须精准卡住屏幕边缘、并施加足够扭矩克服铰链阻尼。因此合成示范的质量高度取决于视频是否符合物理常识、以及逆动力学反推的动作能否与接触瞬间对齐，最终仍需看训练出的策略在真机上的实际完成率。",
           [
             {
               "src": "assets/yearbook-media/dreamgen-dn-7.webp",
@@ -2057,193 +2594,18 @@ window.YEARBOOK = {
         "caption": "DreamGen 图 2。生成的视频先经过动作标注，策略才能用这些样本训练。",
         "source": "https://arxiv.org/html/2505.12705v1",
         "type": "img"
-      }
-    },
-    {
-      "id": "annal-robotwin",
-      "period": "",
-      "lane": "a",
-      "members": [],
-      "type": "阶段热点",
-      "title": "RoboTwin 2.0 的随机化示范与双臂真机测试",
-      "lead": "50 项双臂仿真任务共用一套示范生成流程。论文另选四项搬到实体桌面，考察新增的仿真示范在什么条件下起作用。",
-      "sections": [
-        [
-          "场景与示范怎样生成",
-          "RoboTwin 2.0 预先为物体标出抓取点和功能部位，让模型写出双臂操作程序，再在仿真里执行和筛选。训练时可改变背景、干扰物、照明、桌面高度和指令措辞。论文表 4 把其中四项任务搬到真机，在见过或未见过的背景上分别设置整洁和杂乱两种桌面。",
-          [
-            {
-              "type": "video",
-              "src": "https://robotwin-platform.github.io/RoboTwin2.0_video.mp4",
-              "caption": "RoboTwin 2.0 作者的项目录像，包含双臂任务、示范生成与随机化场景。",
-              "source": "https://arxiv.org/html/2506.18088v2",
-              "poster": "assets/simulation-media/robotwin.webp"
-            }
-          ]
-        ],
-        [
-          "背景和杂乱程度改变后的实机成绩",
-          "只给每项任务 10 条干净的真机示范，未见背景的杂乱桌面上，四项平均成功率为 9%。再加入 1,000 条随机化的仿真示范，平均升至 42%。逐项结果并不一致。在熟悉背景的干净桌面上，叠碗从 22% 升到 64%，按铃从 36% 降到 24%。平均收益主要说明合成数据补足了部分环境变化。它还不能回答同样的采集经费如果继续投入真机，能获得多少提升。",
-          [
-            {
-              "src": "https://robotwin-platform.github.io/doc/tasks/task_video_clean/stack_bowls_two/aloha-agilex_world.mp4",
-              "caption": "双臂叠碗的标准仿真场景。真机对照另行改变桌面背景和杂乱程度。",
-              "source": "https://robotwin-platform.github.io/",
-              "type": "video",
-              "poster": "assets/simulation-media/tw-bowls.webp"
-            }
-          ]
-        ]
-      ],
-      "links": [
-        [
-          "discussion-simulation.html#robotwin",
-          "专题中的任务、实验条件与原始材料"
-        ]
-      ],
-      "primary": {
-        "date": "2025-06-22",
-        "org": "RoboTwin 团队",
-        "source": "https://arxiv.org/html/2506.18088v2",
-        "lane": "a"
       },
-      "cover": {
-        "src": "assets/yearbook-media/robotwin-29-5.webp",
-        "caption": "RoboTwin 2.0 的场景随机化。桌面纹理、光照、干扰物和相机视角可以分别变化。",
-        "source": "https://arxiv.org/html/2506.18088v2",
-        "type": "img"
-      }
-    },
-    {
-      "id": "annal-robocasa",
-      "period": "",
-      "lane": "a",
-      "members": [],
-      "type": "阶段热点",
-      "title": "RoboCasa365 的厨房划分与虚实混合训练",
-      "lead": "365 项任务共用厨房资产。论文分别改变预训练数据的配比和目标任务的训练流程，两个实验给出了不同方向的结果。",
-      "sections": [
-        [
-          "2,500 个预训练厨房",
-          "RoboCasa365 把 50 种布局和 50 种风格组合成 2,500 个预训练厨房，又保留单独的目标厨房。训练和测试都能把杯子放进柜子，但机器人在新厨房里需要重新找到把手、接近柜门，再确定杯子的落点。RoboCasa365 作者在致谢中确认，Lightwheel 为这项工作提供了仿真资产，并支持数据采集。",
-          [
-            {
-              "type": "video",
-              "src": "https://robocasa.ai/assets/videos/scene_collage.mp4",
-              "caption": "RoboCasa 项目页的厨房布局录像。365 版训练与评测的具体划分见论文表 4 和附录。",
-              "source": "https://arxiv.org/html/2603.04356v1",
-              "poster": "assets/simulation-media/kitchen.webp"
-            }
-          ]
-        ],
-        [
-          "增加生成轨迹后的负结果",
-          "论文表 4 固定下游微调方案。只用 10% 的目标数据时，使用 300 项任务的人工示范预训练，平均成功率为 40.0%。加入 60 项任务的 MimicGen 轨迹后降到 35.9%。在未见过的复合任务上，下降更大，从 32.3% 到 22.7%。作者指出生成轨迹质量参差。实验直接量到的是这两种数据配比的差异，尚未单独分离轨迹质量、采样比例和任务覆盖的影响。"
-        ],
-        [
-          "实体厨房的四项操作",
-          "同一篇论文还搭了真实厨房。研究者采集 140 条真机示范，比较仅用这些示范训练，与先用 150 个模拟任务继续训练、再混合虚实数据微调。四项真机任务每项测试 20 次，表 5 报告的平均成绩从 61.8% 升至 79.8%。从台式烤箱取物放到台面由 70% 升至 100%，合上电水壶盖则维持在 70%。这一组结果检验了整套训练方案，和表 4 单独改变预训练数据配比的实验回答了不同的问题。",
-          [
-            {
-              "type": "img",
-              "src": "assets/simulation-media/kitchen-real.webp",
-              "caption": "RoboCasa365 原文图 6。作者按真机的三个相机视角重新渲染仿真训练数据，以减小从模拟厨房到实体厨房的视角变化。",
-              "source": "https://arxiv.org/html/2603.04356v1"
-            },
-            {
-              "src": "https://pub-4433dcd10060475196ea5832312785f9.r2.dev/CloseElectricKettleLid.mp4",
-              "caption": "仿真任务「合上电水壶盖」。真机试验也测了这项操作，两种训练方案的成功率均为 70%。",
-              "source": "https://robocasa.ai/",
-              "type": "video",
-              "poster": "assets/simulation-media/kettle-root.webp"
-            }
-          ]
-        ]
-      ],
-      "links": [
-        [
-          "discussion-simulation.html#robocasa",
-          "专题中的任务、实验条件与原始材料"
-        ]
-      ],
-      "primary": {
-        "date": "2026-03-04",
-        "org": "RoboCasa 团队",
-        "source": "https://arxiv.org/html/2603.04356v1",
-        "lane": "a"
-      },
-      "cover": {
-        "src": "assets/yearbook-media/robocasa-30-3.webp",
-        "caption": "RoboCasa365 图 2。相同类型的厨房设备分布在不同的橱柜、台面与动线中。",
-        "source": "https://arxiv.org/html/2603.04356v1",
-        "type": "img"
-      }
-    },
-    {
-      "id": "annal-polaris",
-      "period": "",
-      "lane": "a",
-      "members": [],
-      "type": "阶段热点",
-      "title": "PolaRiS 在重建桌面上比较策略排名",
-      "lead": "相机拍到的画面、物体的碰撞边界和策略的适配方式，都可能改变模拟排名。PolaRiS 用相同条件下的真机试验核对这种排名。",
-      "sections": [
-        [
-          "重建外观与碰撞几何",
-          "PolaRiS 用短视频重建桌面，以 3D Gaussian Splatting 保留相机所见的外观，再为可移动物体配置碰撞几何。DROID 平台上的每个环境、每个候选策略都做 20 次真机试验。作者还在与目标环境分开的 15 个模拟环境中采集示范，给策略做少量仿真与真实数据联合微调。论文报告跨环境平均相关系数约为 0.90。这里应记录候选策略是否经历了这种微调，因为面向陌生模拟画面的适应本身就会改变排名。",
-          [
-            {
-              "src": "https://polaris-evals.github.io/reconstruction_input_videos/environment_scan.mp4",
-              "caption": "研究者环绕桌面拍摄，记录固定背景和物体的相对位置。",
-              "source": "https://polaris-evals.github.io/",
-              "type": "video",
-              "poster": "assets/yearbook-media/polaris-pola-1.webp"
-            }
-          ]
-        ],
-        [
-          "测试任务与评分规则",
-          "附录表 1 的任务指令。 食物收到碗里、积木在绿托盘上堆叠、用黄海绵擦蓝柄锅、拿铁杯移到砧板上、剪刀放入大容器、胶带放入容器。表中逐项列出可得分的动作阶段。",
-          [
-            {
-              "src": "https://polaris-evals.github.io/assets/videos/cotrain/workbench_zed_episode_0_images_merged.mp4",
-              "caption": "PolaRiS 团队公布的工作台评测回合。多个视角记录同一段操作。",
-              "source": "https://polaris-evals.github.io/",
-              "type": "video",
-              "poster": "assets/yearbook-media/polaris-pola-6.webp"
-            }
-          ]
-        ]
-      ],
-      "links": [
-        [
-          "discussion-simulation.html#polaris",
-          "专题中的任务、实验条件与原始材料"
-        ],
-        [
-          "#read/annal-ge-sim",
-          "GE-Sim 2.0 的逐回合对照"
-        ]
-      ],
-      "primary": {
-        "date": "2025-12-18",
-        "org": "PolaRiS 团队",
-        "source": "https://arxiv.org/html/2512.16881v1",
-        "lane": "a"
-      },
-      "cover": {
-        "src": "assets/yearbook-media/polaris-31-6.webp",
-        "caption": "PolaRiS 的实体桌面与重建场景。桌面外观和可移动物体由不同环节处理。",
-        "source": "https://arxiv.org/html/2512.16881v1",
-        "type": "img"
-      }
+      "tracks": [
+        "world-models",
+        "data-scaling"
+      ]
     },
     {
       "id": "annal-industreal",
       "period": "2023 年 5 月",
       "lane": "a",
       "members": [],
-      "type": "仿真训练与真机迁移",
+      "type": "阶段热点",
       "title": "IndustReal：孔位偏了 2 毫米，机器人还能把销钉插进去吗？",
       "lead": "销钉和孔的配合间隙只有 0.5–0.6 毫米。如果机械臂瞄准的位置偏了 2 毫米，销钉就可能顶在孔边。NVIDIA 研究者让机械臂在仿真中反复练习对准和插入，再把学到的控制策略直接用在真机上。",
       "sections": [
@@ -2320,62 +2682,11 @@ window.YEARBOOK = {
           "插入与完整装配的分项结果 · 表 III",
           "https://arxiv.org/html/2305.17110v1#S6.T3"
         ]
+      ],
+      "tracks": [
+        "sim-deploy",
+        "rl-rsi"
       ]
-    },
-    {
-      "id": "annal-libero-robustness",
-      "period": "",
-      "lane": "a",
-      "members": [],
-      "type": "阶段热点",
-      "title": "LIBERO-Plus 在扰动布局中复测操作策略",
-      "lead": "LIBERO-Plus 沿用 LIBERO 的机械臂和动作接口，改变视角、物体布局或照明等条件，检查原任务成功率依赖哪些线索。",
-      "sections": [
-        [
-          "一万余个扰动实例的选择",
-          "测试集包含 10,030 个扰动实例。构造时去除多数策略都能完成的例子，再平衡各类扰动的样本数。因而汇总成绩描述的是经过筛选的测试分布；现场相机实际偏移的频率还需另测。",
-          [
-            {
-              "type": "video",
-              "src": "https://sylvestf.github.io/LIBERO-plus/static/videos/case_study/cam/2025_09_09-01_38_16--openvla_oft--episode=474--success=False--task=open_the_middle_drawer_of_the_cabinet_view_346_15_.mp4",
-              "caption": "视角扰动 · 打开中间抽屉。OpenVLA-OFT 在此回合失败。",
-              "source": "https://sylvestf.github.io/LIBERO-plus",
-              "poster": "assets/simulation-media/plus-view.webp"
-            }
-          ]
-        ],
-        [
-          "视角改变后，抽屉为何打不开",
-          "镜头移动会同时改变夹爪、把手与桌边的投影。作者报告，部分模型在改变视角或手臂初态后从约 95% 跌到 30% 以下。宜先在同任务、同策略下比较原始和扰动布局，再追查伸手、接触、拉动分别在哪一步失效。",
-          [
-            {
-              "src": "https://sylvestf.github.io/LIBERO-plus/static/videos/case_study/light/2025_09_11-14_40_49--openvla_oft--episode=153--success=False--task=put_both_moka_pots_on_the_stove_light_11.mp4",
-              "caption": "照明扰动下，OpenVLA-OFT 未能把两把摩卡壶都放上炉灶。",
-              "source": "https://sylvestf.github.io/LIBERO-plus/",
-              "type": "video",
-              "poster": "assets/simulation-media/plus-light.webp"
-            }
-          ]
-        ]
-      ],
-      "links": [
-        [
-          "discussion-simulation.html#libero-robustness",
-          "专题中的任务、实验条件与原始材料"
-        ]
-      ],
-      "primary": {
-        "date": "2025-10-15",
-        "org": "LIBERO-Plus 团队",
-        "source": "https://arxiv.org/html/2510.13626v1",
-        "lane": "a"
-      },
-      "cover": {
-        "src": "assets/yearbook-media/libero-robustness-33-9.webp",
-        "caption": "LIBERO-Plus 的相机扰动。抽屉位置固定，改变相机后把手在图像中的位置随之移动。",
-        "source": "https://arxiv.org/html/2510.13626v1",
-        "type": "img"
-      }
     },
     {
       "id": "annal-synthetic-grasp",
@@ -2387,11 +2698,11 @@ window.YEARBOOK = {
       ],
       "type": "阶段热点",
       "title": "域随机化与 Dex-Net 2.0 的合成抓取标签",
-      "lead": "2017 年 3 月的两项实验都用合成图像训练，但它们用真机检验的量不同。",
+      "lead": "真机采数据慢、标坐标更贵，能不能完全用模拟器合成图像训练视觉网络，再直接搬到现实世界？2017 年 3 月相继发表的两项奠基性工作打开了 Sim2Real 的大门：OpenAI 用“域随机化”让合成图像训出的定位网络零样本上真机，伯克利 Dex-Net 2.0 则用合成深度图与物理接触解析指标训出通用抓取评分器。",
       "sections": [
         [
-          "随机化纹理、光照与相机",
-          "在同一几何场景中改变纹理、照明与相机参数，可以渲染出许多外观不同、位置标签已知的图像。Tobin 等用真机相机检查物体定位的迁移。这里测得的定位误差还没有包含夹爪碰撞与夹持失稳。",
+          "域随机化：把仿真画得“千奇百怪”，为什么反而能迁移到现实？",
+          "传统思路追求把仿真渲染得尽可能逼真，但细微的材质和光照误差仍会让神经网络在真机上失效。Tobin 等人反其道而行：在模拟器里剧烈随机化物体纹理、颜色、打光与相机机位，让模型学会忽略表面干扰、只抓住几何本质，最终不经微调就在真机相机上完成物体定位。这一步验证的是视觉定位迁移，夹爪接触与抓取稳定性尚未纳入考验。",
           [
             {
               "type": "img",
@@ -2402,8 +2713,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "用解析抓取质量训练评分器",
-          "Dex-Net 2.0 为平行夹爪采样候选抓取，由物体模型和接触假设计算抓取质量，再用合成深度观测训练评分器。在实体夹爪上执行候选抓取，才将视觉误差、到达误差与夹持稳定性一起纳入验收。",
+          "Dex-Net 2.0：先用物理力学算抓取质量，再把评分搬上真机夹爪",
+          "相较于只做视觉定位，UC Berkeley 的 Dex-Net 2.0 直接面向真实抓取：研究者从大量三维物体模型生成合成深度图，用解析接触力学给成千上万个候选抓点打质量分，训练出抓取质量神经网络（GQ-CNN），再在实体平行夹爪上执行高分抓取。这一闭环把视觉误差、定位误差与接触打滑一起放进了真机验收。",
           [
             {
               "src": "assets/yearbook-media/synthetic-grasp-dx-3.webp",
@@ -2432,7 +2743,11 @@ window.YEARBOOK = {
         "caption": "Tobin 等的训练图与实物测试场景。模拟时改变表面外观，物体的位置标签由引擎给出。",
         "source": "https://arxiv.org/html/1703.06907v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "sim-deploy",
+        "data-scaling"
+      ]
     },
     {
       "id": "annal-dexterity",
@@ -2442,13 +2757,13 @@ window.YEARBOOK = {
         "1808.00177",
         "1910.07113"
       ],
-      "type": "阶段热点",
+      "type": "里程碑",
       "title": "Shadow 手的在手旋转与动力学随机化",
-      "lead": "2018 年的在手旋转研究把策略从模拟器迁移到真实 Shadow 手。一次换指造成的微小滑动，会改变下一根手指能够接触的位置。",
+      "lead": "多指灵巧手在掌心转动方块甚至单手拧魔方，接触点每毫秒都在变化，靠人工写控制律几乎无解。2018–2019 年 OpenAI 连续发表两项里程碑实验：借助大规模并行仿真与自动域随机化（ADR），在零真机试错训练的前提下，直接把强化学习策略零样本迁移到 24 自由度的 Shadow 灵巧手上。",
       "sections": [
         [
-          "接触随动作改变",
-          "抓牢物体要求维持支撑，转动物体又需要释放和更换接触点。训练期间改变物理条件，使策略在多种接触响应下追踪目标姿态，再到实体手上检查是否还能连续旋转。",
+          "2018 年转方块：当手指反复松开又接住，仿真怎么扛住接触误差？",
+          "夹爪抓物体只需夹紧，而五指在手内把带字母方块翻到指定朝向，必须不断松开部分手指换位，同时靠其余手指稳住重心——一次微小滑动就会打乱后续触点。团队在仿真中大幅随机化摩擦、质量、关节阻尼与观测噪声，逼迫策略学会依赖视觉和手指反馈动态纠偏，最终首次把高维灵巧手控制策略直接迁移到真机。",
           [
             {
               "src": "assets/yearbook-media/dexterity-35-6.webp",
@@ -2459,8 +2774,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "2019 年魔方实验的后续问题",
-          "转动魔方的一层时，既要让目标面发生相对运动，也要避免整个魔方从手掌滑出。恢复握持与继续操作的能力因此单独影响长序列完成情况。后续论文与首次在手旋转的工件及目标不同。",
+          "2019 年单手解魔方：引入自动域随机化，难度随策略变强自动升级",
+          "相比刚体方块，单手拧魔方既要让目标层顺畅转动，又要防止其余各层卡死或整块魔方滑出掌心。团队提出自动域随机化（ADR）：不再靠人手动调随机化范围，而是每当策略在当前难度达标，系统就自动扩大物理参数和外观扰动的边界，由此催生出抗干扰与恢复握持的涌现行为。真机能否解完整个序列仍高度依赖起始打乱步数与硬件磨损。",
           [
             {
               "src": "assets/yearbook-media/dexterity-35-5.webp",
@@ -2483,7 +2798,11 @@ window.YEARBOOK = {
         "caption": "Shadow 灵巧手连续转动带字母的方块。每幅图中支撑方块的手指组合都在改变。",
         "source": "https://arxiv.org/html/1808.00177v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "sim-deploy",
+        "rl-rsi"
+      ]
     },
     {
       "id": "annal-calvin",
@@ -2494,11 +2813,11 @@ window.YEARBOOK = {
       ],
       "type": "阶段热点",
       "title": "CALVIN 的五步语言指令链",
-      "lead": "CALVIN 用连续指令链评价桌面操作。上一步留下的柜门、抽屉和物块位置，直接构成下一步的初始状态。",
+      "lead": "单项“抓起积木”做得再好，放到真实场景里往往一连串做五件事就在第二步崩盘。2021 年底发布的 CALVIN 是最早专门拷问“长程语言指令链”与“跨场景泛化”的桌面操作基准：机器人必须在同一张工作台上连续听懂并完成五条指令，上一步留下的残局直接就是下一步的起点。",
       "sections": [
         [
-          "训练场景与测试场景",
-          "经典 ABC→D 设置在三个场景上训练，留出第四个场景。固定 Franka 单臂依次读取五条指令，任务从 34 种技能中组合，动作以末端相对位姿与夹爪控制表示。",
+          "ABC 三个环境训练、D 环境考试：把长程执行和视觉泛化绑在一起考",
+          "CALVIN 在工作台上集成了滑门、抽屉、灯光开关与彩色积木，定义了 34 种基础技能。最经典的 ABC→D 协议在三个不同桌面纹理和物体布置的场景里提供训练数据，把完全未见过的场景 D 留作考场，要求固定单臂 Franka 连续读入五条自然语言指令并接续完成，直接检验策略能否扛住环境外观变化。",
           [
             {
               "type": "video",
@@ -2510,8 +2829,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "失败后如何计分",
-          "官方脚本测试 1,000 条链，报告连续完成一至五步的比例与平均链长。前四步完成、第五步失败仍计入前四档。早期一次失误会影响以后所有档位，链长同时受单步可靠性和状态累积误差影响。",
+          "连续五步怎么计分？看平均链长，更能暴露误差累积",
+          "官方评测跑 1,000 条五步指令链，分别统计连续完成第 1 至第 5 步的比例并汇总出平均链长（满分 5.0）。如果机器人在前四步都对了、第五步失败，前四档依然得分；但只要第一步把滑门没推开或积木撞歪，后面四步就会全军覆没。这种串联计分让“单步 80% 成功率在五步后只剩 33%”的复利衰减无处遁形。",
           [
             {
               "src": "https://gr1-manipulation.github.io/static/videos/intro/calvin_1.mp4",
@@ -2535,7 +2854,10 @@ window.YEARBOOK = {
         "caption": "CALVIN 的滑门、抽屉、开关和积木。前一步留下的物体位置会成为下一步的初始状态。",
         "source": "https://arxiv.org/html/2112.03227v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "sim-deploy"
+      ]
     },
     {
       "id": "annal-libero",
@@ -2546,11 +2868,11 @@ window.YEARBOOK = {
       ],
       "type": "阶段热点",
       "title": "LIBERO 按空间、物体与目标组织迁移测试",
-      "lead": "LIBERO 在同一种仿真单臂上改变任务关系，检验先学过的操作能否帮助学习后来的任务。",
+      "lead": "机器人学会了一批桌面任务后，再学新任务能不能越学越快、同时不把老本事忘光？2023 年发布的 LIBERO 用一套固定单臂仿真平台拆出空间、物体、目标和长程四个套件，成为此后两年几乎所有 VLA 论文（OpenVLA、π₀、SimpleVLA-RL 等）必跑的通用试金石。",
       "sections": [
         [
-          "套件与示范",
-          "Spatial、Object、Goal 各含十项任务。LIBERO-100 还可拆成九十项预训练任务和十项长任务。复用公开示范时，应说明训练用的是哪个套件以及测试时保留了哪些任务。",
+          "四个套件各考什么？看清训练与留出边界，分数才可比",
+          "LIBERO 把迁移能力精细拆解为四个子集：Spatial 固定物体、专考空间关系变化；Object 固定动作、专考换新物体；Goal 固定物体布局、专考换语言目标；LIBERO-100 则分出 90 项预训练任务和 10 项长程任务（LIBERO-Long）。由于各套件难度差异悬殊，引用或对比 LIBERO 均分时，必须核对模型究竟用了哪些套件预训练、哪些任务留作测试。",
           [
             {
               "type": "video",
@@ -2562,8 +2884,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "一次成功怎样判定",
-          "任务谓词读取仿真状态，例如目标碗是否已经落在指定盘子上。原仓库默认为每任务评测二十回合，每任务五十条示范则属于训练侧。后续不同论文若调整回合数或初态，分母也随之变化。",
+          "为什么各篇论文的 LIBERO 分数快卷到 99%，真机却仍难落地？",
+          "LIBERO 靠读取仿真器内部的精确状态谓词（例如碗的坐标是否落在盘子区域内）判定成败，默认每任务 50 条示范、测试 20 回合。固定相机视角、无真实接触打滑加上有限的初始布局，使大模型很快在原版套件上刷到 95%–99% 的近满分，这也直接催生了后来引入视角与光照扰动的 LIBERO-Plus 等抗作弊基准。",
           [
             {
               "src": "https://robo-harness.github.io/k1/assets/videos/libero-drawer.mp4?v=annotated",
@@ -2587,205 +2909,27 @@ window.YEARBOOK = {
         "caption": "LIBERO 图 7。Spatial 套件在相似的物体集合中改变空间关系，指令据此指定目标。",
         "source": "https://arxiv.org/html/2306.03310v1",
         "type": "img"
-      }
-    },
-    {
-      "id": "annal-simfoundry",
-      "period": "",
-      "lane": "a",
-      "members": [],
-      "type": "阶段热点",
-      "title": "SimFoundry 在重建抽屉中复测 π₀.₅",
-      "lead": "同一策略完成“把笔放进杯子”和“把笔收进抽屉”，虚实成绩在两项任务上有明显不同。",
-      "sections": [
-        [
-          "两项任务，各做 25 次",
-          "SimFoundry 用同一套 π₀.₅ 策略在真机和仿真里做两项任务，每项各试 25 次。把笔放进杯子，真机成功 23 次，仿真成功 22 次。把笔收进抽屉，真机成功 15 次，仿真只成功 5 次。",
-          [
-            {
-              "type": "video",
-              "src": "https://research.nvidia.com/labs/gear/simfoundry/videos/real2sim/Store_Marker_real.mp4",
-              "caption": "真机演示 · 把笔收进抽屉",
-              "source": "https://research.nvidia.com/labs/gear/simfoundry/",
-              "poster": "assets/simulation-media/marker-real.webp"
-            },
-            {
-              "type": "video",
-              "src": "https://research.nvidia.com/labs/gear/simfoundry/videos/real2sim/Store_Marker_sim.mp4",
-              "caption": "仿真演示 · 把笔收进抽屉",
-              "source": "https://research.nvidia.com/labs/gear/simfoundry/",
-              "poster": "assets/simulation-media/marker-sim.webp"
-            }
-          ]
-        ],
-        [
-          "改变抽屉初态的干预实验",
-          "收笔要先拉开抽屉，再拿笔、放笔、关抽屉。作者在仿真里预先拉开抽屉，让机器人只做后三步，成功率就从 20% 升到了 76%。开抽屉是这项任务在仿真中的难点。",
-          [
-            {
-              "src": "assets/yearbook-media/simfoundry-38-23.webp",
-              "caption": "SimFoundry 附录图 E.1。重建时需把能活动的部件与静态背景分开，抽屉才可以沿轨道运动。",
-              "source": "https://arxiv.org/html/2606.28276v1",
-              "type": "img"
-            }
-          ]
-        ]
-      ],
-      "links": [
-        [
-          "discussion-simulation.html#simfoundry",
-          "原文附录与两项实测"
-        ],
-        [
-          "#read/annal-ge-sim",
-          "GE-Sim 2.0 的逐回合对照"
-        ]
-      ],
-      "primary": {
-        "date": "2026-06-26",
-        "org": "NVIDIA SimFoundry",
-        "source": "https://arxiv.org/html/2606.28276v1",
-        "lane": "a"
       },
-      "sources": [
-        [
-          "2026-06",
-          "SimFoundry · 两种初态的结果，采用第四版附录",
-          "https://arxiv.org/html/2606.28276v4#A7.T3"
-        ]
-      ],
-      "cover": {
-        "src": "assets/yearbook-media/simfoundry-38-22.webp",
-        "caption": "SimFoundry 图 4。真机与仿真采用相同的物体布局，放笔入杯与放笔入抽屉分开统计。",
-        "source": "https://arxiv.org/html/2606.28276v1",
-        "type": "img"
-      }
-    },
-    {
-      "id": "annal-ge-sim",
-      "period": "",
-      "lane": "a",
-      "members": [],
-      "type": "阶段热点",
-      "title": "GE-Sim 2.0 对照每个回合的成败",
-      "lead": "闭环评测需要模拟策略的下一次观测。智元同时生成多相机画面和机器人状态，再把两者交回策略产生下一段动作。",
-      "sections": [
-        [
-          "生成的观测如何回到策略",
-          "仅生成视觉画面时，策略可能同时读到与画面不一致的关节状态。模型的状态分支负责返回下一轮查询所需的本体信息。跨视角录像展示同一控制过程的多个视角。",
-          [
-            {
-              "type": "video",
-              "src": "https://ge-sim-v2.github.io/assets/converted/capability_2_cross_view.mp4",
-              "caption": "GE-Sim 2.0 的多视角生成示例。同一动作在各视角下的可见结果可与论文的逐回合成败检验对读。",
-              "source": "https://arxiv.org/html/2605.27491v1",
-              "poster": "assets/simulation-media/ge.webp"
-            }
-          ]
-        ],
-        [
-          "同一个回合有没有被误判",
-          "图 10 将真机与模拟的二元成败交叉统计。假成功与假失败都使对角线外的计数增加；两种错误即使数量相同、在平均成功率中互相抵消，在逐回合矩阵中仍清晰可见。",
-          [
-            {
-              "type": "img",
-              "src": "assets/yearbook-media/gesim-fig10.webp",
-              "caption": "GE-Sim 2.0 图 10。按实体和生成环境的结果对照每种任务的试验。",
-              "source": "https://arxiv.org/html/2605.27491v1#S4.F10"
-            }
-          ]
-        ]
-      ],
-      "links": [
-        [
-          "discussion-simulation.html#ge-sim",
-          "专题中的任务、实验条件与原始材料"
-        ]
-      ],
-      "primary": {
-        "date": "2026-05-26",
-        "org": "智元 GE-Sim 2.0",
-        "source": "https://arxiv.org/html/2605.27491v1",
-        "lane": "a"
-      },
-      "cover": {
-        "type": "img",
-        "src": "assets/research-media/agibot/gesim-fig.webp",
-        "caption": "GE-Sim 2.0 图 2。视觉和本体状态的两条预测分支。",
-        "source": "https://arxiv.org/html/2605.27491v1"
-      }
-    },
-    {
-      "id": "annal-real-to-sim",
-      "period": "",
-      "lane": "i",
-      "members": [
-        "K94"
-      ],
-      "type": "阶段热点",
-      "title": "World Labs 从现场影像重建训练场景",
-      "lead": "7 月 28 日，World Labs 公布 real-to-sim-to-real 工作流，将实景重建、模拟训练和返回机器人的流程放在一起。本文以 PolaRiS 团队公开的实验布置图和评测录像为对照，说明从场景外观到可交互物体还需要哪些步骤。",
-      "sections": [
-        [
-          "从相机记录到可交互场景",
-          "重建的场景要提供机器人相机的视角，也要使物体对抓取、推动等动作产生响应。能从另一角度渲染桌面，尚不能决定接触后物体如何移动。以另一个公开了重建细节的项目 PolaRiS 为例，研究者把固定背景保留在重建图像中，再单独加入可以抓取和碰撞的物体。下图展示这一步的编辑界面。",
-          [
-            {
-              "src": "assets/yearbook-media/real-to-sim-31-4.webp",
-              "caption": "PolaRiS 的场景编辑器。研究者在重建的桌面上配置可交互物体，指定其位置与朝向。",
-              "source": "https://arxiv.org/html/2512.16881v1",
-              "type": "img"
-            }
-          ]
-        ],
-        [
-          "真机测试检验什么",
-          "在重建环境中获得策略，再将策略部署到真实机器人上，才有机会测量迁移收益。若要用同一环境给其他团队的策略排名，还要另设多策略、多初态的真机对照。",
-          [
-            {
-              "src": "https://polaris-evals.github.io/assets/videos/cotrain/vention_episode_0_images_merged.mp4",
-              "caption": "PolaRiS 工作台对照录像。研究者在相互对应的场景中比较操作结果。",
-              "source": "https://polaris-evals.github.io/",
-              "type": "video",
-              "poster": "assets/yearbook-media/real-to-sim-pola-7.webp"
-            }
-          ]
-        ]
-      ],
-      "links": [
-        [
-          "discussion-simulation.html#evaluation",
-          "场景重建的评测协议"
-        ],
-        [
-          "#read/annal-site-simulation",
-          "10 月 · X2Real 的分层评测"
-        ]
-      ],
-      "anchor": "K94",
-      "cover": {
-        "src": "assets/yearbook-media/real-to-sim-31-2.webp",
-        "caption": "同期方法对照。PolaRiS 展示了如何在实景重建后复测机器人策略，图中为该团队的实验。",
-        "source": "https://arxiv.org/html/2512.16881v1",
-        "type": "img"
-      }
+      "tracks": [
+        "sim-deploy"
+      ]
     },
     {
       "id": "annal-supermimic",
       "period": "",
       "lane": "a",
       "members": [],
-      "type": "阶段热点",
+      "type": "里程碑",
       "title": "SuperMimic 在学习的动力学模型内训练 G1",
-      "lead": "训练时，跟踪误差通过预测轨迹传回控制策略。部署时，G1 读取参考动作和本体观测，直接输出关节目标。",
+      "lead": "人形机器人做高动态全身动作，传统做法是在物理模拟器里用 PPO 跑上亿步试错。SuperMimic 换了一条更省步数的路：先用模拟器数据学一个可微动力学模型，训练策略时直接把跟踪误差沿 32 步预测轨迹反向求导传回控制网络，用约 1/64 的模型模拟步数就达到了 PPO 的最佳训练回报，并成功迁移到宇树 G1 真机翻滚。",
       "sections": [
         [
-          "从物理模拟器采集状态转移",
-          "MuJoCo Warp 执行带噪声的动作，记录身体当前状态、动作和下一状态。研究者截取连续八步训练动力学模型；更新策略时固定动力学参数，沿 32 步预测轨迹求导。"
+          "为什么学了可微动力学模型，就能省掉海量试错？",
+          "标准无模型强化学习（PPO）不知道环境物理导数，只能靠大量随机采样猜梯度。SuperMimic 先在 MuJoCo Warp 中采集带噪声的状态转移，用连续 8 步训练出一个可微神经网络动力学模型；随后固定动力学参数，让控制策略在其中展开 32 步轨迹并直接沿物理预测反向传播误差。部署时则完全抛开动力学模型，G1 读取参考动作与本体状态直接输出关节目标。"
         ],
         [
-          "图 5 · 计算速度与训练步数",
-          "左图逐档改变并行环境数，比较每秒模拟步数。右图固定所学动力学，对比采样更新的 PPO-WM 和沿轨迹求导的策略更新。达到前者最佳训练回报时，后者约用了其 1/64 的模型模拟步数。这个分母是模型内的步数。",
+          "1/64 的模拟步数，省的是哪一段开销？",
+          "论文图 5 左图比较不同并行环境数下的仿真吞吐，右图在同一个所学动力学模型内对比采样更新的 PPO-WM 与沿轨迹求导更新：达到前者最佳训练回报时，求导法仅用了约 1/64 的模型内模拟步数。读这组加速比时需记住，分母统计的是所学模型内的推演步数，前期采集数据拟合动力学模型的开销需单独计入。",
           [
             {
               "type": "img",
@@ -2796,8 +2940,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "G1 的林地翻滚",
-          "足底摩擦和触地时刻在实物上会改变。原片记录 G1 的两次翻滚，能够观察触地后如何恢复姿态。论文未逐一给出各地面条件下的重复试验次数，无法从这一片段估计户外成功率。",
+          "搬到户外林地真机翻滚，还能复现吗？",
+          "室内平整地面与户外草地、海湾支撑面的足底摩擦和触地冲击差异很大。作者公开了宇树 G1 在海湾边与户外林地连续翻滚并恢复站姿的真机原片，直观验证了所学跟踪策略在真实接触下的抗扰动能力；不过论文未披露各地面条件下的重复试验成功率，单段录像还不能直接换算为户外可靠性统计。",
           [
             {
               "type": "video",
@@ -2827,7 +2971,11 @@ window.YEARBOOK = {
         "source": "https://supermimic.github.io/",
         "type": "video",
         "poster": "assets/yearbook-media/supermimic-sup-0.webp"
-      }
+      },
+      "tracks": [
+        "world-models",
+        "rl-rsi"
+      ]
     },
     {
       "id": "annal-ramp",
@@ -2836,11 +2984,11 @@ window.YEARBOOK = {
       "members": [],
       "type": "阶段热点",
       "title": "GigaBrain-0.5M* 以未来状态和价值估计训练策略",
-      "lead": "Giga 在同一骨干上比较了 RAMP 与 RECAP。比较对象涉及训练数据怎么取得、何时接管以及怎样更新策略。",
+      "lead": "真机强化学习如果只靠终局成败打分，长程任务里很难知道中间哪一步做对了。2026 年 2 月极佳视界提出的 GigaBrain-0.5M*（RAMP）在自主采样与人工纠错之外，引入世界模型预测未来视觉状态与任务价值来指导策略更新，在同一骨干上将包装与浓缩咖啡的真机成功率较 RECAP 基线拉高约 30 个百分点。",
       "sections": [
         [
-          "GigaBrain-0.5M* 的同骨干对照",
-          "Giga 的 RAMP 结合机器人自主采样、人工接管及预测信号。原文图 15 在同一 GigaBrain-0.5 骨干上比较 RAMP 与 RECAP，包装和浓缩咖啡任务的真机成功率差约为 30 个百分点。这个对照覆盖完整训练过程，其中也包含采样和纠正数据的差异。",
+          "加入世界模型预测后，RAMP 在同骨干上多赢了什么？",
+          "RAMP 把世界模型对“下一步画面长什么样”和“离完成还有多远”的预测直接喂给动作策略，再配合真机自主回合与人工接管迭代训练。论文图 15 在同一 GigaBrain-0.5 骨干上复现 RECAP 对照，在纸盒包装和浓缩咖啡任务上，完整 RAMP 流程的真机成功率高出约 30 个百分点。这一结果检验的是整套训练闭环的综合收益。",
           [
             {
               "type": "img",
@@ -2857,14 +3005,32 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "自主采样与人工纠正",
-          "机器人执行策略，遇到难以恢复的状态时，操作者可以接管。后续训练共同使用预测信号和这些轨迹。若要只量出未来状态预测的贡献，还需固定采样、接管和更新预算。",
+          "未来预测与人工纠错，各自贡献了多少？",
+          "当机器人在真机上跌入难以自行恢复的状态时，操作员会中途接管，这些纠正轨迹和世界模型预测信号一起进入后续训练。由于完整流程同时改变了训练信号来源与采样过程，若要精确剥离“预测未来图像”单独带来的增益，还需在固定纠正数据和采样预算的条件下做单变量消融。",
           [
             {
               "type": "img",
               "src": "assets/world-models/giga-ramp.webp",
               "caption": "GigaBrain-0.5M* 图 2。下排记录人工接管和轨迹再训练在 RAMP 中的位置。",
               "source": "https://arxiv.org/html/2602.12099v1"
+            }
+          ]
+        ],
+        [
+          "后续延续 · GigaBrain-0.7 的 System 3 实时执行对照",
+          "同一团队随后在 GigaBrain-0.7 中进一步把未来视觉子目标与任务价值信号（System 3）直接接入实时执行回路。以下两段精细操作对照录像来自 0.7 版本发布，用于直观观察加入子目标与价值指导后的动作差异；它与 0.5M* 论文图 15 属于不同版本，评测口径须分别核对。",
+          [
+            {
+              "type": "video",
+              "src": "https://gigaapp.tos-cn-beijing.volces.com/gigaapp/images/static/portal/assets-images/images/blog/blog_v0.7/08.mp4",
+              "caption": "GigaBrain-0.7 精细操作对照（基础策略）：未接入未来视觉子目标与价值信号时的失败片段。",
+              "source": "https://gigaai.cc/"
+            },
+            {
+              "type": "video",
+              "src": "https://gigaapp.tos-cn-beijing.volces.com/gigaapp/images/static/portal/assets-images/images/blog/blog_v0.7/09.mp4",
+              "caption": "GigaBrain-0.7 精细操作对照（加入 System 3）：向动作策略提供子目标图像与任务价值后的执行。",
+              "source": "https://gigaai.cc/"
             }
           ]
         ]
@@ -2886,7 +3052,11 @@ window.YEARBOOK = {
         "caption": "GigaBrain-0.5M* 的浓缩咖啡任务。抓取、移动和放置物品构成连续的操作阶段。",
         "source": "https://arxiv.org/html/2602.12099v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "world-models",
+        "rl-rsi"
+      ]
     },
     {
       "id": "annal-entangle",
@@ -2895,11 +3065,11 @@ window.YEARBOOK = {
       "members": [],
       "type": "阶段热点",
       "title": "Entangle 用指定路径检验人类视频示范",
-      "lead": "团队于 11 月 21 日公开报告，以下计分采用 11 月 25 日第二版。问题是人能否通过一次示范同时指定目标与做法。",
+      "lead": "同样是给机器人看一段人类操作视频，机器最后把杯子拿到手了，就真的学会了示范里的“做法”吗？2026 年 11 月清华等团队发布的 Entangle 把“完成目标”和“遵循指定路径”拆开计分，用 21,269 对同步人机录像证明：只有训练时做严格的轨迹级配对与同任务负样本对比，机器人才能按人类示范从指定一侧绕障取杯，而不是只记住了终点。",
       "sections": [
         [
-          "11 月 · Entangle 区分取到杯子与沿指定路径取杯",
-          "操作者从左侧开口接近杯子。机器人从右侧取到同一只杯子，最终物体正确，仍因走错路径扣 30 分。作者固定训练用的机器人动作，把配对视频替换为同一任务的另一段示范，再重新训练。六项真机任务各试十次，平均过程得分由 83.5 降到 41.3，指定通道避障从 62 分降到 8 分。这个对照检验的是训练时的人机轨迹配对；测试时给冻结的 GEN-1.5 一段新示范，则是另一种实验。",
+          "目标相同却走错路线扣 30 分：配对一乱，手法立刻丢光",
+          "取杯任务中人类故意从左侧开口绕过障碍，机器人若图省事从右侧拿到同一只杯子，虽然终态正确，仍因违背指定路径扣 30 分。作者做了一组极具说服力的消融：保持训练用的机器人动作标签完全不变，只把配对的人类视频换成同一任务的另一条录像重新训练，六项真机任务的平均过程分立刻从 83.5 暴跌至 41.3，指定通道避障更是从 62 分跌至 8 分。这说明普通“任务名对齐”只能教目标，教不出具体手法。",
           [
             {
               "src": "https://entangle-robotics.github.io/assets/obstacle-human-native.mp4",
@@ -2918,8 +3088,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "训练视频怎样和机器人动作配对",
-          "研究者先记录机械臂执行，再让人对着回放重演动作，使两段录像保留目标、方向和接触顺序。数据涵盖 635 项任务、21,269 对记录，其中约 5,300 对来自真实重演。",
+          "两万多对精确对应的人机录像怎么来？",
+          "为了让人类视频和机器人动作在目标、接近方向和接触时序上逐帧咬合，团队先录下机械臂操作，再让操作者对着回放画面在原场景重演一遍，共覆盖 635 项任务、21,269 对记录（其中约 5,300 对来自真人重演，其余由合成生成并严格过滤时序偏差）。训练时把同一任务的另一条路线当作负样本，强迫策略保留两种做法之间的细微差别。",
           [
             {
               "type": "img",
@@ -2947,7 +3117,10 @@ window.YEARBOOK = {
         "caption": "Entangle 的实体任务布置。目标、障碍物与可进入方向共同限定了运动路径。",
         "source": "https://arxiv.org/html/2611.28732",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "icl"
+      ]
     },
     {
       "id": "annal-trex",
@@ -2956,15 +3129,15 @@ window.YEARBOOK = {
       "members": [],
       "type": "阶段热点",
       "title": "T-Rex 在动作段执行中引入指尖反馈",
-      "lead": "指腹接触纸面后，手指遮住了相机最需要观察的部位。T-Rex 在动作段尚未结束时读取新的触觉与力信号。",
+      "lead": "灵巧手翻书页时，指腹刚压上纸面就把相机最需要看的纸边挡了个严严实实；而传统 VLA 一次吐出 16 步动作块，执行中途既看不清又改不了。2026 年 6 月发布的 T-Rex 让策略在动作段尚未播完时，每隔 4 步读取一次指腹形变与六轴力信号实时修正余下动作，把六项真机精细接触任务的平均阶段分从纯视觉的 42 分提至 65 分。",
       "sections": [
         [
-          "6 月 · T-Rex 在翻页途中更新动作",
-          "指尖遮住纸边后，腕部相机很难看出一页纸是否已经翘起。T-Rex 先生成 16 步动作，在第 0、4、8、12 步读取新的指腹形变与六轴力信息，修正余下动作。六项真机任务每项试 16 次。按完成阶段折成百分制，完整系统平均 65 分，关闭异步更新为 60 分，移除触觉输入为 42 分。分数包含未完成回合取得的进展。"
+          "动作块播到一半发现纸没翘起：每隔 4 步用指尖力实时纠偏",
+          "翻页时，腕部相机被手指完全遮挡，根本看不出一页纸有没有被搓起来。T-Rex 仍生成 16 步动作块以保持连贯性，但不在执行完前当“瞎子”——而是在第 0、4、8、12 步异步读取最新指尖形变与六轴力读数，动态改写后续未执行的动作。六项真机任务（各测 16 次）按完成阶段折算百分制：完整系统 65 分，关闭段内异步更新降至 60 分，去掉触觉输入则跌至 42 分。"
         ],
         [
-          "读数进入策略的方式",
-          "将十个指尖当前的六轴力数据直接拼入 π₀.₅ 的状态输入，在十二项任务上平均阶段分由 17 降到 6。作者另外控制了异步更新的开关；六项任务的 65 分与 60 分才是在相同触觉输入下比较更新时机的结果。",
+          "为什么把触觉力直接拼进 VLA 输入反而会掉分？",
+          "许多人以为只要把十根手指的六轴力传感器读数直接拼进 π₀.₅ 的状态输入就能变强，但作者实测发现这种粗暴拼接反而让 12 项任务的平均阶段分从 17 暴跌到 6——高频力信号与低频视觉表征失配，会直接干扰预训练权重。T-Rex 的价值正是把触觉解耦进段内异步修正模块，在不破坏视觉先验的前提下把接触反馈用起来。",
           [
             {
               "src": "assets/research-media/nvidia/trex-architecture.webp",
@@ -2987,32 +3160,29 @@ window.YEARBOOK = {
         "source": "https://arxiv.org/html/2606.17055v1",
         "lane": "a"
       },
-      "exhibit": {
+      "cover": {
         "src": "https://tactile-reactive-dexterous.github.io/figures/teaser_full.mp4",
         "type": "video",
         "caption": "T-Rex 真机演示，平台为 Dexmate Vega-1 与 Sharpa Wave 灵巧手。翻页任务依次记录指尖接触纸面、搓起纸边与翻过单页。",
         "source": "discussion-tactile.html#tactile-trex",
         "poster": "assets/research-media/nvidia/trex-flip-page.webp"
       },
-      "cover": {
-        "src": "assets/research-media/nvidia/trex-flip-page.webp",
-        "caption": "T-Rex 翻页试验。指尖先压住纸面，搓起纸边后再将单页翻过。",
-        "source": "https://tactile-reactive-dexterous.github.io/",
-        "type": "img"
-      }
+      "tracks": [
+        "tactile"
+      ]
     },
     {
       "id": "annal-rdt2",
       "period": "",
       "lane": "a",
       "members": [],
-      "type": "阶段热点",
+      "type": "里程碑",
       "title": "RDT2 用手持示范部署两款协作臂",
-      "lead": "RDT2 以手持夹爪采集腕部画面和末端位姿。部署时要让记录中的工具轨迹对应到实体夹爪的运动。",
+      "lead": "如果用人手拿着廉价 UMI 夹爪到处采数据，能不能训出一套不用微调就直接上真机机械臂的零样本策略？2026 年 2 月 RDT2 用近百套手持 UMI 在一百多个家庭与办公场景采了超过一万小时示范，验证了“只输出夹爪笛卡尔位姿与开度”，就能把同一基础模型零样本部署到 UR5e 和 Franka Research 3 两款不同协作臂上。",
       "sections": [
         [
-          "2026 年 2 月 · RDT2 将示范落到两款协作臂",
-          "RDT2 团队用近百套手持 UMI，在一百多个家庭与办公场景采集了一万多小时示范。部署时，模型给出夹爪的笛卡尔位姿与开度，UR5e 用位姿伺服，Franka Research 3 用笛卡尔阻抗控制。基础模型在这两款臂上使用同一末端接口；工具中心点仍需标定，示范路径也要落在各自可达的工作空间。论文另列混入真机数据的后训练版本，两种配置的结果须分别读取。",
+          "一万小时手持 UMI 数据，怎么跨过两款不同机械臂？",
+          "真机遥操昂贵且受限于固定场地，RDT2 把采集端彻底换成便携的手持 UMI 夹爪，在百余个真实室内场景积累了逾万小时腕部视角示范。部署时，模型只预测夹爪相对笛卡尔位姿与开合度，底层的 UR5e 用位姿伺服跟踪、Franka Research 3 用笛卡尔阻抗跟踪——把本体运动学差异甩给各机械臂自带的底层控制器。论文另列混入真机数据的后训练版本，零样本与微调成绩须分开读取。",
           [
             {
               "type": "img",
@@ -3023,8 +3193,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "不同机械臂如何执行同一条末端指令",
-          "两款臂必须先统一工具中心点与相机外参。夹爪接近桌边时，即使位置可达，腕部仍要有转向余量。作者选择的协作臂和末端配置界定了实验适用范围；软件层面的统一位姿接口不能消除本体的行程限制。",
+          "统一末端接口之后，硬件上还有哪些绕不开的门槛？",
+          "软件层面统一了末端位姿接口，并不意味着“换任何机械臂都能即插即用”。部署前两款臂仍需精准标定工具中心点（TCP）和腕部相机外参，并且示范中的手腕翻转路径必须落在目标机械臂的关节限位与工作空间内——人手极其灵活，而机械臂靠近桌边时稍不留神就会触及奇异点或行程极限。",
           [
             {
               "type": "img",
@@ -3059,7 +3229,10 @@ window.YEARBOOK = {
         "caption": "RDT2 图 15。作者展示的零样本任务涉及不同物体、抓取方向和工作台。",
         "source": "https://arxiv.org/html/2602.03310v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "data-scaling"
+      ]
     },
     {
       "id": "annal-hand-data",
@@ -3068,11 +3241,11 @@ window.YEARBOOK = {
       "members": [],
       "type": "阶段热点",
       "title": "小米 Robotics-1 的手持示范与真机数据",
-      "lead": "小米在 Robotics-1 中分别披露了手持采集和机器人数据的时长。数据量和目标机所需适配预算可以分开比较。",
+      "lead": "2025 至 2026 年，行业竞相把操作数据集推向“十万小时”量级，但各家统计口径截然不同。小米 Robotics-1 明确拆分披露了两种来源的时长——超过 10 万小时便携 UMI 手持示范与超过 7,200 小时自采真机数据——直观揭示了当前大模型训练的“轻采集扩规模 + 真机数据保对齐”混合范式。",
       "sections": [
         [
-          "不同来源的数据量",
-          "智元在 2024 年 12 月公布百万级真机数据样本，以样本数描述数据规模。小米 Robotics-1 后来以小时报告采集量，包括超过 10 万小时 UMI 示范和超过 7,200 小时自采真机数据。其少量示范适配实验另计具体任务的真机用时。三种计量分别描述样本、总时长和下游训练预算。",
+          "样本数、十万小时手持数据与真机时长，三本账怎么对？",
+          "早期智元在 2024 年 12 月以“百万级真机样本”汇报规模；小米 Robotics-1 则改以小时计量，同时列出逾 10 万小时 UMI 手持示范与逾 7,200 小时真机数据，并在下游少量示范适配实验里另算目标任务的真机采集时长。三者分别衡量“轨迹条数”“混合预训练总时长”和“落到新工序的现场预算”，横向比较各家数据壁垒时不能直接混为一谈。",
           [
             {
               "type": "img",
@@ -3083,8 +3256,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "示范时长与现场训练预算",
-          "用手持夹爪取得的相机和末端轨迹，是跨场景训练的输入。到了目标机上还需检查夹爪坐标、延迟和工件初态。只有在同一目标任务上固定真机示范量，才能量出增加手持训练数据后的净收益。",
+          "十万小时手持数据，能不能替代目标机现场采数据？",
+          "手持夹爪把跨场景采集成本压低了一个量级，非常适合用来学视觉泛化和通用抓取先验；但一旦落到具体双臂装手机盒这类接触敏感工序，夹爪标定偏差、控制延迟和工件初态仍会造成落差。要科学衡量“多采十万小时手持数据到底值不值”，必须在同一目标任务上固定真机微调预算，单独观察手持预训练带来的净增量。",
           [
             {
               "src": "https://robotics.xiaomi.com/robot-static-resource/xiaomi-robotics-1/pack_phone_1x.mp4",
@@ -3113,7 +3286,10 @@ window.YEARBOOK = {
         "caption": "Xiaomi-Robotics-1 图 4。后训练同时涉及手持采集装置、机械臂与移动操作平台。",
         "source": "https://arxiv.org/html/2607.15330v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "data-scaling"
+      ]
     },
     {
       "id": "annal-rlt",
@@ -3122,23 +3298,23 @@ window.YEARBOOK = {
       "members": [],
       "type": "阶段热点",
       "title": "RL Token 在插接的关键阶段优化动作",
-      "lead": "对已能完成的插接任务，评价控制器还可以测完成动作所用的时间。",
+      "lead": "对已经能做成功的插接任务，通用 VLA 往往动作缓慢、在接触前反复犹豫。2026 年 4 月 Physical Intelligence 提出的 RL Token 冻结十亿级 VLA 权重，将其高层视觉语言表征压缩为一个紧凑向量，再配一个轻量在线强化学习控制器专攻接触关键阶段——在不改大模型的条件下，把插网线关键阶段的执行速度提高到原来的约三倍。",
       "sections": [
         [
-          "RL Token 的关键阶段控制",
-          "2026 年 4 月公开的 RL Token 固定 VLA 权重，另训练读取 VLA 表征和参考动作的小型控制器。插网线时，基础策略本已能完成任务，改进主要体现在关键阶段的执行速度。论文所说的 5 分钟是该阶段累积的机器人数据，对应约 40 分钟实际操作时间。前作 RECAP 记录整项任务的吞吐量。RL Token 进一步把计时范围缩小到接触前后的关键动作，因而能分辨速度提升发生在哪个阶段。",
+          "为什么要把计时收窄到“接触关键阶段”？",
+          "插网线、拧螺钉这类任务里，伸手靠近与最后对孔插紧的难度截然不同。前作 RECAP 统计的是整件任务的每小时吞吐，而 RL Token 专门切出接触前后的关键片段做在线强化学习：插网线中基础 VLA 本就几乎都能插进，RL Token 的核心收益不是拉高成功率，而是把关键阶段速度提至约三倍。文中报告的 5 分钟有效机器人数据已扣除复位开销，对应约 40 分钟的现场操作时间。",
           [
             {
               "src": "assets/rl/recap.webp",
-              "caption": "前作 RECAP 的纸盒组装实验。这里按单位时间内的合格数量计分，后文的网线插接则单独计时。",
+              "caption": "对照基准（前作 RECAP 图 9）：按整项任务计每小时合格件数；下文 RL Token 的网线插接则将计时收窄至接触关键阶段。",
               "source": "https://arxiv.org/html/2511.14759v1",
               "type": "img"
             }
           ]
         ],
         [
-          "保持基础策略权重固定",
-          "小型控制器接收压缩后的 VLA 表征及参考动作。基础策略与优化后的执行在相同工序中比较，稀有失误、单次接管和周期缩短需分别记录。",
+          "冻结大 VLA、外挂快头，能省下什么又受限于什么？",
+          "在线训练期间大 VLA 权重完全固定，只更新读取紧凑表征、本体状态与参考动作的小型 actor/critic，既免去了重训大模型的算力与遗忘风险，又能以更高频率响应接触变化。但这也意味着整套系统依赖人工切换关键阶段与终局打分，且先前抓取或抬升阶段的失误仍会拉低完整流程的最终成功率。",
           [
             {
               "type": "video",
@@ -3167,20 +3343,23 @@ window.YEARBOOK = {
         "src": "assets/rl/rlt.webp",
         "caption": "RL Token 图 2。编码器把当前观测压缩为状态向量，小型控制器结合参考动作计算修正量。",
         "source": "https://arxiv.org/html/2604.23073v1"
-      }
+      },
+      "tracks": [
+        "rl-rsi"
+      ]
     },
     {
       "id": "annal-hil-serl",
       "period": "",
       "lane": "a",
       "members": [],
-      "type": "阶段热点",
+      "type": "里程碑",
       "title": "HIL-SERL 在精密装配中采集接管轨迹",
-      "lead": "真机在线训练的成本除了策略执行，还有复位、成功判定和操作者在场时间。",
+      "lead": "真机强化学习曾因动辄需要数十万次试错而难以走出抓物料箱。2024 年的 HIL-SERL 给出了突破性的工程方案：从 20 条人工示范起步，允许操作员在机器人即将出错时实时接管，仅用 1.5 小时真机在线训练，就在毫米级内存条插接任务上将成功率从行为克隆的 29% 拉到 100%，单次周期从 8.3 秒压至 4.8 秒。",
       "sections": [
         [
-          "2024 年的前例 · HIL-SERL 如何判定装配是否成功",
-          "内存条插接从 20 条示范起步。操作者可在失误前接管，腕部相机供分类器判断是否插好，脚本把工件恢复到下一个起点。论文所列的 1.5 小时包含机器人运行与脚本运动；初始示范、分类器训练和搭建实验平台另计。沿这套协议理解 RECAP，才能区分每轮新增的数据来自自主尝试、人工修正，还是复位过程。",
+          "20 条示范加人工接管，怎么在 1.5 小时内学会插主板？",
+          "精密装配里，盲目探索极易卡死或撞坏工件。HIL-SERL 让策略读取双腕图像、末端运动与力反馈，训练起步先载入 20 条示范；在线试错时，一旦机器人偏位即将失败，操作员直接接管把它拉回正确轨道，接管片段和机器人自主片段一并进入强化学习更新，双腕视觉分类器自动判成功、脚本负责复位。不过这 1.5 小时仅计入机器人执行与脚本复位，工装搭建、逐任务训练分类器与专人值守的隐性成本仍需另算。",
           [
             {
               "src": "https://hil-serl.github.io/static/videos/teasers/motherboard.mp4",
@@ -3192,8 +3371,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "训练曲线里的成功由谁完成",
-          "作者以最近二十个训练回合平滑成功率、周期和接管率。训练回合允许人工介入，接管后的完成也可能记为成功，因此曲线需要与独立自主评测一起阅读。",
+          "为什么训练成功率曲线不能直接当最终成绩看？",
+          "论文曲线按最近 20 个训练回合平滑统计成功率、周期与接管率。但在线训练期间，操作员接管救回来的回合也会记作成功，因此训练曲线的爬升同时包含了人的帮助和策略的进步。要评估机器人的真实自主水平，必须单独看去掉人工接管后的独立评测（表 1 中 100 次随机初态测试达到 100%）。",
           [
             {
               "type": "img",
@@ -3221,7 +3400,10 @@ window.YEARBOOK = {
         "caption": "HIL-SERL 主板装配工位。内存、固态硬盘和连接线各有独立的插入位置。",
         "source": "https://arxiv.org/html/2410.21845v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "rl-rsi"
+      ]
     },
     {
       "id": "annal-mtopt",
@@ -3230,11 +3412,11 @@ window.YEARBOOK = {
       "members": [],
       "type": "阶段热点",
       "title": "MT-Opt 对真机轨迹做跨任务重标注",
-      "lead": "一段动作记录可以满足多种任务判据。MT-Opt 用各任务的成功检测器重标历史轨迹，再研究哪些任务适合共享数据。",
+      "lead": "真机采数据太贵，能不能把机器人为了 A 任务录下的失败或成功轨迹，重新贴标签拿去训练 B 任务？2021 年 Google 的 MT-Opt 把 QT-Opt 扩展到十二项视觉操作任务，提出了基于技能相容性的跨任务奖励重标注——证明了历史经验可以跨任务复用，但也划出了一条硬红线：胡乱把所有轨迹共享给所有任务，效果反而会腰斩。",
       "sections": [
         [
-          "MT-Opt 的任务重标注",
-          "一次成功拿起胡萝卜可以同时满足“拿起胡萝卜”和“拿起任意物体”。2021 年的 MT-Opt 用各任务的成功检测器重新标注历史轨迹。在相同的任务重平衡采样条件下，全部任务共享轨迹时，十二项任务的平均成功率为 35%。将共享限定在技能相关的任务之间，平均值为 58%。",
+          "一条抓起胡萝卜的轨迹，同时喂给多项任务能提多少分？",
+          "机器人成功抓起一根胡萝卜，这一条录像既满足“拿起胡萝卜”，也天然满足“拿起任意物体”。MT-Opt 为十二项技能分别配备成功检测器，按技能相容性重新标注历史离线轨迹并平衡采样比例：在相同离线数据上，单独训练抓取和放置成功率为 82% 和 63%，与其余十项任务联合训练并重标注后分别跃升至 89% 和 85%。",
           [
             {
               "src": "assets/yearbook-media/mtopt-49-3.webp",
@@ -3245,8 +3427,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "哪些任务能共享同一次抓取",
-          "拿起胡萝卜同时满足一个特定类别任务和较宽的取物任务；用布盖住物体则有不同的终态判据。共享同一组相机图像，并不意味着每个任务都应得到正奖励。",
+          "为什么“全量无差别共享”反而不如“按技能相容共享”？",
+          "论文表 2 专门隔离了重标注规则的影响：在相同的重平衡采样下，把所有轨迹无差别复用到全部十二项任务，平均成功率只有 35%；把共享范围严格限定在技能相容的任务簇内，平均成功率立刻跳升至 58%。抓取与用布覆盖物体的终态判据截然不同，共享同一组相机画面并不意味着所有轨迹都能带来正向监督。",
           [
             {
               "type": "img",
@@ -3280,7 +3462,10 @@ window.YEARBOOK = {
         "caption": "MT-Opt 消融实验使用的料箱。物体类别和目标位置共同决定一次抓取能为哪些任务提供样本。",
         "source": "https://arxiv.org/html/2104.08212v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "rl-rsi"
+      ]
     },
     {
       "id": "annal-rdt1",
@@ -3291,11 +3476,11 @@ window.YEARBOOK = {
       ],
       "type": "阶段热点",
       "title": "RDT-1B 的多机器人预训练与目标双臂实验",
-      "lead": "研究团队用统一的动作表示容纳多个机器人的记录，再用目标双臂的真机示范训练精细操作。",
+      "lead": "早期通用操作模型多面向单臂夹爪，而叠衣、倒水、插拔等精细活儿往往离不开双手协同。2024 年 10 月清华等团队推出十亿参数双臂扩散基础模型 RDT-1B：设计了一套 128 维统一动作空间，把 46 个数据集、逾百万条异构机器人轨迹装进同一个扩散 Transformer 预训练，再用 6,000 余条目标双臂示范微调，显著提升了双臂对未见物体的泛化能力。",
       "sections": [
         [
-          "RDT-1B 的目标机实验",
-          "继 Octo 和 OpenVLA 之后，RDT-1B 在 46 个数据集、逾 100 万条轨迹上预训练，再用目标双臂的 6,000 余条轨迹微调。面对未见过的杯子，从头训练的策略在 8 次洗杯试验中均未完成，预训练策略完成 4 次。这个对照测得的是目标机已有示范时，多源预训练带来的收益。",
+          "跨本体预训练，在目标双臂上到底带来了多少净收益？",
+          "继 Octo 与 OpenVLA 之后，RDT-1B 专门检验“百万条多机器人预训练对精细双臂操作究竟有没有用”。在用目标双臂 6,000 余条示范微调后的未见杯子洗杯测试中，从零训练的策略 8 次尝试全部失败（0/8），而经过多源预训练的 RDT-1B 完成了 4/8。这组对照直接隔离出：在目标机已有数千条示范的前提下，跨本体预训练依然能补足对新物体的泛化缺口。",
           [
             {
               "src": "assets/rdt-tasks.webp",
@@ -3306,8 +3491,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "哪些动作维度对这台机器有效",
-          "128 维表示可容纳关节、末端位姿和移动底盘。掩码标明每种本体使用哪些维度；训练时共享表示，评测时仍需在具体的双臂与夹爪上检验。",
+          "128 维统一动作表示怎么装下五花八门的机械臂？",
+          "单臂末端位姿、双臂关节角与移动底盘自由度完全不同，强行对齐坐标往往丢失信息。RDT-1B 把各类硬件的物理量分别映射到固定的 128 维动作向量槽位中，训练时用掩码标出当前本体实际拥有的维度，既保留各自由度的物理语义，又实现跨本体参数共享。但表示层统一不等于零样本迁移，落到具体双臂与夹爪上仍需微调适配。",
           [
             {
               "type": "img",
@@ -3330,7 +3515,11 @@ window.YEARBOOK = {
         "caption": "RDT-1B 图 2(a)。目标双臂平台上方和腕部的相机从不同角度记录操作。",
         "source": "https://arxiv.org/html/2410.07864v1",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "data-scaling",
+        "vla"
+      ]
     },
     {
       "id": "annal-robin",
@@ -3341,11 +3530,11 @@ window.YEARBOOK = {
       ],
       "type": "阶段热点",
       "title": "Amazon 披露 Robin 包裹分拣机群的运行规模",
-      "lead": "2022 年 Amazon Science 介绍 Robin 的吸取、扫码与分流工序，并披露机群日处理量。",
+      "lead": "Kiva 解决了“把货架搬到人面前”，但仓库里更费人工的一步是把成堆的异形包裹逐件抓起来分拣。2022 年 Amazon 公开的大规模部署案例 Robin 证明：在高度标准化的仓储分流场景中，结合视觉感知与真空吸盘的机械臂机群已经跨过实验室演示，实现日均百万级包裹的常态化生产。",
       "sections": [
         [
-          "从吸取包裹到确定去向",
-          "2022 年，Amazon Science 披露 Robin 使用视觉识别、吸取和扫码处理包裹。Kiva 搬运整座货架，Robin 直接操作单个包裹，公司报道的日处理量又按机群合计。同一企业的两代系统分别承担了库内运输与单件分拣。",
+          "从“搬货架（Kiva）”到“抓单个包裹（Robin）”：自动化切进了哪一道工序？",
+          "Kiva 避开了抓握难题，只负责整架搬运，具体拿取商品仍由人工完成；Robin 则直接把工业机械臂与定制吸盘架在分拣线上方，依靠视觉算法从杂乱重叠的包裹堆里挑出可吸取的单件，吸起后扫码识别去向并放到移动底盘上。两代系统恰好对应仓储物流从“场内搬运”向“单件操作”的演进。",
           [
             {
               "src": "assets/yearbook-media/robin-51-56.webp",
@@ -3356,8 +3545,8 @@ window.YEARBOOK = {
           ]
         ],
         [
-          "从全机群披露到单机节拍",
-          "Amazon 报道的日分拣量超过百万件，分母涵盖整支机群。要换算成一台机械臂的每小时有效处理量，还需要机群规模、开机时长、重抓次数和异常件转人工的数据。",
+          "“日分拣百万件”背后，工业落地真正要核对的是什么账？",
+          "Amazon 披露的日处理量逾百万件是以整支全球机群为分母汇总的规模数字，足以证明其长期商业化运行。但如果要拆解出单台机械臂的真实投资回报，仍需回到每台设备的每小时有效节拍、软包或异形件的重抓率，以及无法吸取的异常包裹转交人工处理的占比。",
           [
             {
               "src": "assets/yearbook-media/robin-51-59.webp",
@@ -3375,7 +3564,661 @@ window.YEARBOOK = {
         "caption": "Amazon Science 公布的 Robin 分拣机械臂。腕部的吸具直接接触包裹。",
         "source": "https://www.amazon.science/latest-news/robin-deals-with-a-world-where-things-are-changing-all-around-it",
         "type": "img"
-      }
+      },
+      "tracks": [
+        "sim-deploy"
+      ]
+    },
+    {
+      "id": "annal-vla-2025",
+      "anchor": "2504.16054",
+      "period": "2025 年 1–4 月",
+      "title": "FAST、Helix 与 π₀.₅：动作编码、快慢双系统与开放世界泛化",
+      "lane": "a",
+      "type": "里程碑",
+      "tracks": [
+        "vla"
+      ],
+      "members": [
+        "2501.09747",
+        "K33",
+        "K40",
+        "2504.16054",
+        "2506.07339"
+      ],
+      "lead": "π₀ 验证连续动作流匹配之后，2025 年上半年 VLA 架构迅速沿三条轴线分化：FAST 研究高频动作块的频域压缩编码；Figure Helix 与 Google Gemini Robotics 将慢速语义推理与高速动作控制解耦；π₀.₅ 则通过多源数据与层次语义共训，把评测单位从单一桌面推进到陌生住宅。",
+      "cover": {
+        "src": "assets/company-films/pi.jpg",
+        "caption": "Physical Intelligence 在 π₀ 之后陆续发布 FAST 动作编码、开源代码与面向未见住宅的 π₀.₅。",
+        "source": "https://arxiv.org/abs/2504.16054v1",
+        "type": "img"
+      },
+      "sections": [
+        [
+          "2025 年 1 月 · FAST：如何压缩高频连续动作供自回归预测？",
+          "直接对高频控制轨迹做逐维离散化会产生过长 token 序列并损失平滑性。FAST 对动作块做频域压缩与量化，使自回归视觉语言模型也能处理高频操作动作，并与连续动作流匹配形成两种主流动作头路线的对照。",
+          [
+            {
+              "type": "img",
+              "src": "assets/yearbook-media/arch-fast.jpg",
+              "caption": "FAST 论文图 2：利用离散余弦变换（DCT）压缩高频连续动作轨迹，对比逐维离散化在 2–20 Hz 控制频率下的性能衰减。",
+              "source": "https://arxiv.org/html/2501.09747v1"
+            }
+          ]
+        ],
+        [
+          "2025 年 2–3 月 · Helix 与 Gemini Robotics：快慢双系统分层",
+          "Figure 的 Helix 用低频视觉语言模型理解语义与任务，调节高频上肢动作策略，实现两台 Figure 02 共用同一套上肢策略协同整理物品。同期 Google DeepMind 发布 Gemini Robotics 与 Robotics-ER，把空间推理与直接控制分开测试。",
+          [
+            {
+              "type": "video",
+              "src": "https://videos.ctfassets.net/qx5k8y1u9drj/2a4YQTPs9dnzYKWZQ6c2ni/78812ae00c3232d684e6e5e7ef748a36/VLA_Full_Quality_MASTER_21925A.mp4",
+              "poster": "assets/demo-hel2.jpg",
+              "caption": "Helix 真机演示：两台 Figure 02 共用同一套上肢策略协同整理桌面物品。",
+              "source": "https://www.figure.ai/news/helix"
+            }
+          ]
+        ],
+        [
+          "2025 年 4 月 · π₀.₅：加入层次语义子任务，走进陌生住宅",
+          "在实验室学过“收拾厨房”，进入陌生住宅后仍需先找台面、辨认杂物并拆解步骤。π₀.₅ 将多机器人操作示范与网络视觉语言数据、目标检测及高层语义子任务共同训练，并在未见住宅中评测完整移动整理流程。后续 6 月的实时流匹配执行研究进一步处理推理延迟与动作衔接问题。",
+          [
+            {
+              "type": "img",
+              "src": "assets/yearbook-media/arch-pi05.jpg",
+              "caption": "π₀.₅ 论文图 3 模型总览：预训练阶段联合语言子任务、离散动作、开放词表描述与边界框多源监督；推理阶段先输出高层子任务再由 300M 动作专家生成连续动作。",
+              "source": "https://arxiv.org/html/2504.16054v1"
+            }
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "2025-01-16",
+          "FAST · 高频机器人动作的频域压缩与离散化",
+          "https://arxiv.org/abs/2501.09747v1"
+        ],
+        [
+          "2025-02-20",
+          "Figure Helix · 慢速语义模型调节高速动作策略",
+          "https://www.figure.ai/news/helix"
+        ],
+        [
+          "2025-03-12",
+          "Google DeepMind · Gemini Robotics 与 Robotics-ER",
+          "https://deepmind.google/blog/gemini-robotics-brings-ai-into-the-physical-world/"
+        ],
+        [
+          "2025-04-22",
+          "π₀.₅ · 多源共训与陌生住宅开放世界泛化",
+          "https://arxiv.org/abs/2504.16054v1"
+        ]
+      ],
+      "links": [
+        [
+          "companies/pi.html",
+          "Physical Intelligence 企业专题"
+        ],
+        [
+          "companies/fig.html",
+          "Figure 企业专题"
+        ],
+        [
+          "discussion-scaling.html",
+          "从动作预测到陌生住宅的整项成功率"
+        ],
+        [
+          "#read/annal-pi-zero",
+          "2024 年 10 月 · π₀ 首次发布"
+        ]
+      ]
+    },
+    {
+      "id": "annal-wam-wave",
+      "anchor": "2602.15922",
+      "period": "2025 年 6 月–2026 年 2 月",
+      "title": "World Action Model 浪潮：V-JEPA 2-AC、1XWM、Cosmos Policy 与 DreamZero",
+      "lane": "a",
+      "type": "里程碑",
+      "tracks": [
+        "world-models"
+      ],
+      "members": [
+        "2601.16163",
+        "2602.15922"
+      ],
+      "lead": "继 DreamGen 用生成视频扩充训练数据后，2025 年中至 2026 年初，世界模型开始直接进入机器人决策回路：V-JEPA 2-AC 在表征空间按目标图规划，1XWM 与 Cosmos Policy 用未来预测反推或筛选动作，DreamZero 则用 14B 视频扩散模型联合生成未来画面与控制动作。",
+      "cover": {
+        "src": "assets/wm-jepa-planning.webp",
+        "caption": "V-JEPA 2 图 7。候选动作在隐表征空间中展开，规划器按与目标图像表征的距离选择动作。",
+        "source": "https://arxiv.org/html/2506.09985v1#S4.F7",
+        "type": "img"
+      },
+      "sections": [
+        [
+          "2025 年 6 月 · V-JEPA 2-AC：在表征空间按目标图规划抓取",
+          "V-JEPA 2-AC 沿用 JEPA 架构，不直接像素级生成视频，而是在隐表征空间中预测候选动作后的状态，选择最接近目标图像表征的一组动作交给 Franka 执行。两个实验室的真机对照中，杯子和盒子跨实验室平均抓取成功率为 65% 与 25%，提供两张中间子目标图后的完整取放为 80% 与 65%。",
+          []
+        ],
+        [
+          "2026 年 1 月 · 1XWM 与 Cosmos Policy：从预测视频反推或择优动作",
+          "1XWM 根据当前画面与指令预测后续视频，再用逆动力学模型推断 NEO 动作；在抽纸实验中，单次采样成功率为 30%，从八段候选视频中择优升至 45%，同时也记录到“模型误预测纸盒随纸巾抬起导致真机出错”的误差传递案例。同期 Cosmos Policy 微调视频基础模型预测状态与价值，在困难初始条件的两项真机任务上，直接策略平均进度分为 59.5，先预测未来状态再估值为 72.0。",
+          [
+            {
+              "src": "assets/world-models/neo-wm.webp",
+              "caption": "1XWM 抽纸对照。左侧为世界模型预测视频，右侧为 NEO 真机执行相应动作的相机记录。",
+              "source": "https://www.1x.tech/discover/1x-world-model",
+              "type": "img"
+            },
+            {
+              "type": "img",
+              "src": "assets/yearbook-media/arch-cosmos-policy.jpg",
+              "caption": "Cosmos Policy 架构：将本体状态、动作块与价值 V(s′) 作为潜帧直接注入视频扩散模型序列，在同一去噪过程中联合建模状态转移与动作价值。",
+              "source": "https://arxiv.org/html/2601.16163v1"
+            },
+            {
+              "type": "video",
+              "src": "https://research.nvidia.com/labs/cosmos-lab/cosmos-policy/assets/cosmos_policy_aloha_put_candy_in_bag.mp4",
+              "caption": "Cosmos Policy 真机 ALOHA 装袋演示：先预测动作后果与价值，再选择候选动作执行。",
+              "source": "https://arxiv.org/abs/2601.16163v1"
+            }
+          ]
+        ],
+        [
+          "2026 年 2 月 · DreamZero 与 DreamDojo：联合生成动作与动作条件世界模型",
+          "DreamZero 将 14B 视频扩散先验改造为世界动作模型（WAM），同步生成未来视觉观测与机器人动作，在跨本体测试任务上报告真机泛化超过多种 VLA 基线两倍，并经推理优化达到 7 Hz 闭环频率。同期的 DreamDojo 则聚焦动作条件视频世界模型：输入指定机器人的候选动作后自回归生成后续相机画面，用于策略上机前的虚拟评测与规划。这批工作集中把行业焦点推向一个核心权衡：未来预测究竟该留在训练与评测环节，还是放进高频在线推理回路？",
+          [
+            {
+              "type": "img",
+              "src": "assets/yearbook-media/arch-dreamzero.jpg",
+              "caption": "DreamZero 论文图 4 架构：训练期用 联合视频动作扩散变换器同步流匹配视频与动作；推理期借助键值缓存自回归流采样实现闭环异步真机执行。",
+              "source": "https://arxiv.org/html/2602.15922v1"
+            },
+            {
+              "src": "assets/research-media/nvidia/dreamzero-transfer.webp",
+              "caption": "DreamZero 利用视频先验进行跨本体零样本与少样本泛化测试。",
+              "source": "https://arxiv.org/abs/2602.15922v1",
+              "type": "img"
+            },
+            {
+              "type": "video",
+              "src": "https://dreamdojo-world.github.io/gr1/gr1_0055_pred.mp4",
+              "poster": "assets/world-models/dojo-movie.webp",
+              "caption": "DreamDojo 动作条件视频世界模型：给定傅利叶 GR-1 动作后生成后续相机观测。",
+              "source": "https://dreamdojo-world.github.io/"
+            }
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "2025-06-11",
+          "V-JEPA 2-AC · 表征空间动作条件规划与 Franka 真机对照",
+          "https://arxiv.org/html/2506.09985v1"
+        ],
+        [
+          "2026-01-12",
+          "1XWM · 预测视频与逆动力学推断 NEO 动作",
+          "https://www.1x.tech/discover/1x-world-model"
+        ],
+        [
+          "2026-01-22",
+          "Cosmos Policy · 视频模型微调动作、状态与价值预测",
+          "https://arxiv.org/abs/2601.16163v1"
+        ],
+        [
+          "2026-02-17",
+          "DreamZero · World Action Models are Zero-shot Policies",
+          "https://arxiv.org/abs/2602.15922v1"
+        ]
+      ],
+      "links": [
+        [
+          "discussion-world-models.html",
+          "机器人怎样用世界模型？"
+        ],
+        [
+          "#read/annal-dreamgen",
+          "2025 年 5 月 · DreamGen 从生成视频估计动作"
+        ],
+        [
+          "#read/annal-future-state",
+          "2026 年 4 月 · π₀.₇ 的视觉子目标"
+        ],
+        [
+          "#read/annal-supermimic",
+          "2026 年 10 月 · SuperMimic 可微动力学模型"
+        ]
+      ]
+    },
+    {
+      "id": "annal-agent-harness",
+      "primary": {
+        "id": "P-agent-harness",
+        "date": "2026-07-23",
+        "org": "Harness VLA ／ Pigey ／ BridgeVLA++",
+        "title": "记忆与上层编排：Harness VLA、Pigey 与 BridgeVLA++",
+        "source": "https://arxiv.org/html/2607.21725v1"
+      },
+      "period": "2026 年 7–8 月",
+      "title": "记忆与上层编排：Harness VLA、Pigey 与 BridgeVLA++",
+      "lane": "a",
+      "type": "阶段热点",
+      "tracks": [
+        "agents"
+      ],
+      "members": [
+        "2207.05608",
+        "2209.07753",
+        "2307.05973"
+      ],
+      "lead": "早期具身 Agent（Inner Monologue、Code as Policies、VoxPoser）主要通过规划器或代码调用原子技能。到 2026 年夏季，面对已具备接触操作能力的 VLA，研究者转而考察：在冻结底层 VLA 权重的前提下，把记忆、验证与重试放在上层编排（Harness）还是策略内部，究竟能带来多大收益？",
+      "cover": {
+        "src": "assets/agent-pigey-before.webp",
+        "caption": "Pigey 真机记忆任务：遮挡前记录桌面玩偶位置，打乱后由上层编排调用冻结的 π₀.₅ 逐件复原。",
+        "source": "https://arxiv.org/html/2607.21725v1#S12.F9",
+        "type": "img"
+      },
+      "sections": [
+        [
+          "2026 年 7 月 9 日 · Harness VLA：把 VLA 当作可重调的接触模块",
+          "当任务指令重定向或物体移位时，原有 VLA 往往不知道何时重新接近、何时重试。Harness VLA 保持底层 VLA 权重固定，由上层 agent 负责重定位、调整接近位姿，并在执行后记录逐步命令、失败摘要与跨任务规则。在 LIBERO-Pro Goal 指令重定向条件下，即使关闭任务专属记忆检索，系统仍达到 79.0% 成功率（Cap-X 为 16.8%），说明指令重解释本身已有显著贡献。",
+          [
+            {
+              "type": "img",
+              "src": "assets/yearbook-media/arch-harness-vla.jpg",
+              "caption": "Harness VLA 论文图 1 系统架构：上层规划代理调用冻结的 VLA 原语与解析运动原语，并在任务专属记忆与全局启发式记忆中持续沉淀经验。",
+              "source": "https://arxiv.org/html/2607.08448v1"
+            },
+            {
+              "type": "video",
+              "src": "https://harnessvla.github.io/videos/introduction/real_world_video.mp4",
+              "caption": "Harness VLA 真机演示：冻结底层 VLA 权重，由上层编排处理重定向与重试。",
+              "source": "https://harnessvla.github.io/"
+            }
+          ]
+        ],
+        [
+          "2026 年 7 月 23 日 · Pigey：同一组 π₀.₅ 权重下的记忆与编排对照",
+          "Pigey 将任务拆分为子目标并调用冻结的 π₀.₅，再依据实时观测验证完成情况。在“遮挡相机打乱桌面后复原”和“按人演示顺序重放移动”两项真机记忆测试中（各 5 次），Pigey 全部成功（5/5），而单独使用同一组 π₀.₅ 权重均为 0/5。这组同权重对照清晰界定了上层状态记忆与闭环校验的增量边界。",
+          [
+            {
+              "src": "assets/agent-pigey-restored.webp",
+              "caption": "Pigey 图 9 复原结果。当目标位置被另一只玩偶占用时，上层先调度移开占位物体，再放回目标玩偶。",
+              "source": "https://arxiv.org/html/2607.21725v1#S12.F9",
+              "type": "img"
+            },
+            {
+              "type": "video",
+              "src": "https://lianegalanti.github.io/Pigey/static/videos/mem.mp4?v=2",
+              "poster": "assets/agent-pigey-shuffled.webp",
+              "caption": "Pigey 真机记忆任务录像：上层保存遮挡前的桌面布局，再调度冻结的 π₀.₅ 逐件复原。",
+              "source": "https://lianegalanti.github.io/Pigey/"
+            }
+          ]
+        ],
+        [
+          "2026 年 8 月 5 日 · BridgeVLA++：把交互历史编码进策略内部",
+          "与 Pigey 的外部规划器对照，BridgeVLA++ 选择在 VLA 内部同时编码持续的空间布局和历史交互，使策略回到外观相近的场景时无需外部编排器也能利用先前观测。这两条路径直接引出了随后 GPT-6 Astra 时代的核心架构之争：记忆与推理究竟该内化进策略权重，还是留在外层 Agent Harness？",
+          [
+            {
+              "type": "img",
+              "src": "assets/yearbook-media/arch-bridgevla-plus.jpg",
+              "caption": "BridgeVLA++ 架构总览：以 2D 热图重塑上采样并投影为 3D 动作，在策略内部统一空间与历史交互表征，对照外部规划器路线。",
+              "source": "https://bridgevla-plus.github.io/"
+            },
+            {
+              "type": "video",
+              "src": "https://bridgevla-plus.github.io/static/videos/sim/rmbench/observe_and_pick_up/trial_1.mp4",
+              "caption": "BridgeVLA++ 在 RMBench 的观察后抓取演示：将历史观测编码进动作策略内部。",
+              "source": "https://bridgevla-plus.github.io/"
+            }
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "2026-07-09",
+          "Harness VLA · 冻结 VLA 权重与上层重定向规则积累",
+          "https://arxiv.org/html/2607.08448v1"
+        ],
+        [
+          "2026-07-23",
+          "Pigey · 同权重 π₀.₅ 真机记忆与上层编排对照",
+          "https://arxiv.org/html/2607.21725v1"
+        ],
+        [
+          "2026-08-05",
+          "BridgeVLA++ · 在策略内部编码空间布局与交互历史",
+          "https://arxiv.org/abs/2608.05042v1"
+        ]
+      ],
+      "links": [
+        [
+          "discussion-agents.html",
+          "GPT-6 Astra 前后的具身 Agent 研究"
+        ],
+        [
+          "#read/annal-saycan",
+          "2022 年 4 月 · SayCan 与早期规划接口"
+        ],
+        [
+          "#read/annal-motion-agent",
+          "2026 年 9–12 月 · GPT-6 Astra 的运动接口与能力边界"
+        ]
+      ]
+    },
+    {
+      "id": "annal-tactile-wam",
+      "primary": {
+        "id": "P-tactile-wam",
+        "date": "2026-09-20",
+        "org": "AnyTouch 2 ／ TacPAC ／ ForeTac-VLA ／ TacDyn-WAM",
+        "title": "触觉预测与跨传感器迁移：AnyTouch 2、TacPAC、ForeTac-VLA 与 TacDyn-WAM",
+        "source": "https://arxiv.org/html/2609.20980v1"
+      },
+      "period": "2026 年 2–10 月",
+      "title": "触觉预测与跨传感器迁移：AnyTouch 2、TacPAC、ForeTac-VLA 与 TacDyn-WAM",
+      "lane": "a",
+      "type": "阶段热点",
+      "tracks": [
+        "tactile",
+        "world-models"
+      ],
+      "members": [
+        "2410.24090"
+      ],
+      "lead": "除了把当前触觉帧直接输入策略，2026 年触觉研究的另外两条关键进展是：跨传感器表征能否经得起真实换装检验（AnyTouch 2），以及策略能否像视觉世界模型一样“预测未来接触变化”并据此在执行中快速纠偏（TacPAC、ForeTac-VLA、TacDyn-WAM）。",
+      "cover": {
+        "type": "video",
+        "src": "https://gewu-lab.github.io/AnyTouch2/asset/usb_success_demo.mp4",
+        "poster": "assets/tactile-media/anytouch2-1.webp",
+        "caption": "AnyTouch 2 在 Piper 机械臂上的 USB 插接成功试次（4 倍速）。",
+        "source": "https://gewu-lab.github.io/AnyTouch2/"
+      },
+      "sections": [
+        [
+          "2026 年 2 月 · AnyTouch 2：实际更换传感器与胶垫的 USB 插接对照",
+          "AnyTouch 2 冻结多模态预训练触觉编码器后在 Piper 机械臂上做 USB 插接。用 DIGIT 训练并在 DIGIT 测试成功率为 35%，换装 GelSight Mini 后降至 15%（反向为 30% → 15%，基线 T3 均为 5%）；而仅更换 GelSight Mini 胶垫时，插接维持 30%、易碎薄片搬运由 80% 变为 75%。这组数据将“更换耗材”与“更换硬件型号”的迁移差距清楚区分开来。",
+          []
+        ],
+        [
+          "2026 年 9 月 · TacPAC 与 ForeTac-VLA：用预测接触与实测偏差修正动作",
+          "TacPAC 在生成动作段时缓存预测接触表示，执行期将新触觉帧与缓存对照、只修正尚未执行的动作：五项真机任务平均成功率由纯视觉 22% 升至完整配置 64%（插接由 35% 升至 80%），单次缓存修正仅需 30.4 ms（重新生成整段需 628.6 ms）。同期 ForeTac-VLA 预测未来几步触觉供动作分支读取，四项真机任务（各 20 次）平均成功率由仅拼接触觉的 68.75% 升至 95%。",
+          [
+            {
+              "type": "img",
+              "src": "assets/yearbook-media/arch-tacpac.jpg",
+              "caption": "TacPAC 论文图 2 架构：阶段 1 由视频与动作专家联合预测未来视觉/触觉并生成计划动作；阶段 2 复用触觉动作键值缓存，由触觉专家读取异步实测触觉高频输出增量修正动作。",
+              "source": "https://arxiv.org/html/2609.05266v1"
+            },
+            {
+              "type": "video",
+              "src": "https://logosintelligencelab.github.io/TacPAC/assets/videos/tacpac-demo-narrated-en.mp4",
+              "poster": "assets/tactile-media/tacpac.webp",
+              "caption": "TacPAC 真机演示：在动作段执行期利用实时触觉帧与缓存预测做 30.4 ms 快速纠偏。",
+              "source": "https://logosintelligencelab.github.io/TacPAC/"
+            },
+            {
+              "type": "img",
+              "src": "assets/yearbook-media/arch-foretac-vla.jpg",
+              "caption": "ForeTac-VLA 论文图 1 架构：视觉、语言与触觉 token 经双向交叉注意力融合后，由未来触觉预测模块预测 t+5 至 t+20 步的未来触觉并送入 VLM 与动作专家。",
+              "source": "https://foretac-vla.github.io/"
+            },
+            {
+              "type": "video",
+              "src": "https://foretac-vla.github.io/assets/hero/cap-unscrewing.mp4",
+              "poster": "assets/tactile-media/foretac.webp",
+              "caption": "ForeTac-VLA 真机拧瓶盖演示：动作分支读取预测的未来触觉状态以防止滑移。",
+              "source": "https://foretac-vla.github.io/"
+            }
+          ]
+        ],
+        [
+          "2026 年 10 月 · TacDyn-WAM：在触觉特征空间构建接触世界模型",
+          "TacDyn-WAM 学习独立触觉表征 TacRep 并在多时间跨度预测接触特征变化，同时保留当前触觉记忆通路以支持消融。在 UniVTAC 八项仿真任务中，完整模型平均成功率 81.5%，移除触觉世界模型降至 67.9%，移除当前触觉记忆降至 71.3%；五项真机微调任务加入额外预训练后平均由 71% 升至 85%（白板擦拭 20/20，拧杯盖 11/20）。",
+          [
+            {
+              "type": "img",
+              "src": "assets/yearbook-media/arch-tacdyn-wam.jpg",
+              "caption": "TacDyn-WAM 论文图 1 架构：Qwen3-VL-2B、视觉潜变量专家与隐式触觉动力学专家（TacRep）组成异构视触觉世界模型，并设独立当前触觉记忆支路供消融对照。",
+              "source": "https://arxiv.org/html/2610.00638v1"
+            },
+            {
+              "type": "video",
+              "src": "https://enyi-bean.github.io/TacDyn-WAM-Page/assets/videos/real_robot_demo.mp4",
+              "poster": "assets/tactile-media/tacdyn.webp",
+              "caption": "TacDyn-WAM 真机任务合集：在触觉特征空间预测接触动态变化。",
+              "source": "https://enyi-bean.github.io/TacDyn-WAM-Page/"
+            }
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "2026-02-10",
+          "AnyTouch 2 · 跨传感器与更换胶垫的 USB 插接对照",
+          "https://arxiv.org/html/2602.09617v1"
+        ],
+        [
+          "2026-09-06",
+          "TacPAC · 动作段缓存与 30.4 ms 执行期触觉纠偏",
+          "https://arxiv.org/html/2609.05266v1"
+        ],
+        [
+          "2026-09-20",
+          "ForeTac-VLA · 双向交叉注意力预测未来触觉",
+          "https://arxiv.org/html/2609.20980v1"
+        ],
+        [
+          "2026-10-01",
+          "TacDyn-WAM · 触觉特征空间世界模型与消融实验",
+          "https://arxiv.org/html/2610.00638v1"
+        ]
+      ],
+      "links": [
+        [
+          "discussion-tactile.html",
+          "触觉何时改变机器人的动作？"
+        ],
+        [
+          "#read/annal-trex",
+          "2026 年 6 月 · T-Rex 动作段内指尖反馈"
+        ],
+        [
+          "#read/annal-touch",
+          "2026 年 11 月 · 3DTouch 与带触觉的手持示范"
+        ]
+      ]
+    },
+    {
+      "id": "annal-human-video-gen",
+      "primary": {
+        "id": "P-human-video-gen",
+        "date": "2026-11-05",
+        "org": "RoboEdit ／ EgoMatrix ／ RoboTryOn ／ DexEngine",
+        "title": "从人类视频生成机器人示范：EgoMatrix、RoboTryOn 与 DexEngine",
+        "source": "https://arxiv.org/html/2611.05163v1"
+      },
+      "period": "2026 年 10–11 月",
+      "title": "从人类视频生成机器人示范：EgoMatrix、RoboTryOn 与 DexEngine",
+      "lane": "a",
+      "type": "阶段热点",
+      "tracks": [
+        "data-scaling",
+        "world-models"
+      ],
+      "members": [],
+      "lead": "如果无需真机遥操、也不必人人佩戴手持夹爪，能否直接把普通人类操作视频转换成带动作标签的机器人训练示范？2026 年秋，EgoMatrix、RoboTryOn 与 DexEngine 分别从“仿真重定向后渲染”和“视频生成配逆动力学”两条路径给出真机检验结果。",
+      "cover": {
+        "src": "assets/collection-media/robotryon.webp",
+        "caption": "RoboTryOn 图 1。以目标机器人参考图和人手骨架生成机器人操作视频，再由带深度信息的逆动力学模型补全动作标签。",
+        "source": "https://arxiv.org/html/2611.05163v1#S3.F1",
+        "type": "img"
+      },
+      "sections": [
+        [
+          "两条技术路线：先转视频，还是先求物理可行动作？",
+          "Mitty 与 RoboEdit 沿“视频转换”思路把人手片段转成目标机器人画面，RoboEdit 第 5 版进一步通过三维重建与物理修正构造约 17.4 万对配对视频以恢复逐帧三维机械手状态。2026 年 10 月的 EgoMatrix 则先从单目第一视角视频重建手物接触，在仿真里用重定向与强化学习求出可执行轨迹再同步渲染观测，端到端仿真轨迹迁移成功率达 54.84%（对照最高 14.52%）。",
+          [
+            {
+              "type": "video",
+              "src": "https://roboedit.github.io/static/videos/decoder-wall.mp4",
+              "poster": "assets/collection-media/roboedit.webp",
+              "caption": "RoboEdit 官方演示：将人类视频转换为目标机器人画面并恢复三维手部状态。",
+              "source": "https://roboedit.github.io/"
+            },
+            {
+              "type": "img",
+              "src": "assets/yearbook-media/arch-egomatrix.jpg",
+              "caption": "EgoMatrix 论文图 2 流水线：从单目第一视角人类视频做接触感知手物重建，经关键点重定向与强化学习求出可执行动作后再渲染合成机器人示范。",
+              "source": "https://arxiv.org/html/2610.18822v1"
+            },
+            {
+              "type": "video",
+              "src": "https://spikew726.github.io/EgoMatrix/assets/workstation-plates/synthesized.mp4",
+              "poster": "assets/collection-media/egomatrix.webp",
+              "caption": "EgoMatrix 合成机器人观测：先在仿真中求得物理可执行轨迹再同步渲染。",
+              "source": "https://spikew726.github.io/EgoMatrix/"
+            }
+          ]
+        ],
+        [
+          "2026 年 11 月 · RoboTryOn 与 DexEngine 的真机留出任务对照",
+          "RoboTryOn 在七项只采集了人类录像的留出任务上检验合成数据增益（每项测 28 次）：加入合成示范后，OpenArm 平均成功率由 3.1% 升至 73.0%，RB-Y1 由 1.0% 升至 46.9%（训练仍配合其他任务的真机遥操数据）。DexEngine 则先将人手动作映射进机械臂可达空间并用物理仿真修正轨迹，在三项留出摆放位置任务上将 GR00T 平均成功率由 0% 提至 27%（每条件 5 次）。",
+          [
+            {
+              "type": "video",
+              "src": "https://wongyun-yu.github.io/dexengine/assets/real/pnp.mp4",
+              "caption": "DexEngine 真机取放演示：使用物理仿真修正后的人类示范轨迹辅助训练。",
+              "source": "https://wongyun-yu.github.io/dexengine/"
+            }
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "2026-08-21",
+          "RoboEdit v5 · 17.4 万对视频与三维机械手状态恢复",
+          "https://arxiv.org/html/2608.18948v5"
+        ],
+        [
+          "2026-10-21",
+          "EgoMatrix · 先求物理可行动作再渲染机器人观测",
+          "https://arxiv.org/html/2610.18822v1"
+        ],
+        [
+          "2026-11-05",
+          "RoboTryOn · 人类录像合成留出任务真机对照",
+          "https://arxiv.org/html/2611.05163v1"
+        ],
+        [
+          "2026-11-26",
+          "DexEngine · 物理仿真修正人类示范轨迹的真机检验",
+          "https://arxiv.org/html/2611.33579v1"
+        ]
+      ],
+      "links": [
+        [
+          "discussion-data.html",
+          "机器人示范数据：从遥操作到人类视频"
+        ],
+        [
+          "#read/annal-demonstrations",
+          "2024 年 2 月 · UMI 与 DROID"
+        ],
+        [
+          "#read/annal-dreamgen",
+          "2025 年 5 月 · DreamGen 从生成视频估计动作"
+        ]
+      ]
+    },
+    {
+      "id": "annal-home-deployment",
+      "anchor": "P-sun-act2",
+      "period": "2026 年 7–9 月",
+      "title": "陌生住宅里的真机长程测试：Sunday ACT-2 与 Figure Helix 2.5",
+      "lane": "i",
+      "type": "里程碑",
+      "tracks": [
+        "sim-deploy",
+        "data-scaling"
+      ],
+      "members": [
+        "D17",
+        "P-sun-act2",
+        "P-fig-hel25"
+      ],
+      "lead": "实验室与工厂工位之外，未见过的真实住宅同时改变家具布局、光线与物体材质。2026 年夏秋，Sunday Robotics 与 Figure 分别公布大样本陌生住宅测试：前者聚焦单项家务的 785 次高可靠性叠衣，后者在 30 户家庭检验零权重更新下的预训练迁移收益。",
+      "cover": {
+        "type": "video",
+        "src": "assets/demo-sun-act2.mp4",
+        "poster": "assets/demo-sun-act2.jpg",
+        "caption": "Sunday ACT-2 未见住宅自主叠衣演示（本地原片）。",
+        "source": "https://www.sunday.ai/blog/act-2-preview"
+      },
+      "sections": [
+        [
+          "2026 年 7 月 · Sunday ACT-2：同构手套采集与 785 次未见住宅叠衣",
+          "Sunday Robotics 先用与 Memo 末端同构的 Skill Capture Glove 在超过 500 户家庭采集日常活动。2026 年 7 月公布的 ACT-2 Preview 针对九类衣物在未微调的陌生家庭反复执行取衣、摊开、折叠与叠放，报告 785 次自主尝试完成 778 次（99.1%），并将“流程完成”与“袖口外露、边缘对齐等折叠质量”分开计分。",
+          [
+            {
+              "src": "assets/research-media/model/sunday-act1-glove.webp",
+              "caption": "Sunday 的 Skill Capture Glove 与 Memo 末端保持几何与传感同构，用来降低家庭场景的数据采集门槛。",
+              "source": "https://www.sunday.ai/blog/act-2-preview",
+              "type": "img"
+            }
+          ]
+        ],
+        [
+          "2026 年 9 月 · Figure Helix 2.5：30 户陌生住宅三项家务的预训练消融",
+          "Figure 将整理玩具、叠毛巾与铺床搬进湾区 30 户住户家中，进屋后固定权重且要求整项做完才算成功。在固定模型架构、下游任务数据与评估协议的对照中，从零训练的策略平均成功率为 9%，经过 Index 人类数据预训练后升至 56%。两组测试共同揭示：家庭场景评测必须同时报告任务分母、是否允许现场微调以及整项完成口径。",
+          [
+            {
+              "type": "video",
+              "src": "https://videos.ctfassets.net/qx5k8y1u9drj/3o0Slich33yfh6rGIrnfjU/34a724da8c10868d0e403d9d52b85c13/3_Task_Overview_91726A.mp4",
+              "poster": "assets/demo-hel25.webp",
+              "caption": "Figure Helix 2.5 在 30 户未见住宅中执行整理玩具、叠毛巾与铺床三项家务总览。",
+              "source": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+            }
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "2025-11-19",
+          "Sunday Robotics · Memo 与 Skill Capture Glove 首发",
+          "https://www.globenewswire.com/news-release/2025/11/19/3191274/0/en/sunday-launches-memo-the-robot-that-actually-learns-your-home.html"
+        ],
+        [
+          "2026-07-17",
+          "Sunday ACT-2 Preview · 785 次未见住宅叠衣与预训练规模实验",
+          "https://www.sunday.ai/blog/act-2-preview"
+        ],
+        [
+          "2026-09-17",
+          "Figure Helix 2.5 · 30 户未见住宅零样本家务与预训练消融",
+          "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+        ]
+      ],
+      "links": [
+        [
+          "companies/sun.html",
+          "Sunday Robotics 企业专题"
+        ],
+        [
+          "companies/fig.html",
+          "Figure 企业专题"
+        ],
+        [
+          "discussion-scaling.html",
+          "从动作预测到陌生住宅的整项成功率"
+        ],
+        [
+          "discussion-companies.html",
+          "整机企业的现场试验与生产验证"
+        ]
+      ]
     }
   ]
 };

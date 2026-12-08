@@ -66,6 +66,9 @@ const rawLinks=db.links;
 db.links=rawLinks.map(r=>({...r,p:canonical(r.p),c:canonical(r.c)})).filter(r=>r.p!==r.c);
 const main=document.querySelector('main');
 const eras = window.YEARBOOK.eras;
+const tracks = window.YEARBOOK.tracks || [];
+const trackMap = new Map(tracks.map(t => [t.id, t]));
+const yearbookRedirects = window.YEARBOOK.redirects || {};
 // Date keys keep links stable when a period is subdivided.
 const periodKeys = eras.map((_, i) => i ? eras[i - 1].until : '1954');
 const legacyPeriods = ['1954','1997','2010','2022','2025','2026','2026-07'];
@@ -90,8 +93,11 @@ for (const entry of yearbook) {
 }
 const earlyChapter = yearbook[0];
 const isYearbook = r => !(r.company || r.topic || r.q || r.lane || r.scope || r.mode==='all');
+function yearbookItems(r) {
+ return r.track ? yearbook.filter(e => e.tracks?.includes(r.track)) : yearbook;
+}
 function timelineItems(r) {
- return isYearbook(r) ? yearbook : events.filter(e => matches(e,r));
+ return isYearbook(r) ? yearbookItems(r) : events.filter(e => matches(e,r));
 }
 const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const ext=(u,t)=>`<a class="source" target="_blank" rel="noopener noreferrer" href="${esc(u)}">${esc(t)} ↗</a>`;
@@ -104,7 +110,7 @@ const cleanHash=()=>location.hash.slice(1)||'timeline';
 const reader=document.getElementById('eventReader');
 let backgroundRoute, opener, readerOrigin, readerHasParent=false;
 const mem=new Map();let route, currentEra=0,groups=[],currentList=[],scrollTick=0,resizeTick=0;
-const defaults={mode:'featured',topic:'',q:'',lane:'',from:'timeline',scope:'',company:'',expo:'',expoq:'',role:'',period:''};
+const defaults={mode:'featured',topic:'',q:'',lane:'',from:'timeline',scope:'',company:'',expo:'',expoq:'',role:'',period:'',track:''};
 function parse(hash=cleanHash()){
  const [base,str='']=hash.split('?'),[view,id]=base.split('/'),p=new URLSearchParams(str);
  const r={...defaults,view:['timeline','index','about','read'].includes(view)?view:'timeline',id:canonical(id||''),record:id||''};
@@ -118,6 +124,7 @@ function parse(hash=cleanHash()){
  if(!roleOrder.includes(r.role))r.role='';
  if(/^[0-6]$/.test(r.period))r.period=legacyPeriods[Number(r.period)];
  if(!periodKeys.includes(r.period))r.period='';
+ if(!trackMap.has(r.track))r.track='';
  if(r.from!=='index')r.from='timeline';
  if(r.scope!=='grouped')r.scope='';
  return r;
@@ -140,7 +147,7 @@ function matches(e,r){
  const names=(e.orgIds||[]).flatMap(id=>directory[id].aliases);
  return [e.id,e.title,e.original,e.org,e.theme,e.summary,e.date,...e.tags,...names,...(e.records||[]).flatMap(x=>[x.id,x.title,x.summary,x.original,x.date,x.org]),...participants.map(x=>x.item)].flatMap(value=>[value,window.englishLabel(value)]).join(' ').toLowerCase().includes(r.q.trim().toLowerCase());
 }
-const key=r=>[r.view,r.mode,r.topic,r.q,r.lane,r.scope,r.company,r.expo,r.expoq,r.role,r.period].join('|');
+const key=r=>[r.view,r.mode,r.topic,r.q,r.lane,r.scope,r.company,r.expo,r.expoq,r.role,r.period,r.track].join('|');
 function snapshot(){
  if(!route)return;
  if(route.view==='timeline'||route.view==='index')mem.set(key(route),{x:document.querySelector('.axis-scroll')?.scrollLeft||0,y:scrollY,era:currentEra});
@@ -174,10 +181,24 @@ function cover(){
  <figure class="coverFig"><div class="plate"><img src="assets/welding.webp" alt="一列汽车车身穿过通用汽车工厂的自动焊装工位"></div><figcaption><span><b class="captionkey">1969</b> 通用汽车 Lordstown 工厂的焊装线</span><a href="https://ifr.org/robot-history" target="_blank" rel="noopener">IFR 档案 ↗</a></figcaption></figure></section>`;
 }
 function selectTopics(){return `<select class="topicselect" data-topic aria-label="筛选研究方向"><option value="">所有方向</option>${db.tags.map(t=>`<option ${t===route.topic?'selected':''}>${esc(t)}</option>`).join('')}</select>`;}
+function videoCount(e){
+ if(!e?.yearbook)return 0;
+ if(e===earlyChapter)return 2;
+ let n=0;
+ if(e.cover?.type==='video')n++;
+ if(e.exhibit?.type==='video')n++;
+ for(const sec of e.sections||[])if(sec[2])for(const m of sec[2])if(m.type==='video')n++;
+ if(!n&&e.evidence?.some(r=>r.media?.file))n=1;
+ return n;
+}
 function node(e){
  if(!e)return '';
  const thumbnail=e.cover?.type==='img' ? e.cover.src : e.cover?.poster || (e.image ? 'assets/'+e.image+'.webp' : '');
- return `<a class="node ${e.lane}" aria-haspopup="dialog" data-event="${esc(e.id)}" href="${readURL(e.id)}"><div class="nodehead"><time class="cardDate" datetime="${e.date}">${displayPeriod(e)}</time><span class="lane-name">${lane(e)}</span></div><div class="nodebody">${thumbnail?`<img class="nodethumb" loading="lazy" alt="" src="${esc(thumbnail)}">`:''}<div class="nodeText"><h3>${esc(contextTitle(e))}</h3><small>${esc(e.yearbook?e.type:expoCompany(e)?.role||e.feature?.label||e.org)}</small></div></div></a>`;
+ const trackTag=e.yearbook&&e.tracks?.length?(route.track&&e.tracks.includes(route.track)?trackMap.get(route.track)?.short:trackMap.get(e.tracks[0])?.short):'';
+ const subtitle=e.yearbook?[e.type,trackTag].filter(Boolean).join(' · '):expoCompany(e)?.role||e.feature?.label||e.org;
+ const demos=videoCount(e);
+ const demoBadge=demos?`<span class="demoBadge" title="含演示">▶ ${demos}</span>`:'';
+ return `<a class="node ${e.lane}" aria-haspopup="dialog" data-event="${esc(e.id)}" href="${readURL(e.id)}"><div class="nodehead"><time class="cardDate" datetime="${e.date}">${displayPeriod(e)}</time><span class="nodeFlags">${demoBadge}<span class="lane-name">${lane(e)}</span></span></div><div class="nodebody">${thumbnail?`<img class="nodethumb" loading="lazy" alt="" src="${esc(thumbnail)}">`:''}<div class="nodeText"><h3>${esc(contextTitle(e))}</h3><small>${esc(subtitle)}</small></div></div></a>`;
 }
 function makeGroups(list){
  const out=[];let current=null;
@@ -192,6 +213,21 @@ function makeGroups(list){
  return out;
 }
 function eraBar(list){return `<div class="eraNav" aria-label="按历史分期跳转">${eras.map((er,i)=>`<button data-jump="${i}" ${list.some(e=>idEra(e)===i)?'':'disabled'}><strong>${er.name}</strong><small>${er.period}</small></button>`).join('')}</div>`;}
+function trackBar(){
+ if(!tracks.length)return '';
+ const allBtn=`<button type="button" data-track="" class="${route.track?'':'active'}" aria-pressed="${!route.track}"><span>全部</span><small>${yearbook.length}</small></button>`;
+ const btns=tracks.map(t=>{
+  const count=yearbook.filter(e=>e.tracks?.includes(t.id)).length;
+  const active=route.track===t.id;
+  return `<button type="button" data-track="${esc(t.id)}" title="${esc(t.name)}" class="${active?'active':''}" aria-pressed="${active}"><span>${esc(t.short||t.name)}</span><small>${count}</small></button>`;
+ }).join('');
+ return `<div class="trackNav" role="toolbar" aria-label="按研究主线筛选">${allBtn}${btns}</div>`;
+}
+function trackBanner(){
+ const t=trackMap.get(route.track);if(!t)return '';
+ const links=(t.discussions||[]).map(([url,label])=>`<a class="trackLink" href="${esc(url)}">${esc(label)} ↗</a>`).join('');
+ return `<div class="trackBanner"><div class="trackMeta"><strong>${esc(t.name)}</strong><span>${esc(t.question)}</span></div>${links?`<div class="trackLinks">${links}</div>`:''}</div>`;
+}
 const empty=()=>'<p class="empty">当前条件下没有事件。<button data-reset>清除筛选</button></p>';
 function timeline(){
  const curated=isYearbook(route);
@@ -199,9 +235,9 @@ function timeline(){
  const firstEra=groups[0]?.era||0;currentEra=firstEra;
  const track=curated?currentList.map((e,i)=>`<div class="col annalCol" data-group="${i}" data-era="${idEra(e)}"><div class="mid"><span class="yearlabel">${esc(e.date)}</span></div>${node(e)}</div>`).join(''):groups.map((g,i)=>`<div class="col" data-group="${i}" data-era="${g.era}"><div class="slot a">${node(g.a)}</div><div class="mid"><span class="yearlabel">${g.continuation?(g.label.length===10?'同日':g.label.length===7?'同月':'同年'):g.label}</span></div><div class="slot i">${node(g.i)}${editionButton(g.i)}</div></div>`).join('');
  let last=-1,lastDate='';let mobile=currentList.map(e=>{let i=idEra(e),mark=i===last?'':`<div class="mobileRange" data-era="${i}">${eras[i].name} · ${eras[i].period}<small>${esc(eras[i].note)}</small></div>`;last=i;const dateLabel=e.date===lastDate?'':'<time class="mobileDate">'+shortDate(e)+'</time>';lastDate=e.date;return mark+dateLabel+`<div class="mobRow ${e.lane}">${node(e)}${editionButton(e)}${e.expo&&e.expo===route.expo?'<div data-mobile-expo></div>':''}</div>`}).join('');
- return `<div class="wrap">${route.company?profile(directory[route.company]):cover()}<section class="timelineSec" id="atlas"><div class="timelineHead"><div class="sectionbar"><div class="sectiontitle"><h2>${curated?'历史年鉴':route.company?'公司时间轴':'事件时间轴'}</h2><div class="legend"><span><i class="dot"></i>学术</span><span><i class="dot i"></i>产业</span></div></div><div class="toolbar">${curated?'':orgMenu()+selectTopics()+'<a class="plain" href="#timeline">返回年鉴 ↗</a>'}<div class="nearPan"><button class="control" data-pan="-1" aria-label="向前浏览时间轴">←</button><button class="control" data-pan="1" aria-label="向后浏览时间轴">→</button></div></div></div>${eraBar(currentList)}</div>${currentList.length?'<p class="eraLens" id="eraLens">'+eraLens(firstEra)+'</p>':''}
+ return `<div class="wrap">${route.company?profile(directory[route.company]):cover()}<section class="timelineSec" id="atlas"><div class="timelineHead"><div class="sectionbar"><div class="sectiontitle"><h2>${curated?'历史年鉴':route.company?'公司时间轴':'事件时间轴'}</h2><div class="legend"><span><i class="dot"></i>学术</span><span><i class="dot i"></i>产业</span></div></div><div class="toolbar">${curated?'':orgMenu()+selectTopics()+'<a class="plain" href="#timeline">返回年鉴 ↗</a>'}<div class="nearPan"><button class="control" data-pan="-1" aria-label="向前浏览时间轴">←</button><button class="control" data-pan="1" aria-label="向后浏览时间轴">→</button></div></div></div>${curated?trackBar():''}${eraBar(currentList)}</div>${curated&&route.track?trackBanner():(currentList.length?'<p class="eraLens" id="eraLens">'+eraLens(firstEra)+'</p>':'')}
  <div id="relInfo" aria-live="polite"></div>${currentList.length?`<div class="axis-scroll" tabindex="0" aria-label="双轨时间轴，左右方向键浏览"><div class="axis-track">${track}</div></div><div class="mobileSeq">${mobile}</div>`:empty()}
- <div data-desktop-expo></div><div class="axisfoot"><div><span id="eraCaption"></span></div><div class="desktopNav"><span>← → 方向键横向浏览</span></div></div></section>${route.company?'':`<section class="section discussionShelf" aria-labelledby="discussion-heading"><h2 id="discussion-heading">专题讨论</h2><a href="discussion-arms.html"><img src="assets/famulus.webp" loading="lazy" alt=""><div><small>工业操作 · 六轴机械臂</small><h3>具身研究有必要追求跨机械臂泛化吗？</h3><p>从六轴的“甜点区”出发，讨论为什么更值得研究从人类示范到一款机械臂的迁移。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-world-models.html"><img src="assets/wm-g1.jpg" loading="lazy" alt=""><div><small>世界模型 · 操作与全身控制</small><h3>机器人怎样用世界模型？</h3><p>比较世界模型在机器人规划、策略训练和仿真评测中的作用。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-rl.html"><img src="assets/rl/grasp.webp" loading="lazy" alt=""><div><small>强化学习 · 真机操作</small><h3>从真机试错到 VLA 后训练</h3><p>从抓取与插接实验，读到 RECAP 的分轮更新、RL Token 的在线控制器和世界模型中的试错。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-data.html"><img src="assets/collection-media/television.webp" loading="lazy" alt=""><div><small>数采专题 · 机器人示范数据</small><h3>机器人示范数据：从遥操作到人类视频</h3><p>拖动示教、遥操作、手持示范与人类视频生成。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-scaling.html"><img src="assets/research/generalist-real_robot_success_rate_scaling.webp" loading="lazy" alt=""><div><small>Scaling · 机器人操作</small><h3>扩大训练规模，何时能提高真机成功率？</h3><p>对读预训练误差与真机实验，比较数据量、任务覆盖和目标机器人适配预算。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-icl.html"><img src="assets/icl-study/gen-robot.webp" loading="lazy" alt=""><div><small>上下文学习 · 机器人操作</small><h3>机器人如何从一段示范中学习？</h3><p>从选对目标、跟随指定路径到完成整道工序，比较一段示范能教给机器人什么。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-agents.html"><img src="assets/agent-recover.webp" loading="lazy" alt=""><div><small>具身 Agent · 技能、轨迹与真机</small><h3>GPT-6 Astra 前后的具身 Agent 研究</h3><p>从技能选择、执行记忆与 VLA 编排，到跨任务评测和降低推理开销的蒸馏实验。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-tactile.html"><img src="assets/research-media/touch/gorig-5.webp" loading="lazy" alt=""><div><small>触觉 · 感知与控制</small><h3>触觉何时改变机器人的动作？</h3><p>从 2026 年的真机对照看触觉预训练、接触预测与动作修正。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-simulation.html"><img src="assets/simulation-media/kitchen.webp" loading="lazy" alt=""><div><small>机器人仿真</small><h3>Benchmark 与仿真应用</h3><p>查阅六套操作基准的任务与协议，比较仿真在数采、策略训练和上机评测中的实验结果。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-companies.html"><img src="assets/bmw.webp" loading="lazy" alt=""><div><small>产业研究 · 中美企业</small><h3>具身公司比较：技术路线、资本与部署</h3><p>对照模型的真机试验、整机的客户作业和数采商的交付记录，逐轮核对同行资本披露。</p></div><span aria-hidden="true">↗</span></a></section>`}</div>`;
+ <div data-desktop-expo></div><div class="axisfoot"><div><span id="eraCaption"></span></div><div class="desktopNav"><span>← → 方向键横向浏览</span></div></div></section>${route.company?'':`<section class="section discussionShelf" aria-labelledby="discussion-heading"><h2 id="discussion-heading">专题讨论</h2><a href="discussion-data.html"><img src="assets/collection-media/television.webp" loading="lazy" alt=""><div><small>数采专题 · 机器人示范数据</small><h3>机器人示范数据：从遥操作到人类视频</h3><p>拖动示教、遥操作、手持示范与人类视频生成。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-scaling.html"><img src="assets/research/generalist-real_robot_success_rate_scaling.webp" loading="lazy" alt=""><div><small>Scaling · 机器人操作</small><h3>扩大训练规模，何时能提高真机成功率？</h3><p>对读预训练误差与真机实验，比较数据量、任务覆盖和目标机器人适配预算。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-arms.html"><img src="assets/famulus.webp" loading="lazy" alt=""><div><small>工业操作 · 六轴机械臂</small><h3>具身研究有必要追求跨机械臂泛化吗？</h3><p>从六轴的“甜点区”出发，讨论为什么更值得研究从人类示范到一款机械臂的迁移。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-world-models.html"><img src="assets/wm-g1.jpg" loading="lazy" alt=""><div><small>世界模型 · 操作与全身控制</small><h3>机器人怎样用世界模型？</h3><p>比较世界模型在机器人规划、策略训练和仿真评测中的作用。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-rl.html"><img src="assets/rl/grasp.webp" loading="lazy" alt=""><div><small>强化学习 · 真机操作</small><h3>从真机试错到 VLA 后训练</h3><p>从抓取与插接实验，读到 RECAP 的分轮更新、RL Token 的在线控制器和世界模型中的试错。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-icl.html"><img src="assets/icl-study/gen-robot.webp" loading="lazy" alt=""><div><small>上下文学习 · 机器人操作</small><h3>机器人如何从一段示范中学习？</h3><p>从选对目标、跟随指定路径到完成整道工序，比较一段示范能教给机器人什么。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-agents.html"><img src="assets/agent-recover.webp" loading="lazy" alt=""><div><small>具身 Agent · 技能、轨迹与真机</small><h3>GPT-6 Astra 前后的具身 Agent 研究</h3><p>从技能选择、执行记忆与 VLA 编排，到跨任务评测和降低推理开销的蒸馏实验。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-tactile.html"><img src="assets/research-media/touch/gorig-5.webp" loading="lazy" alt=""><div><small>触觉 · 感知与控制</small><h3>触觉何时改变机器人的动作？</h3><p>从 2026 年的真机对照看触觉预训练、接触预测与动作修正。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-simulation.html"><img src="assets/simulation-media/kitchen.webp" loading="lazy" alt=""><div><small>机器人仿真</small><h3>Benchmark 与仿真应用</h3><p>查阅六套操作基准的任务与协议，比较仿真在数采、策略训练和上机评测中的实验结果。</p></div><span aria-hidden="true">↗</span></a><a href="discussion-companies.html"><img src="assets/bmw.webp" loading="lazy" alt=""><div><small>产业研究 · 中美企业</small><h3>具身公司比较：技术路线、资本与部署</h3><p>对照模型的真机试验、整机的客户作业和数采商的交付记录，逐轮核对同行资本披露。</p></div><span aria-hidden="true">↗</span></a></section>`}</div>`;
 }
 function drawConnections(){
  const track=document.querySelector('.axis-track');if(!track||isMobile()||isYearbook(route))return;
@@ -271,14 +307,15 @@ function indexPage(){
 }
 function about(){
  const topics = [
-  ['arms','六轴机械臂与跨本体泛化'],
-  ['rl','真机强化学习'],
-  ['simulation','仿真训练与操作基准'],
+  ['data','机器人示范数据'],
   ['scaling','机器人模型的规模效应'],
-  ['icl','从示范中学习'],
+  ['arms','六轴机械臂与跨本体泛化'],
   ['world-models','世界模型与规划'],
+  ['rl','真机强化学习'],
+  ['icl','从示范中学习'],
   ['agents','具身 Agent'],
   ['tactile','触觉与接触控制'],
+  ['simulation','仿真训练与操作基准'],
   ['companies','融资与商业部署']
  ];
  return `<article class="wrap readerGuide">
@@ -344,8 +381,10 @@ function priceChart(code){
 function cross(id){const e=byId.get(id);return e?`<a class="cross" href="${readURL(id)}"><time>${shortDate(e)}</time>${esc(e.title)} ↗</a>`:'';}
 function neighbors(e){
  if(e.yearbook){
-  const i=yearbook.indexOf(e);
-  return {prev:yearbook[i-1],next:yearbook[i+1],info:(i+1)+' / '+yearbook.length};
+  const inTrack=Boolean(route.track&&e.tracks?.includes(route.track));
+  const pool=inTrack?yearbookItems(route):yearbook;
+  const i=pool.indexOf(e);
+  return {prev:pool[i-1],next:pool[i+1],info:(i+1)+' / '+pool.length,scopeLabel:inTrack?trackMap.get(route.track).short:'年鉴'};
  }
  let list;
  if(route.from==='index')list=events.filter(x=>matches(x,route));
@@ -416,7 +455,7 @@ function earlyReport(){
  <section class="section"><h2>本阶段的 ${earlyEvents.length} 个原始节点</h2>${earlyEvents.map(e=>`<a class="cross" href="${readURL(e.id)}"><time>${shortDate(e)}</time> ${laneName(e)} · ${esc(e.title)} ↗</a>`).join('')}</section></article>`;
 }
 function yearbookURL(id) {
- return href('read',{...defaults, from:'timeline', id});
+ return href('read',{...defaults, from:'timeline', track:route.track, id});
 }
 function yearbookReturn(e) {
  if(e.id==="K34") return '<nav class="annalReturn"><a href="discussion-companies.html#figure">Figure 的融资与生产记录 · 同行比较 ↗</a></nav>';
@@ -440,15 +479,18 @@ function annalMedia(art, cover=false) {
  return `<figure class="annalExhibit${cover?' annalCover':''}">${media}<figcaption>${caption}　${credit}</figcaption></figure>`;
 }
 function yearbookReport(e) {
- const {prev,next,info}=neighbors(e);
+ const {prev,next,info,scopeLabel='年鉴'}=neighbors(e);
  const arrow=(entry,text,name)=>entry?`<a class="control" href="${yearbookURL(entry.id)}" aria-label="${name}：${esc(entry.title)}">${text}</a>`:'';
  const fallbackFilm=e.exhibit || e.sections.some(([, , media])=>media?.some(m=>m.type==="video")) ? null : e.evidence.find(r=>r.media?.file)?.media;
  const primary=e.primary;
+ const trackChips=(e.tracks||[]).map(id=>trackMap.get(id)).filter(Boolean).map(t=>`<a class="chip" href="${href('timeline',{...defaults,track:t.id})}">${esc(t.name)}</a>`).join('');
+ const demos=videoCount(e);
+ const demoJump=demos&&e.cover?.type!=='video'?`<button type="button" class="demoJump" data-jump-demo><span>▶</span><span>跳到演示视频</span><small>${demos}</small></button>`:'';
  const evidenceSections=[...e.evidence.map(r=>({date:r.date,body:annalEvidence(r)})),
  ...(e.sources||[]).map(([date,title,url])=>({date,body:`<section class="annalRecord"><time>${esc(date)}</time><h3>${esc(title)}</h3>${ext(url,'论文与实验')}</section>`}))
  ].sort((a,b)=>a.date.localeCompare(b.date)).map(row=>row.body).join('');
- return `<article class="wrap story annalReport"><div class="readerTop"><button data-back class="readerClose" aria-label="关闭报告"><span aria-hidden="true">×</span> 关闭报告</button><div class="readerTools"><span class="progress">年鉴 · ${info}</span>${arrow(prev,'←','上一篇')}${arrow(next,'→','下一篇')}</div></div>
- <header class="articleHead ${e.cover||e.image?'':'textonly'}"><div><div class="metaLine"><time>${esc(e.period||e.date)}</time><span>${e.type}</span><span>${esc(eras[idEra(e)].name)}</span></div><h1>${esc(e.title)}</h1><p>${esc(e.lead)}</p><p class="reportRefs">${ext(primary.source,primary.date+' · '+primary.org)}</p></div>${e.cover ? annalMedia(e.cover,true) : fig(e)}</header>
+ return `<article class="wrap story annalReport"><div class="readerTop"><button data-back class="readerClose" aria-label="关闭报告"><span aria-hidden="true">×</span> 关闭报告</button><div class="readerTools"><span class="progress">${esc(scopeLabel)} · ${info}</span>${arrow(prev,'←','上一篇')}${arrow(next,'→','下一篇')}</div></div>
+ <header class="articleHead ${e.cover||e.image?'':'textonly'}"><div><div class="metaLine"><time>${esc(e.period||e.date)}</time><span>${e.type}</span><span>${esc(eras[idEra(e)].name)}</span></div><h1>${esc(e.title)}</h1><p>${esc(e.lead)}</p>${trackChips||demoJump?`<div class="tags">${trackChips}${demoJump}</div>`:''}<p class="reportRefs">${ext(primary.source,primary.date+' · '+primary.org)}</p></div>${e.cover ? annalMedia(e.cover,true) : fig(e)}</header>
  ${e.sections.map(([heading,text,media=[]],i)=>{
    const original=e.exhibit && i===(e.exhibit.section??0) ? annalMedia(e.exhibit) : '';
    return `<section class="section"><h2>${esc(heading)}</h2><p>${esc(text)}</p>${original}${i===0 && fallbackFilm ? videoBox(fallbackFilm) : ''}${media.map(annalMedia).join('')}</section>`;
@@ -511,8 +553,13 @@ function returnToTimeline(report) {
  return true;
 }
 function render(restore=null){
- const previous=route, next=parse(), event=byId.get(next.id);
+ const previous=route, next=parse();
  if(next.view==='read' && next.id==='annal-figure-c'){location.replace('discussion-companies.html'+location.search+'#figure');return;}
+ if(next.view==='read' && yearbookRedirects[next.id]){
+  next.id=yearbookRedirects[next.id];
+  try{history.replaceState(history.state,'',href('read',next))}catch{}
+ }
+ const event=byId.get(next.id);
  if(next.view==='read'&&event){
   if(!reader.open){
    readerOrigin=history.state?.readerOrigin||readerOrigin||href(next.from,{...next,id:''});
@@ -620,6 +667,8 @@ document.addEventListener('click',e=>{
   if(currentEra===0&&currentList.includes(earlyChapter)){opener=target;go(readURL(earlyChapter.id));return}
   go(href('timeline',{mode:'all'}),false,{jump:currentEra});return
  }
+ if('jumpDemo' in d){const vid=reader.querySelector('video');if(vid)vid.scrollIntoView({block:'center',behavior:reduce()?'instant':'smooth'});return}
+ if(d.track!=null){if(d.track===route.track)return;go(href('timeline',{track:d.track,period:''}),false,{x:0,y:scrollY});return}
  if(d.jump!=null){const n=Number(d.jump);if(groups.some(g=>g.era===n))jumpEra(n,isMobile()||!target.closest('.eraNav'));else go(resetLink('timeline'),false,{jump:n});return}
  if(d.pan){pan(Number(d.pan));return}
  if(d.relation!=null){popRel(+d.relation);return}

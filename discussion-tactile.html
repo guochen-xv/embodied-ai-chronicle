@@ -10,6 +10,7 @@
 .reportStandalone h1 { margin-top: .25em; }
 .reportStandalone figure { margin: 1em 0; }
 .reportStandalone figure img, .reportStandalone video, .reportStandalone iframe { display: block; width: 100%; height: auto; }
+.reportStandalone figure.archFig img { background: #fff; border: 1px solid var(--report-rule); border-radius: 3px; padding: 6px; }
 .reportStandalone iframe { aspect-ratio: 16 / 9; border: 0; }
 .reportStandalone figcaption { font-size: 13px; line-height: 1.65; color: #526059; margin-top: .4em; }
 .reportStandalone details summary { color: var(--report-blue); cursor: pointer; padding: .3em 0; }
@@ -20,6 +21,13 @@
 .priorWork > summary { font-weight: 600; }
 .filmComparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .reportStandalone .filmComparison figure { margin: .75em 0; }
+.tactileMatrixWrap { overflow-x: auto; margin: 1.4em 0 .6em; border: 1px solid var(--report-rule); border-radius: 3px; background: #fcfbf8; }
+.tactileMatrix { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.55; min-width: 680px; }
+.tactileMatrix th, .tactileMatrix td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--report-rule); vertical-align: top; }
+.tactileMatrix thead th { background: #f2efe7; color: #242820; font-weight: 650; white-space: nowrap; }
+.tactileMatrix tbody tr:last-child td { border-bottom: 0; }
+.tactileMatrix a { color: var(--report-blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pillarLead { padding: 10px 14px; border-left: 3px solid #a5472c; background: #faf8f2; font-size: 14px; line-height: 1.75; margin: .8em 0 1.4em; }
 @media (max-width: 640px) {
   .filmComparison { grid-template-columns: 1fr; gap: 0; }
 }
@@ -30,24 +38,85 @@
 <nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
 </div></header>
 <main>
-<header><div class="topicMeta"><small>专题讨论 · 资料截至 2026 年 11 月 30 日</small><div class="topicLinks"><a href="discussion-agents.html">具身 Agent 专题</a></div></div>
+<header><div class="topicMeta"><small>专题讨论 · 资料截至 2026 年 11 月 30 日</small><div class="topicLinks"><a href="discussion-world-models.html">世界模型专题</a><a href="discussion-agents.html">具身 Agent 专题</a></div></div>
 <h1>触觉何时改变机器人的动作？</h1>
-<p>手指搓起书页时，相机会被指腹遮住。机器人可以在动作开始前预测纸面将怎样变形，也可以等手指碰到纸边，再用实测信号调整力度。2026 年的几组真机实验分别移除了触觉输入、未来接触预测或执行中的修正，从而可以追问：同一只手、同一个任务，究竟哪一步用到了触觉？</p>
-<nav class="reportToc" aria-label="章节目录"><a href="#policies">触觉策略</a><a href="#prediction">接触预测与纠偏</a><a href="#interfaces">传感器与换装</a><a href="#data">示范采集</a><a href="#prior-work">早期研究</a></nav>
-<nav class="reportToc pairedFilms" aria-label="真机录像"><strong>真机录像</strong><a href="#tactile-trex">搓起单页</a><a href="#dextacwam">用夹钳搬运番茄</a><a href="#tacpac">插接时修正动作</a></nav>
+<p>把指尖触觉直接拼接到慢速视觉策略里，真机得分反而经常下降（如 RDP 削皮由 0.19 降至 0.15，T-Rex 拼接六维力进 π₀.₅ 由 17 降至 6）。围绕“触觉究竟该如何进入闭环”，2025–2026 年的研究分化出四条正交路线：<strong>动作段内的高频异步纠偏</strong>、<strong>预测未来接触的触觉世界模型</strong>、<strong>跨传感器表征与低成本硬件</strong>，以及<strong>同步记录接触的示范采集</strong>。</p>
+<nav class="reportToc" aria-label="章节目录"><a href="#overview">机制总览表</a><a href="#policies">一、段内高频纠偏</a><a href="#prediction">二、未来触觉与世界模型</a><a href="#interfaces">三、跨传感器与硬件</a><a href="#data">四、触觉示范采集</a><a href="#prior-work">早期奠基研究</a></nav>
+<nav class="reportToc pairedFilms" aria-label="核心架构与录像"><strong>精选架构与实机</strong><a href="#rdp">RDP 削皮扰动</a><a href="#tactile-trex">T-Rex 翻页</a><a href="#tacpac">TacPAC 缓存纠偏</a><a href="#foretac">ForeTac-VLA 拧盖</a><a href="#tacdyn">TacDyn-WAM</a><a href="#tactile-tipdex">TipDex 暗光夹持</a></nav>
 </header>
+
+<article id="overview">
+<h2>总览：2025–2026 触觉策略的四类机制对照</h2>
+<p>阅读逐篇消融前，先按<strong>触觉介入控制回路的方式</strong>把近期代表工作对齐到同一张表里，便于横向比较更新频率、架构差异与可归因增益。</p>
+<div class="tactileMatrixWrap">
+<table class="tactileMatrix">
+<thead><tr><th>路线</th><th>代表工作</th><th>核心机制</th><th>关键消融对照（真机为主）</th></tr></thead>
+<tbody>
+<tr><td>段内高频纠偏</td><td><a href="#rdp">RDP</a> (2025.03)</td><td>慢速扩散潜在动作段（100 ms）加快速触觉解码（&lt;1 ms）</td><td>受扰削皮：纯视觉 0.19 / 拼接触觉 0.15 → RDP 0.80（GelSight）/ 0.88（力控）</td></tr>
+<tr><td>段内高频纠偏</td><td><a href="#tactile-trex">T-Rex</a> (2026.06)</td><td>16 步动作块中每 4 步异步读形变与六维力更新</td><td>六项真机阶段分：完整 65 vs 无触觉 42 vs 无异步 60</td></tr>
+<tr><td>段内高频纠偏</td><td><a href="#tacpac">TacPAC</a> (2026.09)</td><td>缓存预测接触表示，30.4 ms 增量纠偏</td><td>五项真机：纯视觉 22% / 仅预测 37% / 无缓存 47% → 完整 64%</td></tr>
+<tr><td>段内高频纠偏</td><td><a href="#tactile-tipdex">TipDex-VTLA</a> (2026.11)</td><td>2 Hz VLM + 30 Hz 触觉一致性校验（TACE）门控修正</td><td>未见光照四项真机：关校验 62.5% → 完整 73.8%（标准光照 87.5%）</td></tr>
+<tr><td>预测未来接触</td><td><a href="#n0-vtla">N₀-VTLA</a> (2026.07)</td><td>潜在触觉标记预测净接触变化 + ALTER 离线改进</td><td>折纸箱 60% → 75%、折毛巾 90% → 95%（含骨干与输入差异）</td></tr>
+<tr><td>预测未来接触</td><td><a href="#tactile-uvta">UVTA</a> (2026.09)</td><td>人手手套 + 真机示范联合预测未来动作与触觉</td><td>五项真机阶段分：纯视觉 26 / 关未来预测 42 → 完整 70</td></tr>
+<tr><td>预测未来接触</td><td><a href="#foretac">ForeTac-VLA</a> (2026.09)</td><td>双向交叉注意力配合未来触觉预测模块预测多步触觉</td><td>四项真机：仅拼接 68.75% / 单次交互 80% → 完整 95%</td></tr>
+<tr><td>触觉世界模型</td><td><a href="#dextacwam">DexTacWAM</a> (2026.09)</td><td>预训练视频模型扩展到多指触觉联合世界建模</td><td>四项真机阶段分：移除触觉世界建模 26.6 → 完整 74.7（夹钳 5 → 60）</td></tr>
+<tr><td>触觉世界模型</td><td><a href="#tacdyn">TacDyn-WAM</a> (2026.10)</td><td>TacRep 触觉动力学专家 + 独立当前触觉记忆支路</td><td>UniVTAC 仿真：无触觉 WAM 67.9% / 无当前记忆 71.3% → 完整 81.5%</td></tr>
+<tr><td>跨传感器迁移</td><td><a href="#sparsh">Sparsh</a> → <a href="#anytouch2">AnyTouch 2</a></td><td>大规模自监督触觉表征，检验换型号与换胶垫衰减</td><td>AnyTouch 2 USB 插接：原传感器 35% → 换型号 15%；单换胶垫维持 30%</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+
 <article id="policies">
-<h2>一、2026 · 触觉预训练与动作反馈</h2>
-<p>动作分段生成后，手指与物体的接触可能在一段动作执行完毕前发生变化。T-Rex 在段内更新动作，UVTA 在训练中预测后续触觉，TipDex-VTLA 则根据预期与实测触觉的偏差决定是否修正动作。N₀-VTLA 还用已有实机轨迹做离线策略改进，可与仅改变触觉通路的实验对读。</p>
+<h2>一、动作段内的高频触觉纠偏（快慢异步闭环）</h2>
+<p class="pillarLead"><strong>核心问题：</strong>视觉动作块通常一次预测未来 16 步以上，但在削皮、翻页、插接或光照骤暗时，接触状态在段内就已发生偏离。把触觉直接拼进慢速策略往往无效甚至掉分——以下四项工作沿着“双频解耦 → 段内异步更新 → 缓存增量纠偏 → 视觉可靠性门控”逐步打开这条闭环。</p>
+
+<section class="reportPart" id="rdp">
+<h3>2025 · Reactive Diffusion Policy 在削皮动作中途恢复接触</h3>
+<p>削皮器接触黄瓜后，实验者移动黄瓜，原轨迹便会离开表面。这种扰动可以区分两种策略：在预测动作段之前读一次触觉，或者在动作段执行期间持续读触觉。RDP 的慢速扩散策略生成潜在动作段，快速解码器利用最新的指尖形变或腕力更新下一步动作。</p>
+<div class="filmComparison">
+<figure><video poster="assets/tactile-media/rdp-1.webp" controls playsinline preload="none" aria-label="RDP 削皮任务真机实验"><source src="https://reactive-diffusion-policy.github.io/static/videos/experiments/peel.mp4" type="video/mp4"></video><figcaption>作者将多种策略的削皮试次并列展示，可观察工具在接触前、后受到扰动时如何响应。</figcaption></figure>
+<figure><video poster="assets/tactile-media/rdp-2.webp" controls playsinline preload="none" aria-label="扩散策略输入触觉后仍失去接触的试次"><source src="https://reactive-diffusion-policy.github.io/static/videos/failure_case/peel_lose_contact.mp4" type="video/mp4"></video><figcaption>作者标作 DP with tactile embedding 的失接触样例。策略预测动作段时已获得触觉特征。</figcaption></figure>
+</div>
+<p>表 II 每种扰动条件各做 10 次试验。削皮得分按照削过的长度占黄瓜全长的比例计算，再以人类示范的平均值归一化。接触后受扰时，视觉扩散策略为 0.19，拼入触觉特征的扩散策略为 0.15，RDP 使用 GelSight 为 0.80，使用力传感器为 0.88。腕力在这个任务上已提供有效反馈；该实验也没有把光学触觉确定为必要硬件。</p>
+<p>作者另报告 RTX 4090 上慢速策略的单次推理约 100 ms，快速模块低于 1 ms。两者是单模块推理耗时，传感器采样、通信与低层执行也会占用实际闭环时间。这一区别对理解后来的 <a href="#tactile-trex">T-Rex 段内更新</a>尤其重要。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2503.02881v1">论文 · 表 I、II，附录 E 的计分方法</a> · <a href="https://reactive-diffusion-policy.github.io/">作者项目 · 失接触、过大接触力和卡滞样例</a></div>
+</section>
 
 <section id="tactile-trex" class="reportPart">
 <h3>2026 年 6 月 · T-Rex 的动作段内触觉更新</h3>
 <p>翻页时，手指会遮挡纸边，腕部相机难以观察单页是否已经翘起。T-Rex 先生成 16 步动作，在第 0、4、8、12 步读入新的指腹形变和六轴力与力矩。触觉分支复用已有的视觉和语言特征，更新后续手指与手腕动作。</p>
+<figure class="archFig"><img src="assets/research-media/nvidia/trex-architecture.webp" loading="lazy" alt="T-Rex 架构图：动作段内异步读取指尖触觉与六维力更新后续动作"><figcaption>T-Rex 架构图：在 16 步动作块执行中途（第 0、4、8、12 步）异步读取指腹形变与六轴力矩，复用视觉语言特征更新剩余手指与手腕动作。</figcaption></figure>
 <figure><video controls playsinline preload="metadata" aria-label="T-Rex 作者项目的灵巧操作演示合集"><source src="https://tactile-reactive-dexterous.github.io/figures/teaser_full.mp4" type="video/mp4"></video><figcaption>T-Rex 作者的真机演示合集，平台为 Dexmate Vega-1 与 Sharpa Wave 灵巧手。翻页任务分阶段记录接触纸面、搓起纸边及翻过单页等进展。</figcaption></figure>
 <p>论文表 2 在六项任务上各进行 16 次真机试验。按任务完成的阶段计分并折成百分制，完整模型平均 65 分，移除触觉输入后为 42 分，仅关闭异步更新为 60 分。逐项看，恢复触觉后，抽卡片由 34 分升至 70 分，拧灯泡由 20 分升至 35 分。</p>
 <p>表 1 检验了更简单的接入方式。在 π₀.₅ 的状态输入中拼接十个指尖当前的六轴力与力矩后，12 项任务的平均阶段分从 17 降到 6。仅拼接单步力信号在这组任务上降低了得分。T-Rex 还使用形变、观测历史和异步更新，其中异步更新的单独贡献应参照表 2 的 65 分与 60 分。</p>
 <div class="reportRefs"><a href="https://arxiv.org/html/2606.17055v1">T-Rex 首版 · 表 1、表 2 与附录 F 的评分规则</a> · <a href="https://tactile-reactive-dexterous.github.io/">作者项目 · 全套任务录像</a> · <a href="companies/nv.html#trex">NVIDIA 企业专题</a></div>
 </section>
+
+<section class="reportPart" id="tacpac">
+<h3>2026 年 9 月 · TacPAC 用实际接触修正已经生成的动作</h3>
+<p>插头与插口接触之前，策略可以预期接下来指面会怎样变形。插头抵住边缘之后，实测形变会偏离预期。TacPAC 在生成动作段时保存预测接触和动作的内部表示。执行时，新触觉帧与这份缓存一起进入修正模块，只有尚未执行的动作需要更新。</p>
+<figure class="archFig"><img src="assets/yearbook-media/arch-tacpac.jpg" loading="lazy" alt="TacPAC 论文图 2 架构：三专家混合结构与触觉动作缓存"><figcaption>TacPAC 论文图 2 架构：阶段 1 由视频与动作专家联合预测未来视觉/触觉并生成计划动作；阶段 2 复用触觉动作键值缓存，由触觉专家读取异步实测触觉高频输出增量修正动作。</figcaption></figure>
+<figure><video poster="assets/tactile-media/tacpac.webp" controls playsinline preload="none" aria-label="TacPAC 作者的实验与方法演示合集"><source src="https://logosintelligencelab.github.io/TacPAC/assets/videos/tacpac-demo-narrated-en.mp4" type="video/mp4"></video><figcaption>TacPAC 作者的实验与方法演示合集。五项真机任务的消融见表 1。</figcaption></figure>
+<p>五项真机任务的平均成功率，纯视觉为 22%，加入触觉预测、关闭执行期修正为 37%，允许修正但移除触觉预测为 33%。保留两者、禁止修正器读取缓存时为 47%，完整配置为 64%。插接一项从仅预测的 35% 升至完整配置的 80%；瓶子任务则在移除缓存和完整配置下均为 40%。</p>
+<p>表 2 单独计时，重新生成一段动作需要 628.6 ms，单次缓存修正需要 30.4 ms。这一差异描述模型计算开销。实机从接触发生到机械臂响应还包括采样、传输和执行延迟。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2609.05266v1">论文 · 表 1、2</a> · <a href="https://logosintelligencelab.github.io/TacPAC/">作者项目与试验录像</a></div>
+</section>
+
+<section id="tactile-tipdex" class="reportPart">
+<h3>2026 年 11 月 · TipDex-VTLA 在光照扰动下的动作修正</h3>
+<p>TipDex-VTLA 的视觉语言分支以 2 Hz 生成动作段，触觉分支以 30 Hz 读取指端压力阵列。在两次视觉更新之间，策略根据视觉可靠性以及预测触觉与实测触觉的偏差，修正队列中尚未执行的动作。</p>
+<figure class="archFig"><img src="assets/research-media/touch/tip-1.webp" loading="lazy" alt="TipDex-VTLA 架构图：2 Hz 慢支路与 30 Hz TACE 触觉验证门控修正"><figcaption>TipDex-VTLA 模型架构：2 Hz 慢支路（VLM + 视觉可靠性估计 VASE）配合 30 Hz 快支路，由 TACE 比对预测触觉与实测触觉偏差并对缓存动作流做门控残差修正。</figcaption></figure>
+<figure><video controls playsinline preload="metadata" aria-label="TipDex-VTLA 捏葡萄时照明变暗的真机录像"><source src="https://sez956.github.io/TipDex-VTLA/assets/lighting/grape-light-drop.mp4" type="video/mp4"></video><figcaption>TipDex-VTLA 真机葡萄夹持试次，照明在操作过程中变暗。项目页未注明播放速度。</figcaption></figure>
+<p>真机评测包含移鸡蛋、捏葡萄、抽纸和倒绿豆四项任务。每种方法在各任务的标准光照和训练中未见的光照条件下分别测试 20 次，以整项任务完成为成功。完整模型在两种条件下的平均成功率分别为 87.5% 和 73.8%。在未见光照下，保留触觉输入、关闭触觉预测与实测值的一致性校验后，平均成功率降至 62.5%。</p>
+<p>逐项比较，未见光照下的葡萄夹持从启用校验时的 18/20 降至关闭时的 16/20。标准光照下倒绿豆，两种配置均为 18/20。触觉校验的收益随任务和照明条件而变。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2611.25683v1">TipDex-VTLA 首版 · 表 2、表 3 与真机设定</a> · <a href="https://sez956.github.io/TipDex-VTLA/">作者项目 · 分任务光照扰动与原片</a> · <a href="companies/huaw.html#research-1">华威科企业专题</a></div>
+</section>
+</article>
+
+<article id="prediction">
+<h2>二、预测未来接触与触觉世界模型</h2>
+<p class="pillarLead"><strong>核心问题：</strong>除了被动响应已经发生的滑移和碰撞，策略能否像视觉世界模型一样，提前预测接下来几步的指尖接触变化，并用预测信号辅助动作生成与多指工具操控？下面五项工作按“隐式接触变化标记 → 未来触觉监督 → 异构视触觉世界模型”展开。</p>
 
 <section class="reportPart" id="n0-vtla">
 <h3>2026 年 7 月 · N₀-VTLA 用实机轨迹训练触觉预测与离线策略</h3>
@@ -66,31 +135,10 @@
 <div class="reportRefs"><a href="https://arxiv.org/html/2609.34182v1">UVTA 首版 · 表 1、表 3 与数据附录</a> · <a href="https://uni-vta.github.io/">作者项目 · 同步多视角真机演示</a></div>
 </section>
 
-<section id="tactile-tipdex" class="reportPart">
-<h3>2026 年 11 月 · TipDex-VTLA 在光照扰动下的动作修正</h3>
-<p>TipDex-VTLA 的视觉语言分支以 2 Hz 生成动作段，触觉分支以 30 Hz 读取指端压力阵列。在两次视觉更新之间，策略根据视觉可靠性以及预测触觉与实测触觉的偏差，修正队列中尚未执行的动作。</p>
-<figure><video controls playsinline preload="metadata" aria-label="TipDex-VTLA 捏葡萄时照明变暗的真机录像"><source src="https://sez956.github.io/TipDex-VTLA/assets/lighting/grape-light-drop.mp4" type="video/mp4"></video><figcaption>TipDex-VTLA 真机葡萄夹持试次，照明在操作过程中变暗。项目页未注明播放速度。</figcaption></figure>
-<p>真机评测包含移鸡蛋、捏葡萄、抽纸和倒绿豆四项任务。每种方法在各任务的标准光照和训练中未见的光照条件下分别测试 20 次，以整项任务完成为成功。完整模型在两种条件下的平均成功率分别为 87.5% 和 73.8%。在未见光照下，保留触觉输入、关闭触觉预测与实测值的一致性校验后，平均成功率降至 62.5%。</p>
-<p>逐项比较，未见光照下的葡萄夹持从启用校验时的 18/20 降至关闭时的 16/20。标准光照下倒绿豆，两种配置均为 18/20。触觉校验的收益随任务和照明条件而变。</p>
-<div class="reportRefs"><a href="https://arxiv.org/html/2611.25683v1">TipDex-VTLA 首版 · 表 2、表 3 与真机设定</a> · <a href="https://sez956.github.io/TipDex-VTLA/">作者项目 · 分任务光照扰动与原片</a> · <a href="companies/huaw.html#research-1">华威科企业专题</a></div>
-</section>
-</article>
-
-<article id="prediction">
-<h2>二、2026 · 预测接触与执行中纠偏</h2>
-<p>预测下一次接触有三种具体用途：用预期触觉指导动作生成，在执行时检查实测信号是否偏离预期，或在训练中学习多指接触的动力学。下面四项研究都保留了真机录像，但各自的消融改变了不同的变量。</p>
-<section class="reportPart" id="tacpac">
-<h3>2026 年 9 月 · TacPAC 用实际接触修正已经生成的动作</h3>
-<p>插头与插口接触之前，策略可以预期接下来指面会怎样变形。插头抵住边缘之后，实测形变会偏离预期。TacPAC 在生成动作段时保存预测接触和动作的内部表示。执行时，新触觉帧与这份缓存一起进入修正模块，只有尚未执行的动作需要更新。</p>
-<figure><video poster="assets/tactile-media/tacpac.webp" controls playsinline preload="none" aria-label="TacPAC 作者的实验与方法演示合集"><source src="https://logosintelligencelab.github.io/TacPAC/assets/videos/tacpac-demo-narrated-en.mp4" type="video/mp4"></video><figcaption>TacPAC 作者的实验与方法演示合集。五项真机任务的消融见表 1。</figcaption></figure>
-<p>五项真机任务的平均成功率，纯视觉为 22%，加入触觉预测、关闭执行期修正为 37%，允许修正但移除触觉预测为 33%。保留两者、禁止修正器读取缓存时为 47%，完整配置为 64%。插接一项从仅预测的 35% 升至完整配置的 80%；瓶子任务则在移除缓存和完整配置下均为 40%。</p>
-<p>表 2 单独计时，重新生成一段动作需要 628.6 ms，单次缓存修正需要 30.4 ms。这一差异描述模型计算开销。实机从接触发生到机械臂响应还包括采样、传输和执行延迟。</p>
-<div class="reportRefs"><a href="https://arxiv.org/html/2609.05266v1">论文 · 表 1、2</a> · <a href="https://logosintelligencelab.github.io/TacPAC/">作者项目与试验录像</a></div>
-</section>
-
 <section class="reportPart" id="foretac">
 <h3>2026 年 9 月 · ForeTac-VLA 让动作生成器读取未来触觉</h3>
 <p>拧瓶盖时，指腹已经接触瓶盖，下一步既可能带动它旋转，也可能在表面打滑。ForeTac-VLA 把最近几帧触觉编码为时间序列，与视觉语言特征进行双向交叉注意力计算，然后预测随后几步的触觉状态。训练初期使用真实未来信号，逐步过渡到模型自身预测；执行时动作分支读取预测值。</p>
+<figure class="archFig"><img src="assets/yearbook-media/arch-foretac-vla.jpg" loading="lazy" alt="ForeTac-VLA 论文图 1 架构：双向交叉注意力与未来触觉预测器"><figcaption>ForeTac-VLA 论文图 1 架构：视觉、语言与触觉 token 经双向交叉注意力融合后，由未来触觉预测模块预测 t+5 至 t+20 步的未来触觉并送入 VLM 与动作专家。</figcaption></figure>
 <figure><video poster="assets/tactile-media/foretac.webp" controls playsinline preload="none" aria-label="ForeTac-VLA 真机拧盖演示"><source src="https://foretac-vla.github.io/assets/hero/cap-unscrewing.mp4" type="video/mp4"></video><figcaption>ForeTac-VLA 真机拧盖演示。单项计数来自论文表 II。</figcaption></figure>
 <p>四项真机任务每种配置各做 20 次。表 II 中，仅拼接触觉的模型平均成功率为 68.75%，完整模型为 95%（76/80）。只看拧盖，两者分别为 14/20 和 19/20。更接近的两组消融是单次交互的 80% 与在该结构上加入预测的 81.25%。完整模型还改变了跨模态交互方式，无法把从 68.75% 到 95% 的全部增益归给预测目标。</p>
 <div class="reportRefs"><a href="https://arxiv.org/html/2609.20980v1">论文 · 表 I、II</a> · <a href="https://foretac-vla.github.io/">作者项目 · 四项任务及扰动录像</a></div>
@@ -107,6 +155,7 @@
 <section class="reportPart" id="tacdyn">
 <h3>2026 年 10 月 · TacDyn-WAM 在触觉特征空间预测接触变化</h3>
 <p>插拔插头和擦白板都需要维持接触；手指位置略变，触觉图像却可能明显移动。TacDyn-WAM 为触觉单独学习表示 TacRep，在不同时间跨度预测未来特征及其变化。当前触觉由另一条记忆通路提供。这个设计使作者能够分别移除未来预测和当前触觉记忆，考察两者的贡献。</p>
+<figure class="archFig"><img src="assets/yearbook-media/arch-tacdyn-wam.jpg" loading="lazy" alt="TacDyn-WAM 论文图 1 架构：异构视触觉世界模型与独立触觉记忆支路"><figcaption>TacDyn-WAM 论文图 1 架构：Qwen3-VL-2B、视觉潜变量专家与隐式触觉动力学专家（TacRep）组成异构视触觉世界模型，并设独立当前触觉记忆支路供消融对照。</figcaption></figure>
 <figure class="portraitDemo"><video poster="assets/tactile-media/tacdyn.webp" controls playsinline preload="none" aria-label="TacDyn-WAM 作者的真机任务合集"><source src="https://enyi-bean.github.io/TacDyn-WAM-Page/assets/videos/real_robot_demo.mp4" type="video/mp4"></video><figcaption>TacDyn-WAM 作者的真机任务合集。各项实机成功率见表 3。</figcaption></figure>
 <p>在 UniVTAC 的八项仿真任务中，完整模型平均成功率为 81.5%，移除触觉世界模型为 67.9%，移除当前触觉记忆为 71.3%。其中 HDMI 插接三组分别为 12%、11% 和 9%，平均优势并未消除这个任务的困难。</p>
 <p>真机另测五项任务，每项用 60 条示范微调、测试 20 次。加入额外预训练后，平均成功率从 71% 升至 85%，白板擦拭为 20/20，拧杯盖为 11/20（表 3）。这项实机对照改变了预训练条件，单独移除预测通路的结果来自前述仿真实验。</p>
@@ -115,8 +164,18 @@
 </article>
 
 <article id="interfaces">
-<h2>三、2026 · 更换传感器与扩大采集规模</h2>
-<p>从一个实验平台扩展到多个采集点，会遇到两个问题。相同动作换一只指尖还能否执行？再做一批传感器，需要付出多少制造和标定成本？AnyTouch 2 和 FlexiTac 分别给出了策略与硬件侧的实测结果。</p>
+<h2>三、跨传感器表征迁移与低成本硬件扩展</h2>
+<p class="pillarLead"><strong>核心问题：</strong>光学触觉换一块胶皮、换一个指尖型号，成像分布就会漂移；而把方案从一台实验臂复制到几十个采集工位，还面临传感硬件的单价与制造一致性。将 2024 年的 Sparsh 与 2026 年的 AnyTouch 2、FlexiTac 对读，可以区分“软件表征迁移极限”与“硬件换型/耗材衰减”。</p>
+
+<section class="reportPart" id="sparsh">
+<h3>2024 · Sparsh 的跨传感器识别与真机串珠实验</h3>
+<p>研究团队汇集超过 46 万帧光学触觉图像，以自监督目标预训练编码器，再用少量带标签的接触样本学习测力、滑移检测和材质识别等任务。织物实验先在带标记点的 GelSight 数据上训练分类器，再把传感器换成 DIGIT，从原有类别中取十种织物重新采样。</p>
+<figure><video poster="assets/tactile-media/sparsh-1.webp" controls playsinline preload="none" aria-label="Sparsh 指尖接触场估计"><source src="https://sparsh-ssl.github.io/media/videos/tomato_dino.mp4" type="video/mp4"></video><figcaption>Sparsh 接触罐体时的解码结果。指面图像输入冻结的 Sparsh 编码器，解码器估计法向和剪切变化。</figcaption></figure>
+<p>附录表 14 使用 110 个 DIGIT 测试样本。直接迁移时，Sparsh（DINO）的十分类准确率为 9.1%，接近随机猜测。每类提供 10 个目标传感器样本后，准确率升至 61.8%，同条件下端到端基线为 10.9%。这个实验支持用少量数据适配换装后的传感器。</p>
+<p>另一项实机实验让 Franka 夹着珠子沿弯曲铁丝移动，记录珠子卡住或掉落前走过的距离。附录表 11 在十个随机新起点测试，冻结的 DINO 表征平均前进 10.80 cm，端到端模型为 6.70 cm。论文仍报告策略只能完成部分路径。织物分类所测的迁移能力，与长程控制中逐步累积的误差，是两个独立结果。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2410.24090">论文 · 附录表 11、14 及串珠失败分析</a> · <a href="https://sparsh-ssl.github.io/">Sparsh 与 TacBench · 原片和评测任务</a></div>
+</section>
+
 <section class="reportPart" id="anytouch2">
 <h3>2026 年 2 月 · AnyTouch 2 在 USB 插接中实际更换传感器</h3>
 <p>AnyTouch 2 将静态接触图像、仿真动态接触、真实手持操作和带力值的接触记录用于预训练。作者冻结触觉编码器，再为下游任务训练扩散策略。USB 实验中，Piper 机械臂起始时已握住插头，主要难点在接触插口后的对准和推进。作者分别改变指尖型号和同一型号的胶垫，使这两种硬件变化可以单独比较。</p>
@@ -137,8 +196,8 @@
 </article>
 
 <article id="data">
-<h2>四、2026 · 触觉示范怎样记录接触</h2>
-<p>夹爪执行相同的闭合动作，可能夹住工件，也可能只擦过边缘。要从示范中区分这两类情况，采集装置需要同时记录运动和指面接触，并保留两者的时间对应关系。</p>
+<h2>四、触觉示范采集：如何同时记录运动与接触</h2>
+<p class="pillarLead"><strong>核心问题：</strong>夹爪执行完全相同的闭合轨迹，可能稳稳夹住工件，也可能只擦过边缘。要训练上述触觉策略，采集端必须把高频接触信号与腕部视觉、位姿、开度精确对齐，并把单人采集成本降到手持 UMI 与可穿戴手套的量级。</p>
 
 <section id="tactile-tacumi" class="reportPart">
 <h3>2026 年 1 月 · TacUMI 在线缆装配中的阶段识别</h3>
@@ -168,8 +227,8 @@
 </article>
 
 <details class="priorWork" id="prior-work">
-<summary>早期研究（2009–2025）</summary>
-<nav class="reportToc" aria-label="早期研究目录"><a href="#signals">接触测量</a><a href="#feedback">闭环控制</a><a href="#inhand">在手旋转</a><a href="#transfer">触觉表征</a><a href="#learned-feedback">示范学习</a></nav>
+<summary>早期奠基研究（2009–2024）：传感物理、在手操作与早期示范接入</summary>
+<nav class="reportToc" aria-label="早期研究目录"><a href="#signals">接触测量</a><a href="#feedback">闭环控制</a><a href="#inhand">在手旋转</a><a href="#learned-feedback">早期示范接入</a></nav>
 <article id="signals">
 <h2>接触几何与初始滑移</h2>
 <p>物体在指间开始滑动时，夹爪开度可能几乎没有变化。GelSight 通过成像重建接触面的局部形貌，PapillArray 则利用接触面不同位置的相对运动，估计滑移开始的时刻。</p>
@@ -244,23 +303,9 @@
 </section>
 </article>
 
-<article id="transfer">
-<h2>预训练触觉表征能否复用于另一只传感器？</h2>
-<p>同型号传感器换一块胶皮，接触印迹可能改变。换成另一型号，照明、曲率、分辨率和标记点也会改变。检验表征能否复用，可以固定机械臂和任务，只换指尖硬件，分别测量直接部署与少量目标数据适配后的表现。</p>
-<section class="reportPart" id="sparsh">
-<h3>2024 · Sparsh 的跨传感器识别与真机串珠实验</h3>
-<p>研究团队汇集超过 46 万帧光学触觉图像，以自监督目标预训练编码器，再用少量带标签的接触样本学习测力、滑移检测和材质识别等任务。织物实验先在带标记点的 GelSight 数据上训练分类器，再把传感器换成 DIGIT，从原有类别中取十种织物重新采样。</p>
-<figure><video poster="assets/tactile-media/sparsh-1.webp" controls playsinline preload="none" aria-label="Sparsh 指尖接触场估计"><source src="https://sparsh-ssl.github.io/media/videos/tomato_dino.mp4" type="video/mp4"></video><figcaption>Sparsh 接触罐体时的解码结果。指面图像输入冻结的 Sparsh 编码器，解码器估计法向和剪切变化。</figcaption></figure>
-<p>附录表 14 使用 110 个 DIGIT 测试样本。直接迁移时，Sparsh（DINO）的十分类准确率为 9.1%，接近随机猜测。每类提供 10 个目标传感器样本后，准确率升至 61.8%，同条件下端到端基线为 10.9%。这个实验支持用少量数据适配换装后的传感器。</p>
-<p>另一项实机实验让 Franka 夹着珠子沿弯曲铁丝移动，记录珠子卡住或掉落前走过的距离。附录表 11 在十个随机新起点测试，冻结的 DINO 表征平均前进 10.80 cm，端到端模型为 6.70 cm。论文仍报告策略只能完成部分路径。织物分类所测的迁移能力，与长程控制中逐步累积的误差，是两个独立结果。</p>
-<div class="reportRefs"><a href="https://arxiv.org/html/2410.24090">论文 · 附录表 11、14 及串珠失败分析</a> · <a href="https://sparsh-ssl.github.io/">Sparsh 与 TacBench · 原片和评测任务</a></div>
-</section>
-
-</article>
-
 <article id="learned-feedback">
-<h2>示范学习中的触觉反馈与动作修正</h2>
-<p>触觉可以用来修正一次示范的回放轨迹，也可以与视觉点云共同确定工件在手中的姿态。到了分段预测动作的扩散策略，还要决定何时允许新读数改写已经排好的动作。</p>
+<h2>早期示范学习中的触觉接入（2023–2024）</h2>
+<p>在快慢异步与触觉世界模型之前，研究者先验证了两类基础接入方式：用触觉在线修正单条示范的回放偏差（See to Touch），或把压力阵列投影到三维点云坐标系中与视觉融合（3D-ViTac）。</p>
 <section class="reportPart" id="tavi">
 <h3>2023 · See to Touch 用视觉评价动作，用触觉修正示范回放</h3>
 <p>在 TAVI 中，基础策略按顺序重放一条专家示范。工件初始位置一变，原来的指尖动作就可能落空。作者允许真实 Allegro 手在线学习一组相对于回放动作的修正量。策略读取视觉和触觉，奖励只根据相机中机器人与示范的操作进度计算。指尖局部受力可指导下一步如何动，外部相机更容易判断物体是否达到目标状态。</p>
@@ -279,20 +324,7 @@
 <p>同一任务用 30 条示范训练，每种配置做 20 次真机试验。表 1 中，仅用点云时完成整项任务 13/20 次，将触觉作为单独图像输入后为 10/20 次，把触觉点和视觉点云在空间中对齐后为 18/20 次。三组都能观察场景，差别在于是否提供局部接触，以及如何表示接触的位置。仅用触觉点时整项成功 3/20 次（表 2），工作空间中的全局定位仍然重要。</p>
 <div class="reportRefs"><a href="https://arxiv.org/html/2410.24091v1">论文 · 表 1、2 与附录图 13 的评测阶段</a> · <a href="https://binghao-huang.github.io/3D-ViTac/">作者项目 · 按任务配对的有／无触觉录像</a></div>
 </section>
-
-<section class="reportPart" id="rdp">
-<h3>2025 · Reactive Diffusion Policy 在削皮动作中途恢复接触</h3>
-<p>削皮器接触黄瓜后，实验者移动黄瓜，原轨迹便会离开表面。这种扰动可以区分两种策略：在预测动作段之前读一次触觉，或者在动作段执行期间持续读触觉。RDP 的慢速扩散策略生成潜在动作段，快速解码器利用最新的指尖形变或腕力更新下一步动作。</p>
-<div class="filmComparison">
-<figure><video poster="assets/tactile-media/rdp-1.webp" controls playsinline preload="none" aria-label="RDP 削皮任务真机实验"><source src="https://reactive-diffusion-policy.github.io/static/videos/experiments/peel.mp4" type="video/mp4"></video><figcaption>作者将多种策略的削皮试次并列展示，可观察工具在接触前、后受到扰动时如何响应。</figcaption></figure>
-<figure><video poster="assets/tactile-media/rdp-2.webp" controls playsinline preload="none" aria-label="扩散策略输入触觉后仍失去接触的试次"><source src="https://reactive-diffusion-policy.github.io/static/videos/failure_case/peel_lose_contact.mp4" type="video/mp4"></video><figcaption>作者标作 DP with tactile embedding 的失接触样例。策略预测动作段时已获得触觉特征。</figcaption></figure>
-</div>
-<p>表 II 每种扰动条件各做 10 次试验。削皮得分按照削过的长度占黄瓜全长的比例计算，再以人类示范的平均值归一化。接触后受扰时，视觉扩散策略为 0.19，拼入触觉特征的扩散策略为 0.15，RDP 使用 GelSight 为 0.80，使用力传感器为 0.88。腕力在这个任务上已提供有效反馈；该实验也没有把光学触觉确定为必要硬件。</p>
-<p>作者另报告 RTX 4090 上慢速策略的单次推理约 100 ms，快速模块低于 1 ms。两者是单模块推理耗时，传感器采样、通信与低层执行也会占用实际闭环时间。这一区别对理解后来的 <a href="#tactile-trex">T-Rex 段内更新</a>尤其重要。</p>
-<div class="reportRefs"><a href="https://arxiv.org/html/2503.02881v1">论文 · 表 I、II，附录 E 的计分方法</a> · <a href="https://reactive-diffusion-policy.github.io/">作者项目 · 失接触、过大接触力和卡滞样例</a></div>
-</section>
 </article>
-
 </details>
 </main>
 <script>
