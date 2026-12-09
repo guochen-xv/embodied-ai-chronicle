@@ -94,18 +94,18 @@ html:lang(en) .catalog-drawer[open] > summary::after {content:"Collapse ▴"}
 <main id="top">
 <header><div class="topicMeta"><small>专题讨论 · 机器人操作仿真 · 资料截至 2026 年 12 月</small><div class="topicLinks"><a href="discussion-world-models.html#uses">世界模型专题</a><a href="discussion-rl.html">强化学习专题</a><a href="discussion-data.html">示范数据专题</a></div></div>
 <h1>机器人仿真：基准、数据、闭环评测与虚实对齐</h1>
-<p>在机器人操作研究中，仿真主要承担五类功能：<strong>离线基准评测、合成示范生成、仿真强化学习迁移、部署前闭环评测</strong>，以及近年快速发展的<strong>基于实景视频的可执行环境重建（Real-to-Sim）</strong>。不同功能对动力学精度、视觉一致性与误差容忍度的要求各不相同。本专题先按功能界定各类仿真的虚实偏差来源与有效检验口径，再依序梳理基准演进、数据合成与策略迁移、闭环排序校准及实景重建四条主线，并在文末汇总截至 2026 年底的可核查结论与待补对照协议。</p>
-<nav class="reportToc" aria-label="专题目录"><a href="#sim-taxonomy">问题界定与分类</a><a href="#engines">主流仿真引擎</a><a href="#benchmarks">一、操作基准演进</a><a href="#applications">二、合成示范与 RL 迁移</a><a href="#evaluation">三、部署前闭环评测</a><a href="#real2sim">四、实景重建与可执行环境</a><a href="#sim-conclusions">五、结论与检验协议</a></nav>
+<p>在机器人操作研究中，仿真主要承担两类核心角色——<strong>策略评测考场</strong>与<strong>训练经验工厂</strong>，具体细分为五项功能：<strong>离线基准评测、部署前闭环评测、合成示范生成、仿真强化学习迁移</strong>，以及<strong>基于实景照片或视频的可执行环境重建（Real-to-Sim）</strong>。本专题先按功能界定各类仿真的虚实偏差来源与有效检验口径，再依序梳理<strong>一、操作基准演进</strong>、<strong>二、部署前闭环评测</strong>以及<strong>三、仿真训练与虚实迁移（合并 Sim-to-Real 与 Real-to-Sim 完整链路）</strong>三条主线，并在文末汇总截至 2026 年底的可核查结论与待补对照协议。</p>
+<nav class="reportToc" aria-label="专题目录"><a href="#sim-taxonomy">问题界定与分类</a><a href="#engines">主流仿真引擎</a><a href="#benchmarks">一、操作基准演进</a><a href="#evaluation">二、部署前闭环评测</a><a href="#sim-training">三、仿真训练与虚实迁移</a><a href="#sim-conclusions">四、结论与检验协议</a></nav>
 </header>
 
 <article id="sim-taxonomy"><h2>问题界定：仿真的五类功能、虚实偏差来源与检验口径</h2><section class="reportPart">
 <p class="pillarLead">评估任何一项仿真工作，首先需明确其在研发流程中的功能定位，因为不同用途对虚实差异的敏感维度截然不同：部署前评测可以容忍绝对成功率偏低，但要求<strong>跨策略排序保持高度一致</strong>；精密接触强化学习可以简化外观渲染，但对<strong>毫米级几何穿透与控制滞后</strong>高度敏感。</p>
 <div class="reportTable" tabindex="0" role="region" aria-label="机器人仿真五类功能对照表"><table class="protocols"><thead><tr><th scope="col">功能类别</th><th scope="col">代表工作</th><th scope="col">主要虚实偏差来源</th><th scope="col">有效检验口径</th></tr></thead><tbody>
 <tr><th scope="row"><a href="#benchmarks">一、离线操作基准</a></th><td data-label="代表">CALVIN、LIBERO、LIBERO-Plus、RoboTwin 2.0、RoboCasa365、RoboDojo</td><td data-label="偏差">固定机位与单一桌面导致策略过拟合表层线索，视角或初态扰动下性能显著下降</td><td data-label="口径">多维扰动测试、留出场景泛化、仿真与真机双轨同测（分列阶段分与完整成功率）</td></tr>
-<tr><th scope="row"><a href="#demonstrations">二、合成示范生成</a></th><td data-label="代表">MimicGen、DexMimicGen、RoboTwin 2.0、RoboCasa365</td><td data-label="偏差">自动生成轨迹质量不均或渲染视角失配，混入预训练后可能降低未见任务表现</td><td data-label="口径">固定下游微调与评测预算，对照纯真机与虚实混合训练的真机净增益</td></tr>
-<tr><th scope="row"><a href="#transfer">三、仿真 RL 与迁移</a></th><td data-label="代表">IndustReal（精密装配）、Steel（Newton 并行求解器）</td><td data-label="偏差">碰撞体短暂穿透产生伪正奖励，真实执行器摩擦与滞后导致增量指令失配</td><td data-label="口径">穿透深度过滤与降权消融、给定定位误差条件下的真机连续装配成功率</td></tr>
-<tr><th scope="row"><a href="#evaluation">四、部署前闭环评测</a></th><td data-label="代表">SIMPLER、PolaRiS、GE-Sim 2.0、SimFoundry</td><td data-label="偏差">控制器动力学失配、接触摩擦偏差或单一子步骤（如开抽屉）失真影响整体评分</td><td data-label="口径">多策略真机排序相关性（Pearson r）、逐回合成败一致性、子步骤误差归因</td></tr>
-<tr><th scope="row"><a href="#real2sim">五、实景重建与可执行环境</a></th><td data-label="代表">RialTo、Video2Sim2Real、RoboSnap、Dex-One2Many、Demo2Skill、Real2Worlds2Real、EnRealWorld、RoboSimReady</td><td data-label="偏差">外观重建较逼真，但碰撞几何、铰链阻尼或齿形参数失真导致物理不可交互</td><td data-label="口径">物理干预与交互可执行性验收（RoboSimReady / PhysCodeGym）及重建场景策略更新后的真机表现</td></tr>
+<tr><th scope="row"><a href="#demonstrations">二、合成示范生成（3.1）</a></th><td data-label="代表">MimicGen、DexMimicGen、RoboTwin 2.0、RoboCasa365</td><td data-label="偏差">自动生成轨迹质量不均或渲染视角失配，混入预训练后可能降低未见任务表现</td><td data-label="口径">固定下游微调与评测预算，对照纯真机与虚实混合训练的真机净增益</td></tr>
+<tr><th scope="row"><a href="#transfer">三、仿真 RL 与迁移（3.2）</a></th><td data-label="代表">IndustReal（精密装配）、Steel（Newton 并行求解器）</td><td data-label="偏差">碰撞体短暂穿透产生伪正奖励，真实执行器摩擦与滞后导致增量指令失配</td><td data-label="口径">穿透深度过滤与降权消融、给定定位误差条件下的真机连续装配成功率</td></tr>
+<tr><th scope="row"><a href="#evaluation">四、部署前闭环评测（二）</a></th><td data-label="代表">SIMPLER、PolaRiS、GE-Sim 2.0、SimFoundry</td><td data-label="偏差">控制器动力学失配、接触摩擦偏差或单一子步骤（如开抽屉）失真影响整体评分</td><td data-label="口径">多策略真机排序相关性（Pearson r）、逐回合成败一致性、子步骤误差归因</td></tr>
+<tr><th scope="row"><a href="#r2s-stage1">五、实景重建与可执行环境（3.3–3.5）</a></th><td data-label="代表">RialTo、Video2Sim2Real、RoboSnap、Dex-One2Many、Demo2Skill、Real2Worlds2Real、EnRealWorld、RoboSimReady</td><td data-label="偏差">外观重建较逼真，但碰撞几何、铰链阻尼或齿形参数失真导致物理不可交互</td><td data-label="口径">物理干预与交互可执行性验收（RoboSimReady / PhysCodeGym）及重建场景策略更新后的真机表现</td></tr>
 </tbody></table></div>
 <h3 id="engines">主流物理仿真引擎、维护状态与使用格局</h3>
 <p>在比较各套操作基准之前，需要先区分其底层依赖的物理仿真引擎。不同引擎在接触力学建模、GPU 并行吞吐、光线追踪渲染、多物理场耦合以及长期维护状态上差异显著——例如早期广泛使用的 Isaac Gym 与 Gazebo Classic 均已停止维护，新研究已向活跃维护的下一代底座迁移：</p>
@@ -209,9 +209,42 @@ html:lang(en) .catalog-drawer[open] > summary::after {content:"Collapse ▴"}
 </details>
 <noscript>交互目录需要启用 JavaScript。可从上表中的基准名称进入官方任务清单。</noscript></section>
 </article>
-<article id="applications"><h2>二、合成示范生成与仿真强化学习迁移</h2>
-<p class="pillarLead">利用仿真降低真机采集与试错成本是当前最直接的应用方向，但 2023–2026 年的对照实验表明，<strong>合成数据的收益并非随规模单调增长</strong>：RoboTwin 2.0 的随机化仿真数据在杂乱桌面将真机成功率由 9% 提高至 42%，而 RoboCasa365 混入质量不均的 MimicGen 轨迹后，未见复合任务成绩由 32.3% 降至 22.7%。在接触密集的刚体装配中，仿真强化学习能否零样本迁移至真机，则取决于能否抑制碰撞穿透产生的伪正奖励并补偿控制滞后。</p>
-<section id="demonstrations" class="use-case"><h3>2.1 合成示范生成：分段变换、域随机化与数据质量边界</h3>
+<article id="evaluation"><h2>二、部署前闭环评测：排序相关性、逐回合一致性与子步骤归因</h2>
+<p class="pillarLead">真机测试耗时、成本高且存在碰撞风险，工程团队通常先在仿真中筛选候选策略。但仿真物理与现实总有落差，单纯看“仿真平均成功率”极易产生误判。2024 至 2026 年的 SIMPLER、PolaRiS、GE-Sim 2.0 与 SimFoundry 四项研究，依次把部署前仿真验收升级为三层递增的检验标准：<strong>先看多模型排名是否一致（排序相关性），再核对单次试验是否同成同败（逐回合一致性），最后在得分失真时拆解流程定位仿真误差来源（子步骤归因）</strong>。</p>
+<section class="reportPart" id="simpler"><h4>2024 年 5 月 · SIMPLER：绝对分数偏低时，用排序相关性筛选模型</h4>
+<p>下发相同的末端位移指令，真机执行器存在物理滞后，模拟机械臂却往往更快到位；连续执行几十步后，两端看到的画面与接触状态便会分岔。SIMPLER 的做法是先采集少量真机轨迹校准仿真控制器的延迟参数，再在同一套视觉匹配与场景变体中横评多个候选策略。</p>
+<div class="films three"><figure><video controls playsinline preload="none" poster="assets/simulation-media/reach-real.webp" aria-label="真机 · 抓罐时记录的参考轨迹。"><source src="https://simpler-env.github.io/static/videos/sysid/real_rollout.mp4" type="video/mp4"></video><figcaption>真机 · 抓罐时记录的参考轨迹。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/reach-before.webp" aria-label="仿真 · 控制参数失配时的运动。"><source src="https://simpler-env.github.io/static/videos/sysid/bad_control.mp4" type="video/mp4"></video><figcaption>仿真 · 控制参数失配时的运动。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/reach-after.webp" aria-label="仿真 · 参数校准后的运动。"><source src="https://simpler-env.github.io/static/videos/sysid/good_control.mp4" type="video/mp4"></video><figcaption>仿真 · 参数校准后的运动。</figcaption></figure></div>
+<p>附录表 XI 用 Isaac Sim 复测 Google Robot 抓饮料罐（汇总三种罐体朝向）：成熟版 RT-1 在真机上取得 85.3% 成功率，仿真中却只有 41.0%。但如果横向对比五个不同版本的策略，仿真与真机成绩的 Pearson 相关系数仍高达 0.973。这说明：<strong>当目标是“从多个模型中挑出最强版本”时，仿真绝对分数严重偏低并不影响选型，只要跨模型的强弱排序与真机保持一致即可；但绝不能直接用仿真分数去预估现场每百次操作的真实良率</strong>。</p>
+<p><strong>表 XII 的 8 个任务组。</strong> Google Robot 测抓饮料罐、把物体移近另一物体、开关抽屉、打开抽屉放入苹果。WidowX 测勺子放上毛巾、胡萝卜放到盘中、叠积木、茄子放入篮子。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2405.05941v1">SIMPLER · 表 XI，Isaac Sim 变体汇总</a> · <a href="https://simpler-env.github.io/">作者项目 · 控制辨识与成对录像</a></div></section>
+<section class="reportPart" id="polaris"><h4>2025 年 12 月 · PolaRiS：在真实桌面数字孪生中做零样本排序</h4>
+<p>为了减少手动搭建仿真场景带来的视觉与几何失真，PolaRiS 直接用短视频重建真实桌面——以 3D Gaussian Splatting 还原相机画面，并为可移动物体配置碰撞体。作者在 DROID 平台的每个真实环境与重建环境中，为每个候选策略各做 20 次试验，跨环境平均排序相关系数约为 0.90。需注意的是，实验还在另外 15 个模拟环境中采集示范对策略做了少量虚实联合微调；报告评测结果时必须注明策略是否经过此类适配，因为面向仿真画面的额外微调本身会改变模型排名。</p>
+<p><strong>附录表 1 的任务指令。</strong> 食物收到碗里、积木在绿托盘上堆叠、用黄海绵擦蓝柄锅、拿铁杯移到砧板上、剪刀放入大容器、胶带放入容器。表中逐项列出可得分的动作阶段。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2512.16881v1">PolaRiS · 方法、适应实验与图 11</a> · <a href="https://polaris-evals.github.io/">作者重建与策略录像</a></div></section>
+<section class="reportPart" id="ge-sim"><h4>2026 年 5 月 · 智元 GE-Sim 2.0：防止误差抵消的“逐回合一致性”</h4>
+<p>即便仿真与真机的平均成功率完全相同，也可能是“一正一负抵消”凑出来的假象——例如 10 次测试中，真机前 6 次成功、后 4 次失败，而仿真前 4 次失败、后 6 次成功，平均分虽同为 60%，但具体失效场景完全错位。智元 GE-Sim 2.0 采用生成式世界模型构建闭环评测：策略输出动作，模型预测多视角图像与本体状态并反馈给策略。论文除比较总体成功率（图 8）外，专门在图 10 中逐回合追踪<strong>同一初始条件下仿真与真机是否“同成同败”</strong>。对于需要提前排查高危碰撞或特定角度抓滑的工程任务，逐回合一致性比总体均值更具参考价值。</p>
+<figure><video controls playsinline preload="none" poster="assets/simulation-media/ge.webp" aria-label="GE-Sim 2.0 的多视角生成示例。同一动作在各视角下的可见结果可与论文的逐回合成败检验对读。"><source src="https://ge-sim-v2.github.io/assets/converted/capability_2_cross_view.mp4" type="video/mp4"></video><figcaption>GE-Sim 2.0 的多视角生成示例。同一动作在各视角下的可见结果可与论文的逐回合成败检验对读。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2605.27491v1">GE-Sim 2.0 · 图 8、10</a> · <a href="https://ge-sim-v2.github.io/">作者项目</a> · <a href="companies/agi.html#ge-sim-2">智元评测记录</a> · <a href="discussion-world-models.html#uses">世界模型专题</a></div></section>
+<section class="reportPart" id="simfoundry"><h4>2026 年 6 月 · SimFoundry：当仿真得分暴跌时，用子步骤拆解定位“假道具”</h4>
+<p>当长程任务在仿真里得分远低于真机时，究竟是策略本身存在缺陷，还是仿真场景里的某个零件物理建模失真？SimFoundry 用同一套 π₀.₅ 策略在真机与仿真中各测 25 次给出清晰对照：在“把笔放进杯子”上，真机成功 23/25，仿真成功 22/25，虚实高度吻合；但在“把笔收进抽屉”上，真机成功 15/25（60%），仿真却暴跌至 5/25（20%）。</p>
+<div class="films">
+<figure><video controls playsinline preload="none" poster="assets/simulation-media/marker-real.webp" aria-label="真机演示 · 把笔收进抽屉"><source src="https://research.nvidia.com/labs/gear/simfoundry/videos/real2sim/Store_Marker_real.mp4" type="video/mp4"></video><figcaption>真机演示 · 把笔收进抽屉</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/marker-sim.webp" aria-label="仿真演示 · 把笔收进抽屉"><source src="https://research.nvidia.com/labs/gear/simfoundry/videos/real2sim/Store_Marker_sim.mp4" type="video/mp4"></video><figcaption>仿真演示 · 把笔收进抽屉</figcaption></figure>
+</div>
+<p>“把笔收进抽屉”拆分为四个连续子步骤：<strong>①拉开抽屉 → ②拿笔 → ③放笔 → ④关抽屉</strong>。研究者在仿真中直接跳过第一步，预先将抽屉拉开作为初始状态，让策略只执行后三步，仿真成功率随即从 20% 跃升至 76%。这组消融直接锁定了误差源：策略本身具备取放笔能力，瓶颈出在仿真资产的抽屉滑轨摩擦与铰链物理失真——通过分段测试，工程师可以精准修复局部仿真资产，避免误判算法能力。</p>
+<div class="reportRefs"><a href="https://research.nvidia.com/labs/gear/simfoundry/">作者项目 · 四步评分规则与录像</a> · <a href="https://arxiv.org/html/2606.28276v4#A7.T1">表 G.1 · 完整任务</a> · <a href="https://arxiv.org/html/2606.28276v4#A7.T3">表 G.3 · 从中间状态开始</a> · <a href="companies/nv.html#simfoundry">NVIDIA 企业专题</a></div></section>
+</article>
+<article id="sim-training"><span id="applications"></span><span id="real2sim"></span><h2>三、仿真数据合成、强化学习迁移与实景环境构建（Sim-to-Real 与 Real-to-Sim）</h2>
+<p class="pillarLead">除了作为离线考场与部署前模拟器，仿真器更核心的价值在于<strong>低成本生成训练经验并迁回真机</strong>。按“虚拟练功房从哪来”与“策略如何学习”两条轴线，现有研究构成一条完整的技术演进链：先在<strong>预设标准场景与 CAD 资产</strong>中做轨迹扩增（3.1）与抗穿模强化学习（3.2）；随后突破“必须手工建模”的瓶颈，先后通过<strong>三维扫描与遥操</strong>（3.3）、<strong>单张照片与单段人手视频</strong>（3.4）以及<strong>多 Agent 自动物理校准与干预体检</strong>（3.5），把真实物理世界低成本搬进仿真器中训练真机策略。</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="仿真训练与虚实迁移五阶段演进对照表"><table class="protocols"><caption>各行采用不同任务与试验条件，成功率仅供行内比较。</caption><thead><tr><th scope="col">演进阶段</th><th scope="col">代表工作</th><th scope="col">资产与真实输入</th><th scope="col">核心机制与真机证据</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#demonstrations">3.1 预设资产合成轨迹扩增</a></th><td><a href="#mimicgen">MimicGen</a>、<a href="#robotwin">RoboTwin 2.0</a>、<a href="#robocasa">RoboCasa365</a></td><td>预设仿真场景 + 少量人类遥操作/原子任务示范</td><td>分段几何变换与视角对齐重渲染（RoboTwin 真机 9% → 42%；RoboCasa365 61.8% → 79.8%）</td></tr>
+<tr><th scope="row"><a href="#transfer">3.2 预设资产仿真 RL 与并行求解</a></th><td><a href="#industreal">IndustReal</a>、<a href="#industry">Steel（Newton）</a></td><td>给定 CAD 零件模型（销钉/齿轮/连接器）+ 物理求解器</td><td>剔除穿透伪奖励 + 动作增量累积（真机装配 107/120）；Steel 求解器几何平均快 PhysX 3.8 倍</td></tr>
+<tr><th scope="row"><a href="#r2s-stage1">3.3 扫描与遥操实景迁移起步</a></th><td><a href="#rialto">RialTo</a>、<a href="#dexmimicgen">DexMimicGen</a></td><td>现场三维扫描 + 真机示范，或 60 条双臂遥操作示范</td><td>在仿真中加干扰探索与子任务重组扩增（RialTo 开抽屉 10% → 90%；DexMimicGen 分拣 0% → 90%）</td></tr>
+<tr><th scope="row" rowspan="2"><a href="#r2s-stage2">3.4 单图与人手视频建练功房</a></th><td><a href="#robosnap">RoboSnap</a></td><td>单张 RGB 照片（+ 30 条真实示范混合训练）</td><td>前景交互物体优化碰撞几何 + 背景 3DGS 渲染（π₀.₅ 混合微调 32.7% → 41.7%）</td></tr>
+<tr><td><a href="#videosim2real">Video2Sim2Real</a>、<a href="#dexone2many">Dex-One2Many</a>、<a href="#demo2skill">Demo2Skill</a></td><td>单段人类操作视频（第三视角或第一视角）</td><td>关键帧优化与残差 RL 弥合人手—机械手形态差（67/70；新布局 60%–85%；薄碗抓取 1/11 → 8/11）</td></tr>
+<tr><th scope="row"><a href="#executable-worlds">3.5 Agent 物理校准与干预体检</a></th><td><a href="#real2worlds2real">Real2Worlds2Real</a>、<a href="#enrealworld">EnRealWorld</a></td><td>图像、录像、文字或图纸（多 Agent 自动生成与校验）</td><td>校准齿轮齿形与轴距（真机装配 12/30 → 28/30），施加重力与碰撞干预筛除“假物理”场景</td></tr>
+</tbody></table></div>
+
+<section id="demonstrations" class="use-case"><h3>3.1 预设资产下的合成示范扩增：分段变换、域随机化与数据质量边界</h3>
 <section class="reportPart" id="mimicgen"><h4>2023–2025 · MimicGen 从一段示范里保留什么</h4>
 <p>装配三件式零件时，零件挪了位置，原样回放整条轨迹会抓空。MimicGen 把人工示范切成若干段，分别记录末端相对当前操作物体的运动。换一组初始位姿后，系统把各段变换到新物体的坐标系，连接各段，在仿真里执行，并保留成功轨迹。这样可以重复使用一段抓取或对齐动作，前提是任务仍可按原来的步骤完成。</p>
 <figure><video controls playsinline preload="none" poster="assets/simulation-media/mimic.webp" aria-label="MimicGen 的三件式装配。仿真中的零件可以重新摆放，抓取与接合仍需按次序完成。"><source src="https://mimicgen.github.io/resources/new_reset_dists/three_piece_assembly.mp4" type="video/mp4"></video><figcaption>MimicGen 的三件式装配。仿真中的零件可以重新摆放，抓取与接合仍需按次序完成。</figcaption></figure>
@@ -231,8 +264,8 @@ html:lang(en) .catalog-drawer[open] > summary::after {content:"Collapse ▴"}
 <figure><img src="assets/simulation-media/kitchen-real.webp" loading="lazy" alt="RoboCasa365 团队用于四项真机实验的厨房与 Panda 机械臂"><figcaption>RoboCasa365 原文图 6。作者按真机的三个相机视角重新渲染仿真训练数据，以减小从模拟厨房到实体厨房的视角变化。</figcaption></figure>
 <div class="reportRefs"><a href="https://arxiv.org/html/2603.04356v1">RoboCasa365 · 图 6、表 4–5 与附录 G</a> · <a href="https://lightwheel.ai/">Lightwheel 资产库</a> · <a href="#tasks-casa" class="task-jump">365 项任务目录</a> · <a href="https://robocasa.ai/">RoboCasa 官方场景与录像</a></div></section>
 </section>
-<section id="transfer" class="use-case"><h3>2.2 仿真强化学习与并行求解：精密接触如何零样本迁回真机</h3>
-<p class="pillarLead">与第四章“从实景照片或视频重建未知场景（Real-to-Sim）”不同，本节聚焦<strong>物理与 CAD 资产已给定的前提下，如何通过并行物理求解与抗穿模强化学习训练精密接触策略并零样本（Zero-Shot）迁回真机</strong>。这一路线以 IndustReal 的精密插接奖励塑造与 Steel 的高速刚体求解器为代表——先解决“给定模型怎么练得快、练得准、迁得回”，而“现实里没有现成 CAD 资产时如何自动重建”则由第四章接力解决。</p>
+<section id="transfer" class="use-case"><h3>3.2 预设资产下的仿真强化学习与并行求解：精密接触零样本迁回真机</h3>
+<p class="pillarLead">在已知 CAD 模型与物理参数的前提下，强化学习可在仿真中通过数万次接触试错学会精密装配（IndustReal），并借助新一代并行刚体求解器大幅压缩单步物理计算时间（Steel）。这一环节解决“<strong>给定模型怎么练得快、练得准、迁得回</strong>”，随后 3.3–3.5 则进一步解决“<strong>现实中缺乏现成 CAD 资产时如何从真实环境自动重建练功房</strong>”。</p>
 <section class="reportPart" id="industreal"><h4>2023 年 5 月 · IndustReal 如何在仿真中学会把销钉插进孔里？</h4>
 <p>销钉和孔的配合间隙只有 0.5–0.6 毫米。如果机械臂瞄准的位置偏了 2 毫米，销钉就可能顶在孔边。NVIDIA 研究者让机械臂在仿真中反复练习对准和插入，再把学到的控制策略直接用在真机上。</p>
 <figure><img src="assets/simulation-media/industreal-tasks.webp" loading="lazy" alt="图 2。每行从左到右依次是零件、抓起、移到目标上方、完成装配。三行分别展示插销钉、套齿轮和插接头。"><figcaption>图 2。每行从左到右依次是零件、抓起、移到目标上方、完成装配。三行分别展示插销钉、套齿轮和插接头。</figcaption></figure>
@@ -257,43 +290,10 @@ html:lang(en) .catalog-drawer[open] > summary::after {content:"Collapse ▴"}
 <p>训练控制策略时，一张显卡往往要同时模拟多台机械臂。Skild AI 与 NVIDIA 把刚体求解器 Steel 接入 Newton，单独测量推进一个物理时间步需要多久。在一张 RTX PRO 6000 Blackwell 上，各求解器分别取最佳批量，20 项单任务测试中有 19 项快于 PhysX，吞吐量之比的几何平均为 3.8。完整训练还需要渲染相机画面、运行策略和重置环境，这些环节需要分别计时。</p>
 <figure><video controls playsinline preload="none" poster="assets/simulation-media/steel.webp" aria-label="Steel 团队的柔顺接触抓取演示。报告中的 3.8 倍取自另行计时的单任务刚体测试。"><source src="https://assets.skild.ai/site/v1/blog/fp-1a8dae8895300d67965f/hydro-panda-compliant-grasp-v2.mp4" type="video/mp4"></video><figcaption>Steel 团队的柔顺接触抓取演示。报告中的 3.8 倍取自另行计时的单任务刚体测试。</figcaption></figure>
 <div class="reportRefs"><a href="https://www.skild.ai/blogs/steel">Skild AI 与 NVIDIA · 测试配置与分项计时</a></div></section>
-</section></article>
-<article id="evaluation"><h2>三、部署前闭环评测：排序相关性、逐回合一致性与子步骤归因</h2>
-<p class="pillarLead">真机测试耗时、成本高且存在碰撞风险，工程团队通常先在仿真中筛选候选策略。但仿真物理与现实总有落差，单纯看“仿真平均成功率”极易产生误判。2024 至 2026 年的 SIMPLER、PolaRiS、GE-Sim 2.0 与 SimFoundry 四项研究，依次把部署前仿真验收升级为三层递增的检验标准：<strong>先看多模型排名是否一致（排序相关性），再核对单次试验是否同成同败（逐回合一致性），最后在得分失真时拆解流程定位仿真误差来源（子步骤归因）</strong>。</p>
-<section class="reportPart" id="simpler"><h4>2024 年 5 月 · SIMPLER：绝对分数偏低时，用排序相关性筛选模型</h4>
-<p>下发相同的末端位移指令，真机执行器存在物理滞后，模拟机械臂却往往更快到位；连续执行几十步后，两端看到的画面与接触状态便会分岔。SIMPLER 的做法是先采集少量真机轨迹校准仿真控制器的延迟参数，再在同一套视觉匹配与场景变体中横评多个候选策略。</p>
-<div class="films three"><figure><video controls playsinline preload="none" poster="assets/simulation-media/reach-real.webp" aria-label="真机 · 抓罐时记录的参考轨迹。"><source src="https://simpler-env.github.io/static/videos/sysid/real_rollout.mp4" type="video/mp4"></video><figcaption>真机 · 抓罐时记录的参考轨迹。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/reach-before.webp" aria-label="仿真 · 控制参数失配时的运动。"><source src="https://simpler-env.github.io/static/videos/sysid/bad_control.mp4" type="video/mp4"></video><figcaption>仿真 · 控制参数失配时的运动。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/reach-after.webp" aria-label="仿真 · 参数校准后的运动。"><source src="https://simpler-env.github.io/static/videos/sysid/good_control.mp4" type="video/mp4"></video><figcaption>仿真 · 参数校准后的运动。</figcaption></figure></div>
-<p>附录表 XI 用 Isaac Sim 复测 Google Robot 抓饮料罐（汇总三种罐体朝向）：成熟版 RT-1 在真机上取得 85.3% 成功率，仿真中却只有 41.0%。但如果横向对比五个不同版本的策略，仿真与真机成绩的 Pearson 相关系数仍高达 0.973。这说明：<strong>当目标是“从多个模型中挑出最强版本”时，仿真绝对分数严重偏低并不影响选型，只要跨模型的强弱排序与真机保持一致即可；但绝不能直接用仿真分数去预估现场每百次操作的真实良率</strong>。</p>
-<p><strong>表 XII 的 8 个任务组。</strong> Google Robot 测抓饮料罐、把物体移近另一物体、开关抽屉、打开抽屉放入苹果。WidowX 测勺子放上毛巾、胡萝卜放到盘中、叠积木、茄子放入篮子。</p>
-<div class="reportRefs"><a href="https://arxiv.org/html/2405.05941v1">SIMPLER · 表 XI，Isaac Sim 变体汇总</a> · <a href="https://simpler-env.github.io/">作者项目 · 控制辨识与成对录像</a></div></section>
-<section class="reportPart" id="polaris"><h4>2025 年 12 月 · PolaRiS：在真实桌面数字孪生中做零样本排序</h4>
-<p>为了减少手动搭建仿真场景带来的视觉与几何失真，PolaRiS 直接用短视频重建真实桌面——以 3D Gaussian Splatting 还原相机画面，并为可移动物体配置碰撞体。作者在 DROID 平台的每个真实环境与重建环境中，为每个候选策略各做 20 次试验，跨环境平均排序相关系数约为 0.90。需注意的是，实验还在另外 15 个模拟环境中采集示范对策略做了少量虚实联合微调；报告评测结果时必须注明策略是否经过此类适配，因为面向仿真画面的额外微调本身会改变模型排名。</p>
-<p><strong>附录表 1 的任务指令。</strong> 食物收到碗里、积木在绿托盘上堆叠、用黄海绵擦蓝柄锅、拿铁杯移到砧板上、剪刀放入大容器、胶带放入容器。表中逐项列出可得分的动作阶段。</p>
-<div class="reportRefs"><a href="https://arxiv.org/html/2512.16881v1">PolaRiS · 方法、适应实验与图 11</a> · <a href="https://polaris-evals.github.io/">作者重建与策略录像</a></div></section>
-<section class="reportPart" id="ge-sim"><h4>2026 年 5 月 · 智元 GE-Sim 2.0：防止误差抵消的“逐回合一致性”</h4>
-<p>即便仿真与真机的平均成功率完全相同，也可能是“一正一负抵消”凑出来的假象——例如 10 次测试中，真机前 6 次成功、后 4 次失败，而仿真前 4 次失败、后 6 次成功，平均分虽同为 60%，但具体失效场景完全错位。智元 GE-Sim 2.0 采用生成式世界模型构建闭环评测：策略输出动作，模型预测多视角图像与本体状态并反馈给策略。论文除比较总体成功率（图 8）外，专门在图 10 中逐回合追踪<strong>同一初始条件下仿真与真机是否“同成同败”</strong>。对于需要提前排查高危碰撞或特定角度抓滑的工程任务，逐回合一致性比总体均值更具参考价值。</p>
-<figure><video controls playsinline preload="none" poster="assets/simulation-media/ge.webp" aria-label="GE-Sim 2.0 的多视角生成示例。同一动作在各视角下的可见结果可与论文的逐回合成败检验对读。"><source src="https://ge-sim-v2.github.io/assets/converted/capability_2_cross_view.mp4" type="video/mp4"></video><figcaption>GE-Sim 2.0 的多视角生成示例。同一动作在各视角下的可见结果可与论文的逐回合成败检验对读。</figcaption></figure>
-<div class="reportRefs"><a href="https://arxiv.org/html/2605.27491v1">GE-Sim 2.0 · 图 8、10</a> · <a href="https://ge-sim-v2.github.io/">作者项目</a> · <a href="companies/agi.html#ge-sim-2">智元评测记录</a> · <a href="discussion-world-models.html#uses">世界模型专题</a></div></section>
-<section class="reportPart" id="simfoundry"><h4>2026 年 6 月 · SimFoundry：当仿真得分暴跌时，用子步骤拆解定位“假道具”</h4>
-<p>当长程任务在仿真里得分远低于真机时，究竟是策略本身存在缺陷，还是仿真场景里的某个零件物理建模失真？SimFoundry 用同一套 π₀.₅ 策略在真机与仿真中各测 25 次给出清晰对照：在“把笔放进杯子”上，真机成功 23/25，仿真成功 22/25，虚实高度吻合；但在“把笔收进抽屉”上，真机成功 15/25（60%），仿真却暴跌至 5/25（20%）。</p>
-<div class="films">
-<figure><video controls playsinline preload="none" poster="assets/simulation-media/marker-real.webp" aria-label="真机演示 · 把笔收进抽屉"><source src="https://research.nvidia.com/labs/gear/simfoundry/videos/real2sim/Store_Marker_real.mp4" type="video/mp4"></video><figcaption>真机演示 · 把笔收进抽屉</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/marker-sim.webp" aria-label="仿真演示 · 把笔收进抽屉"><source src="https://research.nvidia.com/labs/gear/simfoundry/videos/real2sim/Store_Marker_sim.mp4" type="video/mp4"></video><figcaption>仿真演示 · 把笔收进抽屉</figcaption></figure>
-</div>
-<p>“把笔收进抽屉”拆分为四个连续子步骤：<strong>①拉开抽屉 → ②拿笔 → ③放笔 → ④关抽屉</strong>。研究者在仿真中直接跳过第一步，预先将抽屉拉开作为初始状态，让策略只执行后三步，仿真成功率随即从 20% 跃升至 76%。这组消融直接锁定了误差源：策略本身具备取放笔能力，瓶颈出在仿真资产的抽屉滑轨摩擦与铰链物理失真——通过分段测试，工程师可以精准修复局部仿真资产，避免误判算法能力。</p>
-<div class="reportRefs"><a href="https://research.nvidia.com/labs/gear/simfoundry/">作者项目 · 四步评分规则与录像</a> · <a href="https://arxiv.org/html/2606.28276v4#A7.T1">表 G.1 · 完整任务</a> · <a href="https://arxiv.org/html/2606.28276v4#A7.T3">表 G.3 · 从中间状态开始</a> · <a href="companies/nv.html#simfoundry">NVIDIA 企业专题</a></div></section>
-</article>
-<article id="real2sim"><h2>四、Real-to-Sim 实景重建与可执行环境构建</h2>
-<p class="pillarLead">手工为每个真实作业现场搭建仿真资产难以规模化。2024 至 2026 年，Real-to-Sim 研究围绕“<strong>如何低成本获得物理可交互的虚拟练功房</strong>”经历了三次关键跃迁：<strong>4.1 起步期</strong>依赖多视角三维扫描或真机遥操作示范进入仿真放大练习（RialTo、DexMimicGen）；<strong>4.2 降门槛期</strong>把输入压缩到单张 RGB 照片甚至单段人类操作视频，在仿真中攻克人手与机械手形态差异并校准接触（RoboSnap、Video2Sim2Real、Dex-One2Many、Demo2Skill）；<strong>4.3 物理体检期</strong>则引入多 Agent 自动校准摩擦、齿形并对生成场景施加物理干预测试，解决“外观逼真但一碰就穿模”的问题（Real2Worlds2Real、EnRealWorld）。</p>
-<div class="reportTable" tabindex="0" role="region" aria-label="Real-to-Sim 三阶段演进对照表"><table class="protocols"><caption>各行采用不同任务与试验条件，成功率仅供行内比较。</caption><thead><tr><th scope="col">演进阶段</th><th scope="col">代表工作</th><th scope="col">所需真实输入</th><th scope="col">核心解决的瓶颈与真机证据</th></tr></thead><tbody>
-<tr><th scope="row"><a href="#r2s-stage1">4.1 扫描与遥操起步</a></th><td><a href="#rialto">RialTo</a>、<a href="#dexmimicgen">DexMimicGen</a></td><td>现场三维扫描 + 真机示范，或 60 条双臂遥操作示范</td><td>在仿真中加干扰探索与子任务重组扩增（RialTo 开抽屉 10% → 90%；DexMimicGen 分拣 0% → 90%）</td></tr>
-<tr><th scope="row" rowspan="2"><a href="#r2s-stage2">4.2 单图与人手视频建练功房</a></th><td><a href="#robosnap">RoboSnap</a></td><td>单张 RGB 照片（+ 30 条真实示范混合训练）</td><td>前景交互物体优化碰撞几何 + 背景 3DGS 渲染（π₀.₅ 混合微调 32.7% → 41.7%）</td></tr>
-<tr><td><a href="#videosim2real">Video2Sim2Real</a>、<a href="#dexone2many">Dex-One2Many</a>、<a href="#demo2skill">Demo2Skill</a></td><td>单段人类操作视频（第三视角或第一视角）</td><td>关键帧优化与残差 RL 弥合人手—机械手形态差（67/70；新布局 60%–85%；薄碗抓取 1/11 → 8/11）</td></tr>
-<tr><th scope="row"><a href="#executable-worlds">4.3 Agent 物理校准与干预体检</a></th><td><a href="#real2worlds2real">Real2Worlds2Real</a>、<a href="#enrealworld">EnRealWorld</a></td><td>图像、录像、文字或图纸（多 Agent 自动生成与校验）</td><td>校准齿轮齿形与轴距（真机装配 12/30 → 28/30），施加重力与碰撞干预筛除“假物理”场景</td></tr>
-</tbody></table></div>
-
-<section id="r2s-stage1" class="use-case"><h3>4.1 扫描与遥操起步：先搬进真实场景，再在仿真中放大练习</h3>
+</section>
+<section id="r2s-stage1" class="use-case"><h3>3.3 实景迁移起步：三维扫描与遥操作示范进入仿真放大练习</h3>
 <p>早期 Real-to-Sim 的核心思路是“<strong>先采后扩</strong>”——先通过现场三维扫描或少量真机遥操作把真实几何与初始轨迹带入仿真器，再利用仿真低成本试错的特性做大规模扰动训练与轨迹扩增。</p>
-<nav class="reportToc" aria-label="4.1 代表工作"><a href="#rialto">RialTo · 场景扫描与蒸馏</a><a href="#dexmimicgen">DexMimicGen · 轨迹拆解与扩增</a></nav>
+<nav class="reportToc" aria-label="3.3 代表工作"><a href="#rialto">RialTo · 场景扫描与蒸馏</a><a href="#dexmimicgen">DexMimicGen · 轨迹拆解与扩增</a></nav>
 <section class="reportPart" id="rialto"><h4>2024 年 · RialTo：把扫描场景搬进仿真做抗干扰 RL</h4>
 <p><strong>痛点与做法：</strong>真机示范数据量有限，策略一旦遇到物体偏移或外力碰撞容易失效。RialTo 先对真实厨房或桌面进行三维扫描重建，并把少量真机示范训练出的点云策略迁入仿真。在仿真中，教师策略可以直接读取精确物体位姿，在物体被移动或受到外力干扰时反复练习；部署前再将教师能力蒸馏给仅依赖点云观测的学生策略。</p>
 <figure><img src="assets/simulation-media/real2sim/rialto-teaser.webp" loading="lazy" alt="RialTo 将真实场景重建到仿真，再进行策略训练和真机执行"><figcaption>RialTo 的 real-to-sim-to-real 流程。真实场景的几何和视觉信息进入仿真，策略在仿真里探索，再回到真实场景。</figcaption></figure>
@@ -305,10 +305,9 @@ html:lang(en) .catalog-drawer[open] > summary::after {content:"Collapse ▴"}
 <p><strong>关键对照证据：</strong>九项仿真任务仅用 60 条源示范便合成约 2.1 万条有效轨迹。在真机双臂分拣对照中，研究者分别用 4 条原始示范和 40 条仿真扩增示范训练 Diffusion Policy，在红、蓝目标杯上各测 10 次，真机成功率由 0% 跃升至 90%。不过，这一阶段仍需依赖真实机器人完成初始示范采集。</p>
 <div class="reportRefs"><a href="https://arxiv.org/html/2410.24185v1">DexMimicGen 原文 · 图 1、3、4、6</a> · <a href="https://dexmimicgen.github.io/">项目页与任务录像</a> · <a href="https://arxiv.org/html/2503.14734v1">GR00T N1 · 仿真数据来源</a></div></section>
 </section>
-
-<section id="r2s-stage2" class="use-case"><h3>4.2 单图与人手视频建练功房：摆脱扫描仪与真机遥操作</h3>
+<section id="r2s-stage2" class="use-case"><h3>3.4 单图与人手视频建练功房：摆脱扫描仪与真机遥操作</h3>
 <p>2026 年的研究进一步拆除了两道高成本门槛：<strong>场景建模不再需要三维扫描仪，动作来源不再需要机器人遥操作</strong>。但人类视频带来了新的物理难题——人手拥有五指柔顺结构，视频里手指还常被物体遮挡；若让构型不同的机械手逐帧照抄人手轨迹，往往抓空或无法发力。以下四项工作分别从“单图分层次重建”与“仿真内接触修正”两条线打通了从人手视频到真机技能的链路。</p>
-<nav class="reportToc" aria-label="4.2 代表工作"><a href="#robosnap">RoboSnap · 单张 RGB 建场景</a><a href="#videosim2real">Video2Sim2Real · 关键帧 + 残差 RL</a><a href="#dexone2many">Dex-One2Many · 阶段关系泛化</a><a href="#demo2skill">Demo2Skill · 物理接触校准与技能库</a></nav>
+<nav class="reportToc" aria-label="3.4 代表工作"><a href="#robosnap">RoboSnap · 单张 RGB 建场景</a><a href="#videosim2real">Video2Sim2Real · 关键帧 + 残差 RL</a><a href="#dexone2many">Dex-One2Many · 阶段关系泛化</a><a href="#demo2skill">Demo2Skill · 物理接触校准与技能库</a></nav>
 <section class="reportPart" id="robosnap"><h4>2026 年 7 月 · RoboSnap：单张 RGB 照片分层重建可交互场景</h4>
 <p><strong>痛点与做法：</strong>多视角扫描耗时繁琐。RoboSnap 将入口压缩到<strong>单张 RGB 图像</strong>，并按物理需求将场景拆成两层：与机械臂直接发生接触的前景物体采用碰撞感知的几何优化以确保物理稳定，远处不接触的背景则用 3D Gaussian Splatting 保留逼真视觉外观。</p>
 <figure><video controls playsinline preload="none" poster="assets/simulation-media/real2sim/robosnap-teaser.webp" aria-label="RoboSnap 从真实场景生成可交互仿真并回放轨迹"><source src="https://robosnap.github.io/static/robosnap/videos/replay/scene09_ours_5x.mp4" type="video/mp4"></source></video><figcaption>RoboSnap 的轨迹回放。仿真场景保留背景外观，同时对交互物体重新处理碰撞几何。</figcaption></figure>
@@ -333,8 +332,7 @@ html:lang(en) .catalog-drawer[open] > summary::after {content:"Collapse ▴"}
 <p><strong>相关手物接触修正对照：</strong>若聚焦手指接触误差，可对读 SPIDER（从三维运动与网格出发做并行物理接触修正）与 Do as I Do（从单目视频估计运动并搜索可行动作）；Demo2Skill 在表 2 与表 3 分别与两者对照（注意两表使用不同数据集）。</p>
 <div class="reportRefs"><a href="https://arxiv.org/html/2611.39453v1">Demo2Skill · 表 3、图 5–8 与第 4.6 节</a> · <a href="https://orangerangeangenge.github.io/Demo2Skill/">项目页、总览片和真机视频</a> · <a href="https://github.com/OrangeRangeAngeNge/Demo2Skill">代码仓库</a> · <a href="https://arxiv.org/html/2606.19333v1">Do as I Do</a> · <a href="https://arxiv.org/html/2511.09484v1">SPIDER</a></div></section>
 </section>
-
-<section id="executable-worlds" class="use-case"><h3>4.3 Agent 物理校准与干预体检：解决“外观逼真但物理不可交互”</h3>
+<section id="executable-worlds" class="use-case"><h3>3.5 Agent 物理校准与干预体检：解决“外观逼真但物理不可交互”</h3>
 <p>随着大模型自动生成 3D 场景成为主流，一个新的瓶颈浮出水面：<strong>生成的场景在视觉上高度逼真，但物理属性往往“徒有其表”</strong>——例如齿轮缺少真实齿形、碗悬在半空不受重力，或柜门未设置碰撞体。2026 年 11 月的两项工作引入多 Agent 闭环，分别从“真机策略收益反推物理校准”和“主动施加破坏性干预测试”两方面攻克可执行性问题（详见前文 <a href="#robosimready">RoboSimReady</a> 资产验收基准）。</p>
 <section class="reportPart" id="real2worlds2real"><h4>2026 年 11 月 · Real2Worlds2Real：对齐真实录像校准摩擦与齿形，反哺真机装配</h4>
 <p><strong>痛点与做法：</strong>仅靠静态外观重建的资产在精密装配中极易卡死。Real2Worlds2Real 从图像或录像重建任务场景后，若输入包含物体运动，Agent 会自动搜索不同的摩擦系数与质量参数，使仿真运动轨迹与原录像对齐；随后在变体场景中训练策略，并根据仿真失败记录迭代补充数据。</p>
@@ -348,8 +346,9 @@ html:lang(en) .catalog-drawer[open] > summary::after {content:"Collapse ▴"}
 <figure><img src="assets/simulation-media/real2sim/enreal-fig.webp" loading="lazy" alt="EnRealWorld 图 5。比较桌面内外释放碗的落点，以及启用碰撞后门遇到障碍物的响应。"><figcaption>EnRealWorld 图 5。比较桌面内外释放碗的落点，以及启用碰撞后门遇到障碍物的响应。</figcaption></figure>
 <p><strong>关键对照证据：</strong>在 PhysCodeGym 的 43 项干预测试中，基于同一底座模型（GPT-6.1 Sol），加入 EnRealWorld 闭环校验后构建失败数由 19 降至 6，平均物理评分由 0.321 升至 0.416；在 Video2World 的 39 项任务上，完整系统得分由基础 Agent 的 46.00 提升至 53.55（需注意两组指标衡量的是生成世界本身的物理可执行性，论文尚未包含真机策略迁移测试）。</p>
 <div class="reportRefs"><a href="https://arxiv.org/html/2611.36327v1#S4.T4">论文 · 物理干预测试表 4</a> · <a href="https://arxiv.org/html/2611.36327v1#S4.T5">表 5 · Video2World 消融</a> · <a href="https://zihanguo1024.github.io/EnRealWorld/#video2world">项目页 · 仿真与参考录像对照</a></div></section>
-</section></article>
-<article id="sim-conclusions"><h2>五、截至 2026 年底的可核查结论与待补检验协议</h2><section class="reportPart">
+</section>
+</article>
+<article id="sim-conclusions"><h2>四、截至 2026 年底的可核查结论与待补检验协议</h2><section class="reportPart">
 <p>在统一真机评测分母与实验条件下对照上述五类研究，截至 2026 年底可归纳四条可核查结论：</p>
 <ol>
 <li><strong>常规单臂桌面基准已趋饱和，扰动稳定性与虚实双轨同测更具鉴别力：</strong>原版 LIBERO 上约 95% 的策略在 LIBERO-Plus 视角或初态扰动下可降至 30% 以下；仅当同时报告扰动鲁棒性、留出场景泛化及真机阶段分与完整成功率（如 RoboDojo）时，评测结果才具备跨方法比较意义。</li>
@@ -359,7 +358,7 @@ html:lang(en) .catalog-drawer[open] > summary::after {content:"Collapse ▴"}
 </ol>
 <h3>尚待补齐的对照检验协议</h3>
 <p>针对“仿真投入与真机采集如何分配预算”这一工程问题，现有文献仍缺两类严格对照：其一，<strong>等成本边际收益对照</strong>——在相同人力与时间预算下，比较搭建仿真合成管线与直接扩充真机／手持示范的真机成功率提升；其二，<strong>跨任务族的闭环排序校准标准</strong>——要求各类神经网络模拟器与 Real-to-Sim 平台在未对候选策略做额外仿真适配的前提下，统一公布真机排序相关性与逐回合假阳性率。</p>
-<div class="reportRefs"><a href="#benchmarks">一、操作基准</a> · <a href="#applications">二、合成示范与 RL</a> · <a href="#evaluation">三、部署前闭环评测</a> · <a href="#real2sim">四、实景重建与可执行环境</a> · <a href="discussion-world-models.html#uses">世界模型专题</a></div>
+<div class="reportRefs"><a href="#benchmarks">一、操作基准</a> · <a href="#evaluation">二、部署前闭环评测</a> · <a href="#sim-training">三、仿真训练与虚实迁移</a> · <a href="discussion-world-models.html#uses">世界模型专题</a></div>
 </section></article>
 <footer><a href="#top" aria-label="返回专题开头">回到专题开头 ↑</a>　<a href="index.html#timeline">返回双线时间轴</a></footer>
 </main><script src="assets/benchmark-tasks.js"></script><script src="assets/task-browser.js"></script></body></html>
