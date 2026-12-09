@@ -25,22 +25,36 @@
 @media(max-width:580px){
   .reportStandalone .agentPeriods,.reportStandalone .agentFrames{grid-template-columns:1fr}
 }
+.pillarLead{padding:10px 14px;border-left:3px solid #a5472c;background:#faf8f2;font-size:14px;line-height:1.75;margin:.8em 0 1.4em}
+.reportTable a{color:#28596c;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.reportStandalone article{scroll-margin-top:16px}
 </style><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head><body class="reportStandalone">
 <header class="top"><div class="navwrap"><a class="brand" href="index.html#timeline" data-home><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
 </div></header>
 <main id="agent-top">
-<header><div class="topicMeta"><small>2022–2026 · 文献更新至 12 月 3 日</small><div class="topicLinks"><a href="discussion-world-models.html">世界模型专题</a></div></div>
+<header><div class="topicMeta"><small>专题讨论 · 具身 Agent · 文献更新至 2026 年 12 月 3 日</small><div class="topicLinks"><a href="discussion-world-models.html">世界模型专题</a><a href="discussion-rl.html">强化学习专题</a><a href="discussion-simulation.html">机器人仿真专题</a></div></div>
 <h1>GPT-6 Astra 前后的具身 Agent 研究</h1>
-<p>以 2026 年 9 月 3 日 GPT-6 Astra 发布为界。此前，研究逐步扩大语言模型的控制范围，从选技能到生成运动，再到维护跨步骤的记忆。此后，更多实验开始检验同一模型换任务、视角或初始条件还能做什么，并记录失败恢复与执行耗时。</p>
+<p>将通用基础模型接入机器人系统，核心科学问题在于<strong>模型应介入控制回路的哪一层级，以及该层级在泛化能力、接触精度、推理延迟与调用成本之间的权衡</strong>。以 2026 年 9 月 3 日 GPT-6 Astra 发布为分界：此前研究逐步扩展语言模型的控制接口，依次覆盖技能选择、程序与轨迹生成以及跨步记忆编排；此后多项独立真机与仿真评测则集中检验该范式的能力边界——包括<strong>精密插接任务下的成功率衰减、模型自报完成信号的误差率，以及通过本地程序固化与学生模型蒸馏降低推理延迟的可行性</strong>。</p>
 <nav id="comparison" class="agentPeriods" aria-label="Astra 前后研究分期">
 <div class="agentPeriod"><h2>Astra 前 · 控制接口</h2><p>2022 年至 2026 年夏，语言模型从哪里接入机器人？</p>
-<div class="reportToc"><a href="#before">技能选择</a><a href="#motion">程序与轨迹</a><a href="#memory">VLA 与记忆</a></div></div>
+<div class="reportToc"><a href="#agent-taxonomy">五层接口分类</a><a href="#before">技能选择</a><a href="#motion">程序与轨迹</a><a href="#memory">VLA 与记忆</a></div></div>
 <div class="agentPeriod"><h2>Astra 后 · 能力与代价</h2><p>2026 年秋起，换任务还能做什么，失败后怎么办？</p>
-<div class="reportToc"><a href="#after">直接控制与泛化</a><a href="#recovery">失败判定与训练</a><a href="#efficiency">执行分工与效率</a></div></div>
+<div class="reportToc"><a href="#after">直接控制与泛化</a><a href="#recovery">失败判定与训练</a><a href="#efficiency">执行分工与效率</a><a href="#conclusion">结论与协议</a></div></div>
 </nav>
-<div class="reportRefs"><a href="https://openai.com/index/gpt-6-astra/">OpenAI · GPT-6 Astra 发布公告</a> · <a href="#conclusion">前后对读</a></div>
+<div class="reportRefs"><a href="https://openai.com/index/gpt-6-astra/">OpenAI · GPT-6 Astra 发布公告</a> · <a href="#agent-taxonomy">五层控制接口分类</a> · <a href="#conclusion">结论与检验协议</a></div>
 </header>
+
+<article id="agent-taxonomy"><h2>问题界定：通用模型介入机器人控制的五层接口分类</h2><section class="reportPart">
+<p class="pillarLead">比较不同的具身 Agent 系统，首先应明确通用模型的输出粒度——是技能标识、代码与空间约束、面向冻结 VLA 的子任务、末端位姿指令，还是仅在开发与训练阶段生成程序或示范。接口越接近底层控制，零样本任务覆盖面通常越广，但单轮延迟、调用成本与精密接触误差也随之增大。</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="具身 Agent 五层控制接口对照表"><table><thead><tr><th scope="col">接口层级</th><th scope="col">代表工作</th><th scope="col">通用模型输出 → 底层执行</th><th scope="col">主要特性与局限</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#before">L1 · 技能选择与反馈重排</a></th><td>SayCan、Inner Monologue</td><td>技能序列与失败后重选 → 既有抓取与导航策略</td><td>执行稳定性较高、反馈重规划清晰；能力边界受限于预定义技能库覆盖范围</td></tr>
+<tr><th scope="row"><a href="#motion">L2 · 代码与三维空间约束</a></th><td>Code as Policies、VoxPoser、Kwon 等</td><td>Python 程序、三维值图或末端位姿序列 → 感知接口与运动规划器</td><td>无需重新训练即可组合空间规则；依赖目标检测精度，缺乏力控与接触级修正</td></tr>
+<tr><th scope="row"><a href="#memory">L3 · 记忆与冻结 VLA 编排</a></th><td>Harness VLA、Pigey、BridgeVLA++、X-Harness</td><td>跨步记忆、子目标重排与异常恢复 → 冻结 VLA 或参数化技能</td><td>标准同分布下接近纯 VLA，在分布偏移与遮挡记忆条件下增益显著（如 LIBERO-PRO 58.6% → 95.4%）</td></tr>
+<tr><th scope="row"><a href="#after">L4 · 通用模型直接输出末端目标</a></th><td>GPT-6 Astra、Robocurve、Embo-Harness、Mecka</td><td>每轮读取多视角图像输出末端位姿与夹爪指令 → 逆运动学控制器</td><td>宽容取放任务的零样本泛化较强；精密插接成功率偏低（2/20、0/50），单轮耗时 6–19 秒，自报完成误判率达 35.6%</td></tr>
+<tr><th scope="row"><a href="#efficiency">L5 · 本地固化程序与快学生模型</a></th><td>PyRUA-REAL、Pixel Code Policy、ZAP、Fast-RUA</td><td>开发期生成固定代码或仿真蒸馏 4B–27B 模型 → 本地 CPU（&lt;19 ms）或快模型（&lt;1 s）</td><td>显著降低部署延迟与 API 成本；面对未预期的复杂接触异常（如以太网插接 0/4）仍需在线回退机制</td></tr>
+</tbody></table></div>
+</section></article>
 
 <article id="before"><small>Astra 前 · 2022 年春夏</small><h2>一、执行失败后，谁决定下一步？</h2>
 <p>机器人已经掌握抓取和导航，语言模型先接管技能选择。知道该取海绵之后，还得知道海绵有没有拿起来，才能决定继续擦桌子还是再抓一次。</p>
@@ -88,7 +102,7 @@
 </article>
 
 <article id="memory"><small>Astra 前 · 2026 年夏</small><h2>三、记忆放在哪一层，怎样影响动作？</h2>
-<p>物体被打乱后，当前画面只能说明桌上有什么，原来的排列要从早先观测里取回。2026 年夏，几篇工作分别把这份历史留在上层规划、可检索记录或动作模型里。</p>
+<p class="pillarLead">当任务目标取决于先前观测（如遮挡后复原桌面布局或按示范顺序重放），仅依赖当前帧的无记忆策略无法确定下一步动作。2026 年夏的三项代表工作分别将历史状态置于<strong>外部可检索记录（Harness VLA）、上层推理上下文（Pigey）以及动作策略内部表征（BridgeVLA++）</strong>。</p>
 <div class="reportTable" tabindex="0" role="region" aria-label="三种记忆接口"><table><caption>三种记忆接口</caption><thead><tr><th scope="col">研究</th><th scope="col">保存什么</th><th scope="col">执行时的用途</th></tr></thead>
 <tbody>
 <tr><th scope="row">Harness VLA</th><td>任务执行记录、失败摘要与可复用规则</td><td>上层检索后调整目标与接近位姿，调用冻结 VLA</td></tr>
@@ -169,7 +183,7 @@
 </article>
 
 <article id="after"><small>Astra 后 · 2026 年 9 月起</small><h2>四、换成插入、换个视角，成功率还剩多少？</h2>
-<p>同一个模型能把方块放进碗，到了槽口仍可能因为小幅偏差插不进去。看通用性要分开任务变化、观测变化和验收标准，也要知道成功率是否来自完整的真机评测。</p>
+<p class="pillarLead">GPT-6 Astra 展示了通用模型直接输出末端控制目标的可行性，但多项独立评测揭示了明确的能力边界：<strong>在位置容差较大的桌面取放任务中成功率较高（如方块入碗 19/20），而在毫米级精密插接（拼块入槽 2/20、仿真插管 0/50）或相机视角缺失条件下，成功率显著下降</strong>。</p>
 <div class="reportTable" tabindex="0" role="region" aria-label="任务与验收条件"><table><caption>任务与验收条件</caption><thead><tr><th scope="col">研究</th><th scope="col">真机</th><th scope="col">仿真</th></tr></thead>
 <tbody>
 <tr><th scope="row">Robocurve</th><td>两项各 20 次。方块完全入碗：Astra 19/20、Fable 8/20，实验台不同。拼块完整入槽：两者均 2/20，使用同一装置。</td><td>—</td></tr>
@@ -220,7 +234,7 @@
 </article>
 
 <article id="recovery"><small>Astra 后 · 2026 年 11–12 月</small><h2>五、怎样判断失败，怎样利用失败记录？</h2>
-<p>先看 Mecka 如何用人工验收检验真机上的完成信号，再看 InSync 如何在训练时把执行后的状态偏差归到对应的规划回合。</p>
+<p class="pillarLead">具身 Agent 实现闭环恢复与后续训练的前提，是对任务成败作出可靠判定。Mecka 的 538 次真机评测显示，三个前沿模型自报完成的 222 次回合中，经人工独立复核仅 64.4% 属于完整成功；若直接以模型自报信号作为奖励或终止判据，将在重试与训练中引入系统性偏差。</p>
 <section class="reportPart" id="mecka-wetlabs"><h3>11 月 21 日 · Mecka WetLabs 的真机评测与完成判定</h3>
 <p>Mecka 用两套 YAM 双臂装置让三个模型各执行九项任务。每个模型每项原定 20 次，Qwen4 Max 缺两次记录，共纳入 538 次。每回合最多 20 次决策，评审独立判定完整成功、部分完成或失败。三个模型使用各自的推理设置。</p>
 <figure><video controls playsinline preload="none" width="1920" height="1080" poster="https://www.mecka.ai/blog/wetlab-three-models/assets/post-01.png?v=07edba29064d" aria-label="Mecka 从九项任务中为每个模型各选一次试验，共 27 段。动作以 12 倍速播放，模型思考和等待时间已剪去。"><source src="https://media.mecka.ai/wetlab-three-models/5a68f038b1650a3e3fe7ebd27cd8cad0ba4488692f68ce72fe3a8535b15f22c5/media/showcases/post-01.mp4" type="video/mp4"></source></video><figcaption>Mecka 从九项任务中为每个模型各选一次试验，共 27 段。动作以 12 倍速播放，模型思考和等待时间已剪去。</figcaption></figure>
@@ -249,7 +263,7 @@
 </article>
 
 <article id="efficiency"><small>Astra 后 · 2026 年秋冬</small><h2>六、通用模型应该参与每一步吗？</h2>
-<p>缩短机器人等待有三种途径。可以减少请求次数，可以加快单轮响应，也可以在特定任务中直接运行本地程序。下表把论文记录的三种量并排列出，空白项用破折号标记。</p>
+<p class="pillarLead">前沿通用模型单轮推理耗时通常在 6–19 秒量级，且单回合调用成本较高，难以直接承担高频底层控制。2026 年秋冬的效率优化主要沿三条路径展开：<strong>其一，降低调用频次（按需介入或单次生成多步代码单元）；其二，离线固化为本地可执行程序（CPU 低于 19 毫秒）；其三，通过仿真蒸馏训练低延迟学生模型（低于 1 秒）</strong>。</p>
 <div class="reportTable" tabindex="0" role="region" aria-label="调用次数、单次耗时与整项任务用时"><table><caption>调用次数、单次耗时与整项任务用时</caption><thead><tr><th scope="col">研究与试验条件</th><th scope="col">每回合调用模型</th><th scope="col">单次耗时</th><th scope="col">整项任务用时</th></tr></thead>
 <tbody>
 <tr><th scope="row">PyRUA-Lean · 仿真；两组均成功的回合</th><td>17.0 → 8.7 次，平均</td><td>—</td><td>—</td></tr>
@@ -346,8 +360,17 @@
 </section>
 </article>
 
-<article id="conclusion"><small>Astra 前后对读</small><h2>从接口设计到能力边界</h2>
-<p>Astra 前，研究逐步把技能选择、运动生成和跨步骤记忆交给语言模型。Astra 后，实验更关注固定接口以后，能力会在哪些任务和环境变化下失效，当场恢复或后续训练又能补回多少。</p>
+<article id="conclusion"><small>Astra 前后对读 · 2026 年底总结</small><h2>七、从接口设计到能力边界：可核查结论与待补检验协议</h2>
+<p>在统一真机分母、单回合耗时与调用成本口径下对照五层接口，截至 2026 年底可归纳四条可核查结论：</p>
+<ol>
+<li><strong>通用模型直接控制末端在宽容取放上表现稳定，但在精密接触与视角缺失条件下存在明显瓶颈：</strong>GPT-6 Astra 在方块入碗取得 19/20，而在同一装置的拼块入槽仅 2/20，RoboDojo 仿真插管为 0/50；在原成功 8/8 的布局上，仅保留右腕相机或反转笛卡尔坐标轴符号后，成功率分别降至 3/8 与 4/8。</li>
+<li><strong>模型自报完成信号不可直接作为真实成功标签或自动化奖励：</strong>Mecka 538 次真机评测中，三模型共 222 次自报完成，人工独立复核仅确认 143 次完整成功（64.4%），过程约束违规（如支架离桌）无法仅凭终帧识别；闭环纠错与后训练需引入独立状态校验器（如 InSync）。</li>
+<li><strong>上层编排的主要净收益体现在分布偏移与跨步记忆条件，而非标准同分布任务：</strong>固定同一 π₀.₅ 权重，标准 LIBERO 上纯策略（97.2%）与加入离线程序（96.1%）接近，但在四类偏移的 LIBERO-PRO 上后者将成功率由 58.6% 提升至 95.4%；在遮挡复原记忆任务中，Pigey 取得 5/5，单独策略为 0/5。</li>
+<li><strong>工程部署需将前沿通用模型移出高频控制回路，三条效率优化路径各有适用边界：</strong>单次生成多步代码单元可将调用次数减半（PyRUA-Lean 由 17.0 降至 8.7 次）；在具备示范且接触规律稳定的任务中，本地固化程序可将单次调用压至 CPU 低于 19 毫秒（Pixel Code Policy 19/20 对 π₀.₅ 5/20），但面对复杂接触（如以太网插接 0/4 对 10/17）仍需保留在线回退；仿真蒸馏学生模型（ZAP 6.2 秒对 Astra 19 秒、Fast-RUA 低于 1 秒）则用于承接高频在线决策。</li>
+</ol>
+<h3>尚待补齐的等预算真机检验协议</h3>
+<p>为公平比较纯 VLA、冻结 VLA 加编排层与通用模型／蒸馏学生三类架构，仍需在同一双臂硬件平台与混合任务集（同时涵盖宽容取放、精密插接与跨步记忆）上建立统一评测协议，同步报告<strong>完整成功率、单回合总耗时（含模型推理与等待）、每成功回合 API 与算力成本，以及人工复核与自报完成的一致率</strong>。</p>
+<h3>两组关键前后对读</h3>
 <h3>Inner Monologue 与 InSync：反馈用在执行还是训练</h3><p>Inner Monologue 在厨房真机试验中把技能执行结果送回规划器，帮助它当场重选操作。InSync 比较如何用执行后的状态偏差训练规划器，在 EB-ALFRED 仿真中对照整回合奖励和逐轮归因。两组实验分别检验当场重规划和训练后策略的表现。</p>
 <div class="reportRefs"><a href="#inner">Inner Monologue 的真机扰动</a> · <a href="#insync">InSync 的规划训练对照</a></div>
 <h3>Pigey 与 Toward Agentic Robotics：上层程序何时值得加？</h3><p>两者都冻结动作策略，再比较加上上层执行过程的表现。Pigey 在真机上展示了遮挡后复原布局；Toward Agentic Robotics 在标准 LIBERO 和四类偏移的 LIBERO-PRO 分别比较同一 π₀.₅。标准条件下成绩接近，发生偏移时上层程序的收益更大。Pigey 的真机记忆用例和后者的仿真分条件结果各有独立的验收设置。</p>

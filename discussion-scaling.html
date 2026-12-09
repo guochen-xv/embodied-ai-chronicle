@@ -5,15 +5,25 @@
 <nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
 </div></header>
 <main>
-<header><div class="topicMeta"><small>专题讨论 · Scaling · 资料截至 2026 年 11 月 30 日</small><div class="topicLinks"><a href="companies/gen.html#research-3">Generalist 企业专题</a></div></div>
+<header><div class="topicMeta"><small>专题讨论 · 训练规模 · 文献更新至 2026 年 11 月 30 日</small><div class="topicLinks"><a href="discussion-data.html">数据采集专题</a><a href="discussion-arms.html">跨机械臂专题</a><a href="companies/gen.html#research-3">Generalist 企业专题</a></div></div>
 <h1>扩大训练规模，何时能提高真机成功率？</h1>
-<p>Generalist 在真机盲测中把下游任务示范固定为 5.6 小时。用 33% 的预训练数据时，机器人平均成功率为 18%；用全部预训练数据时，成功率为 57%。离线评估则可以直接用一条留出的操作记录，测量模型预测的下一步动作与示范差了多少。2025 年 11 月的 GEN-0 报告把这两种结果同时公开。</p>
+<p>在语言与视觉大模型中，增加参数与语料通常会带来平滑可预测的损失下降；但在具身操作中，<strong>“验证集动作预测误差下降”并不自动等价于“真机闭环成功率提升”</strong>——环境与物体覆盖度、下游微调示范预算、人类与跨本体数据配比以及部分完成计分口径都会显著改变规模曲线的斜率。本文按数据多样性拆分、大模型真机盲测（GEN-0、GE-Act 2.0）、人类第一视角规模化（EgoScale）以及跨家庭零样本外推（Figure Index）四条主线，核查截至 2026 年底的规模化实验边界。</p>
 <div class="paired">
 <figure><a href="assets/research/generalist-ossification.webp"><img src="assets/research/generalist-ossification.webp" loading="lazy" alt="GEN-0 图 1。横轴是归一化预训练算力，纵轴是留出任务上的下一动作预测误差，越低越好。"></a><figcaption>GEN-0 图 1。横轴是归一化预训练算力，纵轴是留出任务上的下一动作预测误差，越低越好。　<a href="https://generalistai.com/blog/gen-0">作者原图与图注</a></figcaption></figure>
 <figure><a href="assets/research/generalist-real_robot_success_rate_scaling.webp"><img src="assets/research/generalist-real_robot_success_rate_scaling.webp" loading="lazy" alt="GEN-0 图 3。横轴是预训练数据占比，纵轴是真机平均任务成功率。左组固定任务数据，最右一柱另用了全量任务数据。"></a><figcaption>GEN-0 图 3。横轴是预训练数据占比，纵轴是真机平均任务成功率。左组固定任务数据，最右一柱另用了全量任务数据。　<a href="https://generalistai.com/blog/gen-0">作者原图与图注</a></figcaption></figure>
 </div>
-<nav class="reportToc" aria-label="专题目录"><a href="#diversity">样本与覆盖</a>　<a href="#gen0">GEN-0</a>　<a href="#ge-act">智元 GE-Act</a>　<a href="#human">人类数据</a>　<a href="#homes">陌生住宅</a></nav></header>
-<article id="diversity"><h2>重复采集同一任务，还是增加物体和场景的种类？</h2><section class="reportPart"><p>Lin 等人在 2024 年公开的实验中，将倒水、摆放鼠标这两项操作拆成三个可以独立改变的采集量：物体实例数、环境数，以及每一组物体和环境下的示范数。一只新杯子会改变抓取和倾倒条件，一张新桌面会改变背景；继续在原桌面用原杯子重复操作，主要增加同一条件下的轨迹变化。</p>
+<nav class="reportToc" aria-label="专题目录"><a href="#scaling-taxonomy">四维规模变量分类</a><a href="#diversity">一、样本与覆盖</a><a href="#gen0">二、GEN-0</a><a href="#ge-act">三、智元 GE-Act</a><a href="#human">四、人类数据</a><a href="#homes">五、陌生住宅与结论</a></nav></header>
+
+<article id="scaling-taxonomy"><h2>问题界定：决定具身规模曲线的四个独立变量</h2><section class="reportPart">
+<p class="pillarLead">比较不同团队发布的“Scaling Law”曲线时，必须先拆清曲线横轴究竟在放大哪一种资源，以及纵轴测量的是离线动作误差、分步得分还是整回合真机独立完成率：</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="具身规模化实验四维变量对照表"><table><thead><tr><th scope="col">规模化维度</th><th scope="col">代表实验</th><th scope="col">控制变量与放大对象</th><th scope="col">关键边际规律与评测陷阱</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#diversity">一、环境/物体覆盖 vs. 重复轨迹</a></th><td>Lin 等（2024）、GO-1（2025）</td><td>固定总轨迹数，对比增加物体实例/任务数与重复同一场景采集</td><td>单组环境重复约 50 条后收益趋平（400/800/1,600 条平台）；等量下跨任务抽样比单任务集中高约 0.10 步进分</td></tr>
+<tr><th scope="row"><a href="#gen0">二、算力与预训练语料规模</a></th><td>GEN-0（27 万小时）、GE-Act 2.0（3 万小时）</td><td>固定下游微调预算（GEN-0 5.6 小时）或直接零样本评测（GE-Act 2.0）</td><td>GEN-0 真机平均成功率从 6% 升至 57%（全任务微调达 79%）；GE-Act 2.0 扩 100 倍提升 17.7–27.0 个百分点，但高难度项仍为 0/10</td></tr>
+<tr><th scope="row"><a href="#human">三、人类与手持数据预训练</a></th><td>EgoScale（20,854 小时）、小米/Sunday</td><td>按 1k–20k 小时放大第一视角人手动作，后训练仅给 1 条真机示范</td><td>验证损失对数线性下降（^2=0.9983$），真机分步得分由 0.30 升至 0.71（非整回合完成率；手持 UMI 细节见<a href="discussion-arms.html#industry-umi">跨机械臂专题</a>）</td></tr>
+<tr><th scope="row"><a href="#homes">四、离线损失外推与未见住宅泛化</a></th><td>Figure Index（4 档嵌套集 + 30 户住宅盲测）</td><td>用小规模运行预测大规模动作预测损失，并在 30 户陌生住宅测整项完成率</td><td>Index 预训练将平均整项成功率从 9% 提至 56%；但跨中间规模的住宅整项成功率外推公式尚缺中间档位实测</td></tr>
+</tbody></table></div>
+</section></article>
+<article id="diversity"><h2>一、数据构成消融：重复采集同一任务，还是增加物体与场景覆盖？</h2><section class="reportPart"><p>Lin 等人在 2024 年公开的实验中，将倒水、摆放鼠标这两项操作拆成三个可以独立改变的采集量：物体实例数、环境数，以及每一组物体和环境下的示范数。一只新杯子会改变抓取和倾倒条件，一张新桌面会改变背景；继续在原桌面用原杯子重复操作，主要增加同一条件下的轨迹变化。</p>
 <p>图 7 中，固定 8、16、32 组环境与物体时，归一化任务得分分别在约 400、800、1,600 条示范附近趋平。在各自测过的范围内，每组约 50 条之后，继续重复采集的边际收益已经很小。换一批物体或环境，曲线仍可能上升。论文共收集四万余条示范、进行了超过一万五千次真机执行，这两个数覆盖整项研究。</p>
 <figure><a href="assets/scaling/lin7.svg"><img src="assets/scaling/lin7.svg" loading="lazy" alt="Lin 等，图 7。比较右侧各条曲线变平的位置。纵轴按任务步骤给分；表 1 另报四项任务在八个陌生环境中的完整成功率。"></a><figcaption>Lin 等，图 7。比较右侧各条曲线变平的位置。纵轴按任务步骤给分；表 1 另报四项任务在八个陌生环境中的完整成功率。　<a href="https://arxiv.org/html/2410.18647v1#S4.F7">作者原图与图注</a></figcaption></figure>
 <p>离线指标也会受测试条件影响。附录图 17 中，只换测试物体时，动作均方误差与真机得分的相关性较弱；同时更换环境和物体时，两者的相关性明显增强。同一研究已经给出了两种不同的误差—表现关系。</p>
@@ -22,7 +32,7 @@
 <p>2025 年 7 月的 GO-1 实验从同一语料取两个等量子集。一组集中在与下游相关的 10% 任务，另一组从每项任务抽 10% 回合。用四项真机操作测试，后者的平均归一化得分高约 0.10。每项任务都测原场景、换物体和环境、加入视觉干扰三种条件，每种试十次。按操作步骤给 0、0.5 或 1 分，因此这里的差值包含部分完成。</p>
 <figure><a href="assets/scaling/go1.webp"><img src="assets/scaling/go1.webp" loading="lazy" alt="GO-1 图 4。四项任务为擦桌、叠短裤、倒水和做三明治。比较 10% Task 与 10% Episode 可以单独观察采样方式。"></a><figcaption>GO-1 图 4。四项任务为擦桌、叠短裤、倒水和做三明治。比较 10% Task 与 10% Episode 可以单独观察采样方式。　<a href="https://arxiv.org/html/2507.06219v1#S3.F4">作者原图与图注</a></figcaption></figure>
 <p class="reportRefs"><a href="https://arxiv.org/html/2507.06219v1#S3.F5">GO-1 图 5 · 保留任务多样性后的数据规模实验</a></p></section></article>
-<article id="gen0"><h2>GEN-0 的误差曲线和真机盲测</h2><section class="reportPart"><p>GEN-0 的公开语料超过 27 万小时真实操作。团队在图 1 把 7B 配置的预训练算力记为 1，在完全留出的一项长程操作上测下一动作误差。1B 配置较早进入平台，6B 与 7B 在相应区间仍有改善。作者将其称为模型容量的阈值。该实验只覆盖所测模型和训练配方，阈值能否移到其他架构上须另测。</p>
+<article id="gen0"><h2>二、算力与预训练规模：GEN-0 的误差曲线与真机盲测</h2><section class="reportPart"><p>GEN-0 的公开语料超过 27 万小时真实操作。团队在图 1 把 7B 配置的预训练算力记为 1，在完全留出的一项长程操作上测下一动作误差。1B 配置较早进入平台，6B 与 7B 在相应区间仍有改善。作者将其称为模型容量的阈值。该实验只覆盖所测模型和训练配方，阈值能否移到其他架构上须另测。</p>
 <h3>十六组任务上的离线结果</h3>
 <p>图 2 从不同预训练数据子集得到的检查点出发，在十六组语言条件任务上做联合微调。上图画验证损失，下方每格画一组任务的动作预测误差，包含搭积木和快餐装袋。图 4 进一步以预训练动作轨迹数为横轴，拟合微调后趋于稳定的下一动作误差。横轴在这里已从图 1 的算力换成轨迹数。</p>
 <figure><a href="assets/scaling/gen2.webp"><img src="assets/scaling/gen2.webp" loading="lazy" alt="GEN-0 图 2。颜色区分预训练数据预算。十六个小图各自追踪后训练期间的动作预测误差。"></a><figcaption>GEN-0 图 2。颜色区分预训练数据预算。十六个小图各自追踪后训练期间的动作预测误差。　<a href="https://generalistai.com/blog/gen-0">作者原图与图注</a></figcaption></figure>
@@ -33,22 +43,22 @@
 <figure><video controls playsinline preload="none" aria-label="GEN-0 装相机套件，俯视原片。脱袋、入盒、合盖和插入盒舌发生在同一回合；平均完成率见图 3。"><source src="https://generalistai.com/assets/pages/blog/gen-0/assets/camera_pack_top.mp4" type="video/mp4"></video><figcaption>GEN-0 装相机套件，俯视原片。脱袋、入盒、合盖和插入盒舌发生在同一回合；平均完成率见图 3。　<a href="https://generalistai.com/blog/gen-0">作者发布页</a></figcaption></figure>
 <p>数据来源也改变下游表现。表 1 比较八种预训练配置，分别考察灵巧任务、行业流程和泛化任务。操作方式更自由的数据可能容纳多种合理动作，对单条示范的均方误差和对动作分布的评估会给出不同排序。采购记录即使都有一千小时，仍须说明采了哪些行为、用什么指标验收。</p>
 <p class="reportRefs"><a href="https://generalistai.com/blog/gen-0">Generalist 首发报告 · 图 1–4、表 1</a> · <a href="companies/gen.html#research-3">Generalist 企业时间线</a></p></section></article>
-<article id="ge-act"><h2>两种本体上的四档训练数据</h2><section class="reportPart"><p>智元 GE-Act 2.0 把联合训练数据分为四档。每次取对应训练运行的最后一个检查点，不为某项测试另选权重。统一在 100 项操作上评估，覆盖 20 组技能，并留出场景、物体配置或光照等测试条件。每项任务、每种本体、每个数据规模试十次，因此表中每个平均值对应 1,000 次真机执行。</p>
+<article id="ge-act"><h2>三、跨本体数据缩放：智元 GE-Act 2.0 的四档联合训练对照</h2><section class="reportPart"><p>智元 GE-Act 2.0 把联合训练数据分为四档。每次取对应训练运行的最后一个检查点，不为某项测试另选权重。统一在 100 项操作上评估，覆盖 20 组技能，并留出场景、物体配置或光照等测试条件。每项任务、每种本体、每个数据规模试十次，因此表中每个平均值对应 1,000 次真机执行。</p>
 <div class="reportTable" role="region" tabindex="0" aria-label="GE-Act 2.0 · 100 项任务平均成功率"><table><caption>GE-Act 2.0 · 100 项任务平均成功率</caption><thead><tr><th scope="col">测试本体</th><th scope="col">300 小时</th><th scope="col">1,200 小时</th><th scope="col">5,000 小时</th><th scope="col">30,000 小时</th></tr></thead><tbody><tr><th scope="row">G1-OP</th><td>17.1%</td><td>22.6%</td><td>27.3%</td><td>44.1%</td></tr><tr><th scope="row">G2-90D</th><td>13.4%</td><td>21.0%</td><td>23.5%</td><td>31.1%</td></tr></tbody></table></div>
 <figure><a href="assets/research-media/agibot/ge2-fig.webp"><img src="assets/research-media/agibot/ge2-fig.webp" loading="lazy" alt="GE-Act 2.0 图 8。上方方格保留 G1-OP 的逐任务结果，下方按技能分组；每个任务只有十次试验，单项成功率以十个百分点为一档。"></a><figcaption>GE-Act 2.0 图 8。上方方格保留 G1-OP 的逐任务结果，下方按技能分组；每个任务只有十次试验，单项成功率以十个百分点为一档。　<a href="https://arxiv.org/html/2609.05588v1#S5.F8">作者原图与图注</a></figcaption></figure>
 <p>G1-OP 占联合训练数据的一半以上，G2-90D 少于 2%，两者都在训练语料中出现。数据扩为一百倍，平均成功率分别提高 27.0 和 17.7 个百分点。分项并不齐步上升：用勺子搅水在 G1-OP 四档均为 0/10。GEN-0 的图 3 是固定任务微调预算后的评估，智元这里直接评联合训练权重。两组实验都观察到了真机收益，各自的曲线斜率依赖本体、任务和适配协议。</p>
 <p class="reportRefs"><a href="https://arxiv.org/html/2609.05588v1#A3.T8">表 8 · 逐任务与试验协议</a> · <a href="companies/agi.html#ge-act-2">智元企业时间线</a></p></section></article>
-<article id="human"><h2>人类示范增加后，目标机器人还要采什么？</h2><section class="reportPart"><p>人类视频的一小时可以只含像素，也可以同时记录腕部位姿和手指动作。NVIDIA 的 EgoScale 属于后者。团队收集了 20,854 小时带动作的人类第一视角数据，按 1,000、2,000、4,000、10,000 和约 20,000 小时分别预训练。图 5 的规模实验跳过人机对齐的中期训练，将各个检查点直接用于下游后训练。</p>
+<article id="human"><h2>四、非本体数据规模化：人类第一视角动作与手持采集</h2><section class="reportPart"><p>人类视频的一小时可以只含像素，也可以同时记录腕部位姿和手指动作。NVIDIA 的 EgoScale 属于后者。团队收集了 20,854 小时带动作的人类第一视角数据，按 1,000、2,000、4,000、10,000 和约 20,000 小时分别预训练。图 5 的规模实验跳过人机对齐的中期训练，将各个检查点直接用于下游后训练。</p>
 <figure><a href="assets/scaling/ego5.svg"><img src="assets/scaling/ego5.svg" loading="lazy" alt="EgoScale 图 5。左、中两图测人手动作验证损失；右图测后训练后的真机任务完成得分。在所测范围内，平均得分由 0.30 升至 0.71。"></a><figcaption>EgoScale 图 5。左、中两图测人手动作验证损失；右图测后训练后的真机任务完成得分。在所测范围内，平均得分由 0.30 升至 0.71。　<a href="https://arxiv.org/html/2602.16710v1#S3.F5">作者原图与图注</a></figcaption></figure>
 <p>图 5 中间的对数线性拟合报告 R² = 0.9983，拟合对象是验证损失。右图允许分步计分，例如完成抓取但未完成最终放置仍可得分。作者使用两个训练随机种子，真机试验设置见附录的各任务协议。不能把右图的 0.71 读成 71% 的回合独立完成。</p>
 <p>图 6 换了实验。作者加入人机对齐的中期训练，后训练时每项新任务只给一条机器人示范，同时每种物体还配 100 条对齐的人类轨迹。“一条”描述省下来的目标机器人示范，这 100 条仍是该设置使用的监督。</p>
 <figure><a href="assets/scaling/ego6.webp"><img src="assets/scaling/ego6.webp" loading="lazy" alt="EgoScale 图 6。比较对齐训练与目标任务适配条件。图 5 的五档小时数和图 6 的单示范属于不同实验。"></a><figcaption>EgoScale 图 6。比较对齐训练与目标任务适配条件。图 5 的五档小时数和图 6 的单示范属于不同实验。　<a href="https://arxiv.org/html/2602.16710v1#S3.F6">作者原图与图注</a></figcaption></figure>
 <figure><video controls playsinline preload="none" aria-label="EgoScale 真机卷衣，作者发布的 8 倍速画面。灵巧手需要依次拾起、卷动和放下衣物。"><source src="https://research.nvidia.com/labs/gear/egoscale/videos/shirt_8x.mp4" type="video/mp4"></video><figcaption>EgoScale 真机卷衣，作者发布的 8 倍速画面。灵巧手需要依次拾起、卷动和放下衣物。　<a href="https://research.nvidia.com/labs/gear/egoscale/">作者发布页</a></figcaption></figure>
-<h3>手持夹爪和同构手套记录了什么？</h3>
-<p>小米 Robotics-1 在 1,700 多个场景采集超过十万小时 UMI 示范。手持装置保留与操作相对应的运动轨迹；到目标机器人上训练时，仍混入超过 7,200 小时自采真机数据及其他来源。手机装盒、打印机补纸、装洗衣机与装箱四项新任务平均各用不到十小时真机示范，团队报告平均成功率 75%，同预算 π₀.₅ 为 40%。两组使用的基础模型和既有训练数据不同，这 35 个百分点衡量整套方案。</p>
-<p>Sunday 将对齐提前到设备设计。人戴的 Skill Capture Glove 与 Memo 的手采用对应的接触几何和传感器布局，戴手套的示范保留了拿住盘子和松手的时刻。ACT-1 的“Zero Robot Data”指训练没有使用机器人遥操作轨迹。原报告给出了数据转换率及真机录像，跨家庭的总尝试次数未列出。用这两家公司的公开结果，目前无法换算一小时手套、UMI 和真机轨迹的替代比例。</p>
+<h3>跨装置规模配比：海量手持与同构手套能否替代目标机采数？</h3>
+<p>在从大规模手持采集向目标机迁移时，规模收益高度依赖“无本体预训练 + 少量目标机后训练”的配比（关于手持夹爪硬件原理与腾讯 Hy-UMI 对照详见<a href="discussion-data.html#portable">数据采集专题</a>与<a href="discussion-arms.html#industry-umi">跨机械臂专题</a>）。小米 Robotics-1 在 1,700 多个场景累积逾 10 万小时 UMI 示范后，仍在后训练混入超过 7,200 小时自采真机数据；在手机装盒、打印机补纸等四项新任务上，平均每项仅用不到 10 小时目标机示范即取得 75% 平均成功率（同微调预算下的 π₀.₅ 为 40%，该 35 个百分点反映整套数据与底座差异）。</p>
+<p>Sunday 则通过硬件同构（Skill Capture Glove 与 Memo 机械手保持一致的接触几何与传感器布局）省去目标机器人遥操作轨迹，以“Zero Robot Data”在跨家庭场景训练 ACT-1。但现有公开材料均未在固定总采数成本下交换手套、UMI 与真机轨迹的比例，尚无法给出三者之间的等效换算系数。</p>
 <p class="reportRefs"><a href="https://robotics.xiaomi.com/xiaomi-robotics-1.html">小米 · 数据与目标任务实验</a> · <a href="https://www.sunday.ai/blog/no-robot-data">Sunday · 手套与数据转换</a> · <a href="companies/nv.html#egoscale">NVIDIA 企业时间线</a></p></section></article>
-<article id="homes"><h2>从动作预测到陌生住宅的整项成功率</h2><section class="reportPart"><p>在陌生住宅整理客厅，清走四件玩具而留下第五件，这一轮按失败计。Figure 在湾区 30 户未见住宅评估整理玩具、叠毛巾和铺床，屋内使用住户自己的物品。三项任务分别在其他地点采集任务数据并适配，每项使用固定检查点。住宅与物品是新条件，家务类型此前已经学过。</p>
+<article id="homes"><h2>五、外推边界与结论：从离线预测损失到陌生住宅整项成功率</h2><section class="reportPart"><p>在陌生住宅整理客厅，清走四件玩具而留下第五件，这一轮按失败计。Figure 在湾区 30 户未见住宅评估整理玩具、叠毛巾和铺床，屋内使用住户自己的物品。三项任务分别在其他地点采集任务数据并适配，每项使用固定检查点。住宅与物品是新条件，家务类型此前已经学过。</p>
 <figure><a href="assets/research-media/hardware/fig-2-0.webp"><img src="assets/research-media/hardware/fig-2-0.webp" loading="lazy" alt="Figure 图 1。固定架构、下游任务数据和评测协议，从头训练的策略平均整项成功率为 9%，Index 预训练后为 56%。"></a><figcaption>Figure 图 1。固定架构、下游任务数据和评测协议，从头训练的策略平均整项成功率为 9%，Index 预训练后为 56%。　<a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization">作者原图与图注</a></figcaption></figure>
 <p>公司还以四个嵌套的 Index 子集做了另一组实验：预训练数据量跨越八倍，固定模型大小、下游训练数据和留出集，用较小运行预测最大运行的动作预测损失。这提供了一次可核查的跨规模预测。住宅实验则只比较两种初始化；30 是住宅数，图 1 未逐柱列出每项任务的试验分母。这两项实验合起来仍不足以推算下一次数据翻倍后会有多少户能独立做完。</p>
 <figure><video controls playsinline preload="none" aria-label="Figure 公布的现场复位片段。物体的位置和朝向随回合改变，两种策略遵循相同的复位协议。"><source src="https://videos.ctfassets.net/qx5k8y1u9drj/2QJpTc21jVGwJDgR7izDlQ/68a7d5871785f87a8edb28fc8cd83ad6/Chaotic_Reset_x3_91726B.mp4" type="video/mp4"></video><figcaption>Figure 公布的现场复位片段。物体的位置和朝向随回合改变，两种策略遵循相同的复位协议。　<a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization">作者发布页</a></figcaption></figure>

@@ -62,8 +62,9 @@ body.reading-event{overflow:hidden}
 .annalRecord time{font:600 13px var(--mono);color:var(--rust)}
 .annalRecord .reportRefs{margin-top:.8em}
 .annalExhibit{margin:1em 0 2em;max-width:860px}
-.annalExhibit img,.annalExhibit video{display:block;width:auto;max-width:100%;height:auto;max-height:550px}
-.annalExhibit video{width:min(100%,760px)}
+.annalExhibit img,.annalExhibit video,.annalExhibit iframe{display:block;width:auto;max-width:100%;height:auto;max-height:550px}
+.annalExhibit video,.annalExhibit iframe{width:min(100%,760px)}
+.annalExhibit iframe{aspect-ratio:16/9;border:0}
 .annalExhibit figcaption{font-size:13px;line-height:1.6;color:var(--dim);margin-top:.6em}
 .annalReport .articleHead h1,.annalRecord h3{overflow-wrap:anywhere}
 @media(max-width:700px){.eraNav button{min-width:128px}.annalReport .readerTools{flex-wrap:wrap}.annalRecord .evidence{max-width:100%}}
@@ -75,6 +76,7 @@ body.reading-event{overflow:hidden}
 .annalReport .section>.annalExhibit{max-width:960px;margin:22px auto 32px}
 .annalReport .section>.annalExhibit :is(img,video){display:block;margin-inline:auto;max-height:min(72vh,710px);max-width:100%;width:auto;object-fit:contain}
 .annalReport .section>.annalExhibit video{width:100%}
+.annalReport .section>.annalExhibit iframe{display:block;margin-inline:auto;width:100%;max-width:860px;aspect-ratio:16/9;border:0}
 .annalReport .section>.annalExhibit figcaption{text-align:center}
 @media(max-width:700px){.annalReport .annalCover :is(img,video){max-height:350px}.annalReport .section>.annalExhibit figcaption{text-align:left}}
 
@@ -146,4 +148,31 @@ html:lang(en) .timelineHead .eraNav button{min-width:140px}
 .demoBadge{display:inline-flex;align-items:center;padding:1px 5px;border-radius:3px;background:#efeae0;border:1px solid var(--rule);font:600 10px var(--mono);color:var(--rust);line-height:1.35}
 .demoJump{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:3px;border:1px solid var(--rust);background:var(--lightrust);color:var(--rust);font-size:11px;font-weight:600}
 .demoJump:hover{background:#e7d5c5}
+
+/* Academic structured brief, comparison table, and mechanistic bullet list */
+.annalBrief{margin:0 0 28px}
+.briefGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.briefItem{background:var(--card);border:1px solid var(--rule);border-top:2px solid var(--blue);border-radius:3px;padding:13px 16px}
+.briefItem:nth-child(3),.briefItem:nth-child(4){border-top-color:var(--rust)}
+.briefItem dt{font:700 12px var(--mono);letter-spacing:.04em;color:var(--blue);margin-bottom:6px}
+.briefItem:nth-child(3) dt,.briefItem:nth-child(4) dt{color:var(--rust)}
+.briefItem dd{margin:0;font-size:14px;line-height:1.72;color:var(--ink)}
+.annalCompare{margin:0 0 28px}
+.compareWrap{overflow-x:auto;border:1px solid var(--rule);border-radius:3px;background:var(--card)}
+.compareTable{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.62;font-variant-numeric:tabular-nums}
+.compareTable th,.compareTable td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+.compareTable thead th{background:#efeee6;font-weight:700;color:var(--ink);white-space:nowrap}
+.compareTable tbody tr:last-child td{border-bottom:0}
+.compareTable tbody td:first-child{font-weight:650;color:var(--blue);white-space:nowrap}
+.mechanismList{margin:12px 0 18px;padding:0;list-style:none;display:grid;gap:9px}
+.mechanismList li{position:relative;padding:10px 14px 10px 18px;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--blue);border-radius:2px;font-size:14.5px;line-height:1.76}
+.mechanismList .pointLabel{font-weight:700;color:var(--ink)}
+.mechanismList .pointLabel::after{content:" — ";color:var(--dim);font-weight:400}
+.mechanismList .pointBody{color:var(--ink)}
+@media(max-width:700px){
+ .briefGrid{grid-template-columns:1fr}
+ .compareTable{font-size:12.5px}
+ .compareTable th,.compareTable td{padding:8px 10px}
+ .mechanismList li{padding:9px 12px;font-size:14px}
+}
 .demoJump small{font-family:var(--mono);font-size:10px;opacity:.85}

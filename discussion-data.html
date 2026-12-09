@@ -22,11 +22,22 @@
 <header class="top"><div class="navwrap"><a class="brand" href="index.html#timeline" data-home><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
 </div></header>
-<main><header><div class="topicMeta"><small>专题讨论 · 数据采集</small></div>
+<main><header><div class="topicMeta"><small>专题讨论 · 数据采集 · 文献更新至 2026 年 11 月</small><div class="topicLinks"><a href="discussion-scaling.html">训练规模专题</a><a href="discussion-arms.html">跨机械臂专题</a><a href="discussion-simulation.html">机器人仿真专题</a></div></div>
 <h1>机器人示范数据：从遥操作到人类视频</h1>
-<p>机器人操作示范通常包含观测、动作和两者的时间对应。采集接口决定哪些量可以直接测量，哪些需要从人体运动或视频中估计。本文按真机示教与遥操、手持采集、人类动作迁移、视频合成四组讨论。</p><nav class="reportToc" aria-label="专题目录"><a href="#robot">真机示教与遥操作</a><a href="#handheld">手持设备与真机数据</a><a href="#human">人类动作与机器人学习</a><a href="#synthesis">人类视频生成机器人示范</a></nav>
+<p>机器人操作示范的本质是建立<strong>视觉观测与物理执行动作的时间对齐</strong>。随着采集接口从机器人本体逐步向人类日常环境外推，核心工程权衡落在<strong>动作标签保真度（力控与可达性）</strong>与<strong>单位小时采集通量及场景覆盖面</strong>之间：真机遥操作（ALOHA、DROID）直接记录关节与接触意图，但受制于设备搬运与复位耗时；手持设备（UMI、Dobb-E）将采集脱离本体，却引入延迟补偿与可达性约束；人类动作与视频生成（EgoScale、GR00T 2、RoboTryOn、DexEngine）进一步释放海量互联网与第一视角视频，但必须经过运动学重定向与物理接触修正才能落地真机。</p>
+<nav class="reportToc" aria-label="专题目录"><a href="#data-taxonomy">四层采集接口对比</a><a href="#robot">一、真机示教与遥操作</a><a href="#handheld">二、手持设备与真机数据</a><a href="#human">三、人类动作与机器人学习</a><a href="#synthesis">四、人类视频生成机器人示范</a><a href="#data-conclusions">五、结论与等预算协议</a></nav>
 </header>
-<article id="robot"><h2>真机示教与遥操作</h2><section class="reportPart"><h3 id="hand-guide">拖动示教与重力补偿</h3>
+
+<article id="data-taxonomy"><h2>问题界定：四类示范采集接口的保真度与通量权衡</h2><section class="reportPart">
+<p class="pillarLead">衡量不同数据采集管线的工程价值，不能只看原始录制小时数，而要拆解<strong>动作信号是否直接可测、采集能否脱离真机硬件，以及下游训练仍需多少目标机器人遥操作配比</strong>。下表按自动化与脱离本体的程度归纳四类采集范式：</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="四类机器人示范采集接口对照表"><table><thead><tr><th scope="col">采集范式</th><th scope="col">代表系统</th><th scope="col">观测与动作记录方式</th><th scope="col">采集通量与核心瓶颈</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#robot">一、真机示教与遥操作</a></th><td>Baxter 拖动、SpaceMouse、RoboTurk、ALOHA、Open-TeleVision</td><td>真机相机 + 关节/末端指令与实际状态同步采样（10–50 Hz）</td><td>动作与力控意图最保真（如 ALOHA 主从偏差），但受限于真机台数、复位耗时与 VR 延迟</td></tr>
+<tr><th scope="row"><a href="#handheld">二、手持夹爪与便携采数</a></th><td>Grasping in the Wild、Dobb-E、UMI、DROID</td><td>腕部/手机相机 + 6-DoF 追踪与夹爪开度（UMI 约 444 条/时 vs. SpaceMouse 140 条/时）</td><td>脱离机器人即可进家庭采集，但依赖真机延迟补偿（69/120 → 105/120）与硬件几何对齐（详见<a href="discussion-arms.html#rdt2">跨机械臂专题</a>）</td></tr>
+<tr><th scope="row"><a href="#human">三、人类动作直接迁移</a></th><td>DexPilot、HumanPlus、MimicPlay、EgoMimic、GR00T 2</td><td>视觉姿态追踪或第一视角+手套动捕（如 EgoScale 20,854 小时）</td><td>可直接利用人类自然操作，但存在人手—机械手自由度与遮挡差，仍需真机自由操作或对齐数据</td></tr>
+<tr><th scope="row"><a href="#synthesis">四、人类视频合成机器人数据</a></th><td>Mitty、RoboEdit、EgoMatrix、RoboTryOn、DexEngine</td><td>视频扩散外观转换或三维接触重建 + 物理仿真修正/逆动力学</td><td>无需目标任务遥操作即可跨本体生成（OpenArm 3.1% → 73.0%），但闭环成功率显著低于开环回放</td></tr>
+</tbody></table></div>
+</section></article>
+<article id="robot"><h2>一、真机示教与遥操作：最保真的接触意图与硬件通量上限</h2><section class="reportPart"><h3 id="hand-guide">拖动示教与重力补偿</h3>
 <p>重力补偿让操作者能直接拖动机器人的手臂。Rethink Robotics 的 Baxter 示例记录时间戳、关节位置和夹爪位置，示教者用腕部按钮开合夹爪，记录可直接用于同一机器人回放。若要用这类示范学习闭环策略，还要同步记录相机或其他观测，并覆盖物体位置等任务变化。</p>
 <figure><a href="assets/collection-media/hand-guiding.webp"><img src="assets/collection-media/hand-guiding.webp" alt="HumanPlus 论文图 5 左图。操作者直接扶住实体机器人的双臂，在被动模式下调整姿态。" loading="lazy"></a><figcaption>HumanPlus 论文图 5 左图。操作者直接扶住实体机器人的双臂，在被动模式下调整姿态。　<a href="https://arxiv.org/html/2406.10454v1#S7.F5">图像出处</a></figcaption></figure>
 <p class="reportRefs"><a href="https://github.com/RethinkRobotics/baxter_examples/blob/master/scripts/joint_recorder.py">Baxter · 零重力模式与记录程序</a> · <a href="https://www.universal-robots.com/manuals/EN/HTML/SW5_19/Content/prod-usr-man/complianceUR5e/H_g5_sections/firstuse/Freedrive_ur20_en.htm">Universal Robots · Freedrive 文档</a></p>
@@ -47,8 +58,8 @@
 <figure><video controls playsinline preload="none" aria-label="Open Teach · 头显透视下装篮并提起篮子，作者发布的 4 倍速录像。"><source src="https://open-teach.github.io/mfiles/videos/passthrough/passthrough_basket_4x.mp4" type="video/mp4"></video><figcaption>Open Teach · 头显透视下装篮并提起篮子，作者发布的 4 倍速录像。　<a href="https://open-teach.github.io/">作者原片</a></figcaption></figure>
 <figure><video controls playsinline preload="none" poster="assets/collection-media/television.webp" aria-label="Open-TeleVision · 遥操作双手将耳塞装入小盒。"><source src="https://robot-tv.github.io/resources/clips/tele/earplug.mp4" type="video/mp4"></video><figcaption>Open-TeleVision · 遥操作双手将耳塞装入小盒。　<a href="https://robot-tv.github.io/">作者原片</a></figcaption></figure>
 <p class="reportRefs"><a href="https://arxiv.org/html/2403.07870v1">Open Teach · 系统与真机任务</a> · <a href="https://arxiv.org/html/2407.01512v1#S1.F2">Open-TeleVision · 头显和机器人间的数据流</a></p></section></article>
-<article id="handheld"><h2>手持设备与真机数据</h2><section class="reportPart"><h3 id="portable">2019–2024 · 手持抓取器、Dobb-E 与 UMI</h3>
-<p>Grasping in the Wild 已用手持工具采集六自由度抓取示范。Dobb-E 将 iPhone 固定在取物夹上，采集彩色图像、深度和手机位姿，在 22 户家庭获得 5,620 条示范。UMI 用腕部鱼眼相机与视觉惯性定位恢复夹爪轨迹，估计开口宽度，并让策略预测相对末端位姿。这类工具使采集脱离目标机器人，但仍需要检查可达性、夹爪几何和执行时序。</p>
+<article id="handheld"><h2>二、手持设备与大规模真机采数：脱离本体与现场扩展</h2><section class="reportPart"><h3 id="portable">2019–2024 · 手持抓取器、Dobb-E 与 UMI</h3>
+<p>Grasping in the Wild 已用手持工具采集六自由度抓取示范。Dobb-E 将 iPhone 固定在取物夹上，采集彩色图像、深度和手机位姿，在 22 户家庭获得 5,620 条示范。UMI 用腕部鱼眼相机与视觉惯性定位恢复夹爪轨迹，估计开口宽度，并让策略预测相对末端位姿。这类工具使采集脱离目标机器人，但仍需要检查可达性、夹爪几何和执行时序（关于海量 UMI 数据的预训练规模效应见<a href="discussion-scaling.html#human">训练规模专题</a>，关于 UMI 末端硬件对齐如何取代跨臂算法适配见<a href="discussion-arms.html#rdt2">跨机械臂专题</a>）。</p>
 <figure><video controls playsinline preload="none" poster="assets/yearbook-media/teaching-dobbpic.webp" aria-label="Dobb-E 的 The Stick，手机与取物夹一起运动。"><source src="https://dobb-e.com/mfiles/stick_loop_compressed.mp4" type="video/mp4"></video><figcaption>Dobb-E 的 The Stick，手机与取物夹一起运动。　<a href="https://dobb-e.com/">作者原片</a></figcaption></figure>
 <div class="collectionPair"><figure><video controls playsinline preload="none" poster="assets/umi-hardware.webp" aria-label="UMI · 手持夹爪采集摆杯示范。"><source src="https://umi-gripper.github.io/videos/teaser_data_collection_cup.mp4" type="video/mp4"></video><figcaption>UMI · 手持夹爪采集摆杯示范。　<a href="https://umi-gripper.github.io/">作者原片</a></figcaption></figure><figure><video controls playsinline preload="none" poster="assets/yearbook-media/demonstrations-umi-7.webp" aria-label="UMI · 摆杯策略在真机上的执行。"><source src="https://umi-gripper.github.io/videos/task_cup_arrangement_1x_compressed.mp4" type="video/mp4"></video><figcaption>UMI · 摆杯策略在真机上的执行。　<a href="https://umi-gripper.github.io/">作者原片</a></figcaption></figure></div>
 <p>UMI 图 11 把复位和故障处理计入 15 分钟的采集时间。摆杯样本数为徒手 231、UMI 111、SpaceMouse 35。另一个实验固定策略，只改变真机上的延迟补偿，投掷成功率由 105/120 变为 69/120。前一项测采集吞吐，后一项测执行时序。</p>
@@ -57,7 +68,7 @@
 <h3 id="droid">2024 · DROID 在真实环境采集机器人轨迹</h3>
 <p>DROID 将配有腕部相机的 Franka、两台外部相机和 Quest 2 遥操作设备装到移动桌上。13 家机构在 564 个场景记录约 7.6 万条轨迹、350 小时。真机数据提供操作者指令和机器人执行后的状态；扩展到新环境需要搬运与重新布置设备。</p>
 <figure><a href="assets/yearbook-media/teaching-droidfig.webp"><img src="assets/yearbook-media/teaching-droidfig.webp" alt="DROID 图 1。移动桌、机器人、相机与遥操作设备。" loading="lazy"></a><figcaption>DROID 图 1。移动桌、机器人、相机与遥操作设备。　<a href="https://arxiv.org/html/2403.12945v1#S3.F1">图像出处</a></figcaption></figure></section></article>
-<article id="human"><h2>人类动作与机器人学习</h2><section class="reportPart"><h3 id="shadow">2019–2024 · DexPilot 与 HumanPlus：机器人实时跟随</h3>
+<article id="human"><h2>三、人类动作与机器人学习：从实时跟随到离线动作对齐</h2><section class="reportPart"><h3 id="shadow">2019–2024 · DexPilot 与 HumanPlus：机器人实时跟随</h3>
 <p>DexPilot 用视觉追踪徒手动作，将相对指尖距离等约束映射到四指机械手。机器人与人同步运动，操作物体的是机械手。HumanPlus 用一台 RGB 相机估计人体与手部姿态，再经重定向和低层控制驱动实体人形机器人。团队用这种方式采集真机示范，并另行训练自主策略。实时跟随录像与自主执行结果因此需要分开读。</p>
 <figure><a href="assets/yearbook-media/teaching-dexdemo.webp"><img src="assets/yearbook-media/teaching-dexdemo.webp" alt="DexPilot 论文原图。操作者在一侧做手势，机械手同步操作。" loading="lazy"></a><figcaption>DexPilot 论文原图。操作者在一侧做手势，机械手同步操作。　<a href="https://arxiv.org/abs/1910.03135v1">图像出处</a></figcaption></figure>
 <figure><video controls playsinline preload="none" poster="assets/collection-media/humanplus.webp" aria-label="HumanPlus · 厨房场景的实时动作跟随。"><source src="https://humanoid-ai.github.io/resources/shadowing/shadowing_kitchen.mp4" type="video/mp4"></video><figcaption>HumanPlus · 厨房场景的实时动作跟随。　<a href="https://humanoid-ai.github.io/">作者原片</a></figcaption></figure>
@@ -68,7 +79,7 @@
 <p>2026 年 11 月的 GR00T 2 对目标技能单独报告了人类示范的迁移效果。漏斗滤纸任务在 Dexter 上测 20 次，成功率 65%。人戴手套和相机示范该技能，机器人仍用与任务无关的真机自由操作数据学习自身的观测与动作关系。报告的“零遥操示范”指该技能的配对示范量。</p>
 <figure><video controls playsinline preload="none" poster="assets/collection-media/groot2.webp" aria-label="GR00T 2 · 先播放人类示范，再展示 Dexter 自主操作。"><source src="https://research.nvidia.com/labs/gear/gr00t-2/assets/video/xadapt_h2r_filter.mp4" type="video/mp4"></video><figcaption>GR00T 2 · 先播放人类示范，再展示 Dexter 自主操作。　<a href="https://research.nvidia.com/labs/gear/gr00t-2/">作者原片</a></figcaption></figure>
 <p class="reportRefs"><a href="https://arxiv.org/abs/2302.12422v1">MimicPlay 原文</a> · <a href="https://arxiv.org/abs/2410.24221v1">EgoMimic 原文</a> · <a href="companies/sun.html">Sunday Robotics 企业专题</a> · <a href="discussion-scaling.html#human">EgoScale · 数据规模与真机适配</a> · <a href="https://research.nvidia.com/labs/gear/gr00t-2/#h2r">GR00T 2 · 人到机器实验</a></p></section></article>
-<article id="synthesis"><h2>人类视频生成机器人示范</h2><section class="reportPart"><h3 id="editing">2025–2026 · 视频转换：Mitty 与 RoboEdit</h3>
+<article id="synthesis"><h2>四、人类视频生成机器人示范：外观转换与三维物理修正</h2><section class="reportPart"><h3 id="editing">2025–2026 · 视频转换：Mitty 与 RoboEdit</h3>
 <p>Mitty 直接用视频扩散把人类操作片段转换成目标机器人画面，可用来观察手与物体的交互有没有保留。RoboEdit 另外恢复相机坐标系下逐帧的三维机械手状态。它先用三维重建、动作重定向与物理修正构造配对数据，再训练视频转换模型。第 5 版报告约 17.4 万对视频、1,400 万帧，覆盖七种本体。表 4 跨四种手的残差控制对照在仿真中测得 70.2% 平均成功率，对应的是该组动作恢复实验。</p>
 <figure><video controls playsinline preload="none" poster="assets/collection-media/roboedit.webp" aria-label="RoboEdit 官方演示。人类视频转换后，附有三维手部状态。"><source src="https://roboedit.github.io/static/videos/decoder-wall.mp4" type="video/mp4"></video><figcaption>RoboEdit 官方演示。人类视频转换后，附有三维手部状态。　<a href="https://roboedit.github.io/">作者原片</a></figcaption></figure>
 <p class="reportRefs"><a href="https://arxiv.org/html/2512.17253v1">Mitty · 视频转换</a> · <a href="https://arxiv.org/html/2608.18948v5#S4.T4">RoboEdit v5 · 表 4</a></p>
@@ -82,4 +93,18 @@
 <p>DexEngine 采用另一条路线。先将人手与物体的动作放进机械臂可达范围，再用物理仿真修正生成的臂手轨迹。真机表 5 在三项任务的留出摆放位置上，加入合成数据中期训练后，GR00T 的平均成功率从 0% 升至 27%，每项每种条件仅测五次。作者另报告了开环回放成绩，应分别读。</p>
 <figure><video controls playsinline preload="none" aria-label="DexEngine · 真机取放演示。"><source src="https://wongyun-yu.github.io/dexengine/assets/real/pnp.mp4" type="video/mp4"></video><figcaption>DexEngine · 真机取放演示。　<a href="https://wongyun-yu.github.io/dexengine/">作者原片</a></figcaption></figure>
 <p class="reportRefs"><a href="https://arxiv.org/html/2611.05163v1#S4.T1">RoboTryOn · 真机对照与试验次数</a> · <a href="https://arxiv.org/html/2611.33579v1#S4.T5">DexEngine · 真机表 5</a> · <a href="discussion-simulation.html#videosim2real">专题 · 人类视频进入仿真</a> · <a href="discussion-world-models.html">专题 · DreamGen 与世界模型</a></p></section></article>
+
+<article id="data-conclusions"><h2>五、截至 2026 年底的可核查结论与待补检验协议</h2><section class="reportPart">
+<p>横向对照上述四类采集接口的实测通量与下游真机成功率，截至 2026 年底可归纳四条可核查结论：</p>
+<ol>
+<li><strong>主从遥操作（ALOHA）与手持装置（UMI）的本质差异在于“接触意图记录”与“采集吞吐量”的交换：</strong>ALOHA 通过记录主臂目标与从臂实际位置偏差保留了接触施力意图；UMI 将单人 15 分钟摆杯吞吐量从 SpaceMouse 的 35 条提升至 111 条（徒手 231 条），但部署时必须严格匹配延迟补偿（缺补偿时投掷成功率由 105/120 降至 69/120）。</li>
+<li><strong>手持采集已实现跨家庭与万小时级规模化，但最优部署仍需混入目标机数据：</strong>DROID 依赖移动工作站与遥操作设备在 564 个场景采集 350 小时；手持夹爪（Dobb-E、UMI）打破了设备搬运限制（大规模工程实践详见<a href="discussion-scaling.html#human">训练规模专题</a>与<a href="discussion-arms.html#industry-umi">跨机械臂专题</a>），但真机部署仍需对齐执行端延迟与臂展甜点区。</li>
+<li><strong>人类动作迁移无需目标任务遥操作，但不能省略本体运动学与自观测对齐：</strong>GR00T 2 在漏斗滤纸任务上仅凭人类手套与相机示范取得 65%（13/20）真机成功率，但其前提是机器人已通过任务无关的自由操作数据建立了自身的观测—动作映射。</li>
+<li><strong>视频生成机器人示范已验证留出任务增益，但必须区分“开环回放”与“闭环真机策略”：</strong>RoboTryOn 在七项留出任务上将 OpenArm 平均成功率由 3.1% 提升至 73.0%，DexEngine 将 GR00T 在留出摆放位置上的成功率由 0% 提升至 27%；但多篇工作同时显示，合成轨迹的开环回放表现普遍高于闭环策略实测，评测时必须分开统计。</li>
+</ol>
+<h3>尚待补齐的对照检验协议</h3>
+<p>为回答“不同采集管线的单位成本边际产出”，现有文献仍缺<strong>固定总采购与标注预算下的跨接口同台对照</strong>——即在同一目标机器人、同一组留出真机任务与统一闭环试验分母下，对比 1 小时主从遥操作、1 小时手持 UMI 采集、10 小时人类第一视角带手套数据与 100 小时视频合成数据的真机净成功率增量。</p>
+<div class="reportRefs"><a href="#data-taxonomy">四层接口对照</a> · <a href="#robot">一、真机遥操</a> · <a href="#handheld">二、手持采数</a> · <a href="#human">三、人类动作迁移</a> · <a href="#synthesis">四、视频生成示范</a></div>
+</section></article>
+<footer><a href="#robot" aria-label="返回专题开头">回到专题开头 ↑</a>　<a href="index.html#timeline">返回双线时间轴</a></footer>
 </main></body></html>

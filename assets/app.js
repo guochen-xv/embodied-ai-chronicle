@@ -181,13 +181,14 @@ function cover(){
  <figure class="coverFig"><div class="plate"><img src="assets/welding.webp" alt="一列汽车车身穿过通用汽车工厂的自动焊装工位"></div><figcaption><span><b class="captionkey">1969</b> 通用汽车 Lordstown 工厂的焊装线</span><a href="https://ifr.org/robot-history" target="_blank" rel="noopener">IFR 档案 ↗</a></figcaption></figure></section>`;
 }
 function selectTopics(){return `<select class="topicselect" data-topic aria-label="筛选研究方向"><option value="">所有方向</option>${db.tags.map(t=>`<option ${t===route.topic?'selected':''}>${esc(t)}</option>`).join('')}</select>`;}
+function isPlayable(m){return m?.type==='video'||m?.type==='embed';}
 function videoCount(e){
  if(!e?.yearbook)return 0;
  if(e===earlyChapter)return 2;
  let n=0;
- if(e.cover?.type==='video')n++;
- if(e.exhibit?.type==='video')n++;
- for(const sec of e.sections||[])if(sec[2])for(const m of sec[2])if(m.type==='video')n++;
+ if(isPlayable(e.cover))n++;
+ if(isPlayable(e.exhibit))n++;
+ for(const sec of e.sections||[])if(sec[2])for(const m of sec[2])if(isPlayable(m))n++;
  if(!n&&e.evidence?.some(r=>r.media?.file))n=1;
  return n;
 }
@@ -474,26 +475,39 @@ function annalMedia(art, cover=false) {
  const caption=esc(art.caption);
  const media=art.type==='video'
    ? `<video controls playsinline preload="${art.poster ? 'none' : 'metadata'}" aria-label="${caption}"${art.poster ? ` poster="${esc(art.poster)}"` : ''}><source src="${esc(art.src)}" type="video/mp4"></video>`
+   : art.type==='embed'
+   ? `<iframe loading="lazy" src="${esc(art.src)}" title="${caption}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
    : `<a href="${esc(art.src)}" target="_blank" rel="noopener" aria-label="查看原图：${caption}"><img loading="lazy" src="${esc(art.src)}" alt="${caption}"></a>`;
  const credit=art.source.startsWith('https:') ? ext(art.source,'出处') : `<a href="${esc(art.source)}">出处 ↗</a>`;
  return `<figure class="annalExhibit${cover?' annalCover':''}">${media}<figcaption>${caption}　${credit}</figcaption></figure>`;
 }
+function annalBrief(brief){
+ if(!brief?.length)return '';
+ return `<section class="annalBrief" aria-label="研究摘要"><dl class="briefGrid">${brief.map(([k,v])=>`<div class="briefItem"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>`;
+}
+function annalCompare(cmp){
+ if(!cmp?.columns?.length||!cmp?.rows?.length)return '';
+ return `<section class="section annalCompare">${cmp.title?`<h2>${esc(cmp.title)}</h2>`:''}<div class="compareWrap"><table class="compareTable"><thead><tr>${cmp.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${cmp.rows.map(r=>`<tr>${r.map(cell=>`<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+}
 function yearbookReport(e) {
  const {prev,next,info,scopeLabel='年鉴'}=neighbors(e);
  const arrow=(entry,text,name)=>entry?`<a class="control" href="${yearbookURL(entry.id)}" aria-label="${name}：${esc(entry.title)}">${text}</a>`:'';
- const fallbackFilm=e.exhibit || e.sections.some(([, , media])=>media?.some(m=>m.type==="video")) ? null : e.evidence.find(r=>r.media?.file)?.media;
+ const fallbackFilm=e.exhibit || e.sections.some(([, , media])=>media?.some(isPlayable)) ? null : e.evidence.find(r=>r.media?.file)?.media;
  const primary=e.primary;
  const trackChips=(e.tracks||[]).map(id=>trackMap.get(id)).filter(Boolean).map(t=>`<a class="chip" href="${href('timeline',{...defaults,track:t.id})}">${esc(t.name)}</a>`).join('');
  const demos=videoCount(e);
- const demoJump=demos&&e.cover?.type!=='video'?`<button type="button" class="demoJump" data-jump-demo><span>▶</span><span>跳到演示视频</span><small>${demos}</small></button>`:'';
+ const demoJump=demos&&!isPlayable(e.cover)?`<button type="button" class="demoJump" data-jump-demo><span>▶</span><span>跳到演示视频</span><small>${demos}</small></button>`:'';
  const evidenceSections=[...e.evidence.map(r=>({date:r.date,body:annalEvidence(r)})),
  ...(e.sources||[]).map(([date,title,url])=>({date,body:`<section class="annalRecord"><time>${esc(date)}</time><h3>${esc(title)}</h3>${ext(url,'论文与实验')}</section>`}))
  ].sort((a,b)=>a.date.localeCompare(b.date)).map(row=>row.body).join('');
  return `<article class="wrap story annalReport"><div class="readerTop"><button data-back class="readerClose" aria-label="关闭报告"><span aria-hidden="true">×</span> 关闭报告</button><div class="readerTools"><span class="progress">${esc(scopeLabel)} · ${info}</span>${arrow(prev,'←','上一篇')}${arrow(next,'→','下一篇')}</div></div>
  <header class="articleHead ${e.cover||e.image?'':'textonly'}"><div><div class="metaLine"><time>${esc(e.period||e.date)}</time><span>${e.type}</span><span>${esc(eras[idEra(e)].name)}</span></div><h1>${esc(e.title)}</h1><p>${esc(e.lead)}</p>${trackChips||demoJump?`<div class="tags">${trackChips}${demoJump}</div>`:''}<p class="reportRefs">${ext(primary.source,primary.date+' · '+primary.org)}</p></div>${e.cover ? annalMedia(e.cover,true) : fig(e)}</header>
- ${e.sections.map(([heading,text,media=[]],i)=>{
+ ${e.brief?annalBrief(e.brief):''}
+ ${e.compare?annalCompare(e.compare):''}
+ ${e.sections.map(([heading,text,media=[],points=[]],i)=>{
    const original=e.exhibit && i===(e.exhibit.section??0) ? annalMedia(e.exhibit) : '';
-   return `<section class="section"><h2>${esc(heading)}</h2><p>${esc(text)}</p>${original}${i===0 && fallbackFilm ? videoBox(fallbackFilm) : ''}${media.map(annalMedia).join('')}</section>`;
+   const pts=points?.length?`<ul class="mechanismList">${points.map(([k,v])=>`<li><strong class="pointLabel">${esc(k)}</strong><span class="pointBody">${esc(v)}</span></li>`).join('')}</ul>`:'';
+   return `<section class="section"><h2>${esc(heading)}</h2>${text?`<p>${esc(text)}</p>`:''}${pts}${original}${i===0 && fallbackFilm ? videoBox(fallbackFilm) : ''}${media.map(annalMedia).join('')}</section>`;
  }).join('')}
  ${e.expo?editionPanel(e.expo):''}
  ${evidenceSections ? `<section class="section annalSources"><h2>相关记录与出处</h2>${evidenceSections}</section>` : ''}
@@ -667,7 +681,7 @@ document.addEventListener('click',e=>{
   if(currentEra===0&&currentList.includes(earlyChapter)){opener=target;go(readURL(earlyChapter.id));return}
   go(href('timeline',{mode:'all'}),false,{jump:currentEra});return
  }
- if('jumpDemo' in d){const vid=reader.querySelector('video');if(vid)vid.scrollIntoView({block:'center',behavior:reduce()?'instant':'smooth'});return}
+ if('jumpDemo' in d){const vid=reader.querySelector('video, iframe');if(vid)vid.scrollIntoView({block:'center',behavior:reduce()?'instant':'smooth'});return}
  if(d.track!=null){if(d.track===route.track)return;go(href('timeline',{track:d.track,period:''}),false,{x:0,y:scrollY});return}
  if(d.jump!=null){const n=Number(d.jump);if(groups.some(g=>g.era===n))jumpEra(n,isMobile()||!target.closest('.eraNav'));else go(resetLink('timeline'),false,{jump:n});return}
  if(d.pan){pan(Number(d.pan));return}

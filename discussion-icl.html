@@ -106,4 +106,17 @@
 <tr><th scope="row"><a href="https://www.skild.ai/blogs/s1#fig-scaling">Skild S1 (2026.08)</a></th><td>单段长任务示范</td><td>权重冻结（允许失败后人工恢复）</td><td>4–8 分钟未见长任务累计步骤 66% vs 语言 9%（折合 ~380 条微调）</td></tr>
 </tbody></table></div>
 </section></article>
+
+<article id="icl-conclusions"><h2>五、截至 2026 年底的可核查结论与待补检验协议</h2><section class="reportPart">
+<p>综合权重冻结式上下文学习（ICRT、HOST、Entangle、JEPA-ICL、Skild S1）与测试时快速权重更新（GEN-1.5、RoboTTT / WAM-TTT）的真机评测，截至 2026 年底可归纳四条可核查结论：</p>
+<ol>
+<li><strong>单段上下文示范在“目标消歧”与“路径约束”上增益显著，但高度依赖空间布局对齐：</strong>ICRT 在触碰消歧上将成功率从 6.7% 提至 93.3%；Entangle 证明轨道配对预训练可将路径遵循分提至 83.5/100（配错视频跌至 41.3）；但 RoboDojo 表明当上下文示范与当前布局差异较大时，静态上下文提示可能产生负迁移（22.9% → 17.9%）。</li>
+<li><strong>示范门槛已由机器人遥操作降至普通人类视频，单技能获取耗时缩至秒级：</strong>HOST 仅凭单段普通人类视频在 50 项新操作上取得 62% 平均成功率，单技能获取耗时仅 29 秒（对比传统微调 4–4.9 小时）。</li>
+<li><strong>面对精密物理接触与跨场景分布偏移，“冻结权重 + 测试时快权重更新（TTT）”优于纯冻结推理：</strong>GEN-1.5 在十项短操作上将零步冻结的 59% 经 5 分钟 10 步微调提升至 83%；RoboTTT 在未见电路配置上以 30 Hz 流式快权重更新取得 6/10（冻结基线 0/10）。</li>
+<li><strong>长程任务中，单段示范的“阶段进度对齐”比全局端到端复现更稳健：</strong>Skild S1 在 4–8 分钟未见长任务上取得 66% 累计步骤完成率（折合约 380 条微调示范），但评测允许失败后人工复位干预，产线部署仍需结合自动异常检测。</li>
+</ol>
+<h3>尚待补齐的对照检验协议</h3>
+<p>为明确何时选用“零更新 ICL”、何时启用“快权重 TTT”或“离线少样本微调”，现有文献仍缺<strong>统一时间与算力预算下的单示范适配天梯基准</strong>——固定同一预训练底座与同一组未见物体/未见路径/精密插接任务，在 0 秒（纯 ICL）、30 秒（流式 TTT）与 5 分钟（少步微调）三档部署准备时间下统一报告零干预整回合完成率。</p>
+<div class="reportRefs"><a href="discussion-scaling.html">训练规模专题</a> · <a href="discussion-agents.html#memory">具身 Agent 记忆专题</a></div>
+</section></article>
 <nav><a href="index.html#timeline">← 双线时间轴</a>　<a href="companies/gen.html#research-10">Generalist · GEN-1.5</a>　<a href="discussion-rl.html">机器人强化学习专题</a>　<a href="discussion-world-models.html">机器人世界模型专题</a></nav></main></body></html>

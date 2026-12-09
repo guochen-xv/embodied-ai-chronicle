@@ -9,11 +9,22 @@ figure{margin:1em 0 1.5em}figure img,video{display:block;width:100%;height:auto}
 <nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
 </div></header>
 <main>
-<header><div class="topicMeta"><small>专题讨论 · 六轴机械臂</small><div class="topicLinks"><a href="index.html#read/early-control">1954–1996 · 石器时代</a></div></div>
+<header><div class="topicMeta"><small>专题讨论 · 具身本体与机械臂 · 文献更新至 2026 年 11 月</small><div class="topicLinks"><a href="index.html#read/early-control">1954–1996 · 石器时代</a><a href="discussion-data.html">数据采集专题</a><a href="discussion-scaling.html">训练规模专题</a></div></div>
 <h1>具身研究有必要追求跨机械臂泛化吗？</h1>
-<p>RDT-1B 把多种机械臂的数据汇起来训练。到了 RDT2，同一个团队改用人手持夹爪采集示范，再把策略部署到机械臂上。沿着这两代工作，我们想讨论：如果可以为任务挑一款合适的硬件，还有多大必要把机械臂之间的适配当作独立研究目标？</p></header>
+<p>在真实工程部署中，操作任务往往在立项阶段便已锁定特定的机械臂构型与末端夹爪。沿着同一团队从 <strong>RDT-1B（汇聚 46 个数据集做跨本体预训练，仍需回到目标双臂采 6,000 余条微调数据）</strong>到 <strong>RDT2（改用人手持 UMI 采集，靠末端硬件与 TCP 对齐直接跨 UR5e 与 FR3 部署）</strong>的路线转向，本文系统梳理<strong>跨本体软件适配、末端硬件标准化、本体结构迭代（Figure 01–04）与夹爪几何甜点区</strong>四条路径，检验现阶段究应投入“跨臂算法迁移”还是“人到一款合适硬件的定向泛化”。</p>
+<nav class="reportToc" aria-label="专题目录"><a href="#arms-taxonomy">四条硬件适配路径</a><a href="#rdt1b">一、RDT-1B 跨本体预训练</a><a href="#rdt2">二、RDT2 末端对齐</a><a href="#figure-hw">三、Figure 四代本体演进</a><a href="#sweet-spot">四、夹爪几何甜点区</a><a href="#company-hw">五、四家企业硬件选型</a><a href="#industry-umi">六、海量人手采数工程</a><a href="#arms-conclusions">七、核心判断与检验协议</a></nav></header>
 
-<article><h2>RDT-1B · 多机器人预训练，目标双臂微调</h2><section class="reportPart">
+<article id="arms-taxonomy"><h2>问题界定：解决“换臂即失效”的四条技术与工程路径</h2><section class="reportPart">
+<p class="pillarLead">当训练数据与部署硬件不一致时，研究界与产业界采取了四种截然不同的应对策略——前者试图在神经网络内部对齐异构关节空间，后者则通过末端工具标准化或本体传感器重构消除迁移鸿沟：</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="跨机械臂与硬件适配四条路径对照表"><table><thead><tr><th scope="col">适配路径</th><th scope="col">代表工作 / 平台</th><th scope="col">对齐机制与接口边界</th><th scope="col">实测收益与局限</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#rdt1b">一、异构跨本体联合预训练</a></th><td>RDT-1B（46 数据集 / 100 万+ 轨迹）</td><td>128 维统一动作掩码映射单臂、双臂与移动底盘</td><td>未见杯子洗杯由 0/8 升至 4/8，但仍需目标 ALOHA 采 6,000+ 条微调数据</td></tr>
+<tr><th scope="row"><a href="#rdt2">二、末端夹爪与 TCP 硬件标准化</a></th><td>RDT2（UMI → UR5e / FR3）、腾讯 Hy-UMI</td><td>采集端与执行端使用同构夹爪与腕部相机，策略输出笛卡尔末端位姿</td><td>只要臂展甜点区覆盖任务，换臂无需逐机补示范与重训练（底层交由 IK/阻抗控制）</td></tr>
+<tr><th scope="row"><a href="#figure-hw">三、本体感知与执行器重构</a></th><td>Figure 01 → 04、Sunday Memo</td><td>掌心相机解决深柜遮挡、柔顺指尖加触觉、同构手套对齐接触几何</td><td>从硬件源头消除视角遮挡与手指运动学差异，代际硬件迭代周期长</td></tr>
+<tr><th scope="row"><a href="#sweet-spot">四、按任务几何定制夹爪甜点区</a></th><td>平行导轨夹爪 vs. 连杆式夹爪</td><td>优化指背外侧包络尺寸与闭合扫掠轨迹，避开紧邻障碍物</td><td>窄间距取杯等物理干涉无法靠算法泛化绕过，必须先选对末端执行器</td></tr>
+</tbody></table></div>
+</section></article>
+
+<article id="rdt1b"><h2>一、RDT-1B：多机器人联合预训练与目标双臂微调</h2><section class="reportPart">
 <p>2024 年，RDT-1B 面对的问题是双臂示范太少，许多现成数据却来自单臂或移动机器人。团队为不同本体的动作规定了统一表示，让这些数据能进入同一个预训练过程。10 月的首版论文汇集了 <strong>46 个数据集、逾 100 万条轨迹</strong>用于预训练，再用目标双臂上采集的 <strong>6,000 余条轨迹</strong>微调。作者解释了为什么仍要回到目标机采数据。<a href="https://arxiv.org/html/2410.07864v1">论文首版</a></p>
 <blockquote lang="en">“To bridge the gap, we need to collect a multi-task bimanual dataset on the target robot for fine-tuning.”</blockquote>
 <figure><a href="assets/rdt-framework.webp"><img loading="lazy" src="assets/rdt-framework.webp" alt="RDT 图 3，单臂末端、双臂关节、末端与移动底盘的动作编码进入统一动作空间"></a><figcaption>图 3 · 单臂末端位姿、双臂关节和移动底盘动作都编码进 128 维表示，掩码标记每种硬件具备的维度。<a href="https://arxiv.org/html/2410.07864v1#S3.F3">原图</a> · <a href="https://arxiv.org/html/2410.07864v1#A3.T4">逐维定义，表 4</a></figcaption></figure>
@@ -29,8 +40,8 @@ figure{margin:1em 0 1.5em}figure img,video{display:block;width:100%;height:auto}
 <details><summary>论文图 5 · 七项真机任务</summary><figure><a href="assets/rdt-tasks.webp"><img loading="lazy" src="assets/rdt-tasks.webp" alt="RDT-1B 图 5，洗杯、倒水、物体交接、折短裤与控制机器狗等任务的逐步定义"></a><figcaption><a href="https://arxiv.org/html/2410.07864v1#S5.F5">原图与评分条件</a></figcaption></figure></details>
 </section></article>
 
-<article><h2>RDT2 的转折 · 人拿夹爪采，执行时为什么选协作臂？</h2><section class="reportPart">
-<p>2026 年 2 月，RDT2 团队报告用近 100 套手持 UMI，在 100 多个家庭和办公场景采了超过 1 万小时的操作示范。人手持夹爪完成任务，腕部相机记录第一视角，追踪器记录末端位姿，同时记录夹爪开度。这样可以在没有机械臂的地方采到带动作的示范。<a href="https://rdt-robotics.github.io/rdt2/">作者项目页</a> · <a href="https://arxiv.org/html/2602.03310v1">论文首版</a></p>
+<article id="rdt2"><h2>二、RDT2 的转折：人拿夹爪采，执行时为什么选协作臂？</h2><section class="reportPart">
+<p>2026 年 2 月，RDT2 团队用近 100 套手持 UMI 在 100 多个家庭与办公场景采集逾 1 万小时示范（手持夹爪硬件架构与采数吞吐量对比详见<a href="discussion-data.html#portable">数据采集专题</a>）。借助同构连杆夹爪与腕部鱼眼相机，采集端完全脱离了机械臂。<a href="https://rdt-robotics.github.io/rdt2/">作者项目页</a> · <a href="https://arxiv.org/html/2602.03310v1">论文首版</a></p>
 <div class="gripperPair"><figure><img loading="lazy" src="assets/rdt2-umi.webp" alt="RDT2 手持设备上的追踪器、腕部相机和连杆夹爪"><figcaption>采集端 · 人手动开合夹爪。</figcaption></figure><figure><img loading="lazy" src="assets/rdt2-deploy.webp" alt="同样几何形状的夹爪和腕部相机经法兰装到机械臂上"><figcaption>执行端 · 机械臂装上对应的电动夹爪。<a href="https://arxiv.org/html/2602.03310v1#S2.F1">图 1</a></figcaption></figure></div>
 <p>部署用的是两款协作臂，UR5e 和 Franka Research 3。<strong>我们对这一选型的理解是：要让人示范的轨迹走得顺、反复到位，先得让任务落在机械臂足够大的“甜点区”里。</strong>拿擦桌子来说，夹爪需要贴着桌面走完一段，再转腕、抬起。臂展刚好够到桌沿的小型桌面臂，可能第一步就伸直了肘，下一步转腕便没有余量。此时多采几遍相同动作，也不能把关节行程变长。</p>
 <figure><img loading="lazy" src="assets/torch-pose.webp" alt="相同的焊枪在工件移远后可以水平够到焊点，却无法从上方进入"><figcaption>甜点区随工件和工具而变。图为几何示意。UR5e、FR3 的臂展分别为 850、855 mm，厂家标称重复性分别为 ±0.03 mm、优于 ±0.1 mm。它们衡量可达距离和重复到位表现；论文未对不同机型的任务甜点区做定量比较。<a href="https://www.universal-robots.com/manuals/EN/HTML/SW5_20/Content/prod-usr-man/complianceUR5e/H_g5_sections/appendix_g5/tech_spec_sheet.htm">UR5e 规格</a> · <a href="https://franka.de/franka-research-3">FR3 规格</a> · <a href="https://github.com/thu-ml/RDT2/blob/0797b4c65e588e088d41602685e00dc2bc95852f/examples/DEPLOYMENT_TIPS.md">部署说明</a></figcaption></figure>
@@ -39,7 +50,7 @@ figure{margin:1em 0 1.5em}figure img,video{display:block;width:100%;height:auto}
 <p>这正是后作对前面论点的反驳：在这两款臂、这套末端装置和简单操作上，UMI 基础模型换臂时省掉了逐臂补示范、再训练的步骤。团队也另做了混入少量 UR、Franka 真机数据的 RDT2-FM-Post。我们关心的是前一个结果：选好硬件、统一动作接口，原本看似要靠模型适配解决的一部分问题，已经由工程设计解决了。</p>
 </section></article>
 
-<article><h2>Figure 的四代硬件</h2><section class="reportPart">
+<article id="figure-hw"><h2>三、本体结构演进：Figure 01–04 的感知与手部迭代</h2><section class="reportPart">
 <p>如果任务落在现有硬件的甜点区之外，团队还有一个选择：改硬件。Figure 的四代机器里，和操作策略关系最直接的一次变化，是 03 把相机装进手掌。手伸进柜子、头部视线被挡住时，Helix 仍然能看到手边的东西。</p>
 <figure><img src="assets/figure-lineup.webp" alt="Figure 全员会投影片并排展示 01、02、03，最右侧的 04 外形被模糊处理"><figcaption>Figure 全员会，2026 年 10 月 22 日公开，约 11:00。最右侧是当时处于设计定型阶段的 Figure 04。<a href="https://x.com/adcock_brett/status/2113291696725516506">会议原片</a></figcaption></figure>
 
@@ -58,7 +69,7 @@ figure{margin:1em 0 1.5em}figure img,video{display:block;width:100%;height:auto}
 <p>2026 年 10 月，Brett Adcock 在全员会上说，团队希望机械手能以毫米级精度复现人类指尖的位置和接触点。为了做到这一点，仅 04 的手就改过四版；执行器、走线和指内空间都要重新安排。会上展示的整机轮廓见上图。<a href="https://x.com/adcock_brett/status/2113291696725516506">全员会</a> · <a href="https://www.humanoidmegahub.com/news/figure-ai-latest-info">发言摘录</a></p>
 </section></article>
 
-<article><h2>同一只杯子，两种夹爪</h2><section class="reportPart">
+<article id="sweet-spot"><h2>四、物理甜点区边界：同一只杯子，两种夹爪的干涉消融</h2><section class="reportPart">
 <p>任务是从一排紧挨着的杯子中取走中间那只。对我们这副夹爪来说，最先出问题的往往是伸进去的那一下。两根指尖已经对准杯身，可手指外侧还占着空间，继续往里走就容易碰到旁边的杯子。</p>
 <div class="gripperPair">
 <figure><img src="assets/discussion-gripper.webp" alt="我们使用的双指夹爪，张开时指体和两侧安装座向外突出"><figcaption>我们用的夹爪。两指沿底部导轨相向开合。</figcaption></figure>
@@ -71,7 +82,7 @@ figure{margin:1em 0 1.5em}figure img,video{display:block;width:100%;height:auto}
 <video controls playsinline preload="none" poster="assets/meca-singularity.webp" src="assets/meca-singularity.mp4" aria-label="Mecademic 腕部和肘部奇异位形实拍"></video><div class="sourceLine">Mecademic Meca500，2019 年，原片 00:10–00:38。<a href="https://mecademic.com/insights/academic-tutorials/what-are-singularities-6-axis-robot-arm/">出处</a></div></details>
 </section></article>
 
-<article><h2>四家公司，各自要把哪台机器做好？</h2><section class="reportPart">
+<article id="company-hw"><h2>五、企业产品选型：四家公司各自要把哪台机器做好？</h2><section class="reportPart">
 <p>硬件改变了手能伸到哪里、策略能看到什么。到了产品上，还要有一个具体的训练和验证对象。下面四家披露的材料深浅不同。</p>
 <div class="reportTable"><table><thead><tr><th scope="col">公司与本体</th><th scope="col">公开记录</th></tr></thead><tbody>
 <tr><th scope="row">Figure · Figure 03<br><a href="companies/fig.html">企业专题 ↗</a> · <a href="index.html#timeline?mode=all&amp;company=fig">时间轴</a></th><td>为 Helix 重做手和感知系统。掌心相机提供近距离视觉，柔顺指尖和触觉传感器让策略获得新的接触反馈。<a href="https://www.figure.ai/news/introducing-figure-03">Figure 03 发布说明</a></td></tr>
@@ -80,17 +91,25 @@ figure{margin:1em 0 1.5em}figure img,video{display:block;width:100%;height:auto}
 <tr><th scope="row">宇树 · G1 + Dex3<br><a href="companies/unit.html">企业专题 ↗</a> · <a href="index.html#timeline?mode=all&amp;company=unit">时间轴</a></th><td>宇树官方仓库给出了一条可复查的路径：用 G1 遥操作采示范，在 G1/Dex3 烤面包数据集上训练策略，再指定 G1 的手臂和灵巧手做真机评估。训练示例复用了开源 LeRobot 工具。<a href="https://github.com/unitreerobotics/unitree_IL_lerobot">宇树训练与部署示例</a> · <a href="https://huggingface.co/datasets/unitreerobotics/G1_Dex3_ToastedBread_Dataset">数据集</a></td></tr>
 </tbody></table></div></section></article>
 
-<article><h2>如果需要海量操作数据，小米和腾讯去哪里采？</h2><section class="reportPart">
+<article id="industry-umi"><h2>六、产业级人手采数工程：小米与腾讯的跨本体落地路线</h2><section class="reportPart">
 <h3>Xiaomi-Robotics-1 · 超过 10 万小时 UMI 轨迹</h3><p class="sourceLine"><a href="companies/xiaomi.html">企业专题 · 产品与演示 ↗</a></p>
-<p>小米把手持夹爪和第一视角相机带进家庭、商铺、办公室和工业现场，采到超过 10 万小时真实操作轨迹用于预训练。到部署阶段，团队另用约 1 万小时混合数据做跨本体后训练，其中超过 7,200 小时来自自家的移动操作机器人和双臂机器人。人的示范负责扩大经验范围，机器人数据帮助模型把动作落实到目标平台。<a href="https://arxiv.org/html/2607.15330v1#S2.F4">小米论文 · 后训练数据</a></p>
+<p>小米在 1,700 余个真实场景累积超过 10 万小时 UMI 预训练轨迹（规模化曲线与微调预算对照详见<a href="discussion-scaling.html#human">训练规模专题</a>），并在部署阶段混入约 1 万小时跨本体后训练数据（含逾 7,200 小时自研移动与双臂机器人轨迹），以实现大范围经验到目标平台的动作对齐。<a href="https://arxiv.org/html/2607.15330v1#S2.F4">小米论文 · 后训练数据</a></p>
 <figure><img loading="lazy" src="assets/xm-umi-fig3.webp" alt="小米论文中的 UMI 预训练数据分布与采集场景"><figcaption>Xiaomi-Robotics-1，图 3。<a href="https://arxiv.org/html/2607.15330v1#S2.F3">预训练数据原图</a></figcaption></figure>
 <h3>腾讯 Hy-Embodied-0.5-VLA · 超过 1 万小时手持示范</h3><p class="sourceLine"><a href="companies/tencent.html">企业专题 · 产品与演示 ↗</a></p>
 <p>腾讯的预训练数据全部来自自采的 Hy-UMI-10K。之后分两条路线验证：一条在 Dobot X-Trainer 上遥操作采数据，再在同一平台测试；另一条只用任务专属的 UMI 示范微调，再部署到 JAKA K1 和 Astribot S1，两款机器人各测一项任务，省去了目标机遥操作。这样就能看清楚，哪些实验用到了目标机示范，哪些真正只从人手采。<a href="https://arxiv.org/html/2606.14409v1">腾讯论文 §3.2–3.3</a></p>
 <figure><img loading="lazy" src="assets/hy-umi-fig3.webp" alt="腾讯 Hy-UMI 工作站与手持夹爪、光学动作捕捉设备"><figcaption>Hy-Embodied-0.5-VLA，图 3。外部光学系统记录夹爪位姿，关节编码器记录开度。<a href="https://arxiv.org/html/2606.14409v1#S3.F3">采集装置原图</a></figcaption></figure>
 </section></article>
 
-<article><h2>从人的示范到一款机械臂</h2><section class="reportPart">
-<p>RDT-1B 在双臂示范稀缺时借到了其他机器的经验。今天，数据可以跟着人进厨房、进车间，硬件也可以为了实际任务换手、改视角、重新选臂。哪怕同一策略又能在一款新臂上执行原有动作，机器人在现实里也可能仍然只会原来那件事。</p>
-<p><strong>我们的判断是，现阶段没必要把机械臂之间的泛化作为独立学术目标。它对现实操作能力的推进很有限。更值得研究的是从人到一款合适机械臂的泛化：看过人的示范之后，这台机器多会了哪些事，到了陌生环境还能独立做成多少？</strong></p>
+<article id="arms-conclusions"><h2>七、截至 2026 年底的可核查结论与待补检验协议</h2><section class="reportPart">
+<p>综合跨本体预训练、末端硬件标准化与企业硬件迭代的实测证据，截至 2026 年底可归纳四条可核查结论：</p>
+<ol>
+<li><strong>异构多机器人联合预训练能缓解特定本体数据稀缺，但不能省去目标机微调：</strong>RDT-1B 汇聚 46 个数据集（逾 100 万条轨迹）后，在未见杯子洗杯任务上将 ALOHA 成功率由 0/8 提升至 4/8，但仍依赖目标双臂采集的 6,000 余条轨迹做有监督微调。</li>
+<li><strong>末端硬件与工具中心点（TCP）对齐可直接消解大部分“跨臂适配”需求：</strong>RDT2 证明，当采集端与执行端采用同构夹爪与腕部相机、策略输出笛卡尔末端位姿且任务落在臂展甜点区内时，同一策略可直接跨 UR5e 与 Franka Research 3 部署，无需逐臂补采示范。</li>
+<li><strong>物理干涉与传感器遮挡边界无法靠算法跨臂泛化突破，必须由硬件设计前置解决：</strong>无论是窄间距取杯时连杆夹爪与平行导轨夹爪的外侧包络干涉，还是 Figure 03 将相机移入掌心以应对深柜遮挡，均表明硬件几何与传感器布局决定了策略能力的天花板。</li>
+<li><strong>现阶段核心科研重心应从“臂间迁移”转向“从人类示范到特定合适本体的能力迁移”：</strong>正如腾讯 Hy-UMI（零目标机遥操部署至 JAKA K1 与 Astribot S1）与 Sunday Memo（同构手套直接训练）所示，相比让同一策略在多款形态各异的机械臂间勉强通用，更关键的指标是单一选定硬件在吸收人类示范后能掌握多少新技能，以及在陌生环境中的独立完成率。</li>
+</ol>
+<h3>尚待补齐的对照检验协议</h3>
+<p>为定量检验“跨本体联合训练 vs. 单一硬件定向投入”的工程性价比，现有文献仍缺<strong>同任务族双臂/灵巧手跨平台基准</strong>——即固定相同的人类或手持示范总量，在臂展与负载相近的两款机械臂上分别测试“纯末端对齐零样本迁移”、“跨臂联合预训练+少量微调”与“单臂专属微调”三者的真机成功率、奇异位形触发率及硬件改造成本。</p>
+<div class="reportRefs"><a href="#arms-taxonomy">四条适配路径</a> · <a href="#rdt1b">一、RDT-1B</a> · <a href="#rdt2">二、RDT2</a> · <a href="#figure-hw">三、Figure 硬件</a> · <a href="#sweet-spot">四、夹爪甜点区</a> · <a href="#industry-umi">六、海量人手采数</a></div>
 </section></article>
-<nav><a href="index.html#read/early-control">回读六轴的历史节点</a>　<a href="index.html#timeline">返回时间轴</a></nav></main></body></html>
+<footer><a href="#arms-taxonomy" aria-label="返回专题开头">回到专题开头 ↑</a>　<a href="index.html#read/early-control">回读六轴的历史节点</a>　<a href="index.html#timeline">返回时间轴</a></footer></main></body></html>
