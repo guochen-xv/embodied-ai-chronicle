@@ -3061,6 +3061,8 @@ window.englishText = {
   "Lordstown 车身焊装线，1969 年": "Body welding at Lordstown, 1969",
   "Lumo-2 · 首版报告": "Lumo-2 · v1 Report",
   "Lumo-2 在隐空间预测物理变化，再生成动作": "Lumo-2 Predicts Physical Transitions in Latent Space Before Generating Actions",
+  "Lumo-2 官方主视觉演示视频：星尘智能具身机器人真机操作与隐空间世界模型闭环执行。": "Lumo-2 official hero demonstration video: Astribot embodied robot real-world manipulation and closed-loop latent world model execution.",
+  "Lumo-2 官方演示视频：展示星尘具身机器人在隐空间世界动力学与块级自回归解码下的真机操作。": "Lumo-2 Official Demo Video: Astribot real-world manipulation powered by latent world dynamics and block-wise autoregressive decoding. ",
   "Lumo-2 技术页的真机结果表。各任务成功率要在相同测试条件下逐列比较，再解释隐空间预训练怎样影响下游操作。": "Real-robot results table from the Lumo-2 technical page. Success rates should be compared column-by-column under matched protocols before attributing gains to latent pretraining.",
   "Lumo-2 技术页的真机结果表：按时间推理、物理理解与控制复杂度拆分评测隐空间预测对下游控制的影响。": "Real-robot results table from the Lumo-2 technical page, evaluating latent prediction across temporal reasoning, physical understanding, and control complexity.",
   "Lumo-2 明确反对像素重建冗余，选择在隐空间对齐与控制直接相关的物理状态变化，并按时间推理／物理理解／控制复杂度三维度拆评。": "Lumo-2 explicitly rejects redundant pixel reconstruction, opting to align control-relevant physical state transitions in latent space and evaluating across three axes: temporal reasoning, physical understanding, and control complexity.",
