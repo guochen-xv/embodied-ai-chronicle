@@ -322,46 +322,30 @@
 </tbody></table></div>
 
 <h3 id="wm-realtime">1.4 实时化：把百毫秒级视频预测压进真机闭环</h3>
-<p>一旦让机器人“边预测未来画面边动”，工程上立刻会撞上两堵硬墙：</p>
-<ul class="wmPoints">
-<li><strong>延迟卡顿：</strong>普通策略直接算关节动作只需几十毫秒，而视频扩散模型每次“先画未来几帧再出动作”往往耗时数百毫秒乃至数秒，串行等待会导致机械臂每动一小步就停顿。</li>
-<li><strong>闭环幻觉累积与重算开销：</strong>一次生成长视频让机械臂闭着眼照做，只要中途物体被碰偏 1 厘米，后面的预测画面就全是脱离现实的“纯想象”；但每走一步都把过去十几秒的历史视频从头重算一遍，显存与算力又会直接爆炸。</li>
-</ul>
-<p>2026 年初的三项工作分别用不同架构与调度机制解决这两堵墙：</p>
+<p>一旦让机器人“边预测未来画面边动”，工程上立刻会撞上两堵硬墙：<strong>第一堵墙是延迟卡顿</strong>——普通策略直接算关节动作只需几十毫秒，而视频扩散模型每次“先画未来几帧再出动作”往往耗时数百毫秒乃至数秒，若串行等待算图，机械臂每动一小步就得在半空停顿；<strong>第二堵墙是闭环幻觉累积</strong>——如果一次生成长视频让机械臂闭着眼照做，只要中途物体被碰偏 1 厘米，后面的预测画面就全是脱离现实的“纯想象”；但如果每走一步都把过去十几秒的历史视频从头重算一遍，显存与算力又直接爆炸。</p>
+<p>2026 年初的三项工作分别从<strong>“真帧覆盖缓存 + 异步双缓冲”</strong>、<strong>“14B 联合流匹配 + 流式 KV Cache 增量续写”</strong>与<strong>“两阶段分工 + 跨步重叠窗口（Leapfrog）”</strong>三条路径，把视频预测模型真正压进了真机实时闭环：</p>
 <div class="reportTable" tabindex="0" role="region" aria-label="2026 年三项实时化世界动作模型架构与实时解法对照表"><table><thead><tr><th scope="col">代表工作</th><th scope="col">模型架构组成</th><th scope="col">怎么做到实时与防漂移</th><th scope="col">关键闭环证据</th></tr></thead><tbody>
-<tr><th scope="row"><a href="#lingbot-va">LingBot-VA</a><br>（2026 年 1 月）</th><td>双流 MoT 扩散 Transformer（Wan2.2-5B 视频流 + 窄维度动作流；τ = 4 交错序列 `[z_t, a_{t,1..τ}, z_{t+1}...]`）</td><td>用真实相机帧回填覆盖 KV Cache 里的预测帧打断误差累积；同时下一段推理与当前机械臂运动异步重叠</td><td>打断长程操作中的想象漂移，实现连续多步真机闭环</td></tr>
+<tr><th scope="row"><a href="#lingbot-va">LingBot-VA</a><br>（2026 年 1 月）</th><td>双流 MoT 扩散 Transformer（视频流接 Wan2.2-5B + 小宽度动作流；时间稀疏因子 τ=4 交错排列 `[z_t, a_{t,1..τ}, z_{t+1}...]`）</td><td>用真实相机帧回填覆盖 KV Cache 里的预测帧打断误差累积；同时下一段推理与当前机械臂运动异步重叠</td><td>打断长程操作中的想象漂移，实现连续多步真机闭环</td></tr>
 <tr><th scope="row"><a href="#dreamzero">DreamZero</a><br>（2026 年 2 月）</th><td>14B 联合视频—动作 DiT（同步流匹配视频与动作块；推理期复用历史帧 KV Cache，追加最新真机观测帧增量流采样）</td><td>流式 KV Cache 增量续写不重算历史，搭配异步执行、双卡 CFG 并行与速度缓存跳过冗余步</td><td>140 亿参数视频模型在真机跑出 <strong>7 Hz 闭环</strong>（单卡朴素约 5.7 秒/段）</td></tr>
 <tr><th scope="row"><a href="#rhoda-dva">Rhoda DVA</a><br>（2026 年 3 月）</th><td>两阶段分工：因果视频模型（自回归预测未来视频）+ 独立非因果逆动力学模型（将预测视频翻译为连续动作）</td><td>跨步重叠窗口（Leapfrog）：每次多预测一段时长超过下一轮算图耗时的未来视频，并传入当前执行动作条件防抖动</td><td>工业拆垛与退货分拣实现小时级连续无停顿运行</td></tr>
 </tbody></table></div>
 
 <h4 id="lingbot-va">2026 年 1 月 · LingBot-VA：双流 MoT 架构与“真帧回填缓存 + 异步闭环”</h4>
 <figure class="archFig"><a href="assets/world-models/arch-lingbot-va.png"><img loading="lazy" src="assets/world-models/arch-lingbot-va.png" alt="LingBot-VA 论文图 2 架构：混合变换器在共享隐空间中交替执行自回归视频与动作扩散，通过实时真机观测更新键值缓存并异步并行推理与执行。"></a><figcaption>LingBot-VA 论文图 2 架构：采用混合变换器（MoT）在同一序列里交替生成视频帧潜表示与动作块，每步将真实相机观测回填进键值缓存，防止开环想象漂移，并让模型推理与机械臂执行异步重叠。　<a href="https://arxiv.org/abs/2601.21998v1">LingBot-VA · arXiv:2601.21998</a></figcaption></figure>
-<p><strong>LingBot-VA（2026 年 1 月）</strong>把自回归视频建模和连续动作扩散融进一套<strong>双流混合变换器（MoT）</strong>架构，核心结构与数据流向如下：</p>
-<ul class="wmPoints">
-<li><strong>双流结构与时间交错：</strong>由 Wan2.2-5B 初始化的视频流（维度较大）与同深度但宽度更小的动作流并行协作；视频帧按时间稀疏因子 τ = 4 下采样后，与随后 τ 个动作交错排成 <code>[z_t, a_{t,1}, …, a_{t,τ}, z_{t+1}, …]</code>，用预测 K 帧视频对应生成 τ·K 步高频动作。</li>
-<li><strong>编解码分工：</strong>真实相机画面与预测未来帧共用同一套冻结的 Wan2.2 VAE 进出视频潜空间；动作不进 VAE，而是由独立的 MLP 编解码器进出动作流。</li>
-<li><strong>视频流输入与输出：</strong>吃进历史视觉潜帧、任务指令与历史 KV Cache（以及异步校准时的最新真实观测与当前执行动作），向前推演<strong>未来视觉潜帧</strong>。</li>
-<li><strong>动作流输入与输出：</strong>看着预测出的未来视觉潜帧，结合历史画面、历史动作上下文与任务指令去噪输出<strong>未来动作块</strong>；已执行动作则回到历史上下文与闭环回填中参与后续滚动。</li>
-<li><strong>实时闭环与防漂移：</strong>自回归交错结构天然支持 <strong>KV Cache</strong> 复用历史特征；每段动作执行后用<strong>真实相机观测帧回填更新 KV Cache</strong> 打断长程误差累积，同时让下一段推理与当前机械臂运动<strong>异步重叠</strong>。</li>
-</ul><div class="reportRefs"><a href="https://arxiv.org/abs/2601.21998v1">LingBot-VA · 首版全文</a></div>
+<p><strong>LingBot-VA（2026 年 1 月）</strong>把自回归视频建模和连续动作扩散融进一套<strong>双流混合变换器（MoT）</strong>架构：由预训练视频生成模型 Wan2.2-5B 初始化的<strong>视频流</strong>（维度较大）与同深度但宽度更小的<strong>动作流</strong>并行协作，将视频帧按时间稀疏因子 τ = 4 下采样后，与随后 τ 个动作交错排成 <code>[z_t, a_{t,1}, …, a_{t,τ}, z_{t+1}, …]</code>，用预测 K 帧视频对应生成 τ·K 步高频动作；真实相机画面与预测未来帧共用同一套冻结的 Wan2.2 VAE 进出视频潜空间，动作则不进 VAE，而是经独立 MLP 编解码器进出动作流。</p>
+<p><strong>视频流（前瞻推演）：</strong>它吃进历史视觉潜帧、任务指令与历史 KV Cache（以及异步校准时的最新真实观测与当前执行动作），向前推演<strong>未来视觉潜帧</strong>，把“如果按当前节奏走下去，画面会怎么变”算出来。</p>
+<p><strong>动作流（动作去噪）：</strong>它看着预测出的未来视觉潜帧，结合历史画面、历史动作上下文与任务指令去噪输出<strong>未来动作块</strong>；已执行动作则回到历史上下文与闭环回填中参与后续滚动，让新动作顺着真实运动轨迹接下去。</p>
+<p>真机闭环时，这套自回归交错结构天然支持 <strong>KV Cache</strong> 复用历史特征；系统在每段动作执行后用<strong>真实相机观测帧回填更新 KV Cache</strong> 打断长程误差累积，并让下一段推理与当前机械臂运动<strong>异步重叠</strong>，把算图等待藏进物理执行时间里。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2601.21998v1">LingBot-VA · 首版全文</a></div>
 
 <h4 id="dreamzero">2026 年 2 月 · DreamZero：14B 联合流匹配 DiT 与流式 KV Cache（7 Hz 闭环）</h4>
 <figure class="archFig"><a href="assets/yearbook-media/arch-dreamzero.jpg"><img loading="lazy" src="assets/yearbook-media/arch-dreamzero.jpg" alt="DreamZero 论文图 4 架构：联合视频动作扩散变换器与闭环键值缓存执行"></a><figcaption>DreamZero 论文图 4 架构：训练期用联合视频动作扩散变换器同步流匹配视频与动作；推理期借助键值缓存自回归流采样实现闭环异步真机执行。　<a href="https://arxiv.org/html/2602.15922v1">DreamZero · 图 4</a></figcaption></figure>
-<p><strong>DreamZero（2026 年 2 月）</strong>基于 <strong>140 亿参数（14B）</strong>视频扩散变换器（DiT）构建世界动作模型（WAM），走“视频与动作联合生成”路线：</p>
-<ul class="wmPoints">
-<li><strong>分块联合流匹配：</strong>训练期把轨迹切分为多个潜帧—动作分块（如每块 2 个潜帧对应 48 步 30 Hz 双臂动作，约 1.6 秒），通过<strong>联合流匹配（Joint Flow Matching）</strong>同步去噪预测未来视频潜表示与对应动作块，保留原生帧率与时序对应。</li>
-<li><strong>流式 KV Cache 与异步执行：</strong>单卡朴素多步去噪单段约 <strong>5.7 秒</strong>；推理期让已算过的历史上下文帧特征驻留 KV 缓存，每步仅将最新真机观测帧追加在末尾做自回归流采样，并与当前动作块执行异步重叠。</li>
-<li><strong>并行与跳步加速：</strong>将无分类器引导（CFG）的条件/无条件前向拆到两张 GPU 并行，并在相邻流匹配速度向量余弦相似度高时跳过冗余扩散步，最终在真机跑出 <strong>7 Hz</strong> 闭环控制（跨本体迁移结果见 <a href="#wm-human">2.2</a>）。</li>
-</ul><div class="reportRefs"><a href="https://arxiv.org/abs/2602.15922v1">DreamZero · 首版全文</a> · <a href="companies/nv.html#dreamzero">NVIDIA 企业专题</a></div>
+<p><strong>DreamZero（2026 年 2 月）</strong>基于 <strong>140 亿参数（14B）</strong>视频扩散变换器（DiT）构建世界动作模型（WAM），走的是“视频与动作联合生成”路线：训练期把轨迹切分为多个潜帧—动作分块（如每块 2 个潜帧对应 48 步 30 Hz 双臂动作，约 1.6 秒），通过<strong>联合流匹配（Joint Flow Matching）</strong>同步去噪预测未来视频潜表示与对应动作块，不拆成独立的两阶段模块；相比双向视频扩散必须在 mid-task 强行抽帧对齐文本指令，自回归分块结构能保留原生帧率与时序对应。</p>
+<p>在单张 GPU 上朴素运行 14B 扩散模型多步去噪，单段耗时可达约 <strong>5.7 秒</strong>，根本无法做实时控制。DreamZero 的工程解法是四层叠加：第一，<strong>流式 KV Cache 增量续写</strong>——已算过的历史上下文帧特征驻留 KV 缓存，每步仅把最新真机观测帧接在末尾做自回归流采样，不必从头重算历史；第二，<strong>异步闭环执行</strong>——只要单次推理延迟压到低于当前动作块的执行时长（如 1.6 秒动作块下将推理控制在约 200 ms 级），机械臂边走下一段、后台边算新动作；第三，将无分类器引导（CFG）的条件/无条件前向拆到两张 GPU 并行以降低单步延迟，并利用相邻流匹配速度向量的余弦相似度在平稳段跳过部分冗余扩散步，最终在真机上跑出 <strong>7 Hz</strong> 闭环控制（其跨本体迁移收益详见 <a href="#wm-human">2.2</a>）。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2602.15922v1">DreamZero · 首版全文</a> · <a href="companies/nv.html#dreamzero">NVIDIA 企业专题</a></div>
 
 <h4 id="rhoda-dva">2026 年 3 月 · Rhoda DVA：两阶段流水线（因果视频 + 非因果逆动力学）与 Leapfrog 重叠</h4>
 <figure class="archFig"><a href="assets/world-models/arch-rhoda-dva.svg"><img loading="lazy" src="assets/world-models/arch-rhoda-dva.svg" alt="Rhoda DVA 图 1 架构：因果视频模型基于历史视频上下文自回归预测未来视频，经逆动力学模型即时转换为机器人动作并与下一轮预测在时间上重叠。"></a><figcaption>Rhoda DVA 图 1 · 动态闭环架构：历史视频帧送入因果视频模型生成未来画面（紫），逆动力学模型即时转化为动作（金）并通过 action rollout 闭环更新下一轮视频上下文（蓝）。　<a href="https://www.rhoda.ai/research/direct-video-action">Rhoda · 直接视频动作技术报告</a></figcaption></figure>
-<p><strong>Rhoda DVA（2026 年 3 月）</strong>不走联合去噪，而是采用<strong>两阶段模型架构</strong>配合<strong>跨步重叠窗口（Leapfrog Inference）</strong>隐藏延迟：</p>
-<ul class="wmPoints">
-<li><strong>因果视频模型（第一阶段）：</strong>以历史视频上下文和当前执行动作为条件，自回归预测未来一段短视频帧，训练期在因果结构下并行预测序列各位置未来帧以摊销长上下文编码成本。</li>
-<li><strong>非因果逆动力学模型（第二阶段）：</strong>由独立模型观察生成的未来视频片段，将其翻译为连续的机械臂关节或末端执行器动作。</li>
-<li><strong>Leapfrog 重叠与防抖动：</strong>每次预测的未来视频长度足以覆盖<strong>下一轮推理的总延迟</strong>，机械臂执行当前动作段的同时，后台已基于最新观测与<strong>当前正在执行的动作条件</strong>重叠计算下一段视频与动作，支撑小时级无停顿工业拆垛。</li>
-</ul>
+<p><strong>Rhoda DVA（2026 年 3 月）</strong>与前两者“视频和动作联合去噪”不同，它采用<strong>两阶段模型架构</strong>：第一阶段由<strong>因果视频模型（Causal Video Model）</strong>以历史视频上下文和当前执行动作为条件，自回归预测未来一段短视频帧（训练期在因果结构下并行预测序列各位置未来帧以摊销长上下文编码成本）；第二阶段由独立的<strong>非因果逆动力学模型（Inverse Dynamics Model）</strong>观察生成的未来视频片段，将其翻译为连续的机械臂关节或末端执行器动作。</p>
+<p>两阶段串联加上生成模型推理耗时，如果等算完再动就会卡顿；同时相邻推理轮次如果各自独立采样，还容易导致动作跳变或抖动。Rhoda DVA 用<strong>跨步重叠窗口（Leapfrog Inference）</strong>解决：每次预测的未来视频长度足以覆盖<strong>下一轮推理的总延迟</strong>，让机械臂执行当前动作段的同时，后台已基于最新观测与<strong>当前正在执行的动作条件</strong>重叠计算下一段视频与动作，保证轨迹连续并支撑起小时级无停顿工业拆垛。</p>
 <div class="wmPair">
 <figure><iframe loading="lazy" title="Rhoda DVA 官方演示：实时视觉观测、自回归想象未来视频与真机执行同步对照" referrerpolicy="strict-origin-when-cross-origin" src="https://player.vimeo.com/video/1172144555?h=8abb4c7322&amp;title=0&amp;byline=0&amp;portrait=0&amp;vimeo_logo=0&amp;dnt=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption><strong>DVA 想象视频 vs. 真机执行（Video 5）</strong>　左上为实时相机观测，左下为自回归生成的未来视频预测，右侧为双臂真机同步执行。</figcaption></figure>
 <figure><iframe loading="lazy" title="Rhoda DVA 工业料箱拆垛连续自主运行演示（1× 与 20× 速）" referrerpolicy="strict-origin-when-cross-origin" src="https://player.vimeo.com/video/1172139591?h=ded850978c&amp;title=0&amp;byline=0&amp;portrait=0&amp;vimeo_logo=0&amp;dnt=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption><strong>DVA 工业料箱拆垛与异常恢复（Video 3）</strong>　1× 与 20× 速展示连续拆垛及绑带断裂、料箱偏移后的自主纠偏。　<a href="https://www.youtube.com/watch?v=slBAftzWiDc" target="_blank" rel="noopener noreferrer">1.5 小时无剪辑原片 ↗</a></figcaption></figure>
