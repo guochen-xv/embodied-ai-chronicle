@@ -297,8 +297,15 @@
 <ul class="wmPoints">
 <li><strong>三专家分担容量（MoT）：</strong>用 Mixture-of-Transformers 与三模态联合注意力把三个专业分支耦在一起——理解专家（Qwen3-VL-2B）管看图听指令、视频专家（Wan2.2-5B）管预测画面演化、动作专家管输出控制，缓解单一权重互相挤占容量的问题。</li>
 <li><strong>光流隐动作（Latent Action）搭桥：</strong>遇到没有动作标签的互联网与人类第一视角视频，Motus 用相邻帧光流提取像素级运动增量作为通用隐动作，先给纯视频造出统一运动标签，再与跨本体真机动作对齐。</li>
-<li><strong>五种模式切换与后续演进：</strong>借助 UniDiffuser 风格多模态噪声调度，在同一框架内切换 VLA、世界模型（WM）、逆动力学（IDM）、视频生成（VGM）与视频—动作联合预测五种范式；后续并衍生出面向部署提速的 Motubrain 与面向自进化灵巧操作的 Motus2。</li>
+<li><strong>五种模式切换与实际控机：</strong>借助 UniDiffuser 风格多模态噪声调度，同一套权重可按条件/噪声配置切换五种范式；但<strong>实际控制机器人时主要走动作分块流匹配（Action-Chunk Flow Matching）联合预测路线</strong>，边预测未来视觉演化边输出连续动作块（后续并衍生出面向部署提速的 Motubrain 与面向自进化灵巧操作的 Motus2）。</li>
 </ul>
+<div class="reportTable" tabindex="0" role="region" aria-label="Motus 统一框架五种模式对照表"><table><thead><tr><th scope="col">模式</th><th scope="col">输入条件</th><th scope="col">模型输出</th><th scope="col">直白作用</th></tr></thead><tbody>
+<tr><th scope="row">VLA 动作控制</th><td>当前视觉观测 o_t + 语言指令 ℓ</td><td>未来动作块 a_{t+1:t+k}</td><td>看当前画面与指令直接出动作，走常规策略控机路径</td></tr>
+<tr><th scope="row">世界模型（WM）</th><td>当前观测 o_t + 给定动作 a_{t+1:t+k}</td><td>未来画面 o_{t+1:t+k}</td><td>给一段动作推演接下来画面怎么变，充当正向前向推演器</td></tr>
+<tr><th scope="row">逆动力学（IDM）</th><td>起止/前后观测 o_{t:t+k}</td><td>中间动作块 a_{t+1:t+k}</td><td>看画面变化反推中间该怎么动，常用于给无动作视频补伪标签</td></tr>
+<tr><th scope="row">视频生成（VGM）</th><td>当前观测 o_t + 语言指令 ℓ</td><td>未来操作视频 o_{t+1:t+k}</td><td>按指令纯预测未来操作画面，用于视觉规划或数据合成</td></tr>
+<tr><th scope="row">视频—动作联合预测</th><td>当前观测 o_t + 语言指令 ℓ</td><td>未来画面 o_{t+1:t+k} + 动作块 a_{t+1:t+k}</td><td>边脑补画面演化边输出动作块，是真机闭环控机的主力形式</td></tr>
+</tbody></table></div>
 <div class="wmPair">
 <figure><video controls playsinline preload="none" aria-label="Motus 真机双臂叠黑色 T 恤演示。"><source src="https://motus-robotics.github.io/assets/motus/videos/fold_t_shirt/fold_black_t_shirt_neatly_using_both_hands.mp4" type="video/mp4"></video><figcaption>Motus 真机演示 · 双臂叠黑色 T 恤。　<a href="https://motus-robotics.github.io/motus">作者项目页</a></figcaption></figure>
 <figure><video controls playsinline preload="none" aria-label="Motus 真机双臂滴滤咖啡机冲泡演示。"><source src="https://motus-robotics.github.io/assets/motus/videos/brew_coffee_using_drip_coffee_machine_using_both_hands/ac_one/observations_4.mp4" type="video/mp4"></video><figcaption>Motus 真机演示 · 双臂滴滤咖啡机冲泡。　<a href="https://motus-robotics.github.io/motus">作者项目页</a></figcaption></figure>
