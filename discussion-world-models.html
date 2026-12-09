@@ -198,7 +198,7 @@
 <h4 id="sora-2024">Sora 的玻璃杯能检验什么？（2024 年 2 月）</h4>
 <p>OpenAI 在 Sora 技术报告中把视频生成称为通向物理世界模拟器的研究路线，同时在局限一节给出装有红色液体与冰块的玻璃杯反例：约第 5 秒杯子刚开始倾斜，桌上已铺开红色液体；第 6 秒杯身短暂悬在液面上方。这直接引爆了 2024 年 2 月 LeCun 与生成派的公开辩论——LeCun 质疑“按文字生成逼真像素”并不等于“学会预测动作的物理因果”，主张在抽象表征中预测与任务相关的状态。放到机器人操作上，真正有区分度的检验是：给定同一个杯子的初始位置，分别输入“夹爪扶住杯身”和“继续倾斜杯身”两种动作，再用实拍核对各自何时溢出。</p><div class="reportRefs"><a href="https://openai.com/index/video-generation-models-as-world-simulators/">OpenAI · Sora 技术报告</a> · <a href="https://www.thepaper.cn/newsDetail_forward_26406802">甲子光年 · 2024-02-21</a> · <a href="https://news.qq.com/rain/a/20240222A0115400">2 月 22 日的机器人报道</a></div>
 <figure><video class="paperVideo" controls playsinline preload="metadata" style="width:100%" aria-label="Sora 技术报告原片：装有红色饮料的玻璃杯倾倒"><source src="https://cdn.openai.com/tmp/s/discussion_0.mp4" type="video/mp4"></video><figcaption>OpenAI 技术报告局限一节第一段原片，全长 8 秒。可暂停比较第 4、5、6 秒的杯口位置与桌面上的液体。　<a href="https://openai.com/index/video-generation-models-as-world-simulators/#discussion">原文与视频</a></figcaption></figure>
-<p>同月，DeepMind 的 Genie 走了另一步：它只用没有动作标签的互联网游戏视频训练，自己学出一组“隐动作”，让用户能逐帧操控生成的世界；论文图 12 显示，同一套隐动作在机器人视频上也能产生一致的运动。从无标签视频里学出动作接口，正是第二章“无动作视频能喂进去多少”的源头之一。此后 GameNGen（2024 年 8 月）用扩散模型在单张 TPU 上以每秒 20 帧实时模拟 DOOM；Genie 3（2025 年 8 月）可按文本生成 720p、每秒 24 帧、能保持数分钟一致的可交互世界。开篇象限图左侧的 Minecraft 配图，指的就是这类可交互视频世界。</p>
+<p>同月，DeepMind 的 Genie 走了另一步：它只用没有动作标签的互联网游戏视频训练，自己学出一组“隐动作”，让用户能逐帧操控生成的世界；论文图 12 显示，同一套隐动作在机器人视频上也能产生一致的运动。从无标签视频里学出动作接口，正是第二章“向外吃无动作与人类视频”的源头之一。此后 GameNGen（2024 年 8 月）用扩散模型在单张 TPU 上以每秒 20 帧实时模拟 DOOM；Genie 3（2025 年 8 月）可按文本生成 720p、每秒 24 帧、能保持数分钟一致的可交互世界。开篇象限图左侧的 Minecraft 配图，指的就是这类可交互视频世界。</p>
 <figure><a href="assets/world-models/genie-robotics.jpg"><img loading="lazy" src="assets/world-models/genie-robotics.jpg" alt="Genie 图 12。三个不同起始画面的机器人视频，每一列施加同一个隐动作，得到方向一致的运动。"></a><figcaption>Genie 图 12。三个不同起始画面的机器人视频，每一列施加同一个隐动作，得到方向一致的运动。　<a href="https://arxiv.org/html/2402.15391v1#S3.F12">Genie · 图 12</a></figcaption></figure>
 <p>2025 年 1 月，NVIDIA 把视频世界模型做成面向机器人与自动驾驶的 Cosmos 平台。到这里，像素支流已经具备第一至第四章所需的全部底座：能按动作生成未来，能吸收无标签视频，也能充当交互环境。</p>
 <figure><a href="assets/world-models/cosmos0.webp"><img loading="lazy" src="assets/world-models/cosmos0.webp" alt="Cosmos 首份技术报告图 2。通用世界模型通过后训练分化到驾驶和机器人等任务。"></a><figcaption>Cosmos 首份技术报告图 2。通用世界模型通过后训练分化到驾驶和机器人等任务。　<a href="https://arxiv.org/html/2501.03575v1">Cosmos · 首版图 2</a></figcaption></figure>
@@ -316,69 +316,114 @@
 
 <h3 id="wm-realtime">1.4 实时化：把百毫秒级视频预测压进真机闭环</h3>
 <p>一旦让机器人“边预测未来画面边动”，工程上立刻会撞上两堵硬墙：<strong>第一堵墙是延迟卡顿</strong>——普通策略直接算关节动作只需几十毫秒，而视频扩散模型每次“先画未来几帧再出动作”往往耗时数百毫秒乃至数秒，若串行等待算图，机械臂每动一小步就得在半空停顿；<strong>第二堵墙是闭环幻觉累积</strong>——如果一次生成长视频让机械臂闭着眼照做，只要中途物体被碰偏 1 厘米，后面的预测画面就全是脱离现实的“纯想象”；但如果每走一步都把过去十几秒的历史视频从头重算一遍，显存与算力又直接爆炸。</p>
-<p>2026 年初的三项工作分别从<strong>“真帧覆盖缓存”“流式增量续写”</strong>与<strong>“跨步重叠窗口”</strong>三条路径，把大参数视频预测模型真正压进了真机实时闭环：</p>
-<div class="reportTable" tabindex="0" role="region" aria-label="2026 年三项实时化世界动作模型工程解法对照表"><table><thead><tr><th scope="col">代表工作</th><th scope="col">所属路线</th><th scope="col">核心工程解法（不重算历史 &amp; 隐藏算图延迟）</th><th scope="col">关键闭环证据</th></tr></thead><tbody>
-<tr><th scope="row"><a href="#lingbot-va">LingBot-VA</a><br>（2026 年 1 月）</th><td>联合生成（MoT 混合变换器）</td><td><strong>真帧覆盖缓存 + 异步双缓冲：</strong>每执行完一小段动作，用真实相机帧替换缓存（KV Cache）里的想象帧打断误差累积；同时后台异步算下一段。</td><td>打断长程操作中的想象漂移，实现连续多步真机闭环</td></tr>
-<tr><th scope="row"><a href="#dreamzero">DreamZero</a><br>（2026 年 2 月）</th><td>14B 联合生成（流式采样）</td><td><strong>流式 KV Cache 增量续写：</strong>已算过的历史帧特征驻留显存不重算，每步仅把最新观测帧追加接在序列末尾做增量流采样。</td><td>140 亿参数视频模型在真机跑出 <strong>7 Hz 闭环</strong></td></tr>
-<tr><th scope="row"><a href="#rhoda-dva">Rhoda DVA</a><br>（2026 年 3 月）</th><td>先画后推（视频预测 + 逆动力学）</td><td><strong>跨步重叠窗口（Leapfrog）：</strong>每次故意多画一段比下一轮推理耗时更长的未来视频，让当前动作执行与下一轮视频+逆动力学计算完全重叠。</td><td>工业拆垛与退货分拣实现小时级连续无停顿运行</td></tr>
+<p>在看下面三项具体解法前，只需先抓住它们共用的<strong>三个核心工程组件</strong>：</p>
+<ul class="wmPoints">
+<li><strong>① 键值缓存（KV Cache，相当于“历史显存笔记本”）：</strong>Transformer 处理长视频时，把已经算完的历史帧特征存进缓存。下一轮推理只需计算新到的观测帧并接在缓存后面，不必每次把从头到尾的历史视频重新算一遍。</li>
+<li><strong>② 混合变换器（MoT，相当于“两条并行车道”）：</strong>把“预测未来画面（视频扩散）”与“生成关节动作（动作扩散）”拆成两组独立参数、共享注意力交互——既避免视频去噪与动作去噪互相抢占模型容量，又能让两个模块按不同节奏更新。</li>
+<li><strong>③ 异步重叠执行（Async / Leapfrog，相当于“边走边算下一段”）：</strong>机械臂在物理世界里执行一段连续动作块（Action Chunk）通常需要几百毫秒；如果把下一次推理安排在这段运动期间并行计算，就能把模型算图延迟藏进物理运动时间里。</li>
+</ul>
+<p>2026 年初的三项代表工作正是围绕这三个组件，分别走出了<strong>“真帧覆盖缓存”“流式增量续写”</strong>与<strong>“跨步重叠窗口”</strong>三条工程路径：</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="2026 年三项实时化世界动作模型工程解法对照表"><table><thead><tr><th scope="col">代表工作</th><th scope="col">所属路线与基础架构</th><th scope="col">核心工程解法（不重算历史 &amp; 隐藏算图延迟）</th><th scope="col">关键闭环证据</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#lingbot-va">LingBot-VA</a><br>（2026 年 1 月）</th><td>联合生成（MoT 双专家混合变换器）</td><td><strong>真帧覆盖缓存 + 异步双缓冲：</strong>每执行完一小段动作，用真实相机帧替换 KV Cache 里的想象帧打断误差累积；同时后台异步算下一段。</td><td>打断长程操作中的想象漂移，实现连续多步真机闭环</td></tr>
+<tr><th scope="row"><a href="#dreamzero">DreamZero</a><br>（2026 年 2 月）</th><td>14B 联合生成（单底座流匹配）</td><td><strong>流式 KV Cache 增量续写：</strong>已算过的历史帧特征驻留显存不重算，每步仅把最新观测帧追加接在序列末尾做增量流采样。</td><td>140 亿参数视频模型在真机跑出 <strong>7 Hz 闭环</strong></td></tr>
+<tr><th scope="row"><a href="#rhoda-dva">Rhoda DVA</a><br>（2026 年 3 月）</th><td>先画后推（因果视频模型 + 逆动力学）</td><td><strong>跨步重叠窗口（Leapfrog）：</strong>每次故意多画一段比下一轮推理耗时更长的未来视频，让当前动作执行与下一轮视频+逆动力学计算完全重叠。</td><td>工业拆垛与退货分拣实现小时级连续无停顿运行</td></tr>
 </tbody></table></div>
 
-<h4 id="lingbot-va">2026 年 1 月 · LingBot-VA：用真实相机帧覆盖缓存，并异步重叠推理与执行</h4>
+<h4 id="lingbot-va">2026 年 1 月 · LingBot-VA：MoT 混合变换器 + 真帧覆盖缓存 + 异步闭环</h4>
+<p><strong>它长什么样：</strong>LingBot-VA 采用混合变换器（MoT）结构，把“自回归视频专家”和“连续动作扩散专家”放在同一个时空序列里交替生成——先预测一小段未来视频潜帧，紧接着条件生成对应的动作块。</p>
 <figure class="archFig"><a href="assets/world-models/arch-lingbot-va.png"><img loading="lazy" src="assets/world-models/arch-lingbot-va.png" alt="LingBot-VA 论文图 2 架构：混合变换器在共享隐空间中交替执行自回归视频与动作扩散，通过实时真机观测更新键值缓存并异步并行推理与执行。"></a><figcaption>LingBot-VA 论文图 2 架构：采用混合变换器（MoT）在同一序列里交替生成视频帧潜表示与动作块，每步将真实相机观测回填进键值缓存，防止开环想象漂移，并让模型推理与机械臂执行异步重叠。　<a href="https://arxiv.org/abs/2601.21998v1">LingBot-VA · arXiv:2601.21998</a></figcaption></figure>
-<p><strong>LingBot-VA（2026 年 1 月）</strong>把自回归视频建模和连续动作扩散融进一套混合变换器架构（MoT），针对“越画越歪”和“等待卡顿”做了双重工程设计：一方面，真机每执行完一小段动作，系统立刻用<strong>真实相机拍到的最新画面覆盖键值缓存（KV Cache）里刚才模型自己“想象”出来的画面</strong>，每隔零点几秒强制校准一次现实状态，打断误差滚雪球；另一方面，把下一段视频与动作的推理计算和当前机械臂的物理运动<strong>异步错开</strong>，让大型视频底座也能顺滑跑进多步长程操作闭环。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2601.21998v1">LingBot-VA · 首版全文</a></div>
+<p><strong>怎么做到实时与防漂移：</strong>针对“越画越歪”和“等待卡顿”，它做了双重工程设计：一方面，真机每执行完一小段动作，系统立刻用<strong>真实相机拍到的最新画面覆盖 KV Cache 里刚才模型自己“想象”出来的画面</strong>，每隔零点几秒强制校准一次现实状态，打断误差滚雪球；另一方面，把下一段视频与动作的推理计算和当前机械臂的物理运动<strong>异步错开</strong>，让大型视频底座也能顺滑跑进多步长程操作闭环。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2601.21998v1">LingBot-VA · 首版全文</a></div>
 
 <h4 id="dreamzero">2026 年 2 月 · DreamZero：流式 KV Cache 增量续写把 14B 模型推至 7 Hz</h4>
+<p><strong>它长什么样：</strong>DreamZero 基于 <strong>140 亿参数</strong>视频扩散底座打造联合视频—动作架构（WAM），训练期用同步流匹配（Joint Flow Matching）同时对视频潜帧和动作块去噪，不拆成独立的两阶段模块。</p>
 <figure class="archFig"><a href="assets/yearbook-media/arch-dreamzero.jpg"><img loading="lazy" src="assets/yearbook-media/arch-dreamzero.jpg" alt="DreamZero 论文图 4 架构：联合视频动作扩散变换器与闭环键值缓存执行"></a><figcaption>DreamZero 论文图 4 架构：训练期用联合视频动作扩散变换器同步流匹配视频与动作；推理期借助键值缓存自回归流采样实现闭环异步真机执行。　<a href="https://arxiv.org/html/2602.15922v1">DreamZero · 图 4</a></figcaption></figure>
-<p><strong>DreamZero（2026 年 2 月）</strong>的难点在于模型规模高达 <strong>140 亿参数</strong>——如果每次闭环重头编码历史视频，单步推理延迟根本无法接受。其解法是把联合流匹配生成改造成<strong>流式增量续写</strong>：已经处理过的历史视频帧特征直接留在键值缓存（KV Cache）中复用，每当机械臂执行完一小段动作，只需把<strong>最新拍到的观测帧追加接在序列末尾</strong>，即可增量采样出下一段未来画面与动作块，最终在真机上跑出 <strong>7 Hz</strong> 的实时闭环控制频率（其跨本体迁移收益详见 <a href="#wm-human">2.2</a>）。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2602.15922v1">DreamZero · 首版全文</a> · <a href="companies/nv.html#dreamzero">NVIDIA 企业专题</a></div>
+<p><strong>怎么做到实时：</strong>140 亿参数模型如果每次闭环重头编码历史视频，单步延迟根本无法接受。DreamZero 把推理改造成<strong>流式增量续写</strong>：已经处理过的历史视频帧特征直接留在 KV Cache 中复用，每当机械臂执行完一小段动作，只需把<strong>最新拍到的观测帧追加接在序列末尾</strong>，即可增量采样出下一段未来画面与动作块，最终在真机上跑出 <strong>7 Hz</strong>（每秒刷新 7 次）的实时闭环控制频率（其跨本体迁移收益详见 <a href="#wm-human">2.2</a>）。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2602.15922v1">DreamZero · 首版全文</a> · <a href="companies/nv.html#dreamzero">NVIDIA 企业专题</a></div>
 
-<h4 id="rhoda-dva">2026 年 3 月 · Rhoda DVA：跨步重叠预测窗口（Leapfrog）隐藏两阶段延迟</h4>
+<h4 id="rhoda-dva">2026 年 3 月 · Rhoda DVA：两阶段流水线 + 跨步重叠窗口（Leapfrog）</h4>
+<p><strong>它长什么样：</strong>与前两者“视频和动作联合去噪”不同，Rhoda DVA 回到<strong>“先画视频、再反推动作”</strong>的两阶段分工——先由因果视频模型（Causal Video Model）根据历史视频上下文自回归生成未来短视频，再交给一个独立的非因果逆动力学模型（Inverse Dynamics Model）把画面变化翻译成连续关节/末端动作。</p>
 <figure class="archFig"><a href="assets/world-models/arch-rhoda-dva.svg"><img loading="lazy" src="assets/world-models/arch-rhoda-dva.svg" alt="Rhoda DVA 图 1 架构：因果视频模型基于历史视频上下文自回归预测未来视频，经逆动力学模型即时转换为机器人动作并与下一轮预测在时间上重叠。"></a><figcaption>Rhoda DVA 图 1 · 动态闭环架构：历史视频帧送入因果视频模型生成未来画面（紫），逆动力学模型即时转化为动作（金）并通过 action rollout 闭环更新下一轮视频上下文（蓝）。　<a href="https://www.rhoda.ai/research/direct-video-action">Rhoda · 直接视频动作技术报告</a></figcaption></figure>
-<p><strong>Rhoda DVA（2026 年 3 月）</strong>坚持“先画视频、再经非因果逆动力学模型反推动作”的两阶段路线，并用<strong>跨步重叠窗口（Leapfrog Inference）</strong>把两阶段串联延迟彻底藏在后台：每次推理故意往未来多预测一段短视频，确保翻译出的动作执行时长<strong>长于下一轮算图的耗时</strong>；于是机械臂执行当前动作段的同时，后台已经基于最新相机观测与当前正在执行的动作条件（防止相邻两轮预测跳变抖动）算好了下一段控制指令，从而支撑起小时级无停顿工业拆垛。</p>
+<p><strong>怎么做到实时：</strong>两阶段串联原本延迟更高，Rhoda 用<strong>跨步重叠窗口（Leapfrog Inference）</strong>把延迟彻底藏在后台：每次推理故意往未来多预测一段短视频，确保翻译出的动作执行时长<strong>长于下一轮算图的耗时</strong>；于是机械臂执行当前动作段的同时，后台已经基于最新相机观测与当前正在执行的动作条件（防止相邻两轮预测跳变抖动）算好了下一段控制指令，从而支撑起小时级无停顿工业拆垛。</p>
 <div class="wmPair">
 <figure><iframe loading="lazy" title="Rhoda DVA 官方演示：实时视觉观测、自回归想象未来视频与真机执行同步对照" referrerpolicy="strict-origin-when-cross-origin" src="https://player.vimeo.com/video/1172144555?h=8abb4c7322&amp;title=0&amp;byline=0&amp;portrait=0&amp;vimeo_logo=0&amp;dnt=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption><strong>DVA 想象视频 vs. 真机执行（Video 5）</strong>　左上为实时相机观测，左下为自回归生成的未来视频预测，右侧为双臂真机同步执行。</figcaption></figure>
 <figure><iframe loading="lazy" title="Rhoda DVA 工业料箱拆垛连续自主运行演示（1× 与 20× 速）" referrerpolicy="strict-origin-when-cross-origin" src="https://player.vimeo.com/video/1172139591?h=ded850978c&amp;title=0&amp;byline=0&amp;portrait=0&amp;vimeo_logo=0&amp;dnt=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption><strong>DVA 工业料箱拆垛与异常恢复（Video 3）</strong>　1× 与 20× 速展示连续拆垛及绑带断裂、料箱偏移后的自主纠偏。　<a href="https://www.youtube.com/watch?v=slBAftzWiDc" target="_blank" rel="noopener noreferrer">1.5 小时无剪辑原片 ↗</a></figcaption></figure>
 </div>
 <div class="reportRefs"><a href="https://www.rhoda.ai/research/direct-video-action">Rhoda · 直接视频动作技术报告</a> · <a href="https://www.youtube.com/watch?v=slBAftzWiDc" target="_blank" rel="noopener noreferrer">YouTube · 1.5 小时工业拆垛无剪辑原片 ↗</a> · <a href="#capital">资本与工业试点披露口径</a></div>
-<div class="wmVerdict"><p><strong>本章裁决　</strong>三种绑法都能直接产出真机可用的策略：GR-1 开抽屉、Genie Envisioner 用一小时新本体数据完成长程包装、Motus 双臂叠衣都是例证。但这些演示大多没有固定训练数据与算力，与直接动作策略做严格对照，“绑在一起更好”还不能当作定论。</p><p><strong>留给下一章　</strong>这类模型的增益究竟从哪里来？最常见的解释是它们能吃进 VLA 吃不了的无动作视频——这是开篇的第二条分歧。</p></div>
+<div class="wmVerdict"><p><strong>本章裁决　</strong>三种绑法都能直接产出真机可用的策略：GR-1 开抽屉、Genie Envisioner 用一小时新本体数据完成长程包装、Motus 双臂叠衣都是例证。但这些演示大多没有固定训练数据与算力，与直接动作策略做严格对照，“绑在一起更好”还不能当作定论。</p><p><strong>留给下一章　</strong>既然真机遥操数据太贵太少，世界模型究竟能帮策略从哪些外部视频或合成数据里补足监督？这就是开篇的第二条分歧。</p></div>
 </section></article>
 
-<article id="wm-video"><h2>二、监督来源：无动作视频到底能喂进去多少？</h2><section class="reportPart">
-<div class="wmKey"><p class="q"><strong>本章问题　</strong>开篇对照的第二行：WAM 的监督来自世界演化本身，理论上能吸收海量没有动作标签的人类与互联网视频。实际能喂进去多少，又能换回多少真机收益？</p><p class="a"><strong>结论先行　</strong>能喂进去，也确实有用：多项工作去掉视频或人类数据后，真机表现明显下降。但同一批证据也显示，只看画面的收益有限；给人类视频补上手部位姿、关节目标这类显式动作信息，边际收益更大。另一条路是反过来先生成视频再补动作标签，它能扩大训练覆盖面，但还缺少等成本对照。</p></div>
-<div class="reportTable" tabindex="0" role="region" aria-label="无动作视频用法对照表"><table><thead><tr><th scope="col">用法</th><th scope="col">代表工作</th><th scope="col">真机或仿真证据</th></tr></thead><tbody>
-<tr><th scope="row"><a href="#wm-interface">直接吃进视频</a></th><td>GR-2、UWM、Motus、Genie（序章）</td><td>GR-2 预训练用 3,800 万段视频；UWM 与 Motus 让同一模型同时学有动作与无动作数据</td></tr>
-<tr><th scope="row"><a href="#wm-human">人类视频的消融</a></th><td>DreamZero、G0.7 与 GigaWorld-Policy-0.6</td><td>G0.7 去掉人类第一视角预训练后零样本抓放由 27／50 降到 6／50；GigaWorld-Policy-0.6 宏平均 50.0% → 52.5% → 56.3% → 65.0%</td></tr>
-<tr><th scope="row"><a href="#wm-data">先生成再补标签</a></th><td>DreamGen、GigaBrain-0、GigaWorld-0 与 VAG</td><td>DreamGen 展示 22 种新行为；GigaBrain-0 叠衣成功率由接近 70% 升至超过 80%；VAG 餐具取放 11／20 对基线 7／20</td></tr>
+<article id="wm-video"><h2>二、监督来源：除了真机遥操，世界模型还能补进哪些数据？</h2><section class="reportPart">
+<div class="wmKey"><p class="q"><strong>本章问题　</strong>真机遥操采集太贵、覆盖面窄。世界模型号称能突破“只靠真机遥操”的瓶颈，具体有两条截然不同的路：一是向外吃进无动作视频与人类第一视角录像（2.1–2.2），二是向内把少量真机示范放大成海量合成数据（2.3）。各自到底能换回多少真机收益？</p><p class="a"><strong>结论先行　</strong>两条路都能提分，但分寸很清楚：纯无动作视频主要帮模型看懂“物体怎么动”，真正大幅拉高灵巧操作成功率的，往往是给人类视频补上手腕位姿与手指关节等显式动作标签（此时已跨过纯无动作视频）；而用世界模型反向合成数据能有效补外观和任务覆盖，但目前仍缺等算力、等经费的严格对照。</p></div>
+<div class="reportTable" tabindex="0" role="region" aria-label="扩展监督的两类路径对照表"><table><thead><tr><th scope="col">路径方向</th><th scope="col">具体做法</th><th scope="col">代表工作</th><th scope="col">核心真机证据</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#wm-interface">向外吃（接口）</a></th><td>把纯无动作视频喂进模型训练</td><td>GR-2、UWM、Motus、Genie</td><td>3,800 万段通用视频预训练；双时间步满噪跳过；光流提取隐动作</td></tr>
+<tr><th scope="row"><a href="#wm-human">向外吃（实证）</a></th><td>人类视频纯看画面 vs. 补显式动作标签</td><td>DreamZero、G0.7、GigaWorld-Policy-0.6、EgoScale、GR00T 2</td><td>G0.7 去人类视频 27/50 → 6/50；Policy-0.6 纯视频 52.5% → 补手腕与手指 65.0%；GR00T 2 72 项任务 50% → 70%</td></tr>
+<tr><th scope="row"><a href="#wm-data">向内造（合成）</a></th><td>用世界模型把少量真机示范放大或脑补新任务</td><td>DreamGen、GigaBrain-0、GigaWorld-0、VAG</td><td>DreamGen 扩出 22 种新行为；GigaBrain-0 50 条白衣叠衣近 70% → 超 80%；VAG 餐具取放 7/20 → 11/20</td></tr>
 </tbody></table></div>
 
-<h3 id="wm-interface">2.1 直接吃进视频：三种接口</h3>
-<p>第一章的模型已经给出三种让无动作视频进入训练的接口。GR-2 先在 3,800 万段通用视频上预训练，再用带动作的机器人示范建立“画面变化 → 可执行动作”的对应。UWM 为动作和画面分配独立的扩散时间步，遇到无动作视频时把动作一侧保持为纯噪声，模型照样学习画面演化。Motus 则用光流从视频里提取像素级“隐动作”，与 Genie 从游戏视频中学出隐动作（<a href="#origin-pixel">序章 0.2</a>）属于同一思路：先让视频自己产生一个动作接口，再与真实机器人动作对齐。这三种接口都说明“能喂进去”，但没有单独回答“喂进去之后换回多少”。下一节的消融实验回答了后者。</p>
+<h3 id="wm-interface">2.1 向外吃（接口篇）：纯无动作视频怎么喂进模型？</h3>
+<p>互联网和人类日常录像没有机械臂关节角度，普通行为克隆根本吃不下。2024–2025 年，世界模型跑出了三种把纯无动作视频喂进训练的工程接口：</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="纯无动作视频接入训练的三种接口对照表"><table><thead><tr><th scope="col">接入接口</th><th scope="col">代表工作</th><th scope="col">具体怎么喂</th><th scope="col">优点与短板</th></tr></thead><tbody>
+<tr><th scope="row">两阶段预训练再对齐</th><td>GR-2（2024）</td><td>先用 3,800 万段通用视频做下一帧预测预训练，再用带动作的机器人示范微调对齐</td><td>最简单直接，能吃海量网视频；但预训练阶段完全不知动作空间，对齐全靠后期机器人数据</td></tr>
+<tr><th scope="row">满噪屏蔽跳过动作损失</th><td>UWM（2025）</td><td>给动作和画面配独立加噪时间步，遇无动作视频把动作焊死在纯噪声（t_a = T），只算画面去噪误差</td><td>有动作和无动作数据可在同一批次直接混训，不用额外预处理；共用权重存在容量分摊</td></tr>
+<tr><th scope="row">先抽“隐动作”作桥梁</th><td>Genie（2024）、Motus（2025）</td><td>从相邻帧画面变化或光流里提取像素级“隐动作”，先给纯视频造出统一运动标签，再对齐真机关节</td><td>跨本体迁移感强，让视频自己长出动作接口；但像素位移不等于真实受力与精细手指动作</td></tr>
+</tbody></table></div>
+<p>这三种接口解决了“怎么喂进去”，但还没回答“喂进去到底值多少真机成功率”。下一节用五组真机消融直接拆账。</p>
 
-<h3 id="wm-human">2.2 人类视频值多少：三组消融</h3>
-<p>DreamZero 联合预测动作和画面。机器人每执行一段动作便读取新的真机观测，重新生成下一段动作。作者重点检验了大型视频底座在跨本体迁移上的增益：当示范只来自人类录像或另一台不同形态的机器人时，目标本体（如智元机器人）无需重写表征便能迁移可观的任务完成进度。</p><div class="reportRefs"><a href="https://arxiv.org/html/2602.15922v1">DreamZero · 表 2</a></div>
-<figure><a href="assets/research-media/nvidia/dreamzero-transfer.webp"><img loading="lazy" src="assets/research-media/nvidia/dreamzero-transfer.webp" alt="DreamZero 图 11。示范来自另一台机器人或人的录像，最后由智元机器人执行。表 2 按任务完成进度计分。"></a><figcaption>DreamZero 图 11。示范来自另一台机器人或人的录像，最后由智元机器人执行。表 2 按任务完成进度计分。　<a href="https://arxiv.org/html/2602.15922v1">DreamZero · 表 2</a></figcaption></figure>
-<p>星海图 G0.7（2026 年 11 月）给出了更直接的去除对照：在指定零样本抓放测试中，G0.7 在 R1 Pro 上 25 次完成 12 次，在 R1 Lite 上 50 次完成 27 次；移除人类第一视角预训练的 G0.7-Robot 在 R1 Lite 上只完成 6 次。</p>
-<div class="reportRefs"><a href="https://arxiv.org/abs/2611.31822v1">G0.7 · 论文首版与摘要</a> · <a href="companies/gx.html#research-2">星海图企业专题</a></div>
-<p id="giga-policy-06"><strong>GigaWorld-Policy-0.6（11 月）</strong>进一步检验人类第一视角视频究竟该怎么喂给 WAM：在四项真机灵巧操作任务上，只用机器人预训练宏平均成功率为 <strong>50.0%</strong>，加入纯人类视频为 <strong>52.5%</strong>，再加入手腕末端位姿为 <strong>56.3%</strong>，同时加入重定向手指关节目标后跃升至 <strong>65.0%</strong>。这表明对灵巧手任务而言，显式动作标注比“只看人类画面”带来更大的边际收益。</p>
-<figure><video class="paperVideo" width="820" controls playsinline preload="metadata" aria-label="灵巧手真机发牌"><source src="https://open-gigaai.github.io/giga-world-policy/demos/demo-01.mp4" type="video/mp4"></video><figcaption><strong>灵巧手真机发牌</strong>　GigaWorld-Policy-0.6 真机发牌。影片展示一段完整执行，表 4 的成功率按四项任务分别计算后取平均。　<a href="https://open-gigaai.github.io/giga-world-policy/">作者发布页</a></figcaption></figure>
-<p>三组结果放在一起看：人类视频确实提供了跨本体与泛化收益，但 GigaWorld-Policy-0.6 的阶梯说明，收益大头来自把人类画面与可执行动作对应起来的显式信息，而不是画面本身。</p>
-<div class="reportRefs"><a href="https://arxiv.org/html/2611.40739v1">GigaWorld-Policy-0.6 · 表 4–5</a> · <a href="companies/giga.html#world-policy">极佳视界企业时间线</a></div>
+<h3 id="wm-human">2.2 向外吃（实证篇）：人类视频值多少？“纯看画面” vs. “补上人手标签”</h3>
+<p>把 2026 年最具代表性的五组人类视频真机实验排成一条递进线，能非常清楚地看到收益到底出在哪里：</p>
+<ul class="wmPoints">
+<li><strong>DreamZero（10–20 分钟纯视频即可跨本体提分）：</strong>只靠 10–20 分钟纯视频示范（无需给视频配目标机动作标签），在未见任务上把智元机器人的平均任务进度从 38.3% 拉升至 54.3%（看人类录像）和 55.4%（看另一台 YAM 机器人录像），证明大型 14B 视频底座确实能把画面里的运动规律直接迁移到新本体。</li>
+<li><strong>星海图 G0.7（去掉人类第一视角预训练，零样本直接腰斩再腰斩）：</strong>在指定零样本抓放测试中，完整 G0.7 在 R1 Pro 上完成 12/25、在 R1 Lite 上完成 27/50；一旦拿掉人类第一视角预训练（G0.7-Robot），R1 Lite 立刻从 27/50 暴跌到 6/50。</li>
+<li><strong>GigaWorld-Policy-0.6（最关键的四级阶梯消融）：</strong>在四项真机灵巧手任务上逐级加料——只用机器人预训练 50.0% → 加入纯人类视频仅微升至 52.5%（+2.5）→ 补上手腕末端位姿升至 56.3%（+3.8）→ 再补上重定向手指关节目标跃升至 65.0%（+8.7）。这组阶梯一针见血地说明：一旦补上手腕和手指动作目标，其实已经跨出了“纯无动作视频”，而灵巧操作的大头收益恰恰来自这些显式动作标签。</li>
+<li><strong>EgoScale 与 GR00T 2（两万小时人手动作与四十万小时第一视角旁证）：</strong>NVIDIA 的 EgoScale 收集 20,854 小时带手腕与手指动作标注的第一视角人手数据，经中期人机对齐训练后，在银河通用 R1 Pro 22 自由度灵巧手上跑通卷 T 恤、用夹子等精细任务；随后的 GR00T 2 在 72 项 Dexter 任务上将 402,730 小时人类视频从零加到全量，真机任务进度从 50% 提至 70%，并在仅看人类示范的漏斗装滤纸任务上做到 65%（20 次实测）。</li>
+</ul>
+<div class="wmPair">
+<figure><a href="assets/research-media/nvidia/dreamzero-transfer.webp"><img loading="lazy" src="assets/research-media/nvidia/dreamzero-transfer.webp" alt="DreamZero 图 11：示范仅来自人类录像或另一台 YAM 机器人，随后直接迁移到智元机器人执行。"></a><figcaption>DreamZero 图 11 · 跨本体纯视频迁移：仅用 10–20 分钟人类或异构机器人录像，目标机未见任务进度从 38.3% 升至 54.3%／55.4%。　<a href="https://arxiv.org/html/2602.15922v1">DreamZero · 表 2</a></figcaption></figure>
+<figure><video class="paperVideo" controls playsinline preload="metadata" aria-label="星海图基础模型 G 系列真机操作演示：检验人类第一视角预训练对零样本泛化的支撑。"><source src="https://www.galaxea-ai.com/uploads/2026/10/home-gseries/foundationmodel-20261012.mp4" type="video/mp4"></video><figcaption>星海图 G 系列基础模型官方演示：G0.7 去掉人类第一视角预训练后，R1 Lite 零样本抓放由 27/50 骤降至 6/50。　<a href="https://arxiv.org/abs/2611.31822v1">G0.7 论文</a> · <a href="companies/gx.html#research-2">星海图专题</a></figcaption></figure>
+</div>
+<figure><video class="paperVideo" width="820" controls playsinline preload="metadata" aria-label="GigaWorld-Policy-0.6 灵巧手真机发牌演示：验证人手视频加手腕与手指重定向监督后的精细灵巧操作。"><source src="https://open-gigaai.github.io/giga-world-policy/demos/demo-01.mp4" type="video/mp4"></video><figcaption>GigaWorld-Policy-0.6 灵巧手真机发牌：纯人类画面仅把四项均分从 50.0% 推到 52.5%，补齐手腕位姿与重定向手指目标后跃升至 65.0%。　<a href="https://arxiv.org/html/2611.40739v1">表 4–5</a> · <a href="companies/giga.html#policy-06">极佳视界专题</a></figcaption></figure>
+<div class="wmPair">
+<figure><a href="assets/research-media/nvidia/egoscale-training.webp"><img loading="lazy" src="assets/research-media/nvidia/egoscale-training.webp" alt="EgoScale 论文图 1：先用 20,854 小时带手部动作标注的第一视角数据预训练，再经人机对齐中期训练迁移至 22 自由度灵巧手。"></a><figcaption>EgoScale 图 1 · 20,854 小时带手部标注数据：中期训练对齐人手与机械手动作表示。　<a href="https://arxiv.org/html/2602.16710v1">EgoScale 原文</a></figcaption></figure>
+<figure><video class="paperVideo" controls playsinline preload="metadata" aria-label="EgoScale 真机演示：22 自由度灵巧手自主双手卷 T 恤（8 倍速）。"><source src="https://research.nvidia.com/labs/gear/egoscale/videos/shirt_8x.mp4" type="video/mp4"></video><figcaption>EgoScale 真机原片（8× 速）：22 自由度灵巧手自主完成双手卷 T 恤。　<a href="https://research.nvidia.com/labs/gear/egoscale/">GEAR 项目页</a></figcaption></figure>
+</div>
+<div class="wmPair">
+<figure><a href="assets/research-media/nvidia/groot2-human-to-dexter.webp"><img loading="lazy" src="assets/research-media/nvidia/groot2-human-to-dexter.webp" alt="GR00T 2 项目原图：40 万小时人类第一视角视频预训练迁移至 Dexter 双灵巧手执行。"></a><figcaption>GR00T 2 人手到双灵巧手迁移：72 项任务随人类视频从零加到全量，真机进度从 50% 升至 70%。　<a href="companies/nv.html#gr00t-2">NVIDIA 专题</a></figcaption></figure>
+<figure><video class="paperVideo" controls playsinline preload="metadata" aria-label="GR00T 2 真机跨本体实验原片：仅看过人类示范，双灵巧手完成给漏斗装入滤纸并润湿。"><source src="https://research.nvidia.com/labs/gear/gr00t-2/assets/video/xadapt_h2r_filter.mp4" type="video/mp4"></video><figcaption>GR00T 2 跨本体原片：仅从人类示范学过该操作，双灵巧手完成漏斗装滤纸成功率达 65%（20 次实测）。　<a href="https://research.nvidia.com/labs/gear/gr00t-2/">GR00T 2 报告</a></figcaption></figure>
+</div>
 
-<h3 id="wm-data">2.3 反过来：先生成视频，再补动作标签</h3>
-<p>2023 年 9 月，极佳视界团队成员参与发表 DriveDreamer，用道路结构约束生成驾驶视频；到 2025 年，这一思路迁移到机械臂操作，核心瓶颈变成<strong>如何给生成视频配上物理一致的动作标签</strong>——只改衣物颜色纹理时原动作可复用，一旦改变物体摆位或合成全新任务，就必须靠逆动力学反推，或同步去噪生成配对动作。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2309.09777v1">DriveDreamer · 首版</a></div>
+<h3 id="wm-data">2.3 向内造（合成引擎篇）：反过来用世界模型生成带动作的合成示范</h3>
+<p>除了直接吸收外部人类视频，另一条完全不同的路是把世界模型当成“合成数据工厂”：先用少量真机遥操微调视频生成器，再批量造出新颜色、新视角甚至新任务的机器人训练轨迹。这里的核心难点只有一个——视频模型只输出像素不输出关节角，合成出来的画面怎么配上物理一致的动作标签？四项代表工作按改动幅度给出了四种解法：</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="世界模型合成带动作示范的四条路线对照表"><table><thead><tr><th scope="col">代表工作</th><th scope="col">造什么新数据</th><th scope="col">动作标签怎么来</th><th scope="col">真机实证与边界</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#may-2025">DreamGen</a>（2025.05）</th><td>脑补真机从未遥操过的全新任务视频</td><td>用逆动力学或潜动作模型从生成视频前后帧反推动作</td><td>仅采 1 项取放真机数据，扩出 22 种新行为；反推接触细节易失真</td></tr>
+<tr><th scope="row"><a href="#giga-brain-0">GigaBrain-0</a>（2025.10）</th><td>只改衣物颜色纹理，保持原轨迹不变</td><td>物体位置与抓取点没变，直接复用原真机动作标签</td><td>50 条白衣示范扩成多彩衣，叠衣成功率从近 70% 提至超 80%（专攻外观泛化）</td></tr>
+<tr><th scope="row"><a href="#giga-world-0">GigaWorld-0</a>（2025.11）</th><td>外观/视角变换 + 物体换位置重抓</td><td>双轨分治：改外观走视频模型；物体换位则靠 3D 重建与运动规划重算可行轨迹</td><td>分清“什么改动能复用原动作、什么改动必须靠 3D 物理重算”</td></tr>
+<tr><th scope="row"><a href="#giga-vag">VAG</a>（2026.04）</th><td>按文字指令直接生成成对视频与动作</td><td>视频分支与动作分支同步去噪一起生成，避免“先画后推”错配</td><td>131 条样本训生成器，餐具取放 7/20 → 11/20（注：未对齐总训练算力）</td></tr>
+</tbody></table></div>
 
-<h4 id="may-2025">DreamGen（2025 年 5 月）：从生成视频推断新任务的动作标签</h4>
-<p><strong>DreamGen 改变了示范的来源。</strong>以打开笔记本电脑为例，研究者给视频模型一张起始画面和操作指令，让它先生成机器人掀开屏幕的过程，再根据画面变化通过逆动力学或潜在动作模型推断动作标签。在这组新行为实验中，团队只在一个环境采集了一项取放任务的遥操作数据，为每项新任务生成 50 条训练轨迹，报告机器人展示了 22 种新行为。它回答的是合成示范能把训练覆盖面扩到哪些操作；每种操作能否稳定复现，还要看各任务的重复试验。</p><div class="reportRefs"><a href="https://arxiv.org/html/2505.12705v1#S1.F2">DreamGen · 首版与图 2</a> · <a href="https://research.nvidia.com/labs/gear/dreamgen/">DreamGen · 分任务真机录像</a></div>
-<figure><a href="assets/wm-dreamgen.webp"><img loading="lazy" src="assets/wm-dreamgen.webp" alt="DreamGen 图 2。模型生成操作视频后，逆动力学或潜在动作模型为视频补充动作标签。"></a><figcaption>DreamGen 图 2。模型生成操作视频后，逆动力学或潜在动作模型为视频补充动作标签。　<a href="https://arxiv.org/html/2505.12705v1#S1.F2">DreamGen · 首版与图 2</a></figcaption></figure>
-<figure><video class="paperVideo" controls playsinline preload="none" poster="assets/world-models/dg-poster.webp" aria-label="DreamGen 作者的方法演示。先适配视频模型，再生成操作片段、补动作、训练策略；片中的生成视频处于数据制作阶段。"><source src="https://research.nvidia.com/labs/gear/videos/dreams_four_steps/method_preview.mp4" type="video/mp4"></video><figcaption>DreamGen 作者的方法演示。先适配视频模型，再生成操作片段、补动作、训练策略；片中的生成视频处于数据制作阶段。　<a href="https://research.nvidia.com/labs/gear/dreamgen/">DreamGen · 分任务真机录像</a></figcaption></figure>
+<h4 id="may-2025">DreamGen（2025 年 5 月）：先画新任务视频，再靠逆动力学反推动作</h4>
+<p>DreamGen 把“造新任务示范”拆成三步：先用少量真机录像微调视频模型让它认识目标机器人；再给一张初始照片和指令（比如“打开笔记本电脑”），让视频模型脑补出机器人掀屏幕的录像；最后用逆动力学模型盯着相邻帧画面变化反推出每一步动作，凑成训练集。团队只在一个环境采了一项取放遥操，每项新任务生成 50 条轨迹，就在人形机器人上展示了 22 种未遥操过的新行为——但它回答的是“能扩出哪些行为”，接触细节能否长期稳定复现仍需逐项实测。</p><div class="reportRefs"><a href="https://arxiv.org/html/2505.12705v1#S1.F2">DreamGen · 首版与图 2</a> · <a href="https://research.nvidia.com/labs/gear/dreamgen/">DreamGen · 分任务真机录像</a></div>
+<div class="wmPair">
+<figure><a href="assets/wm-dreamgen.webp"><img loading="lazy" src="assets/wm-dreamgen.webp" alt="DreamGen 图 2：视频模型生成操作录像后，再由逆动力学或潜在动作模型反推动作标签。"></a><figcaption>DreamGen 图 2 · 流程示意：先画机器人操作视频，再反推伪动作喂给策略训练。　<a href="https://arxiv.org/html/2505.12705v1#S1.F2">DreamGen · 图 2</a></figcaption></figure>
+<figure><a href="assets/yearbook-media/dreamgen-dn-7.webp"><img loading="lazy" src="assets/yearbook-media/dreamgen-dn-7.webp" alt="DreamGen 图 5：真机测试物品与逐项新行为对照结果。"></a><figcaption>DreamGen 图 5 · 真机测试物品与逐项对照：检验生成示范迁移到实体机器人上的实际完成情况。　<a href="https://arxiv.org/html/2505.12705v1">DreamGen 原文</a></figcaption></figure>
+</div>
+<figure><video class="paperVideo" controls playsinline preload="none" poster="assets/world-models/dg-poster.webp" aria-label="DreamGen 作者的方法演示：先适配视频模型，再生成操作片段、补动作、训练策略。"><source src="https://research.nvidia.com/labs/gear/videos/dreams_four_steps/method_preview.mp4" type="video/mp4"></video><figcaption>DreamGen 官方方法演示：展示视频模型适配、生成合成录像、反推动作到策略训练的完整四步流水线。　<a href="https://research.nvidia.com/labs/gear/dreamgen/">DreamGen 项目页</a></figcaption></figure>
 
-<h4 id="giga">GigaBrain-0、GigaWorld-0 与 VAG：从外观重绘到视频—动作同步生成</h4>
-<p id="giga-brain-0"><strong>GigaBrain-0（2025 年 10 月）</strong>量化了合成样本比例对外观泛化的影响：叠衣实验只采 50 条白色衣物真机示范，保留原动作重绘不同颜色纹理；测试 10 件衣物各折 5 次时，合成样本采样概率从 50% 提到 75% 和 90%，真机成功率由接近 70% 升至超过 80%。</p>
-<figure><a href="assets/world-models/giga-b0.webp"><img loading="lazy" src="assets/world-models/giga-b0.webp" alt="GigaBrain-0 图 17。横轴是合成样本在训练批次中的采样概率。三组纵轴分别报告外观、物体摆位和相机视角变化后的真机成功率。"></a><figcaption>GigaBrain-0 图 17。横轴是合成样本在训练批次中的采样概率。三组纵轴分别报告外观、物体摆位和相机视角变化后的真机成功率。　<a href="https://arxiv.org/html/2510.19430v1">作者原文</a></figcaption></figure>
-<p id="giga-world-0"><strong>GigaWorld-0（2025 年 11 月）</strong>进一步把数据引擎拆成两条路径：视频模型负责改变外观、视角或动作条件；三维流程借助场景重建、物理参数辨识和运动规划，在物体位置改变时重新求解可行的抓取轨迹（详见<a href="companies/giga.html#world-0">极佳视界企业专题 · GigaWorld-0</a>）。</p>
-<p id="giga-vag"><strong>VAG（2026 年 4 月）</strong>则让视频分支和动作分支针对同一条指令同步去噪，减少“先画后推”的运动学错配。作者用 131 条样本训练生成器，再对比两组均在 20 条餐具示范上微调 10,000 步的 π₀.₅ 策略，额外经过合成数据预训练的一组在 20 次真机餐具取放中成功 11 次（基线 7 次；注：实验未对齐两组总训练开销）。</p>
-<figure><a href="assets/world-models/giga-vag.webp"><img loading="lazy" src="assets/world-models/giga-vag.webp" alt="VAG 图 3。视频分支和动作分支同步去噪，将同一条指令转换为配对训练轨迹。"></a><figcaption>VAG 图 3。视频分支和动作分支同步去噪，将同一条指令转换为配对训练轨迹。　<a href="https://arxiv.org/html/2604.09330v1">作者原文</a></figcaption></figure>
-<div class="reportRefs"><a href="https://arxiv.org/html/2510.19430v1">GigaBrain-0 · 图 17</a> · <a href="https://arxiv.org/html/2511.19861v1">GigaWorld-0 · §3、§5.3</a> · <a href="https://arxiv.org/html/2604.09330v1">VAG · §4.4，图 11</a> · <a href="companies/giga.html#brain-0">极佳视界企业时间线</a></div>
-<div class="wmVerdict"><p><strong>本章裁决　</strong>无动作视频的价值已被证实，但它更像让表征懂得“物体怎么动”，而不是直接教会“手该怎么动”；视频与动作之间的对应越显式，收益越大。生成数据能扩大任务与外观覆盖，但 VAG 等实验没有对齐总训练开销，还不能说生成数据可以按比例替代真机采集。</p><p><strong>留给下一章　</strong>如果增益主要来自训练期学到的表征，部署时还需要真的把未来画出来吗？这是开篇的第三条分歧。</p></div>
+<h4 id="giga">GigaBrain-0、GigaWorld-0 与 VAG：从复用原动作，到 3D 重算与同步生成</h4>
+<p>极佳视界团队（早期核心成员曾参与自动驾驶世界模型 DriveDreamer）在 2025–2026 年连续做了三代数据合成消融，把“合成视频怎么配动作”拆得非常彻底：</p>
+<ul class="wmPoints">
+<li id="giga-brain-0"><strong>GigaBrain-0（2025 年 10 月 · 只换外观直接复用原动作）：</strong>叠衣实验只采 50 条白色衣物真机示范，保留原动作不变、只用视频模型重绘不同颜色纹理。在 10 件衣物各折 5 次的真机测试里，把训练批次中合成样本的采样概率从 50% 提到 75% 和 90%，真机成功率从接近 70% 稳步升至超过 80%。</li>
+<li id="giga-world-0"><strong>GigaWorld-0（2025 年 11 月 · 视频改外观 + 3D 重算换位轨迹）：</strong>一旦物体换了摆位，原抓取点就废了。GigaWorld-0 把数据引擎拆成两条腿：改外观和相机视角走视频模型；物体换位置时走 3D 场景重建、物理参数辨识与运动规划，重新算出不碰撞的可行抓取轨迹。</li>
+<li id="giga-vag"><strong>VAG（2026 年 4 月 · 视频与动作同步去噪一起生）：</strong>为避免“先画视频再反推”出现物理穿帮，VAG 让视频分支和动作分支对着同一条指令同步去噪，直接输出配对轨迹。用 131 条样本训生成器后，对比两组都在 20 条餐具示范上微调 10,000 步的 π₀.₅，额外加过合成数据预训练的一组在 20 次真机餐具取放中成功 11 次（基线 7 次；注：实验未对齐两组总训练算力）。</li>
+</ul>
+<div class="wmPair">
+<figure><a href="assets/world-models/giga-b0.webp"><img loading="lazy" src="assets/world-models/giga-b0.webp" alt="GigaBrain-0 图 17：合成样本采样概率从 50% 提高到 90% 时，外观、摆位与视角变化下的真机成功率曲线。"></a><figcaption>GigaBrain-0 图 17 · 外观重绘消融：50 条白衣示范扩成多彩衣，采样比例提高后真机叠衣由近 70% 升至超 80%。　<a href="https://arxiv.org/html/2510.19430v1">GigaBrain-0 原文</a></figcaption></figure>
+<figure><a href="assets/world-models/giga-data.webp"><img loading="lazy" src="assets/world-models/giga-data.webp" alt="GigaWorld-0 图 5：视角转换与双轨合成数据引擎使用的配对训练样本。"></a><figcaption>GigaWorld-0 图 5 · 双轨数据引擎：视频模型处理外观与视角变换，3D 规划重算物体移位后的抓取轨迹。　<a href="https://arxiv.org/html/2511.19861v1">GigaWorld-0 原文</a></figcaption></figure>
+</div>
+<div class="wmPair">
+<figure><video class="paperVideo" controls playsinline preload="metadata" aria-label="GigaWorld-0 官方数据生成流程总览视频：展示外观重绘、视角变换与 3D 物理轨迹合成。"><source src="https://github.com/giga-world-0/giga-world-0.github.io/releases/download/demo/Gigaworld-0.mp4" type="video/mp4"></video><figcaption>GigaWorld-0 官方总览视频：演示从少量真机示范批量合成多视角、多外观与新布局轨迹的完整流程。　<a href="https://giga-world-0.github.io/">GigaWorld-0 项目页</a></figcaption></figure>
+<figure><a href="assets/world-models/giga-vag.webp"><img loading="lazy" src="assets/world-models/giga-vag.webp" alt="VAG 图 3：视频分支与动作分支同步去噪，将同一条指令直接转化为配对的合成视频与机器人动作轨迹。"></a><figcaption>VAG 图 3 · 视频与动作同步去噪：直接生成配对轨迹减少反推错配，餐具取放真机 7/20 → 11/20。　<a href="https://arxiv.org/html/2604.09330v1">VAG 原文</a></figcaption></figure>
+</div>
+<div class="reportRefs"><a href="https://arxiv.org/abs/2309.09777v1">DriveDreamer · 首版</a> · <a href="https://arxiv.org/html/2510.19430v1">GigaBrain-0 · 图 17</a> · <a href="https://arxiv.org/html/2511.19861v1">GigaWorld-0 · §3、§5.3</a> · <a href="https://arxiv.org/html/2604.09330v1">VAG · §4.4，图 11</a> · <a href="companies/giga.html#pillar-data">极佳视界企业专题</a></div>
+<div class="wmVerdict"><p><strong>本章裁决　</strong>两类扩展监督的路子各有上限：向外吃纯无动作视频能教模型“物体怎么动”，但真正把灵巧操作拉高一大截的，往往是给人类视频补上手腕与手指显式动作标签；向内用世界模型合成数据能低成本补外观和任务覆盖，但像 VAG 等实验未对齐总训练算力，目前还不能说合成数据能按比例替代真机采集。</p><p><strong>留给下一章　</strong>如果世界模型的大部分收益来自训练期学到的表征与数据，部署到真机时还需要每一步真的把未来画面画出来吗？这就是开篇的第三条分歧。</p></div>
 </section></article>
 
 <article id="wm-train"><h2>三、算力分配：预测放在训练期，还是留到执行期？</h2><section class="reportPart">
@@ -568,7 +613,7 @@
 <h3>逐条裁决</h3>
 <div class="reportTable" tabindex="0" role="region" aria-label="逐条裁决表"><table><thead><tr><th scope="col">开篇的问题</th><th scope="col">截至 2026 年底的答案</th><th scope="col">证据</th></tr></thead><tbody>
 <tr><th scope="row"><a href="#wm-wam">分歧① 建模对象</a></th><td>把画面与动作绑在一起能直接得到真机策略，但“绑在一起更好”尚缺固定数据与算力的对照</td><td>UniPi、GR-1／GR-2、Genie Envisioner、Motus、DreamZero；1XWM 的误差传递</td></tr>
-<tr><th scope="row"><a href="#wm-video">分歧② 监督来源</a></th><td>无动作视频有效，但显式的画面—动作对应收益更大；生成数据扩大覆盖，尚无等成本对照</td><td>G0.7 去除人类预训练 27／50 → 6／50；GigaWorld-Policy-0.6 阶梯；DreamGen、VAG</td></tr>
+<tr><th scope="row"><a href="#wm-video">分歧② 监督来源</a></th><td>向外吃纯视频有效，但补齐人手显式动作标签收益更大；向内合成数据能扩覆盖，尚缺等算力对照</td><td>DreamZero、G0.7（27/50 → 6/50）、Policy-0.6（52.5% → 65.0%）、EgoScale/GR00T 2；DreamGen、GigaWorld-0、VAG</td></tr>
 <tr><th scope="row"><a href="#wm-train">分歧③ 算力分配</a></th><td>训练期预测的收益扎实且可在部署时保留；执行期预测只在长尾情形值得付出延迟</td><td>FLARE、Fast-WAM 与 GigaWorld-Policy；Cosmos Policy、π₀.₇、GigaBrain-0.7 与 G0.7</td></tr>
 <tr><th scope="row"><a href="#wm-sim">离开策略</a></th><td>考场与练功房的天花板是反事实接触数据，世界模型是真机步数的放大器而非替代品</td><td>Ctrl-World、GigaWorld-1、SimFoundry；WMPO 方孔卡死；Ha 与 Schmidhuber 的梦中作弊</td></tr>
 <tr><th scope="row"><a href="#origins">四个象限</a></th><td>①是机器人领域的主战场；②已上真机但规划延迟高；③在全身控制上高效；④在 2026 年借 Atlas 与①汇合，进入机器人考场</td><td>序章四条源流；V-JEPA 2-AC；SuperMimic；Atlas 与 World Labs 实景迁移</td></tr>
