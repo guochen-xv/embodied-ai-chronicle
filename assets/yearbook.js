@@ -178,10 +178,10 @@ window.YEARBOOK = {
       "note": "HOST、Skild S1 与 GEN-1.5 探索单次示范适配；Harness、Pigey 与 GPT-6 Astra 重塑具身 Agent 边界，ACT-2 与 Helix 2.5 进入陌生住宅做大样本检验。"
     },
     {
-      "period": "2026 年 10–11 月",
+      "period": "2026 年 10–12 月",
       "until": "9999",
       "name": "虚实对齐、动力学模型与现场作业",
-      "note": "X2Real 校准仿真与真机排名，SuperMimic 在可微动力学模型内训 G1；人类视频生成示范、触觉策略与上海门店 24 小时试点同步接受实机检验。"
+      "note": "X2Real 与 STRING 推动可执行世界与物理图式，SuperMimic 在可微动力学模型内训 G1；Astra 后低延迟开源 Agent、人类视频生成示范与商业化拐点（Pi API、Agility 上市、上海门店试点）同步接受实机检验。"
     }
   ],
   "entries": [
@@ -1981,7 +1981,7 @@ window.YEARBOOK = {
       "id": "annal-recap-training",
       "anchor": "2511.14759",
       "period": "",
-      "title": "RECAP 与真机强化学习后训练",
+      "title": "VLA 强化学习后训练浪潮：VLAC、π_RL、WMPO 与 RECAP",
       "lane": "a",
       "members": [
         "2511.14759",
@@ -2076,9 +2076,55 @@ window.YEARBOOK = {
               "扩散和流匹配策略每次都从随机噪声出发，DSRL 冻结 π₀ 权重，只训一个轻量 RL 控制器去选最容易成功的初始噪声，把烤面包机任务从 5/20 提到了 18/20。"
             ]
           ]
+        ],
+        [
+          "同期三线突破：π_RL 流匹配梯度、VLAC 通用评价器与 WMPO 想象内 RL",
+          "与 RECAP 的优势条件重训同期，2025 年下半年另有三条路线分别攻克了“流匹配策略梯度”、“去手工奖励”与“世界模型替代真机步数”。",
+          [
+            {
+              "type": "img",
+              "src": "assets/rl/pirl-framework.png",
+              "caption": "π_RL（2025.10）：通过 Flow-Noise / Flow-SDE 将在线 PPO 推广到流匹配 VLA，并行仿真 LIBERO 升至 97.6%–98.3%。",
+              "source": "https://arxiv.org/html/2510.25889v1"
+            },
+            {
+              "type": "img",
+              "src": "assets/rl/vlac-teaser.jpg",
+              "caption": "VLAC（2025.09）：单一 InternVL 骨干交替输出稠密进度评价与动作，约 200 真机回合将四任务从 ~30% 提至 ~90%。",
+              "source": "https://arxiv.org/html/2509.15937v1"
+            },
+            {
+              "type": "img",
+              "src": "assets/rl/stuck.webp",
+              "caption": "WMPO（2025.11）：在视频世界模型中跑 RL 将 5mm 套杆从 53% 提至 70%，但附录暴露了实物卡住却被生成画面误判成功的接触幻觉。",
+              "source": "https://arxiv.org/html/2511.09515v1#S10.F9"
+            }
+          ],
+          [
+            [
+              "三条路线的互补与边界",
+              "π_RL 在大规模并行仿真中展现极高上限但受限于真机采样代价；VLAC 摆脱了逐任务视觉分类器；WMPO 则提醒社区——在消除接触幻觉前，视频世界模型仍是真机步数的放大器而非替代品。"
+            ]
+          ]
         ]
       ],
-      "sources": [],
+      "sources": [
+        [
+          "2025-09",
+          "VLAC · arXiv:2509.15937",
+          "https://arxiv.org/html/2509.15937v1"
+        ],
+        [
+          "2025-10",
+          "π_RL · arXiv:2510.25889",
+          "https://arxiv.org/html/2510.25889v1"
+        ],
+        [
+          "2025-11",
+          "WMPO · arXiv:2511.09515",
+          "https://arxiv.org/html/2511.09515v1"
+        ]
+      ],
       "exhibit": {
         "src": "https://website.pi-asset.com/pi06star/intervention_example.mp4",
         "type": "video",
@@ -2351,8 +2397,8 @@ window.YEARBOOK = {
     {
       "id": "annal-future-state",
       "anchor": "2604.15483",
-      "period": "",
-      "title": "π₀.₇ 的视觉子目标与复杂指令",
+      "period": "2026 年 3–11 月",
+      "title": "预测留在训练期还是执行期？Fast-WAM、π₀.₇ 与星海图 G0.7",
       "lane": "a",
       "members": [
         "2604.15483",
@@ -2420,9 +2466,44 @@ window.YEARBOOK = {
               "高层先画出下一阶段衣服摊平或对折后的具体样子，等于用空间草图直接定死这一步该怎么折；代价是在线生图带来额外延迟，需靠异步刷新与底层节拍配合。"
             ]
           ]
+        ],
+        [
+          "正面消融：Fast-WAM / GigaWorld-Policy（去像素部署）与星海图 G0.7（同权重快慢对比）",
+          "2026 年世界模型最核心的工程争论是：测试时到底值不值得花几百毫秒到几秒去“画未来”？",
+          [
+            {
+              "type": "img",
+              "src": "assets/world-models/arch-fastwam.png",
+              "caption": "Fast-WAM（2026.03）：训练期保留视频共训，部署时跳过未来帧生成直接解码动作，推理仅 190 毫秒。",
+              "source": "https://yuantianyuan01.github.io/FastWAM/"
+            },
+            {
+              "type": "img",
+              "src": "assets/research-media/model/galaxea-fast-idm.webp",
+              "caption": "星海图 G0.7（2026.11）：在同一套联合训练权重上并排对比快速直出路径与视频逆动力学路径的延迟与成功率。",
+              "source": "https://arxiv.org/abs/2611.31822v1"
+            }
+          ],
+          [
+            [
+              "两道工程裁决",
+              "Fast-WAM 与 GigaWorld-Policy（真机 83% vs 去未来监督 60%，推理 189 ms）证明训练期视频监督的大部分收益可在部署时剥离像素生成保留；π₀.₇ 与 G0.7 则指出显式视觉子目标或视频推演更适合留给复杂指令与长尾高不确定性情形。"
+            ]
+          ]
         ]
       ],
-      "sources": [],
+      "sources": [
+        [
+          "2026-03",
+          "Fast-WAM · arXiv:2603.16666",
+          "https://arxiv.org/abs/2603.16666v1"
+        ],
+        [
+          "2026-11",
+          "星海图 G0.7 · arXiv:2611.31822",
+          "https://arxiv.org/abs/2611.31822v1"
+        ]
+      ],
       "exhibit": {
         "src": "assets/world-models/pi07.webp",
         "type": "img",
@@ -2708,6 +2789,24 @@ window.YEARBOOK = {
           ]
         ],
         [
+          "机制分叉 · 测试时快权重更新（TTT）：RoboTTT 与 WAM-TTT",
+          "纯冻结权重的上下文窗口在步骤繁杂的新装配与未见家庭分布偏移下很快见顶，2026 年 7 月分叉出测试时快权重更新路线。",
+          [
+            {
+              "type": "img",
+              "src": "assets/research-media/nvidia/robottt-assembly.webp",
+              "caption": "RoboTTT 图 5：8 小时同族电路数据后训练基础上，推理期以 30 Hz 将历史流式写入快权重，留出新电路组合单示范完整成功由 0/10 升至 6/10。",
+              "source": "https://arxiv.org/html/2607.15275v1"
+            }
+          ],
+          [
+            [
+              "用离线元训练换取现场秒级适配",
+              "RoboTTT 在单卡 RTX 5090 上以恒定延迟流式写入长达 8,000 步历史；同期 WAM-TTT 经离线元训练后，在未见家庭 9 项任务主表上仅用 1 步快权重 SGD 将平均进度分由 32.5% 提至 46.2%（去掉前期元训练即跌至 9.0%）。"
+            ]
+          ]
+        ],
+        [
           "读懂 ICL 评测的两个关键问题",
           "各家都报“看一遍就会”，但仔细核对评测设计会发现两处常见误区。",
           [],
@@ -2732,7 +2831,18 @@ window.YEARBOOK = {
         "poster": "assets/icl-study/gen-human.webp"
       },
       "type": "里程碑",
-      "sources": [],
+      "sources": [
+        [
+          "2026-07",
+          "RoboTTT · arXiv:2607.15275",
+          "https://arxiv.org/html/2607.15275v1"
+        ],
+        [
+          "2026-07",
+          "WAM-TTT · arXiv:2607.06988",
+          "https://arxiv.org/html/2607.06988v1#S4.T1"
+        ]
+      ],
       "cover": {
         "src": "assets/icl-study/hostfig.webp",
         "caption": "同期的 HOST 研究使用人类示范视频。GEN-1.5 的笔袋实验另有手持夹爪的动作记录。",
@@ -2954,6 +3064,24 @@ window.YEARBOOK = {
             }
           ],
           []
+        ],
+        [
+          "Astra 后低延迟突围：本地固化程序（<19 ms）与仿真蒸馏开源小模型（<1 s）",
+          "正因为 GPT-6 Astra 展现出零样本通用潜力却被“每轮 6–19 秒、单次评测动辄 1–2 小时”的延迟卡死，2026 年秋冬全行业集中转向把前沿模型移出高频回路。",
+          [
+            {
+              "type": "img",
+              "src": "assets/agent-pyrua-real-poster.webp",
+              "caption": "PyRUA-REAL 与 Pixel Code Policy 将探索或示范离线固化为本地程序，CPU 单次策略调用压至 19 毫秒以内。",
+              "source": "https://arxiv.org/html/2611.40331v1#S4.T2"
+            }
+          ],
+          [
+            [
+              "三条低延迟突围路径",
+              "① 减少在线轮数：PyRUA-Lean（17.0→8.7 次）与 SOLVE（154→36 次）；② 离线固化本地程序：Pixel Code Policy（CPU <19 ms，15 项真机均值 84.7% vs. π₀.₅ 41.7%）；③ 仿真蒸馏开源小模型：ZAP 将响应由 19 秒压至 6.2 秒，Fast-RUA 外包 3D 感知工具将单步调用压至 1 秒以内（Franka 五项真机 70% vs. Qwen3.8-27B 18%），Neso 则以无示范纯仿真 RL 训出 27B/4B 开源 Agent。"
+            ]
+          ]
         ]
       ],
       "type": "里程碑",
@@ -2987,6 +3115,21 @@ window.YEARBOOK = {
           "2026-12-02",
           "Situated Learning · 项目页与实机演示",
           "https://guochen-xv.github.io/walle-demo/"
+        ],
+        [
+          "2026-11-30",
+          "Pixel Code Policy · arXiv:2611.40331",
+          "https://arxiv.org/html/2611.40331v1#S4.T2"
+        ],
+        [
+          "2026-12-03",
+          "Fast-RUA · arXiv:2612.06021",
+          "https://arxiv.org/html/2612.06021v1#S4.T2"
+        ],
+        [
+          "2026-12-01",
+          "Neso · arXiv:2612.02557",
+          "https://arxiv.org/html/2612.02557v1#S3.T3"
         ]
       ],
       "cover": {
@@ -5467,8 +5610,8 @@ window.YEARBOOK = {
     {
       "id": "annal-wam-wave",
       "anchor": "2602.15922",
-      "period": "2025 年 6 月–2026 年 2 月",
-      "title": "World Action Model 浪潮：V-JEPA 2-AC、1XWM、Cosmos Policy 与 DreamZero",
+      "period": "2025 年 4 月–2026 年 3 月",
+      "title": "World Action Model 浪潮：UWM、Motus、V-JEPA 2-AC、1XWM、Cosmos Policy 与 DreamZero",
       "lane": "a",
       "type": "里程碑",
       "tracks": [
@@ -5544,6 +5687,30 @@ window.YEARBOOK = {
         "type": "img"
       },
       "sections": [
+        [
+          "2025 年 4–12 月 · 统一架构破局：UWM（独立时间步）与 Motus（MoT 三专家隐动作）",
+          "把视频生成与动作预测融进同一模型，是 WAM 摆脱两阶段串联误差的关键一步。",
+          [
+            {
+              "type": "img",
+              "src": "assets/world-models/arch-uwm.png",
+              "caption": "UWM：为动作与未来观测分配独立扩散时间步，单一变换器即可混合无动作视频并切换四种模式。",
+              "source": "https://weirdlabuw.github.io/uwm/"
+            },
+            {
+              "type": "img",
+              "src": "https://motus-robotics.github.io/assets/motus/png/block.png",
+              "caption": "Motus（2025.12）：Mixture-of-Transformers 耦合理解、视频与动作三专家，结合光流隐动作统一五类范式。",
+              "source": "https://motus-robotics.github.io/motus"
+            }
+          ],
+          [
+            [
+              "无动作视频的自然入口",
+              "UWM（2025.04）将纯视频样本的动作噪声步置为完全加噪即可共训；Motus（2025.12）进一步用光流提取像素级隐动作，耦合 Qwen3-VL、Wan2.2 与动作专家，并在 2026 年初引出 LingBot-VA、Rhoda DVA 等实时异步闭环探索。"
+            ]
+          ]
+        ],
         [
           "2025 年 6 月 · V-JEPA 2-AC：不画像素，在特征空间里挑动作",
           "画高清视频太费算力且充满无关背景细节，V-JEPA 2-AC 直接在抽象视觉特征里推演动作后果。",
@@ -5649,6 +5816,16 @@ window.YEARBOOK = {
           "2026-02-17",
           "DreamZero · World Action Models are Zero-shot Policies",
           "https://arxiv.org/abs/2602.15922v1"
+        ],
+        [
+          "2025-04",
+          "UWM · arXiv:2504.02792",
+          "https://weirdlabuw.github.io/uwm/"
+        ],
+        [
+          "2025-12",
+          "Motus · arXiv:2512.13030",
+          "https://motus-robotics.github.io/motus"
         ]
       ],
       "links": [
@@ -6365,6 +6542,490 @@ window.YEARBOOK = {
           ]
         ]
       }
+    },
+    {
+      "id": "annal-capital-commercial-2026",
+      "primary": {
+        "id": "P-capital-commercial-2026",
+        "date": "2026-11-05",
+        "org": "Skild AI ／ AMI Labs ／ World Labs ／ PI ／ Agility ／ Dyna",
+        "title": "2026 具身资本井喷与商业化拐点：百亿估值潮、Pi API 与 Agility 上市",
+        "source": "https://www.pi.website/"
+      },
+      "period": "2026 年 1–11 月",
+      "title": "2026 具身资本井喷与商业化拐点：百亿估值潮、Pi API 与 Agility 上市",
+      "lane": "i",
+      "type": "产业拐点",
+      "tracks": [
+        "sim-deploy"
+      ],
+      "members": [],
+      "lead": "2026 年是具身智能一级市场巨额融资与商业交付同时破冰的一年：Skild AI（14 亿美元 C 轮、估值逾 140 亿）、AMI Labs（10.3 亿美元）、World Labs（10 亿美元）、Generalist（4 亿美元）及中国头部团队接连刷新融资纪录；下半年，Physical Intelligence 开放 Pi API beta、Dyna 复盘十个月商业现场、Agility Robotics 以 AGLT 挂牌上市，行业开始用云调用、搬运箱数与中期财报验收技术路线。",
+      "cover": {
+        "src": "assets/figure-lineup.webp",
+        "caption": "2026 年具身企业从原型演示全面迈向多代硬件量产、云 API 交付与公开市场检验。"
+      },
+      "sections": [
+        [
+          "一级市场百亿估值潮：算力、世界模型与物理数据成三大吸金极",
+          "2026 年上半年，头部融资从“演示样机”全面转向大规模数据、算力基础设施与世界模型基座。",
+          [
+            {
+              "type": "img",
+              "src": "assets/research-media/model/gen1-three-tasks.webp",
+              "caption": "Generalist 在 2026 年 6 月披露 4 亿美元新融资（累计超 5 亿美元），将资金集中投向物理数据、算力与现场合作。",
+              "source": "https://generalistai.com/blog/gen-1"
+            }
+          ],
+          [
+            [
+              "海外巨额融资密集落地",
+              "1 月 Skild AI 宣布 14 亿美元 C 轮（估值逾 140 亿美元），PI 累计融资逾 10 亿美元（估值 56 亿美元）；2–3 月 World Labs 获 10 亿美元新融资、LeCun 联合创立的 AMI Labs 宣布 10.3 亿美元、Rhoda AI 获 4.5 亿美元 A 轮；6 月 Generalist 宣布 4 亿美元新融资。"
+            ],
+            [
+              "中国具身头部同步放量",
+              "上半年星海图连续完成 B 轮（约 10 亿元）与 B+ 轮（约 20 亿元、估值超 200 亿元），银河通用宣布 25 亿元新一轮融资，自变量机器人、极佳视界与帕西尼亦披露十亿级融资。"
+            ]
+          ]
+        ],
+        [
+          "商业化三连拐点：Pi API beta、现场复盘与二级市场上市",
+          "融资之外，2026 年下半年行业首次出现可审计的商业化交付指标：云端微调 API、连续十个月产线复盘与公开市场挂牌。",
+          [
+            {
+              "type": "img",
+              "src": "assets/figure-lineup.webp",
+              "caption": "从 Figure 01–04 硬件迭代到 Agility 上市、Pi API 开放，产业评估口径正从“单次演示视频”转向可核查交付账本。",
+              "source": "https://x.com/adcock_brett/status/2113291696725516506"
+            }
+          ],
+          [
+            [
+              "云 API 与产线复盘",
+              "5 月与 9 月，Dyna Robotics 披露商业现场十个月部署经验并推出 Dyna-2.1 与 Taku 工作流；10 月 13 日，Physical Intelligence 开放 Pi API beta，支持客户上传自有数据、在线微调与托管推理。"
+            ],
+            [
+              "上市与财报验收",
+              "8 月优必选披露中期全尺寸具身人形产品及服务收入 5.903 亿元人民币；11 月 5 日，累计商业搬运超 10 万个周转箱的 Agility Robotics 完成业务合并并以代码 AGLT 挂牌交易。"
+            ]
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "2026-01-14",
+          "Skild AI · 14 亿美元 C 轮公告",
+          "https://www.skild.ai/"
+        ],
+        [
+          "2026-03-10",
+          "AMI Labs · 10.3 亿美元融资公告",
+          "https://amilabs.xyz/updates"
+        ],
+        [
+          "2026-10-13",
+          "Physical Intelligence · Pi API beta",
+          "https://www.pi.website/"
+        ],
+        [
+          "2026-11-05",
+          "Agility Robotics · AGLT 挂牌交易",
+          "https://agilityrobotics.com/"
+        ]
+      ],
+      "links": [
+        [
+          "discussion-companies.html",
+          "整机企业的现场试验与生产验证"
+        ],
+        [
+          "discussion-world-models.html#capital",
+          "世界模型专题 · 融资用途与真机披露对照"
+        ],
+        [
+          "companies/index.html",
+          "企业专题总览"
+        ]
+      ],
+      "brief": [
+        [
+          "前序背景",
+          "2024–2025 年具身资本主要围绕实验室样机与早期试点下注，缺少公开财报、标准化模型交付接口与长周期现场复盘。"
+        ],
+        [
+          "核心变化",
+          "2026 年资本向“物理数据 + 算力 + 世界模型”高度集中，同时交付形态出现模型 API 托管（Pi API）与整机按件/按时产线结算。"
+        ],
+        [
+          "关键实证",
+          "Skild 140 亿估值、AMI Labs 10.3 亿与 World Labs 10 亿美元融资落地；Agility 累计搬运超 10 万箱并以 AGLT 上市，优必选中期具身收入 5.903 亿元。"
+        ],
+        [
+          "边界与未解问题",
+          "多数巨额融资公告仍未同步披露客户现场的连续无人值守时长、接管率与单位工位回本周期，资本估值与真实产线 ROI 之间仍存在核查缺口。"
+        ]
+      ]
+    },
+    {
+      "id": "annal-executable-worlds",
+      "primary": {
+        "id": "P-executable-worlds",
+        "date": "2026-11-29",
+        "org": "Stanford SVL ／ Demo2Skill ／ Real2Worlds2Real ／ EnRealWorld",
+        "title": "可执行世界与物理图式：STRING、Demo2Skill、Real2Worlds2Real 与 EnRealWorld",
+        "source": "https://arxiv.org/abs/2611.39251"
+      },
+      "period": "2026 年 11 月",
+      "title": "可执行世界与物理图式：STRING、Demo2Skill、Real2Worlds2Real 与 EnRealWorld",
+      "lane": "a",
+      "type": "阶段热点",
+      "tracks": [
+        "sim-deploy",
+        "agents"
+      ],
+      "members": [],
+      "lead": "大模型自动生成的 3D 场景视觉上越来越逼真，但机械臂一碰就穿模、拉不开门。2026 年 11 月，四项工作集中攻克“物理可执行性”：Real2Worlds2Real 与 EnRealWorld 用 Agent 校准摩擦齿形并施加破坏性干预体检；Demo2Skill 经接触校准固化技能库；李飞飞、吴佳俊团队的 STRING 则在耦合多物理场中提炼可跨任务迁移的物理图式，凭单段人类视频在 10 项可变形真机任务上取得 50.0% 成功率。",
+      "cover": {
+        "src": "assets/simulation-media/real2sim/string-tshirt-real.jpg",
+        "caption": "STRING 在双臂 YAM 与 Sharpa 灵巧手上零遥操执行叠 T 恤（60% 真机成功率）。"
+      },
+      "sections": [
+        [
+          "STRING（11 月 29 日）：多物理场仿真与可迁移“物理图式”",
+          "现有主流仿真器缺乏纸折痕塑性、面团断裂与气流的统一耦合，程序化技能也容易过拟合到单一场景。",
+          [
+            {
+              "type": "img",
+              "src": "assets/simulation-media/real2sim/string-air.jpg",
+              "caption": "STRING World 气动—薄壳双向耦合：纸飞机在吹风机气流中受气动力托举离手的时序叠加。",
+              "source": "https://arxiv.org/abs/2611.39251"
+            }
+          ],
+          [
+            [
+              "把接触力暴露给 Agent",
+              "STRING World 在同一时钟下耦合刚体、FEM 薄壳、MPM 断裂/颗粒介质与空气动力学，并将接触反力与滑移量直接暴露给 Schema-Thinking Agent，从单段人类视频提炼可跨任务迁移的物理图式（如打绳结迁移至洗牌）。"
+            ],
+            [
+              "零遥操真机突破与代价",
+              "在双臂 YAM 配 Sharpa 灵巧手的 10 项可变形与多物理任务（共 200 次）上，STRING 零遥操平均成功 50.0%（无图式裸基线仅 1.0%–2.5%），但在线推演使单回合平均耗时达 7.5 分钟（系鞋带 15.8 分钟）。"
+            ]
+          ]
+        ],
+        [
+          "从技能固化到物理体检：Demo2Skill、Real2Worlds2Real 与 EnRealWorld",
+          "11 月同期三项工作分别打通了“接触校准技能封装”、“摩擦齿形对齐”与“主动破坏性干预验收”。",
+          [
+            {
+              "type": "img",
+              "src": "assets/simulation-media/real2sim/r2w-fig.webp",
+              "caption": "Real2Worlds2Real：依据真实录像对齐摩擦与齿形参数，将同一残差 RL 算法的真机装齿轮成功率从 12/30 提至 28/30。",
+              "source": "https://arxiv.org/html/2611.31098v2#S4.T1"
+            },
+            {
+              "type": "img",
+              "src": "assets/simulation-media/real2sim/enreal-fig.webp",
+              "caption": "EnRealWorld：由独立 Researcher Agent 施加桌面推落与门扇挡障等物理干预体检，筛除“徒有其表”的仿真资产。",
+              "source": "https://arxiv.org/html/2611.36327v1#S4.T4"
+            }
+          ],
+          [
+            [
+              "Demo2Skill 接触校准",
+              "在 MuJoCo 中按实际接触迭代修正腕姿与手指目标，给 Qwen 27B 接入薄壁碗沿抓取技能后，真机拆叠碗由 1/11 升至 8/11。"
+            ],
+            [
+              "物理精度决定真机收益",
+              "Real2Worlds2Real 证实缺乏齿形与轴距校准的重建资产会让真机装齿轮跌至 12/30（校准后 28/30）；EnRealWorld 则在 PhysCodeGym 上将构建失败数从 19 降至 6。"
+            ]
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "2026-11-29",
+          "STRING · arXiv:2611.39251（Stanford SVL）",
+          "https://arxiv.org/abs/2611.39251"
+        ],
+        [
+          "2026-11",
+          "Demo2Skill · arXiv:2611.39453",
+          "https://arxiv.org/html/2611.39453v1"
+        ],
+        [
+          "2026-11",
+          "Real2Worlds2Real · arXiv:2611.31098",
+          "https://arxiv.org/html/2611.31098v2#S4.T1"
+        ],
+        [
+          "2026-11",
+          "EnRealWorld · arXiv:2611.36327",
+          "https://arxiv.org/html/2611.36327v1#S4.T4"
+        ]
+      ],
+      "links": [
+        [
+          "discussion-simulation.html#string-world",
+          "机器人仿真专题 · STRING 与物理校准"
+        ],
+        [
+          "discussion-agents.html#string-agent",
+          "具身 Agent 专题 · 物理图式 vs. 技能程序"
+        ]
+      ],
+      "brief": [
+        [
+          "前序局限",
+          "早期 Real-to-Sim 侧重外观渲染逼真，但 RoboSimReady 显示机械臂可达场景里 3,213 次开门尝试仅 89 次拉开，缺乏真实接触几何与多物理场耦合。"
+        ],
+        [
+          "核心机制",
+          "引入多物理场求解器、录像对齐摩擦/齿形、独立 Agent 物理干预体检，以及由接触反力提炼的跨任务物理图式。"
+        ],
+        [
+          "关键实证",
+          "STRING 零遥操在 10 项可变形真机任务达 50.0%（裸基线 1%–2.5%）；Real2Worlds2Real 装齿轮 12/30 → 28/30；Demo2Skill 拆叠碗 1/11 → 8/11。"
+        ],
+        [
+          "边界与未解问题",
+          "STRING 单回合在线推演平均耗时 7.5 分钟且跨任务图式迁移仅在单对任务验证；如何将多物理场推演压缩进实时闭环仍待攻克。"
+        ]
+      ]
+    },
+    {
+      "id": "annal-human-scaling",
+      "primary": {
+        "id": "P-human-scaling",
+        "date": "2026-09-10",
+        "org": "NVIDIA ／ 智元机器人",
+        "title": "跨本体与非本体数据缩放：EgoScale、GE-Act 2.0 与 GR00T 2",
+        "source": "https://arxiv.org/html/2602.16710v1"
+      },
+      "period": "2026 年 2–11 月",
+      "title": "跨本体与非本体数据缩放：EgoScale、GE-Act 2.0 与 GR00T 2",
+      "lane": "a",
+      "type": "阶段热点",
+      "tracks": [
+        "data-scaling"
+      ],
+      "members": [],
+      "lead": "纯靠真机遥操扩到数万小时成本高昂。2026 年三项标志性实证分别从“带动作人类第一视角视频”、“百倍跨本体联合训练”与“零目标任务遥操迁移”回答了数据缩放的真实斜率：NVIDIA EgoScale 采集 20,854 小时人类动作将真机得分从 0.30 拉至 0.71；智元 GE-Act 2.0 在 300 至 30,000 小时四档规模上给出千次真机对照；GR00T 2 在漏斗滤纸任务上凭人手手套示范取得 65% 真机成功率。",
+      "cover": {
+        "src": "assets/scaling/ego5.svg",
+        "caption": "NVIDIA EgoScale 图 5：20,854 小时人类第一视角动作预训练下，人手验证损失对数线性下降，真机平均分由 0.30 升至 0.71。"
+      },
+      "sections": [
+        [
+          "NVIDIA EgoScale（2 月）与 GR00T 2（11 月）：用带动作的人类视角喂出真机能力",
+          "同样是一小时人类视频，仅含像素与同时记录腕部位姿和手指动作的信息密度截然不同。",
+          [
+            {
+              "type": "img",
+              "src": "assets/scaling/ego5.svg",
+              "caption": "EgoScale 图 5：按 1,000 至约 20,000 小时五档预训练，验证损失拟合 R² = 0.9983，真机分步得分由 0.30 升至 0.71。",
+              "source": "https://arxiv.org/html/2602.16710v1#S3.F5"
+            },
+            {
+              "type": "video",
+              "src": "https://research.nvidia.com/labs/gear/gr00t-2/assets/video/xadapt_h2r_filter.mp4",
+              "poster": "assets/collection-media/groot2.webp",
+              "caption": "GR00T 2：先播放人戴手套与相机示范漏斗滤纸任务，再展示 Dexter 自主操作（20 次测得 65%）。",
+              "source": "https://research.nvidia.com/labs/gear/gr00t-2/"
+            }
+          ],
+          [
+            [
+              "读懂 EgoScale 口径",
+              "20,854 小时预训练后真机平均分从 0.30 升至 0.71，但采用分步计分而非整回合独立通过率；单示范迁移实验另配了每种物体 100 条对齐人类轨迹。"
+            ],
+            [
+              "GR00T 2 的“零遥操”前提",
+              "漏斗滤纸任务在 Dexter 上未采该任务的遥操示范即达 65%（13/20），但机器人仍需先用任务无关的自由操作数据建立自身观测—动作映射。"
+            ]
+          ]
+        ],
+        [
+          "智元 GE-Act 2.0（9 月）：300 到 30,000 小时的百倍跨本体缩放实测",
+          "相比固定微调预算的 GEN-0，GE-Act 2.0 直接评测不针对单任务微调的联合训练最后检查点。",
+          [
+            {
+              "type": "img",
+              "src": "assets/research-media/agibot/ge2-fig.webp",
+              "caption": "GE-Act 2.0 图 8：在 100 项操作、每档 1,000 次真机执行下，数据扩百倍使 G1-OP 由 17.1% 升至 44.1%、G2-90D 由 13.4% 升至 31.1%。",
+              "source": "https://arxiv.org/html/2609.05588v1#S5.F8"
+            }
+          ],
+          [
+            [
+              "跨本体同步涨分与单项分化",
+              "数据从 300 扩至 30,000 小时，占比过半的 G1-OP 涨 27.0 个百分点，占比不足 2% 的 G2-90D 亦涨 17.7 个百分点；但部分精细技能（如用勺搅水）四档均为 0/10，说明规模并非万能。"
+            ]
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "2026-02",
+          "NVIDIA EgoScale · arXiv:2602.16710",
+          "https://arxiv.org/html/2602.16710v1#S3.F5"
+        ],
+        [
+          "2026-09",
+          "智元 GE-Act 2.0 · arXiv:2609.05588",
+          "https://arxiv.org/html/2609.05588v1#A3.T8"
+        ],
+        [
+          "2026-11",
+          "NVIDIA GR00T 2 · 人到机器迁移实验",
+          "https://research.nvidia.com/labs/gear/gr00t-2/#h2r"
+        ]
+      ],
+      "links": [
+        [
+          "discussion-scaling.html",
+          "机器人数据与训练规模专题"
+        ],
+        [
+          "discussion-data.html#human-only",
+          "示范数据专题 · 人类动作迁移"
+        ]
+      ],
+      "brief": [
+        [
+          "前序局限",
+          "纯靠真机遥操扩大语料成本极高，且早期的缩放曲线多依赖离线损失或单机固定微调预算，缺乏跨本体与非本体数据的真机千次实证。"
+        ],
+        [
+          "核心机制",
+          "通过带腕部与手部动作的人类第一视角预训练（EgoScale / GR00T 2）以及百倍跨本体联合训练（GE-Act 2.0），检验非本体数据与规模化的边际产出。"
+        ],
+        [
+          "关键实证",
+          "EgoScale 2 万小时使真机分步得分 0.30 → 0.71；GE-Act 2.0 百倍数据使 G1-OP 17.1% → 44.1%、G2-90D 13.4% → 31.1%；GR00T 2 漏斗滤纸零遥操 65%。"
+        ],
+        [
+          "边界与未解问题",
+          "尚缺固定总采数成本下交换人类视角、手持 UMI 与真机遥操比例的等效换算实验，且部分精细技能在百倍数据下仍为 0/10。"
+        ]
+      ]
+    },
+    {
+      "id": "annal-rl-fleet-2026",
+      "primary": {
+        "id": "P-rl-fleet-2026",
+        "date": "2026-09-22",
+        "org": "智元研究院 ／ Stanford ／ FIND 团队",
+        "title": "真机 RL 走向高动态与机群自治：SOP、Real-Time EXPO-FT 与 FIND",
+        "source": "https://arxiv.org/html/2609.18207v1"
+      },
+      "period": "2026 年 1–9 月",
+      "title": "真机 RL 走向高动态与机群自治：SOP、Real-Time EXPO-FT 与 FIND",
+      "lane": "a",
+      "type": "阶段热点",
+      "tracks": [
+        "rl-rsi"
+      ],
+      "members": [],
+      "lead": "RECAP 证明了 VLA 真机后训练可行，但单机收敛太慢、大模型延迟扛不住高动态任务、无人运行还离不开人复位。2026 年三项代表工作逐一拆解了这三道工程墙：SOP 用 4 机并联将收敛墙钟从 173.6 分钟压至 71.7 分钟；Real-Time EXPO-FT 以慢 VLA 配高频实时编辑，10 分钟无接管将高动态真机任务均值从 42% 提至 97%；FIND 则在 6 小时 456 回合连续自治中首次量化了 6.6% 的物理异常恢复成本账。",
+      "cover": {
+        "src": "assets/rl/expoft-tasks.jpg",
+        "caption": "Real-Time EXPO-FT 四项高动态真机任务：转盘动态抓取、托盘平衡球、双臂传物与桌上足球踢球。"
+      },
+      "sections": [
+        [
+          "SOP（1 月）与 Real-Time EXPO-FT（9 月）：压缩墙钟与击穿推理延迟",
+          "一边靠多机分布式流式回传压低训练等待时间，一边靠快慢双层拆解解决大 VLA 同步延迟。",
+          [
+            {
+              "type": "img",
+              "src": "assets/rl/sop-results.png",
+              "caption": "SOP 图 4：4 台并联执行器异步回传经验，使商超补货、折衣与装盒吞吐大幅跃升，达 0.8 成功率墙钟从 173.6 压至 71.7 分钟。",
+              "source": "https://arxiv.org/html/2601.03044v1#S5.F4"
+            },
+            {
+              "type": "video",
+              "src": "https://pd-perry.github.io/real-time-expo-ft/static/videos/rollout_videos/balance/ours.mp4",
+              "poster": "assets/rl/expoft-tasks.jpg",
+              "caption": "Real-Time EXPO-FT 真机托盘平衡球：慢 VLA 给先验，轻量高频编辑层在 10 分钟无接管在线预算内稳住滚球。",
+              "source": "https://pd-perry.github.io/real-time-expo-ft/"
+            }
+          ],
+          [
+            [
+              "机群并行加速",
+              "智元 SOP 将多台真机轨迹与接管信号实时流式上传云端并异步下发共享 VLA，折衣吞吐从每小时 11 件提至 38–45 件。"
+            ],
+            [
+              "快慢拆分治延迟",
+              "斯坦福 Real-Time EXPO-FT 在异步延迟条件下在线微调轻量高频编辑策略，4 项高动态真机任务在 10 分钟无接管预算内均值由 42% 跃升至 97%。"
+            ]
+          ]
+        ],
+        [
+          "FIND（9 月）：六小时连续自治的真实物理恢复账本",
+          "即使任务调度、VLM 0/1 奖励判定与残差更新全部自动化，物理世界本身的边缘状态仍是自治天花板。",
+          [
+            {
+              "type": "video",
+              "src": "https://fangyzzz.github.io/FIND.github.io/static/videos/web/find-overview.mp4?v=web2",
+              "poster": "assets/rl/find-overview.png",
+              "caption": "FIND 10 倍速真机自主练习实录：桌面八项可逆任务循环，独立人工评测均值从 55.0% 升至 71.9%。",
+              "source": "https://fangyzzz.github.io/FIND.github.io/"
+            }
+          ],
+          [
+            [
+              "6.6% 的物理卡滞底线",
+              "表 2 完整记下 6 小时 456 个回合：426 个无需干预，其余 30 次人工恢复全来自不可逆物理边缘状态——物体跌至不利姿态 21 次、缠绕 7 次、落出工作空间 2 次。"
+            ]
+          ]
+        ]
+      ],
+      "sources": [
+        [
+          "2026-01",
+          "SOP · arXiv:2601.03044（分布式多机在线后训练）",
+          "https://arxiv.org/html/2601.03044v1#S5.F4"
+        ],
+        [
+          "2026-09",
+          "Real-Time EXPO-FT · arXiv:2609.18207",
+          "https://arxiv.org/html/2609.18207v1"
+        ],
+        [
+          "2026-09",
+          "FIND · arXiv:2609.32069（六小时自治运行记录）",
+          "https://arxiv.org/html/2609.32069v1#S4.T2"
+        ]
+      ],
+      "links": [
+        [
+          "discussion-rl.html#expoft",
+          "强化学习专题 · Real-Time EXPO-FT"
+        ],
+        [
+          "discussion-rl.html#rsi",
+          "强化学习专题 · SOP 与 FIND 成本账"
+        ]
+      ],
+      "brief": [
+        [
+          "前序局限",
+          "单机分轮离线重训十亿级 VLA 墙钟过长，大模型同步延迟在高动态任务中极易失稳，且少有研究正面核算无人连续运行的物理异常损耗。"
+        ],
+        [
+          "核心机制",
+          "多机异步流式在线后训练（SOP）、慢先验叠加高频实时编辑（Real-Time EXPO-FT）以及可逆桌面上的 VLM 闭环自主练习（FIND）。"
+        ],
+        [
+          "关键实证",
+          "SOP 4 机并联将收敛墙钟 173.6 → 71.7 分；EXPO-FT 10 分钟无接管将高动态任务 42% → 97%；FIND 6 小时 456 回合将 8 任务均值 55.0% → 71.9%。"
+        ],
+        [
+          "边界与未解问题",
+          "算法收敛已明显加速，但 FIND 暴露的约 6.6% 不可逆物理卡滞与 SOP 多机工位补料/接管人力配比，成为无人值守部署的下一道硬约束。"
+        ]
+      ]
     }
   ]
 };
