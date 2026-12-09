@@ -1,1 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" class="w-full h-auto"><defs><marker id="fm0-arr" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0 0.5L6 3L0 5.5Z" fill="#B3B3B3"></path></marker></defs><rect width="880" height="340" fill="#ffffff"/><path d="M811 131 H835 A25 25 0 0 1 860 156 V250 A25 25 0 0 1 835 275 H45 A25 25 0 0 1 20 250 V156 A25 25 0 0 1 45 131 H49" stroke="#B3B3B3" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><g style="cursor:pointer;transition:transform 0.15s ease-out;transform-origin:440px 275px;transform:scale(1)"><rect x="368" y="260" width="144" height="28" rx="5" fill="white" stroke="#B3B3B3" stroke-width="1.5"></rect><text x="440" y="275" text-anchor="middle" dominant-baseline="middle" fill="#777" font-size="14" font-family="system-ui, sans-serif">action rollout</text></g><rect x="241" y="59" width="478" height="142" rx="12" fill="#FFF3EB" stroke="#FF6B35" stroke-width="2"></rect><text x="249" y="77" fill="#FF6B35" font-size="11" font-family="system-ui, sans-serif" font-weight="700" letter-spacing="0.08em" font-style="italic">DIRECT VIDEO-ACTION MODEL (DVA)</text><line x1="221" y1="131" x2="247" y2="131" stroke="#B3B3B3" stroke-width="3.5" stroke-linecap="round"></line><line x1="390" y1="131" x2="416" y2="131" stroke="#B3B3B3" stroke-width="3.5" stroke-linecap="round"></line><line x1="524" y1="131" x2="550" y2="131" stroke="#B3B3B3" stroke-width="3.5" stroke-linecap="round"></line><line x1="713" y1="131" x2="739" y2="131" stroke="#B3B3B3" stroke-width="3.5" stroke-linecap="round"></line><g style="cursor:default;transition:transform 0.15s ease-out;transform-origin:133px 131px;transform:scale(1)"><rect x="49" y="97" width="168" height="68" rx="8" fill="transparent" stroke="none" stroke-width="2"></rect><text x="98" y="133" text-anchor="middle" dominant-baseline="middle" fill="#5B9FE6" font-size="18" font-weight="bold">···</text><text x="133" y="183" text-anchor="middle" fill="#888" font-size="12.5" font-family="system-ui, sans-serif">Video Context</text></g><g style="cursor:default;transition:transform 0.15s ease-out;transform-origin:318.5px 131px;transform:scale(1)"><rect x="251" y="97" width="135" height="68" rx="8" fill="white" stroke="#D5D0C8" stroke-width="2.5"></rect><text x="318.5" y="131" text-anchor="middle" fill="#777" font-size="14" font-family="system-ui, sans-serif" font-weight="600"><tspan x="318.5" dy="-0.6em">Causal Video</tspan><tspan x="318.5" dy="1.3em">Model</tspan></text></g><g style="cursor:default;transition:transform 0.15s ease-out;transform-origin:470px 131px;transform:scale(1)"><rect x="420" y="97" width="100" height="68" rx="8" fill="transparent" stroke="none" stroke-width="2"></rect><text x="470" y="183" text-anchor="middle" fill="#888" font-size="12.5" font-family="system-ui, sans-serif">Generated Video</text></g><g style="cursor:default;transition:transform 0.15s ease-out;transform-origin:631.5px 131px;transform:scale(1)"><rect x="554" y="97" width="155" height="68" rx="8" fill="white" stroke="#D5D0C8" stroke-width="2"></rect><text x="631.5" y="131" text-anchor="middle" fill="#777" font-size="14" font-family="system-ui, sans-serif" font-weight="600"><tspan x="631.5" dy="-0.6em">Inverse Dynamics</tspan><tspan x="631.5" dy="1.3em">Model</tspan></text></g><g style="cursor:default;transition:transform 0.15s ease-out;transform-origin:777px 131px;transform:scale(1)"><rect x="743" y="97" width="68" height="68" rx="8" fill="transparent" stroke="none" stroke-width="2"></rect><text x="787" y="183" text-anchor="middle" fill="#888" font-size="12.5" font-family="system-ui, sans-serif">Generated Actions</text></g><rect x="763" y="117" width="28" height="28" rx="4" fill="rgb(255,230,128)" fill-opacity="0.3" stroke="rgb(255,230,128)" stroke-opacity="1" stroke-width="1.5"></rect><rect x="54" y="117" width="28" height="28" rx="4" fill="#5B9FE6" fill-opacity="0.3" stroke="#5B9FE6" stroke-opacity="1" stroke-width="1.5"></rect><rect x="114" y="117" width="28" height="28" rx="4" fill="#5B9FE6" fill-opacity="0.3" stroke="#5B9FE6" stroke-opacity="1" stroke-width="1.5"></rect><rect x="149" y="117" width="28" height="28" rx="4" fill="#5B9FE6" fill-opacity="0.3" stroke="#5B9FE6" stroke-opacity="1" stroke-width="1.5"></rect><rect x="184" y="117" width="28" height="28" rx="4" fill="#5B9FE6" fill-opacity="0.3" stroke="#5B9FE6" stroke-opacity="1" stroke-width="1.5"></rect><rect x="203" y="117" width="28" height="28" rx="4" fill="rgb(91,159,230)" fill-opacity="0.3" stroke="rgb(91,159,230)" stroke-opacity="1" stroke-width="1.5"></rect><rect x="203" y="117" width="28" height="28" rx="4" fill="rgb(91,159,230)" fill-opacity="0.3" stroke="rgb(91,159,230)" stroke-opacity="1" stroke-width="1.5"></rect><rect x="203" y="117" width="28" height="28" rx="4" fill="rgb(91,159,230)" fill-opacity="0.3" stroke="rgb(91,159,230)" stroke-opacity="1" stroke-width="1.5"></rect><rect x="203" y="117" width="28" height="28" rx="4" fill="rgb(91,159,230)" fill-opacity="0.3" stroke="rgb(91,159,230)" stroke-opacity="1" stroke-width="1.5"></rect></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340">
+  <defs>
+    <marker id="fm0-arr" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+      <path d="M0 0.5L6 3L0 5.5Z" fill="#B3B3B3"/>
+    </marker>
+    <path id="return-loop" d="M 791 131 H 835 A 25 25 0 0 1 860 156 V 250 A 25 25 0 0 1 835 275 H 45 A 25 25 0 0 1 20 250 V 156 A 25 25 0 0 1 45 131 H 198"/>
+  </defs>
+
+  <rect width="880" height="340" rx="8" fill="#FFFFFF"/>
+
+  <!-- Closed-loop feedback path -->
+  <path d="M811 131 H835 A25 25 0 0 1 860 156 V250 A25 25 0 0 1 835 275 H45 A25 25 0 0 1 20 250 V156 A25 25 0 0 1 45 131 H49"
+        stroke="#B3B3B3" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fm0-arr)"/>
+
+  <!-- Action rollout pill -->
+  <g>
+    <rect x="368" y="260" width="144" height="28" rx="5" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1.5">
+      <animate attributeName="stroke" values="#B3B3B3;#B3B3B3;#E6A800;#E6A800;#B3B3B3" keyTimes="0;0.35;0.48;0.65;1" dur="2.6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="440" y="275" text-anchor="middle" dominant-baseline="middle" fill="#666666" font-size="14" font-family="system-ui, -apple-system, sans-serif">action rollout</text>
+  </g>
+
+  <!-- DVA outer container -->
+  <rect x="241" y="59" width="478" height="142" rx="12" fill="#FFF3EB" stroke="#FF6B35" stroke-width="2"/>
+  <text x="249" y="77" fill="#FF6B35" font-size="11" font-family="system-ui, -apple-system, sans-serif" font-weight="700" letter-spacing="0.08em" font-style="italic">DIRECT VIDEO-ACTION MODEL (DVA)</text>
+
+  <!-- Forward stage connectors -->
+  <line x1="221" y1="131" x2="247" y2="131" stroke="#B3B3B3" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="390" y1="131" x2="416" y2="131" stroke="#B3B3B3" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="524" y1="131" x2="550" y2="131" stroke="#B3B3B3" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="713" y1="131" x2="739" y2="131" stroke="#B3B3B3" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Stage labels -->
+  <text x="133" y="183" text-anchor="middle" fill="#777777" font-size="12.5" font-family="system-ui, -apple-system, sans-serif">Video Context</text>
+  <text x="470" y="183" text-anchor="middle" fill="#777777" font-size="12.5" font-family="system-ui, -apple-system, sans-serif">Generated Video</text>
+  <text x="787" y="183" text-anchor="middle" fill="#777777" font-size="12.5" font-family="system-ui, -apple-system, sans-serif">Generated Actions</text>
+
+  <!-- Causal Video Model box (active t = 0..1.0s -> keyTimes 0..0.38) -->
+  <g>
+    <rect x="251" y="97" width="135" height="68" rx="8" fill="#FFFFFF" stroke="#D5D0C8" stroke-width="2">
+      <animate attributeName="stroke" values="#5B9FE6;#A668D8;#D5D0C8;#D5D0C8" keyTimes="0;0.38;0.42;1" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-width" values="2.8;2.8;2;2" keyTimes="0;0.38;0.42;1" dur="2.6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="318.5" y="131" text-anchor="middle" fill="#555555" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="600">
+      <tspan x="318.5" dy="-0.6em">Causal Video</tspan>
+      <tspan x="318.5" dy="1.3em">Model</tspan>
+    </text>
+  </g>
+
+  <!-- Inverse Dynamics Model box (active t = 1.2..2.5s -> keyTimes 0.46..0.96) -->
+  <g>
+    <rect x="554" y="97" width="155" height="68" rx="8" fill="#FFFFFF" stroke="#D5D0C8" stroke-width="2">
+      <animate attributeName="stroke" values="#D5D0C8;#D5D0C8;#A668D8;#E6A800;#D5D0C8" keyTimes="0;0.45;0.50;0.95;1" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-width" values="2;2;2.8;2.8;2" keyTimes="0;0.45;0.50;0.95;1" dur="2.6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="631.5" y="131" text-anchor="middle" fill="#555555" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="600">
+      <tspan x="631.5" dy="-0.6em">Inverse Dynamics</tspan>
+      <tspan x="631.5" dy="1.3em">Model</tspan>
+    </text>
+  </g>
+
+  <!-- Video Context sliding window frames (4 blue blocks + ellipsis) -->
+  <text x="98" y="133" text-anchor="middle" dominant-baseline="middle" fill="#5B9FE6" font-size="18" font-weight="bold">···</text>
+
+  <!-- Oldest frame o[0] at x=54: fades out during 1.2..1.6s (keyTimes 0.46..0.62), resets at 0.88 -->
+  <rect x="54" y="117" width="28" height="28" rx="4" fill="#5B9FE6" fill-opacity="0.32" stroke="#5B9FE6" stroke-width="1.5">
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.46;0.62;0.88;0.90" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
+  <!-- Frame o[1] at x=114 -> shifts left to 54 during 1.6..2.3s (keyTimes 0.62..0.88) -->
+  <rect x="114" y="117" width="28" height="28" rx="4" fill="#5B9FE6" fill-opacity="0.32" stroke="#5B9FE6" stroke-width="1.5">
+    <animate attributeName="x" values="114;114;54;54;114" keyTimes="0;0.62;0.88;0.89;0.90" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
+  <!-- Frame o[2] at x=149 -> shifts left to 114 during 1.6..2.3s -->
+  <rect x="149" y="117" width="28" height="28" rx="4" fill="#5B9FE6" fill-opacity="0.32" stroke="#5B9FE6" stroke-width="1.5">
+    <animate attributeName="x" values="149;149;114;114;149" keyTimes="0;0.62;0.88;0.89;0.90" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
+  <!-- Frame o[3] at x=184 -> shifts left to 149 during 1.6..2.3s -->
+  <rect x="184" y="117" width="28" height="28" rx="4" fill="#5B9FE6" fill-opacity="0.32" stroke="#5B9FE6" stroke-width="1.5">
+    <animate attributeName="x" values="184;184;149;149;184" keyTimes="0;0.62;0.88;0.89;0.90" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Step 1: Context packets streaming into Causal Video Model (0.0 -> 0.5s, keyTimes 0..0.19) -->
+  <rect x="198" y="117" width="28" height="28" rx="4" fill="#5B9FE6" fill-opacity="0.35" stroke="#5B9FE6" stroke-width="1.5">
+    <animate attributeName="x" values="198;304;304" keyTimes="0;0.19;1" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#5B9FE6;#A668D8;#A668D8" keyTimes="0;0.19;1" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="stroke" values="#5B9FE6;#A668D8;#A668D8" keyTimes="0;0.19;1" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0;0" keyTimes="0;0.20;1" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="163" y="117" width="28" height="28" rx="4" fill="#5B9FE6" fill-opacity="0.35" stroke="#5B9FE6" stroke-width="1.5">
+    <animate attributeName="x" values="163;163;304;304" keyTimes="0;0.04;0.22;1" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.04;0.23;1" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Step 2: Generated Video frames emerging from Causal Video Model into Generated Video (0.5 -> 1.2s, keyTimes 0.19..0.46) -->
+  <rect x="304" y="117" width="28" height="28" rx="4" fill="#A668D8" fill-opacity="0.35" stroke="#A668D8" stroke-width="1.5">
+    <animate attributeName="x" values="304;304;438;438;617;617" keyTimes="0;0.19;0.38;0.46;0.69;1" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#A668D8;#A668D8;#A668D8;#A668D8;#F4B400;#F4B400" keyTimes="0;0.19;0.38;0.46;0.69;1" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="stroke" values="#A668D8;#A668D8;#A668D8;#A668D8;#E6A800;#E6A800" keyTimes="0;0.19;0.38;0.46;0.69;1" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.18;0.22;0.66;0.70;1" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="304" y="117" width="28" height="28" rx="4" fill="#A668D8" fill-opacity="0.35" stroke="#A668D8" stroke-width="1.5">
+    <animate attributeName="x" values="304;304;473;473;617;617" keyTimes="0;0.22;0.40;0.48;0.71;1" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#A668D8;#A668D8;#A668D8;#A668D8;#F4B400;#F4B400" keyTimes="0;0.22;0.40;0.48;0.71;1" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="stroke" values="#A668D8;#A668D8;#A668D8;#A668D8;#E6A800;#E6A800" keyTimes="0;0.22;0.40;0.48;0.71;1" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.21;0.25;0.68;0.72;1" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Step 3: Generated Actions emerging from Inverse Dynamics Model (1.8 -> 2.6s, keyTimes 0.69..1.0) -->
+  <rect x="617" y="117" width="28" height="28" rx="4" fill="#FFE680" fill-opacity="0.55" stroke="#E6A800" stroke-width="1.5">
+    <animate attributeName="x" values="617;617;763;763" keyTimes="0;0.69;0.94;1" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.68;0.73;1" dur="2.6s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Step 4: Action rollout loop feeding back into Video Context (0.0 -> 2.35s, keyTimes 0..0.90) -->
+  <g>
+    <rect x="-14" y="-14" width="28" height="28" rx="4" fill="#FFE680" fill-opacity="0.6" stroke="#E6A800" stroke-width="1.5">
+      <animate attributeName="fill" values="#FFE680;#FFE680;#5B9FE6;#5B9FE6" keyTimes="0;0.45;0.85;1" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="fill-opacity" values="0.6;0.5;0.32;0.32" keyTimes="0;0.45;0.85;1" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="stroke" values="#E6A800;#E6A800;#5B9FE6;#5B9FE6" keyTimes="0;0.45;0.85;1" dur="2.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;1;0" keyTimes="0;0.89;0.91;1" dur="2.6s" repeatCount="indefinite"/>
+    </rect>
+    <animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.90;1" calcMode="linear">
+      <mpath href="#return-loop"/>
+    </animateMotion>
+  </g>
+</svg>
