@@ -70,6 +70,8 @@
 .wmPoints{margin:12px 0 18px;padding:0;list-style:none;display:grid;gap:8px}
 .wmPoints li{padding:9px 13px 9px 16px;background:#fffdf7;border:1px solid #d5d4c8;border-left:3px solid #28596c;border-radius:3px;font-size:14px;line-height:1.72;color:#1f2722}
 .wmPoints li strong{color:#1e4656}
+.reportStandalone h5{font-size:16px;line-height:1.5;margin:30px 0 8px;padding-top:14px;border-top:1px solid #d5d4c8;color:#1e4656}
+.wmFormula{font:17px/2 "STIX Two Math","Cambria Math","Times New Roman",Georgia,serif;font-style:italic;color:#173a48;background:#fff;border:1px solid #d5d4c8;border-left:3px solid #28596c;border-radius:3px;padding:10px 16px;margin:12px 0 14px;overflow-x:auto;white-space:nowrap}.wmFormula sub,.wmFormula sup{font-size:.68em}
 </style><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head><body class="reportStandalone">
 <header class="top"><div class="navwrap"><a class="brand" href="index.html#timeline" data-home><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
@@ -457,34 +459,27 @@
 <figure class="archFig"><a href="assets/world-models/arch-fastwam.png"><img loading="lazy" src="assets/world-models/arch-fastwam.png" alt="Fast-WAM 论文图 1：对比联合去噪 WAM、先想象后执行 WAM 与 Fast-WAM（仅保留训练期视频预测目标，测试时跳过未来视频生成直接输出动作）。"></a><figcaption>Fast-WAM 论文图 1：把三种 WAM 范式并排对照——(a) 联合去噪视频与动作、(b) 先生成未来视频再执行动作、(c) Fast-WAM 仅在训练期引入视频预测目标，部署时完全跳过未来帧生成。　<a href="https://arxiv.org/abs/2603.16666v1">Fast-WAM · arXiv:2603.16666</a></figcaption></figure>
 <p>清华大学与星海图团队在 <strong>Fast-WAM</strong> 中直接回答了 2026 年最具争议的问题：<strong>测试时画未来到底值不值？</strong>研究在相同视频底座下拆解了“视频共训”与“测试时想象”两个因素。结果显示，测试时跳过未来视频生成、直接解码动作的 Fast-WAM 单次推理耗时仅 <strong>190 毫秒</strong>，较“先想象后执行”类 WAM 提速超过 <strong>4 倍</strong>，且在 LIBERO、RoboTwin 与真机双臂任务上保持了极具竞争力的成功率；相反，一旦在训练阶段拿掉视频共训目标，性能便出现明显滑坡。这组消融直接把大量团队的工程重心拉向了“训练期重世界模型、部署期轻动作解码”。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2603.16666v1">Fast-WAM · 首版全文</a></div>
 
-<h4 id="giga-world-policy">GigaWorld-Policy 系列（2026.03–11）：以动作为中心、训练预测未来与部署剥离视频的三代演进</h4>
-<p>极佳视界的 GigaWorld-Policy 系列围绕一个核心问题推进三代迭代（完整企业脉络见<a href="companies/giga.html">极佳视界企业专题</a>）：<strong>训练时让模型顺便预测“动作会让未来画面怎么变”，逼着它学出懂物理的动作表征；到了真机跑推理时，却把“画未来视频”这步直接砍掉，只出动作</strong>。之所以能砍掉还不掉性能，靠的是<strong>单向因果掩码</strong>：训练期允许未来视频“偷看”动作，却禁止动作依赖未来视频——因此上线推理时，没了未来视频词元，动作分支的输入和计算路径完全不变。</p>
-<div class="reportTable" tabindex="0" role="region" aria-label="GigaWorld-Policy 三代演进对照表"><table><thead><tr><th scope="col">代际</th><th scope="col">架构改动</th><th scope="col">推理延迟与核心数字</th><th scope="col">解决的核心痛点</th></tr></thead><tbody>
-<tr><th scope="row">第一代（2026.03）<br>GigaWorld-Policy</th><td>单底座预测 48 步动作 + 未来帧，注意力掩码禁动作看未来视频</td><td>每 12 步预测 1 帧（共 4 帧）真机 <strong>83%</strong>（无未来帧监督表 5 为 60% / 正文 65%）</td><td>训练期借未来帧监督学物理，部署期直接跳过画视频</td></tr>
-<tr><th scope="row">第二代（2026.07）<br>GigaWorld-Policy-0.5</th><td>拆成<strong>视觉专家 + 动作专家双分支 MoT</strong>，混合 AC-WM 与 WAM 预训练</td><td>A100 同配单次 <strong>189 ms</strong>（Fast-WAM 229 ms）；RTX 4090 本地 C++ <strong>85 ms</strong></td><td>解决视频与动作共用权重抢容量，把部署延迟压到百毫秒内</td></tr>
-<tr><th scope="row">第三代（2026.11）<br>GigaWorld-Policy-0.6</th><td>人手腕位姿 + 重定向手指目标对齐动作空间，跳帧同步做时序压缩</td><td>四项真机灵巧任务宏平均 <strong>65.0%</strong>（纯机器人 50.0% → 纯人手视频 52.5% → +腕姿 56.3% → +手指 65.0%）</td><td>把海量第一视角人手数据变成灵巧手可用的显式动作监督</td></tr>
-</tbody></table></div>
+<h4 id="giga-world-policy">GigaWorld-Policy 系列（2026.03–11）：训练时预测未来，部署时只出动作</h4>
+<p>极佳视界的 GigaWorld-Policy 三代都守着同一个设计：<strong>训练时让模型一边出动作、一边预测未来画面，用画面监督逼它学物理；上真机时不再生成画面，只输出动作</strong>。三代各自解决的问题不同：第一代让“去掉视频”在结构上成立，第二代把推理延迟压到百毫秒内，第三代把海量人手视频变成灵巧手能用的动作监督（完整企业脉络见<a href="companies/giga.html">极佳视界企业专题</a>）。</p>
 
-<ul class="wmPoints">
-<li><strong>第一代（3 月 · 单向掩码保零损耗剥离）：</strong>固定预测 48 步动作块，注意力掩码规定“未来视频可读动作与观测，但动作词元只能读当前观测与状态、不能依赖未来视频”。这样训练期用未来画面反哺动作表征，真机推理时直接不跑未来视频分支即可无缝上线。</li>
-<li><strong>第二代（7 月 · 双专家 MoT + AutoResearch 压延迟）：</strong>把视觉动力学和动作生成拆成两个独立 Transformer 专家（MoT），通过多模态自注意力维持单向因果掩码，并混合动作条件世界模型（AC-WM）与世界动作模型（WAM）目标及 AutoResearch 超参搜索。部署只走动作专家路径，A100 编译单次耗时 189 毫秒（低于同表 Fast-WAM 的 229 毫秒），RTX 4090 本地 C++ 仅 85 毫秒。</li>
-<li><strong>第三代（11 月 · 人手重定向与跳帧时序压缩）：</strong>把第一视角视频里的人手腕部运动与重定向手指关节目标映射进机器人兼容动作空间，并用跳帧同步压缩动作与视频时序，提升灵巧手动作协调性（四项消融阶梯与真机发牌演示见 <a href="#wm-human">2.2</a>）。</li>
-</ul>
+<h5 id="giga-world-policy-1">第一代 · GigaWorld-Policy（2026.03）：用单向掩码让视频分支可以拿掉</h5>
+<p><strong>做了什么：</strong>在预训练视频生成模型上接入机器人状态与动作，用同一组因果 DiT 块同时处理当前画面、未来画面、状态、动作和文本指令，一次预测 48 步动作块和 4 帧未来画面。关键是注意力掩码只开一个方向：未来画面可以读取动作，动作却不能读取未来画面。这样未来画面只在训练时充当额外监督，推理时整条视频分支可以不跑，动作分支的输入和计算完全不变。</p>
+<p><strong>效果：</strong>真机成功率 83%；拿掉未来画面监督后降到 60%（表 5，正文写作 65%）。官方对比视频中，同一任务下它比 Motus、Cosmos Policy 等先生成视频再出动作的模型快约 10 倍。</p>
+<figure class="archFig"><a href="assets/world-models/giga-pol1-arch.jpg"><img loading="lazy" src="assets/world-models/giga-pol1-arch.jpg" alt="GigaWorld-Policy 论文图 3：左为以动作为中心的联合训练，观测、未来帧、状态、动作与文本进入因果 DiT 块；右为高效推理，只去噪动作，未来视频为可选输出。"></a><figcaption>第一代架构 · 论文图 3：左边训练时同时监督未来帧与动作；右边推理时只去噪动作，未来视频是可选的虚线分支。　<a href="https://arxiv.org/html/2603.17240v1">GigaWorld-Policy 原文</a></figcaption></figure>
+<figure><video class="paperVideo" controls playsinline preload="metadata" poster="assets/world-models/giga-pol1-demo.jpg" aria-label="GigaWorld-Policy 官方对比视频：同一真机任务中 Motus、Cosmos Policy 与 GigaWorld-Policy 并排执行。"><source src="assets/world-models/giga-pol1-demo.mp4" type="video/mp4"></video><figcaption>第一代演示 · 官方对比视频：同一桌面任务里 Motus、Cosmos Policy 与 GigaWorld-Policy 并排执行，后者先完成。　<a href="https://gigaai-research.github.io/GigaWorld-Policy/">第一代项目主页</a></figcaption></figure>
 
-<div class="wmPair">
-<figure><a href="assets/world-models/giga-policy.webp"><img loading="lazy" src="assets/world-models/giga-policy.webp" alt="GigaWorld-Policy 图 4：注意力掩码示意图，未来视频可读取动作与观测，动作生成只能读取当前状态与观测。"></a><figcaption>一代架构图 · 图 4 注意力掩码：动作不依赖未来视频，部署时可零损耗剥离视频生成。　<a href="https://arxiv.org/html/2603.17240v1">GigaWorld-Policy 原文</a></figcaption></figure>
-<figure><a href="assets/world-models/giga-pol5.webp"><img loading="lazy" src="assets/world-models/giga-pol5.webp" alt="GigaWorld-Policy-0.5 延迟与真机成功率对比及 AutoResearch 超参数搜索曲线。"></a><figcaption>二代延迟与消融图：视觉/动作双专家 MoT 配合动作路径推理，A100 单次 189 ms、RTX 4090 C++ 85 ms。　<a href="https://arxiv.org/html/2607.13960v1">GigaWorld-Policy-0.5 原文</a></figcaption></figure>
-</div>
-<div class="wmPair">
-<figure><a href="assets/world-models/giga-pol6-method.webp"><img loading="lazy" src="assets/world-models/giga-pol6-method.webp" alt="GigaWorld-Policy-0.6 方法架构图：将第一视角人手腕部与重定向手指目标对齐动作空间并进行时序压缩。"></a><figcaption>三代架构图 · 0.6 方法总览：对齐人手腕与重定向手指动作监督，并做跳帧时序压缩。　<a href="https://arxiv.org/html/2611.40739v1">GigaWorld-Policy-0.6 原文</a></figcaption></figure>
-<figure><a href="assets/world-models/giga-pol6-results.webp"><img loading="lazy" src="assets/world-models/giga-pol6-results.webp" alt="GigaWorld-Policy-0.6 真机实验结果与消融对比图。"></a><figcaption>三代实证图 · 真机结果与消融：四项灵巧操作随显式人手动作标签逐级跃升至 65.0%。　<a href="https://open-gigaai.github.io/giga-world-policy/">项目主页</a></figcaption></figure>
-</div>
-<div class="wmPair">
-<figure><video class="paperVideo" controls playsinline preload="metadata" poster="assets/world-models/giga-pol6-demo2.webp" aria-label="GigaWorld-Policy-0.6 真机演示二：灵巧手精细操作执行。"><source src="https://open-gigaai.github.io/giga-world-policy/demos/demo-02.mp4" type="video/mp4"></video><figcaption>三代真机演示 · 灵巧手精细操作片段 2（详见 <a href="#wm-human">2.2</a> 发牌原片与消融数据）。　<a href="https://open-gigaai.github.io/giga-world-policy/">项目主页</a></figcaption></figure>
-<figure><video class="paperVideo" controls playsinline preload="metadata" poster="assets/world-models/giga-pol6-demo3.webp" aria-label="GigaWorld-Policy-0.6 真机演示三：灵巧手精细操作执行。"><source src="https://open-gigaai.github.io/giga-world-policy/demos/demo-03.mp4" type="video/mp4"></video><figcaption>三代真机演示 · 灵巧手精细操作片段 3（官方项目页实拍演示）。　<a href="https://open-gigaai.github.io/giga-world-policy/">项目主页</a></figcaption></figure>
-</div>
-<figure><video class="paperVideo" controls playsinline preload="metadata" poster="assets/world-models/giga-pol6-demo4.jpg" aria-label="GigaWorld-Policy-0.6 真机演示四：灵巧手精细操作执行。"><source src="https://open-gigaai.github.io/giga-world-policy/demos/demo-04.mp4" type="video/mp4"></video><figcaption>三代真机演示 · 灵巧手精细操作片段 4（官方项目页实拍演示）。　<a href="https://open-gigaai.github.io/giga-world-policy/">项目主页</a></figcaption></figure>
-<div class="reportRefs"><a href="https://arxiv.org/html/2603.17240v1">GigaWorld-Policy · 表 3、5</a> · <a href="https://arxiv.org/html/2607.13960v1">GigaWorld-Policy-0.5 · 表 4</a> · <a href="https://arxiv.org/html/2611.40739v1">GigaWorld-Policy-0.6 · 表 4–5</a> · <a href="https://open-gigaai.github.io/giga-world-policy/">GigaWorld-Policy 项目主页</a> · <a href="companies/giga.html#world-policy">极佳视界企业时间线</a></div>
+<h5 id="giga-world-policy-05">第二代 · GigaWorld-Policy-0.5（2026.07）：拆成视觉专家和动作专家</h5>
+<p><strong>做了什么：</strong>第一代里视频和动作共用一套权重，互相争容量。0.5 改为混合 Transformer（MoT）：视觉专家只处理视频词元，动作专家只处理动作词元，两者通过多模态自注意力相连，并沿用第一代的单向掩码。预训练混合两种目标：动作条件世界模型（AC-WM，给定动作预测画面）和世界动作模型（WAM，同时预测画面与动作），超参数由 AutoResearch 自动搜索。部署只走动作专家，权重开源，并提供 C++ 推理运行时 wam.cpp。</p>
+<p><strong>效果：</strong>单次推理 A100 上 189 毫秒（第一代 360 毫秒，Fast-WAM 229 毫秒，Motus 3,231 毫秒）；改用 C++ 部署后 A100 为 140 毫秒、RTX 4090 为 85 毫秒；真机成功率 0.85。三项长程真机任务平均成功率 0.77，高于第一代的 0.53 和 π₀.₅ 的 0.50。</p>
+<figure class="archFig"><a href="assets/world-models/giga-pol5-arch.jpg"><img loading="lazy" src="assets/world-models/giga-pol5-arch.jpg" alt="GigaWorld-Policy-0.5 论文图 2：MoT 因果 DiT 块由视觉专家与动作专家组成，通过多模态自注意力连接；推理时只输出未来动作，未来视频为可选。"></a><figcaption>第二代架构 · 论文图 2：因果 DiT 块拆成上方视觉专家与下方动作专家，掩码规则与第一代相同。　<a href="https://arxiv.org/html/2607.13960v1">GigaWorld-Policy-0.5 原文</a></figcaption></figure>
+<figure><video class="paperVideo" controls playsinline preload="metadata" poster="assets/world-models/giga-pol5-demo.jpg" aria-label="GigaWorld-Policy-0.5 真机长程任务演示：双臂打开微波炉、放入食物、关门加热后取出。"><source src="assets/world-models/giga-pol5-demo.mp4" type="video/mp4"></video><figcaption>第二代演示 · 长程任务“加热食物”：双臂开微波炉、放入碗、加热后取出，该任务成功率 0.80。　<a href="https://github.com/open-gigaai/giga-world-policy/tree/giga-world-policy-0.5">GigaWorld-Policy-0.5 代码与权重</a></figcaption></figure>
+
+<h5 id="giga-world-policy-06">第三代 · GigaWorld-Policy-0.6（2026.11）：把人手视频变成灵巧手动作</h5>
+<p><strong>做了什么：</strong>沿用视频专家（Wan2.2-TI2V-5B）加动作专家的双专家结构，重点改数据：在约 423 小时机器人数据之外，加入约 7,831 小时第一视角人手视频，并为人手补上动作标签——把手腕位姿对齐到机器人坐标系，把手指关节重定向成灵巧手的关节目标。这样人手视频不再只提供画面，也提供与机器人兼容的动作监督。训练时还按多种播放速度跳帧采样，让动作与视频在不同节奏下保持同步。</p>
+<p><strong>效果：</strong>四项真机灵巧任务宏平均从纯机器人数据的 50.0%，到加入人手视频 52.5%、加腕部位姿 56.3%、再加手指目标 65.0%。收益主要来自显式的动作标签，而不是画面本身（消融细节见 <a href="#wm-human">2.2</a>）。</p>
+<figure class="archFig"><a href="assets/world-models/giga-pol6-method.webp"><img loading="lazy" src="assets/world-models/giga-pol6-method.webp" alt="GigaWorld-Policy-0.6 方法图：左侧为 423 小时机器人数据与 7,831 小时第一视角人手数据的处理流程，包括手腕对齐与手指重定向；右侧为视频专家与动作专家通过联合掩码自注意力连接。"></a><figcaption>第三代架构 · 方法总览：左边把人手视频处理成带腕部与手指标签的数据，右边是视频专家与动作专家的联合掩码注意力。　<a href="https://arxiv.org/html/2611.40739v1">GigaWorld-Policy-0.6 原文</a></figcaption></figure>
+<figure><video class="paperVideo" controls playsinline preload="metadata" poster="assets/world-models/giga-pol6-demo3.webp" aria-label="GigaWorld-Policy-0.6 灵巧手真机演示：完成榨果汁的多步骤精细操作。"><source src="https://open-gigaai.github.io/giga-world-policy/demos/demo-03.mp4" type="video/mp4"></video><figcaption>第三代演示 · 灵巧手榨果汁：多步骤精细操作的真机原片。　<a href="https://open-gigaai.github.io/giga-world-policy/">GigaWorld-Policy-0.6 项目主页</a></figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2603.17240v1">GigaWorld-Policy · 表 5</a> · <a href="https://arxiv.org/html/2607.13960v1">GigaWorld-Policy-0.5 · 表 3–4</a> · <a href="https://arxiv.org/html/2611.40739v1">GigaWorld-Policy-0.6 · 表 4–5</a> · <a href="companies/giga.html#world-policy">极佳视界企业时间线</a></div>
 
 <h3 id="wm-online">3.2 留到执行期：三种用法</h3>
 <p>另一派研究者坚持：面对困难初始条件、多步遮挡、复杂组合指令或未知分布，纯前向直出动作仍会失误，必须把预测留在执行回路里。按预测结果怎么用，可分三种：在表征空间里搜索动作，预测后果再给候选动作打分，以及放到慢速高层生成视觉子目标。它们横跨开篇象限图的两格——V-JEPA 2-AC 与 Lumo-2 在抽象隐空间预测（象限②），Cosmos Policy 与 π₀.₇ 预测潜帧或像素子目标（象限①）——但按用途都是执行期规划器，因此放在一起比较。</p>
@@ -494,9 +489,13 @@
 <p>表 2 报告了两个实验室的 Franka 实验，每种设置测试 10 次。跨实验室平均，杯子和盒子的抓取成功率分别为 65% 和 25%，完整取放的成功率分别为 80% 和 65%。取放任务额外提供了抓住物体和接近目的地两张子目标图，因此两类任务的成功率不能直接比较。表 3 所列设置在单张 RTX 4090 上每次规划约耗时 <strong>16 秒</strong>。</p>
 <figure><a href="assets/world-models/jepa-run.webp"><img loading="lazy" src="assets/world-models/jepa-run.webp" alt="V-JEPA 2 图 10 的一条 Franka 真机轨迹。画面按时间排列，策略依次向抓住物体、接近目的地、放下物体三个图像目标规划。"></a><figcaption>V-JEPA 2 图 10 的一条 Franka 真机轨迹。画面按时间排列，策略依次向抓住物体、接近目的地、放下物体三个图像目标规划。　<a href="https://arxiv.org/html/2506.09985v1#S4.F10">V-JEPA 2 · 图 10</a></figcaption></figure>
 <figure><video class="paperVideo" width="820" controls playsinline preload="none" aria-label="V-JEPA 2-AC Franka 机械臂隐空间规划真机演示视频。"><source src="https://video-hkg1-1.xx.fbcdn.net/o1/v/t2/f2/m412/AQNoijQsGG6j2NSCoZmoDZYVGiaKVIB9iSIInvb48JOFiFgRi1ijTwwpVUvSnLRDHf1S7ndZ9Rf5je7yr4kp_o4.mp4?_nc_cat=107&_nc_sid=5e9851&_nc_ht=video-hkg1-1.xx.fbcdn.net&_nc_ohc=A6oxeBpxKC0Q7kNvwHd6Hyc&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5GQUNFQk9PSy4uQzMuMTkyMC5kYXNoX2gyNjQtYmFzaWMtZ2VuMl8xMDgwcCIsInhwdl9hc3NldF9pZCI6MjExMjQxOTE1MjU5NjAwNywiYXNzZXRfYWdlX2RheXMiOjU1MSwidmlfdXNlY2FzZV9pZCI6MTA4MjUsImR1cmF0aW9uX3MiOjM0LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=fc8a5d034e916828&_nc_vs=HBksFQIYNGZiX3Blcm1hbmVudC83NDgxMTg3NDA4OTkyNjZfNTA4NTY0NTQwMTc5NjIyNTY5NS5tcDQVAALIARIAFQIYNWZiX3Blcm1hbmVudC8xMDY0MTcyMjIyMjkzMjk3XzEzMjc3NTI4OTE5NDQwNDc4MjgubXA0FQICyAESACgAGAAbA4gHdXNlX29pbAExEnByb2dyZXNzaXZlX3JlY2lwZQExEmNvcHlfc2FtcGxlX2dyb3VwcwExFQAAJs6wqJP9zsAHFQIoAkMzLBdAQU752yLQ5RgaZGFzaF9oMjY0LWJhc2ljLWdlbjJfMTA4MHARAHUCZZKpAQA&_nc_gid=7Dl9Oh_4xct1bJoQJNJP0g&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U3g55EwLno3gCUfNlUyPbLvs3iErsaGxryezPul4Rucj3Z1nqJylwWxb2Qq94kr881g3cVf_b5yWpm6YGiYZGD8bA1JoevHpU1Gx6L6r1yq1AHl6ZXcWi6KLVZI&oh=00_AQVqIy7fZOEoT7YYItKvGu56orxy7S1EtcDjgJGRKi2UOQ&oe=6B1F573B&bitrate=461930&tag=dash_h264-basic-gen2_1080p" type="video/mp4"></video><figcaption>V-JEPA 2-AC Franka 真机闭环演示：在表征空间评估候选动作并向目标状态规划。　<a href="https://arxiv.org/html/2506.09985v1">V-JEPA 2 论文</a></figcaption></figure>
-<p id="lumo-2">世界模型介入在线决策并不限于生成下一张图片。星尘智能（Astribot）于 2026 年 7 月发布的 <strong>Lumo-2</strong>（基于 <strong>Qwen3.5-4B</strong> 构建的潜空间世界—动作模型，<code>arXiv:2607.11270</code>）把前一代 Lumo-1 的显式结构化文本推理替换为<strong>物理接地的潜空间世界动力学（φ）</strong>：先在紧凑的隐空间里推演未来状态变化，再生成动作块，避免逐帧生成完整像素视频的高延迟，同时保留预测式控制的收益。</p>
-<figure class="archFig"><a href="https://arxiv.org/html/2607.11270v1/model_architecture.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="https://arxiv.org/html/2607.11270v1/model_architecture.png" alt="Lumo-2 架构图：视觉骨干、潜空间世界动力学与语言词元统一进入多模态隐空间，并由动作编码器/语义模块/动作解码器协同生成动作。"></a><figcaption>Lumo-2 架构图：视觉特征、潜空间世界动力学与语言指令在统一多模态隐空间中联合建模，驱动动作解码生成控制指令。　<a href="https://www.astribot.com/en/AI/Lumo2">星尘 · Lumo-2</a> · <a href="https://arxiv.org/abs/2607.11270v1">arXiv:2607.11270</a></figcaption></figure>
-<p>针对“纯动作重建目标会让隐空间偏向低层信号保真、却不利于下游控制”的瓶颈，Lumo-2 设计了<strong>三阶段渐进模态预对齐</strong>（先做动作与潜空间世界动力学的双向约束对齐，再对齐视觉—语言语义与多任务理解，最后在已对齐表征上联合共训 VLM 语料、野外视频与多本体机器人数据），并引入<strong>历史动作短程记忆</strong>缓解多阶段任务中的感知别名，同时用<strong>块级自回归（BAR）</strong>并行解码离散动作词元（在 RTX 5090 + vLLM 下端到端延迟约 <strong>93.53 ms</strong>，较标准自回归的 253.66 ms 提速 <strong>2.71×</strong>）。项目页按<strong>时间推理、物理理解、控制复杂度、长程任务、灵巧操作与人机协作</strong>等维度展示了真机演示与 22 项挑战任务评测，并验证了第一视角人类视频及 VisionPro 示范对未见物体泛化的作用。</p>
+<p id="lumo-2">星尘智能（Astribot）于 2026 年 7 月发布的 <strong>Lumo-2</strong>（基于 <strong>Qwen3.5-4B</strong> 的潜空间世界—动作模型，<code>arXiv:2607.11270</code>）换了一条不用逐帧画像素视频的路：它不是去还原整张高清图片，而是先在紧凑的<strong>潜空间世界动力学（φ）</strong>里预测“接下来状态会怎么变”（即特征向量/embedding），再结合<strong>动作预测</strong>来指导动作生成，从而省下像素渲染的高算力。</p>
+<figure class="archFig"><a href="assets/world-models/lumo2-arch.png"><img loading="lazy" src="assets/world-models/lumo2-arch.png" alt="Lumo-2 架构图：视觉特征、潜空间世界动力学与语言词元统一进入多模态隐空间，并由动作编码器/语义模块/动作解码器协同生成动作。"></a><figcaption>Lumo-2 架构图：视觉特征、潜空间世界动力学与语言指令在统一多模态隐空间中联合建模，驱动动作解码生成控制指令。　<a href="https://www.astribot.com/en/AI/Lumo2">星尘 · Lumo-2</a> · <a href="https://arxiv.org/abs/2607.11270v1">arXiv:2607.11270</a></figcaption></figure>
+<ul class="wmPoints">
+<li><strong>第一阶段（学状态变化 φ 与动作编号，且保留动作预测防坍缩）：</strong>用自家 S1、其他机器人与人类第一视角视频一起训练，让视觉特征去概括“接下来状态怎么变（φ）”，同时把动作离散化为“动作编号”。视觉编码器先放开学习动态变化，再按阶段冻结以稳住表征；关键是<strong>动作预测一直保留在训练中</strong>——靠动作误差约束把视觉 embedding 拉向“对动手有用的变化”，防止向量退化成全 0 这类无意义坍缩。</li>
+<li><strong>第二与第三阶段（对齐语义再大规模共训）：</strong>冻结第一阶段编码器后，把动作编号锚定到视觉—语言语义空间，再混入大规模 VLM 语料、视频动力学和机器人数据联合训练（人类视频侧重视觉分支，机器人数据同时监督视觉与动作）。</li>
+<li><strong>推理与真机表现：</strong>用<strong>历史动作短程记忆</strong>分清前后画面相似的多阶段步骤，用<strong>块级自回归（BAR）</strong>并行解码动作编号，在 RTX 5090 + vLLM 上端到端延迟约 <strong>93.53 ms</strong>（较标准自回归 253.66 ms 提速 <strong>2.71×</strong>）。项目页在自家轮式双臂 Astribot S1 上按时间推理、物理理解、控制复杂度等维度测了 22 项挑战任务，并验证了人类第一视角与 VisionPro 示范对未见物体的帮助。</li>
+</ul>
 <figure><a href="assets/research-media/hardware/astri-1-6.webp"><img loading="lazy" src="assets/research-media/hardware/astri-1-6.webp" alt="Lumo-2 技术页的真机结果表。各任务成功率要在相同测试条件下逐列比较，再解释隐空间预训练怎样影响下游操作。"></a><figcaption>Lumo-2 技术页的真机结果表：按时间推理、物理理解与控制复杂度拆分评测隐空间预测对下游控制的影响。　<a href="https://www.astribot.com/en/AI/Lumo2">星尘 · Lumo-2</a> · <a href="companies/astri.html#research-2">星尘企业专题</a></figcaption></figure>
 <figure><video class="paperVideo" width="820" controls playsinline preload="none" poster="https://astribot-website-shenzhen.oss-cn-shenzhen.aliyuncs.com/media/lumo2/hero.jpg" aria-label="Lumo-2 官方主视觉演示视频：星尘智能具身机器人真机操作与隐空间世界模型闭环执行。"><source src="https://astribot-website-shenzhen.oss-cn-shenzhen.aliyuncs.com/media/lumo2/hero.mp4" type="video/mp4"></video><figcaption>Lumo-2 官方演示视频：展示星尘具身机器人在隐空间世界动力学与块级自回归解码下的真机操作。　<a href="https://www.astribot.com/en/AI/Lumo2">星尘 · Lumo-2</a></figcaption></figure>
 <div class="reportRefs"><a href="https://arxiv.org/abs/2607.11270v1">Lumo-2 · 首版报告</a> · <a href="https://www.astribot.com/en/AI/Lumo2">星尘 · Lumo-2</a> · <a href="companies/astri.html#research-2">星尘企业专题</a></div>
@@ -608,24 +607,167 @@
 </section></article>
 
 <article id="wm-dyn"><h2>五、换一个表示空间：在本体状态里求导</h2><section class="reportPart">
-<div class="wmKey"><p class="q"><strong>本章问题　</strong>开篇象限③：不预测画面，只预测机器人自己的身体状态。这条源自 1990 年代强化学习的支流（<a href="#origin-dyn">序章 0.1</a>），在今天的人形机器人上能做什么？</p><p class="a"><strong>结论先行　</strong>在状态空间明确、存在可微动力学代理的全身运动控制中，它比在物理模拟器里无模型采样高效得多：SuperMimic 用约 1/64 的模型模拟步数达到对照方法的最佳训练回报。它既可以在训练期沿预测轨迹求导，也可以在部署期在线纠偏；代价是不处理开放视觉语义，目前也没有用于物体操作。</p></div>
+<div class="wmKey"><p class="q"><strong>本章问题　</strong>开篇象限③：不预测画面，只预测机器人自己的身体状态。这条源自 1990 年代强化学习的支流（<a href="#origin-dyn">序章 0.1</a>），在今天的人形机器人上能做什么？</p><p class="a"><strong>结论先行　</strong>在状态空间明确、存在可微动力学代理的全身运动控制中，它比在物理模拟器里无模型采样高效得多：SuperMimic 单卡训练 3 小时，就超过了 128 卡训练 7 天的 SONIC，GPU 时不到后者的千分之一。它既可以在训练期沿预测轨迹求导，也可以在部署期在线纠偏；代价是不处理开放视觉语义，目前也没有用于物体操作。</p></div>
 
 <h3 id="supermimic">5.1 训练期求导：SuperMimic（2026 年 10 月）</h3>
-<p>SuperMimic 使用世界模型训练宇树 G1 跟踪参考动作。训练时，模型预测足部接触地面后机器人的身体状态，跟踪误差通过预测轨迹反向传播到策略参数。真机执行翻滚时，机器人仅运行训练好的策略。</p><div class="reportRefs"><a href="https://arxiv.org/pdf/2610.28480v1">SuperMimic · 首版全文</a></div>
-<figure><video controls playsinline preload="none" poster="assets/wm-g1.jpg" aria-label="SuperMimic，2026 年 10 月。G1 在林地上的两次翻滚，真机录像。"><source src="https://supermimic.github.io/media/real/real_grove-roll-wide.mp4" type="video/mp4"></video><figcaption>SuperMimic，2026 年 10 月。G1 在林地上的两次翻滚，真机录像。　<a href="https://supermimic.github.io/">SuperMimic · 作者项目与原片</a></figcaption></figure>
-<p>人体动作经重定向后，给出 G1 各时刻的参考姿态。真机的触地时刻和足底摩擦会偏离训练条件。跟踪策略根据参考动作和本体观测修正关节目标，以减小实际姿态与参考姿态之间的误差。</p>
+<p>SuperMimic 是加州大学伯克利分校 Pieter Abbeel 与 Koushil Sreenath 团队的工作，已被 CoRL 2026 接收，论文于 11 月更新到第三版。它要训练的是人形机器人的<strong>通用动作跟踪器</strong>：给一段人体动作，让宇树 G1 全身照着做，从走跑跳到侧滚、空翻都用同一个策略。它的世界模型不预测画面，只预测机器人自己的身体状态；这个模型只在训练时使用，上真机的只有训练好的策略。</p>
+<ul class="wmPoints">
+<li><strong>算力：</strong>单张 H100 训练 3 小时，归一化回报就超过 NVIDIA SONIC 公开权重的 0.90；SONIC 用 128 张 L40 训练了 7 天，约 21,000 GPU 时。GPU 时减少到千分之一以下，墙钟时间缩短 50 倍以上。</li>
+<li><strong>覆盖：</strong>在 129,514 段动作的同一测试集上，SONIC 失败 179 段，所有空翻和侧滚都失败；SuperMimic 单卡 3 小时失败 25 段，双卡 9.8 小时后一段不失败。</li>
+<li><strong>真机：</strong>同一个策略不做逐动作微调，直接在真实 G1 上完成跳步、侧滚、90° 翻转和原地 360° 空翻。</li>
+</ul>
+<figure><video class="paperVideo" controls playsinline preload="none" poster="assets/world-models/supermimic-film.jpg" aria-label="SuperMimic 官方介绍短片：从 SONIC 的算力开销讲起，演示世界模型如何把梯度沿每一步反传，最后是真机 G1 的翻滚与空翻。"><source src="https://supermimic.github.io/media/real/film-1080.mp4" type="video/mp4"></video><figcaption>官方介绍短片（1 分 14 秒）：先对比 SONIC 的 128 卡 7 天，再演示模拟器与世界模型的区别——两者都能把机器人往前推一步，但只有世界模型能把梯度沿每一步传回去。　<a href="https://supermimic.github.io/">SuperMimic · 项目主页</a></figcaption></figure>
 
-<h4>动力学拟合、策略更新与吞吐效率</h4>
-<p>团队在 MuJoCo Warp 中执行带噪声的动作，记录身体状态、实际动作和下一步状态，截取连续 8 步训练 G1 动力学模型。更新策略时，研究者固定动力学参数，在模型内展开 32 步轨迹——预测过程可微，因此可将后续跟踪误差直接反向传播到较早动作。</p>
+<h4 id="supermimic-problem">要解决的问题：动作越多，算力越贵</h4>
+<p>近两年人形机器人全身控制的主流做法是“动作跟踪”：把人体动捕数据重定向到机器人骨架，得到每一时刻的参考姿态，再用强化学习训练一个策略，在物理模拟器里让机器人尽量贴着参考姿态运动。这条路线从 DeepMimic、PHC 一路走到 BeyondMimic 与 SONIC，经验是动作库越大、越多样，训出的控制器越通用。</p>
+<p>问题在于成本。扩大动作库只有两种办法：要么先为每类动作训练专家、再蒸馏成一个策略，蒸馏会损失能力；要么直接用海量算力训练一个通才，SONIC 就是这样，用 611 小时动作数据、约 21,000 GPU 时。SuperMimic 的出发点是一个观察：动作千差万别，但执行它们的始终是同一具身体，遵循同一套刚体与接触动力学。无模型的 PPO 不利用这一点，每学一个新动作，都要重新在模拟器里大量试错、从带噪声的样本中估计“这个动作会带来什么后果”，于是动作越多、算力越多。如果先把这套共享的动力学学成一个可微模型，所有动作就能共用它。</p>
+
+<h4 id="supermimic-method">方法：一个循环，世界模型和策略一起学</h4>
+<p>训练过程是一个反复执行的三步循环。世界模型并不是先训好再冻结，它和策略在每一轮都同时更新，只在更新策略的那一步里临时固定。</p>
+<figure class="archFig"><a href="assets/world-models/supermimic-fig2.jpg"><img loading="lazy" src="assets/world-models/supermimic-fig2.jpg" alt="SuperMimic 论文图 2：训练循环分三步。第一步当前策略在模拟器中带噪声执行动作，把转移数据写入回放缓冲区；第二步用缓冲区中的 8 步片段拟合可微世界模型；第三步固定世界模型，在其中想象展开并把回报的梯度反传给策略。"></a><figcaption>论文图 2 · 训练循环：①策略在模拟器里收集数据，②用缓冲区数据拟合世界模型 fω，③固定 fω，在模型里展开轨迹，把回报的梯度反传给策略 πθ。雪花表示固定，火焰表示正在训练，虚线是梯度。　<a href="https://arxiv.org/pdf/2610.28480v3">SuperMimic · 论文第三版</a></figcaption></figure>
+<ul class="wmPoints">
+<li><strong>① 收集数据：</strong>当前策略在 GPU 物理模拟器 MuJoCo Warp 中运行，每张卡 4,096 个并行环境。执行时给动作加一点高斯噪声，只为让世界模型见到更宽的动作范围。转移数据写入回放缓冲区，新数据替换最旧的数据。</li>
+<li><strong>② 拟合世界模型：</strong>世界模型是一个三层、每层 2,048 宽的多层感知机，输入当前身体状态、动作和本回合的模拟参数（足底摩擦系数、关节零位偏差、躯干质心偏移），输出下一步身体状态，另有奖励、观测和终止三个输出头。训练时从缓冲区截取连续 8 步，让模型用自己的预测作为下一步输入，连续滚 8 步再与真实轨迹比较，因此它学会了纠正自己累积的误差。</li>
+<li><strong>③ 在模型里改进策略：</strong>固定世界模型，从缓冲区里随机取一个真实状态作为起点，在模型里让策略连续执行 32 步。整条想象轨迹都可微，于是把 32 步的累计回报对策略参数直接求导（沿时间反向传播，BPTT），一次更新就知道每个动作该往哪个方向改、改多少。32 步之后的回报由一个评论家网络估计。</li>
+</ul>
+<p>这里有两个容易误解的地方。第一，SuperMimic <strong>不需要可微模拟器</strong>。DiffMimic、SHAC 等早期工作要求模拟器本身能求导，而真实接触是非光滑的，可微模拟器往往不准。SuperMimic 只把普通模拟器当成数据来源，梯度全部来自自己学到的神经网络模型。第二，世界模型<strong>是确定性的</strong>。模拟器里的随机性来源都是已知的：物理参数作为输入告诉模型，传感器噪声在模型之外重新加上，所以模型不必学习不确定性。</p>
+
+<h4 id="supermimic-gradient">关键差别：解析梯度与 PPO 的试错估计</h4>
+<p>PPO 把环境当成黑箱：让带随机性的策略多试几次，哪个动作的结果比平均好，就提高它的概率。这种“似然比”估计不需要知道环境怎么运作，但方差很大，必须用海量样本把噪声平均掉，这正是 SONIC 需要 128 张卡的原因。SuperMimic 有了可微的世界模型，可以直接回答“如果这一步膝关节的目标角度再大一点，32 步后的跟踪误差会怎么变”，得到的是一阶解析梯度。短时域内，这种梯度的方差比 PPO 低得多。</p>
+<p>代价是时域不能太长：沿上百步连续求导，接触带来的剧烈变化会让梯度爆炸或失真，模型误差也会累积。SuperMimic 的处理方式是只展开 32 步，再由评论家补上更远的回报，与 SHAC 的“短时域演员—评论家”思路相同。</p>
 <div class="wmPair">
-<figure><video controls playsinline preload="none" poster="assets/wm-slip.webp" aria-label="模拟器轨迹与模型预测叠加。刹停时降低足底摩擦系数，足部继续前滑。摩擦系数作为已知参数输入模型。"><source src="https://supermimic.github.io/media/world-model/wm_slip.mp4" type="video/mp4"></video><figcaption>模拟器轨迹与模型预测叠加。刹停时降低足底摩擦系数，足部继续前滑。摩擦系数作为已知参数输入模型。　<a href="https://supermimic.github.io/">SuperMimic · 作者项目与原片</a></figcaption></figure>
-<figure><video controls playsinline preload="none" poster="assets/wm-bay.webp" aria-label="独立的真机演示。海湾岸边，G1 侧滚起身再翻转回正。机上策略读参考动作和本体观测，输出关节目标。"><source src="https://supermimic.github.io/media/real/real_bay-wide.mp4" type="video/mp4"></video><figcaption>独立的真机演示。海湾岸边，G1 侧滚起身再翻转回正。机上策略读参考动作和本体观测，输出关节目标。　<a href="https://supermimic.github.io/">SuperMimic · 作者项目与原片</a></figcaption></figure>
+<figure><video controls playsinline preload="none" poster="assets/world-models/supermimic-wm-off.jpg" aria-label="模拟器与世界模型预测的叠加对比：策略关闭后机器人摔倒，世界模型预测出了同样的摔倒过程。"><source src="https://supermimic.github.io/media/world-model/wm_off.mp4" type="video/mp4"></video><figcaption>白色为模拟器，蓝色为世界模型的预测。策略关闭后机器人摔倒，世界模型预测出了同样的摔倒过程。　<a href="https://supermimic.github.io/">SuperMimic · 项目主页</a></figcaption></figure>
+<figure><video controls playsinline preload="none" poster="assets/wm-slip.webp" aria-label="模拟器轨迹与模型预测叠加。刹停时降低足底摩擦系数，足部继续前滑。摩擦系数作为已知参数输入模型。"><source src="https://supermimic.github.io/media/world-model/wm_slip.mp4" type="video/mp4"></video><figcaption>机器人刹停时把地面摩擦系数降到 0.3，脚继续向前滑。摩擦系数作为输入告诉模型，模型预测出了这次打滑。　<a href="https://supermimic.github.io/">SuperMimic · 项目主页</a></figcaption></figure>
 </div>
-<p>这正是序章里 Dreamer 的做法：在模型中展开轨迹，把梯度沿轨迹反传给策略。区别在于 SuperMimic 预测的是人形机器人的身体状态，优化的是对参考动作的跟踪，并在 G1 上展示了实机执行。</p>
-<figure><a href="assets/wm-supermimic-fig5.webp"><img loading="lazy" src="assets/wm-supermimic-fig5.webp" alt="SuperMimic 首版图 5。左图横轴是并行环境数，纵轴是每秒步数；右图横轴是累计想象步数，纵轴是训练回报。"></a><figcaption>SuperMimic 首版图 5。左图横轴是并行环境数，纵轴是每秒步数；右图横轴是累计想象步数，纵轴是训练回报。　<a href="https://arxiv.org/pdf/2610.28480v1">SuperMimic · 首版全文</a></figcaption></figure>
-<p>在 2,000 至 16,000 个并行环境中，学到的动力学模型每秒模拟步数超过 MuJoCo Warp 的<strong>十倍</strong>。达到 PPO-WM 的最佳训练回报时，直接求导的 SuperMimic 所需模型模拟步数约为其 <strong>1/64</strong>。同条件对照下，SuperMimic 单卡训练 1.2 小时归一化回报达 <strong>0.82</strong>，而直接在物理模拟器中用八卡训练 18 小时的 PPO 仅达 <strong>0.72</strong>。在 BONES-SEED 动作库 129,514 段参考动作的确定性仿真覆盖测试中，公开版 SONIC 失败 179 段，SuperMimic 单卡 H100 训练 3 小时失败 25 段，双卡 H100 训练 9.8 小时降为 0（两者硬件型号与训练动作时长不同，不能直接折算训练成本）。</p><div class="reportRefs"><a href="https://arxiv.org/pdf/2610.28480v1">SuperMimic · 首版全文</a></div>
-<figure><video class="paperVideo" controls playsinline preload="none" poster="assets/world-models/sonic-movie.webp" aria-label="作为对照的 SONIC。片中为 SONIC 部署程序在 MuJoCo 中的运行记录。179 段失败来自 SuperMimic 对 SONIC 公开权重的独立评测。"><source src="https://nvlabs.github.io/GR00T-WholeBodyControl/_static/sim2sim.mp4" type="video/mp4"></video><figcaption>作为对照的 SONIC。片中为 SONIC 部署程序在 MuJoCo 中的运行记录。179 段失败来自 SuperMimic 对 SONIC 公开权重的独立评测。　<a href="https://nvlabs.github.io/GR00T-WholeBodyControl/">SONIC · 官方部署文档</a></figcaption></figure>
-<p>论文第 4.4 节展示了同一策略在 G1 上执行跳步、侧滚和翻转，部署前无需逐动作微调。作者未报告各动作在不同地面上的重复试验次数和成功率，因此真机证据限于所展示动作的迁移可行性。</p>
+<p>部署到机器人上的策略本身并不复杂：输入最近 10 帧本体观测（29 个关节的角度与角速度、惯性测量单元测得的角速度、重力方向和上一步动作），以及接下来 10 帧参考动作；参考动作先被编码成 32 维隐变量，再由解码器输出 29 个关节的目标位置。关节使用较低的 PD 增益，所以这个目标位置实际上相当于力矩指令。</p>
+
+<h4 id="supermimic-loss">训练目标：三个网络，三个损失</h4>
+<p>训练中同时学习三个网络：世界模型 f<sub>ω</sub> 负责模仿模拟器，策略 π<sub>θ</sub> 负责跟上参考动作，评论家 V<sub>ψ</sub> 负责估计 32 步之后还能拿多少分。每轮循环按“收集数据 → 更新世界模型 → 更新策略 → 更新评论家”的顺序，各自朝自己的目标走一步。</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="SuperMimic 三个网络的训练目标一览"><table><thead><tr><th scope="col">网络</th><th scope="col">学什么</th><th scope="col">目标</th><th scope="col">这一步谁被更新</th></tr></thead><tbody>
+<tr><th scope="row">世界模型 f<sub>ω</sub></th><td>给定状态与动作，预测下一步</td><td>8 步自回归预测误差最小（式 1）</td><td>只更新 ω</td></tr>
+<tr><th scope="row">策略 π<sub>θ</sub></th><td>输出关节目标，跟上参考动作</td><td>32 步想象回报最大（式 2）</td><td>只更新 θ，世界模型冻结</td></tr>
+<tr><th scope="row">评论家 V<sub>ψ</sub></th><td>估计某状态往后的回报</td><td>估值与倒推回报的差最小（式 3）</td><td>只更新 ψ</td></tr>
+</tbody></table></div>
+
+<h5 id="supermimic-loss-wm">式 1 · 世界模型：预测要准</h5>
+<div class="wmFormula" role="math" aria-label="L_WM(ω) = E over B of sum from j=1 to k of squared state error, squared reward error, squared observation error and binary cross-entropy of termination; k = 8.">
+L<sub>WM</sub>(ω) = 𝔼<sub>B</sub> Σ<sub>j=1</sub><sup>k</sup> [ ‖ŝ<sub>j</sub> − s<sub>j</sub>‖² + (r̂<sub>j</sub> − r<sub>j</sub>)² + ‖ô<sub>j</sub> − ō<sub>j</sub>‖² + BCE(d̂<sub>j</sub>, d<sub>j</sub>) ]<br>
+ŝ<sub>0</sub> = s<sub>0</sub>,　ŝ<sub>j+1</sub> = f<sub>ω</sub>(ŝ<sub>j</sub>, a<sub>j</sub>, ξ),　k = 8
+</div>
+<p>从回放缓冲区 B 里取一段模拟器真实跑出的连续 8 步。模型从第 0 步的真实状态 s<sub>0</sub> 出发，按记录下来的动作 a<sub>j</sub>，<strong>把自己上一步的预测 ŝ<sub>j</sub> 当作下一步输入</strong>，一口气滚 8 步，再逐步和真实情况对账。这样模型在训练时就见到了自己累积的误差，学会把它拉回来，后面在想象中展开 32 步也不会跑偏。</p>
+<ul class="wmPoints">
+<li><strong>状态误差 ‖ŝ − s‖²：</strong>预测的身体状态与模拟器的真实状态之差的平方，是最主要的一项。</li>
+<li><strong>奖励误差 (r̂ − r)²：</strong>预测的奖励与模拟器给出的奖励之差。奖励也可以直接用公式从状态算出（解析头），这时这一项不计入损失。</li>
+<li><strong>观测误差 ‖ô − ō‖²：</strong>预测的是不含传感器噪声的干净观测 ō。噪声来源已知，留到模型外面再加。</li>
+<li><strong>终止误差 BCE(d̂, d)：</strong>模拟器给出“摔了 / 没摔”的 0/1 标签 d，模型输出 0～1 之间的摔倒概率 d̂，用二元交叉熵衡量二者差距。</li>
+</ul>
+<p>输入里的 ξ 是本回合的模拟参数：足底摩擦系数（0.3～1.2）、关节零位偏差（±0.01 弧度）和躯干质心偏移（几厘米）。把它们作为输入告诉模型，模型就不必猜测随机性，可以保持确定性。每次更新取 10 批、每批 2,048 段 8 步片段，用 Adam 优化，学习率 2×10⁻⁴。</p>
+
+<h5 id="supermimic-loss-policy">式 2 · 策略：想象中的回报最大</h5>
+<div class="wmFormula" role="math" aria-label="J-hat(θ) = E over start states of sum from t=0 to H−1 of γ^t c-hat_t r-hat_{t+1}, plus γ^H c-hat_H V_ψ(s-hat_H, g_H, ξ); H = 32, γ = 0.99.">
+Ĵ(θ) = 𝔼<sub>s<sub>0</sub>∼B</sub> [ Σ<sub>t=0</sub><sup>H−1</sup> γ<sup>t</sup> ĉ<sub>t</sub> r̂<sub>t+1</sub> + γ<sup>H</sup> ĉ<sub>H</sub> V<sub>ψ</sub>(ŝ<sub>H</sub>, g<sub>H</sub>, ξ) ],　H = 32,　γ = 0.99<br>
+a<sub>t</sub> = π<sub>θ</sub>(ô<sub>t</sub> + η<sub>t</sub>, g<sub>t</sub>),　ŝ<sub>t+1</sub> = f<sub>ω</sub>(ŝ<sub>t</sub>, a<sub>t</sub>, ξ)<br>
+ĉ<sub>0</sub> = 1,　ĉ<sub>t+1</sub> = ĉ<sub>t</sub> (1 − d̂<sub>t+1</sub>)
+</div>
+<p>这一项要<strong>最大化</strong>（实现时取负号当作损失）。冻结世界模型，从缓冲区里随机取一个真实状态 s<sub>0</sub> 作为起点，让策略在模型里连续执行 32 步：每一步策略看到模型预测的观测，加上重新采样的传感器噪声 η<sub>t</sub>，再结合参考动作 g<sub>t</sub> 输出动作；模型据此算出下一步状态与奖励。</p>
+<ul class="wmPoints">
+<li><strong>前 32 步的奖励：</strong>Σ γ<sup>t</sup> ĉ<sub>t</sub> r̂<sub>t+1</sub> 累加每一步跟参考动作贴得多紧，越远的步打折越多（γ = 0.99）。</li>
+<li><strong>存活权重：</strong>ĉ<sub>t</sub> 是每一步“没摔倒”概率的连乘，用作后面奖励的权重。模拟器里摔倒是硬开关，没法求导；换成连续的概率后，“别摔倒”也能沿路径求导，摔倒风险越大，后面的分数打折越狠。</li>
+<li><strong>第 32 步之后：</strong>γ<sup>H</sup> ĉ<sub>H</sub> V<sub>ψ</sub> 这一项不再展开，由评论家估一个数补上。</li>
+</ul>
+<p>求导时，梯度从每一步的奖励出发，穿过世界模型对状态 ŝ<sub>t</sub> 和动作 a<sub>t</sub> 的导数，一路倒推回策略参数 θ。世界模型的参数 ω 在这一步保持不动，否则优化会去改动模型、让它给出虚高的分数，而不是真正改进动作。每次更新用 4,096 条想象轨迹，梯度先按整体范数裁剪到 1.0，再按每个分量裁剪到 0.1，防止长链求导时梯度突然变大。</p>
+
+<h5 id="supermimic-loss-reward">奖励 r：怎样算“跟得好”</h5>
+<p>奖励沿用 BeyondMimic 的动作跟踪奖励。前六项都是 exp(−误差²/σ²) 的形式：误差为 0 时得满分 1，误差越大越接近 0，σ 决定“多大的误差算差得远”。身体部位的误差在所有被跟踪的部位上取平均。每一项最后再乘以控制周期 0.02 秒。</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="SuperMimic 动作跟踪奖励各项及权重"><table><thead><tr><th scope="col">奖励项</th><th scope="col">形式</th><th scope="col">尺度 σ</th><th scope="col">权重</th></tr></thead><tbody>
+<tr><th scope="row">身体各部位位置</th><td>exp(−平均位置误差²/σ²)</td><td>0.3 米</td><td>1.0</td></tr>
+<tr><th scope="row">身体各部位朝向</th><td>exp(−平均旋转误差²/σ²)</td><td>0.4 弧度</td><td>1.0</td></tr>
+<tr><th scope="row">身体各部位线速度</th><td>exp(−平均速度误差²/σ²)</td><td>1.0 米每秒</td><td>1.0</td></tr>
+<tr><th scope="row">身体各部位角速度</th><td>exp(−平均角速度误差²/σ²)</td><td>3.14 弧度每秒</td><td>1.0</td></tr>
+<tr><th scope="row">根部（骨盆）位置</th><td>exp(−位置误差²/σ²)</td><td>0.3 米</td><td>0.5</td></tr>
+<tr><th scope="row">根部朝向</th><td>exp(−旋转误差²/σ²)</td><td>0.4 弧度</td><td>0.5</td></tr>
+<tr><th scope="row">动作平滑</th><td>‖a<sub>t</sub> − a<sub>t−1</sub>‖²</td><td>—</td><td>−0.1</td></tr>
+<tr><th scope="row">关节超限</th><td>各关节超出限位的量之和</td><td>—</td><td>−2（原为 −10）</td></tr>
+</tbody></table></div>
+<p>与 BeyondMimic 相比有两处改动。第一，关节超限惩罚从 −10 降到 −2。第二，<strong>删掉了自碰撞惩罚</strong>：PPO 的策略带随机噪声，它会学会把两个本该靠近但不接触的身体部位压在一起，借此抑制动作噪声、骗取速度分，自碰撞惩罚就是防这个漏洞的；SuperMimic 在想象中用确定性策略，没有噪声可抑制，这个漏洞不存在。终止条件是根部高度偏离参考超过 0.25 米，或躯干倾斜超过约 78°；与 BeyondMimic 不同，手脚末端偏离不再触发终止。</p>
+
+<h5 id="supermimic-loss-critic">式 3 · 评论家：估值要准</h5>
+<div class="wmFormula" role="math" aria-label="L_V(ψ) = E of sum from t=0 to H−1 of (V_t − R-hat_t) squared, with R-hat_t = r-hat_{t+1} + γ(1 − d-hat_{t+1})((1 − λ)V_{t+1} + λ R-hat_{t+1}), R-hat_H = V_H, λ = 0.95.">
+L<sub>V</sub>(ψ) = 𝔼 Σ<sub>t=0</sub><sup>H−1</sup> ( V<sub>t</sub> − R̂<sub>t</sub> )²,　V<sub>t</sub> = V<sub>ψ</sub>(ŝ<sub>t</sub>, g<sub>t</sub>, ξ)<br>
+R̂<sub>t</sub> = r̂<sub>t+1</sub> + γ (1 − d̂<sub>t+1</sub>) [ (1 − λ) V<sub>t+1</sub> + λ R̂<sub>t+1</sub> ],　R̂<sub>H</sub> = V<sub>H</sub>,　λ = 0.95
+</div>
+<p>评论家要回答“从这个状态开始，往后还能拿多少分”。训练目标 R̂<sub>t</sub> 在同一条 32 步想象轨迹上从后往前算：先拿到这一步的奖励，再乘上没摔倒的概率，加上后面的价值。后面的价值是两种估计的加权平均：评论家对下一步的直接估值 V<sub>t+1</sub>，和沿轨迹继续倒推得到的 R̂<sub>t+1</sub>。λ = 0.95 表示更信任实际走出来的轨迹，只留一点权重给评论家自己的估计，这种做法叫广义优势估计（GAE）。目标值每条轨迹只算一次，训练时固定不变；每次更新评论家训练 5 轮，每轮 4 个小批次。</p>
+<p>评论家决定了策略能否“看得远”。论文的消融显示，去掉评论家后，想象时域短于等于 16 步时训练直接失败；即使回报相近，没有评论家的策略被推一下也站不稳，因为恢复平衡带来的回报往往在 32 步之外。</p>
+
+<h4 id="supermimic-compute">结果一：算力降到单卡</h4>
+<figure class="archFig"><a href="assets/world-models/supermimic-fig3.jpg"><img loading="lazy" src="assets/world-models/supermimic-fig3.jpg" alt="SuperMimic 论文图 3：（a）横轴为 GPU 时（对数坐标），纵轴为归一化回报，单卡与双卡 SuperMimic 均超过 SONIC 公开权重的 0.90；（b）数据从 1 小时增至 264 小时，达到目标回报所需 GPU 时增长缓慢；（c）世界模型 8 步预测误差保持在 0.007 至 0.011。"></a><figcaption>论文图 3 ·（a）单卡 3 小时超过 SONIC 的 0.90；（b）（c）动作数据从 1 小时增至 264 小时，所需算力增长缓慢，世界模型的预测误差基本不变。　<a href="https://arxiv.org/pdf/2610.28480v3">SuperMimic · 论文第三版</a></figcaption></figure>
+<div class="reportTable" tabindex="0" role="region" aria-label="SuperMimic 与 SONIC 训练开销对照表"><table><thead><tr><th scope="col">项目</th><th scope="col">SONIC（公开权重）</th><th scope="col">SuperMimic（单卡）</th></tr></thead><tbody>
+<tr><th scope="row">训练方法</th><td>在模拟器中用无模型 PPO</td><td>通过学到的世界模型反向传播</td></tr>
+<tr><th scope="row">硬件与时间</td><td>128 张 L40，7 天（168 小时）</td><td>1 张 H100，3 小时</td></tr>
+<tr><th scope="row">GPU 时</td><td>约 21,000</td><td>3（含收集数据、拟合模型、更新策略全流程）</td></tr>
+<tr><th scope="row">动作数据</td><td>611 小时</td><td>264.56 小时（BONES-SEED，SONIC 数据的公开子集）</td></tr>
+<tr><th scope="row">归一化回报</td><td>0.90</td><td>超过 0.90</td></tr>
+<tr><th scope="row">129,514 段中失败</td><td>179 段</td><td>25 段（双卡 9.8 小时后为 0）</td></tr>
+</tbody></table></div>
+<p>这个对比并非完全同条件，作者自己列出了差异：SuperMimic 用的数据少 2.3 倍；H100 的 FP32 峰值是 L40 的 0.74 倍，张量核心峰值是 5.5 倍，两边实际用到多少峰值未知。但数据和硬件加起来最多解释几倍到十几倍，解释不了上千倍的 GPU 时差距。</p>
+<p>更干净的是同条件对照（论文图 4a）：在 LAFAN1 的 40 段动作上，对照组 PPO-Sim 与 SuperMimic 使用相同的动作、观测、奖励、终止条件、随机化范围、网络大小和评测方式，只是改为在模拟器里跑 PPO，且每卡并行环境数是 SuperMimic 的两倍。SuperMimic 单卡 1.2 小时达到回报 0.82；PPO-Sim 在 18 小时预算内都没达到，最终回报单卡 0.60、四卡 0.70、八卡 0.72，从四卡加到八卡几乎没有帮助。</p>
+<figure class="archFig"><a href="assets/world-models/supermimic-fig4.jpg"><img loading="lazy" src="assets/world-models/supermimic-fig4.jpg" alt="SuperMimic 论文图 4：（a）LAFAN1 上 SuperMimic 单卡与 PPO-Sim 一卡、四卡、八卡的回报随时间变化；（b）不同想象时域下有无评论家的最终回报；（c）达到回报 0.82 所需小时数，H=32 最快。"></a><figcaption>论文图 4 ·（a）同条件对照，蓝线为 SuperMimic 单卡，橙色系为 PPO-Sim 一、四、八卡；（b）（c）想象时域 H 的扫描：没有评论家时 H≤16 训练失败，H=32（阴影）最快达到 0.82。　<a href="https://arxiv.org/pdf/2610.28480v3">SuperMimic · 论文第三版</a></figcaption></figure>
+
+<h4 id="supermimic-coverage">结果二：SONIC 做不了的动作，它都学会了</h4>
+<p>测试方法：129,514 段动作各从第一帧播放一次，所有策略使用相同的模拟设置（足底摩擦 1.0，不做随机化，不加观测噪声，物理确定），机器人根部高度偏离超过 0.25 米或躯干倾斜过大即判为失败。</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="SuperMimic 与 SONIC 按动作类别统计的失败数"><table><thead><tr><th scope="col">动作类别（段数）</th><th scope="col">SONIC</th><th scope="col">SuperMimic 单卡 3 小时</th><th scope="col">SuperMimic 双卡 9.8 小时</th></tr></thead><tbody>
+<tr><th scope="row">侧滚（22）</th><td><strong>全部 22</strong></td><td>2</td><td>0</td></tr>
+<tr><th scope="row">空翻：360°、180°、90°（44）</th><td><strong>全部 44</strong></td><td>1</td><td>0</td></tr>
+<tr><th scope="row">快速旋转（20）</th><td>3</td><td>3</td><td>0</td></tr>
+<tr><th scope="row">交叉腿（10）</th><td>9</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">躺下、休息与起身（99）</th><td>28</td><td>8</td><td>0</td></tr>
+<tr><th scope="row">立定跳远（24）</th><td>15</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">一套舞蹈（8）</th><td><strong>全部 8</strong></td><td>0</td><td>0</td></tr>
+<tr><th scope="row">其余动作（129,287）</th><td>50</td><td>11</td><td>0</td></tr>
+<tr><th scope="row">合计（129,514）</th><td>179</td><td>25</td><td>0</td></tr>
+</tbody></table></div>
+<p>SONIC 的失败集中在整类高动态动作上；其 v1.1 版权重失败 239 段，同样包括全部空翻与舞蹈。需要注意，这 129,514 段动作对两种方法都是训练数据，所以这张表衡量的是“训练集覆盖得有多全”，不是对新动作的泛化。</p>
+<figure><video controls playsinline preload="none" poster="assets/world-models/supermimic-grid.jpg" aria-label="SuperMimic 在模拟中同时执行 66 段空翻、侧滚与起身动作的网格演示。"><source src="https://supermimic.github.io/media/grid/grid_flips-11x6_FFFFFF-loop.mp4" type="video/mp4"></video><figcaption>同一个策略在模拟中执行 66 段动作，其中多为 SONIC 全部失败的空翻与侧滚。　<a href="https://supermimic.github.io/">SuperMimic · 项目主页</a></figcaption></figure>
+
+<h4 id="supermimic-why">为什么快：三个来源拆开看</h4>
+<figure><a href="assets/wm-supermimic-fig5.webp"><img loading="lazy" src="assets/wm-supermimic-fig5.webp" alt="SuperMimic 论文图 5。左图横轴是并行环境数，纵轴是每秒步数；右图横轴是累计想象步数，纵轴是训练回报。"></a><figcaption>论文图 5 ·（a）世界模型与 MuJoCo Warp 的每秒步数；（b）同样在世界模型里训练，SuperMimic 的解析梯度与 PPO-WM 的对比。　<a href="https://arxiv.org/pdf/2610.28480v3">SuperMimic · 论文第三版</a></figcaption></figure>
+<ul class="wmPoints">
+<li><strong>一个模型摊销整个动作库：</strong>数据从 1 小时增至 264 小时，世界模型的 8 步预测误差始终在 0.007 至 0.011 之间。所有动作都由同一具身体完成，新增动作提供的是关于同一套身体与接触动力学的更多证据，而不是要求模型学新东西。</li>
+<li><strong>想象比模拟快：</strong>在实际使用的 2,000 至 16,000 个并行环境下，世界模型每秒步数是 MuJoCo Warp 的 10 倍以上，到 64,000 个环境时达到 62 倍，此时模拟器的吞吐已经饱和。</li>
+<li><strong>解析梯度比试错省样本：</strong>为了排除“只是跑得快”的解释，作者让 PPO 也在同一个世界模型里训练（PPO-WM）。SuperMimic 达到 PPO-WM 最佳回报所需的想象步数约少 64 倍，说明收益很大一部分来自梯度本身。</li>
+</ul>
+<p>评论家也不是可有可无。没有评论家时，想象时域短于等于 16 步就训练失败；有评论家时，16 步就能达到无评论家 32 步的效果。时域从 64 步加到 128 步，达到目标回报的时间几乎翻三倍。在回报相同的情况下，评论家还会改变行为：在模拟中以 0.5 至 4 米每秒的速度推保持 T 字姿势的机器人，有评论家的策略在 0.5 至 2.4 秒内站稳；没有评论家的策略在 0.5 米每秒的轻推下也一直踉跄，4 米每秒时摔倒。原因是恢复平衡的回报往往在 32 步之外，只看短时域的策略看不到它。</p>
+
+<h4 id="supermimic-real">真机：一个策略，零样本迁移到 G1</h4>
+<p>策略只在模拟器与世界模型中训练，靠对摩擦、关节零位和质心的随机化完成从仿真到真机的迁移。作者去掉了 BeyondMimic 里的随机推力扰动，因为这类突变是确定性世界模型无法刻画的；实验表明只随机化物理参数就够了。</p>
+<figure class="archFig"><a href="assets/world-models/supermimic-fig6.jpg"><img loading="lazy" src="assets/world-models/supermimic-fig6.jpg" alt="SuperMimic 论文图 6：真实宇树 G1 依次完成（a）跳步、（b）侧滚、（c）90 度翻转、（d）原地 360 度空翻的分帧序列。"></a><figcaption>论文图 6 · 真实 G1 的分帧序列：（a）跳步，（b）侧滚后起身，（c）90° 翻转，（d）原地 360° 空翻，相邻帧间隔 0.2 至 0.3 秒。　<a href="https://arxiv.org/pdf/2610.28480v3">SuperMimic · 论文第三版</a></figcaption></figure>
+<figure><video controls playsinline preload="none" poster="assets/world-models/supermimic-mosaic.jpg" aria-label="SuperMimic 真机拼贴：同一个通用跟踪策略在林地上让 G1 完成 28 段不同动作。"><source src="https://supermimic.github.io/media/real/real_mosaic-wide.mp4" type="video/mp4"></video><figcaption>同一个通用跟踪策略在林地上执行 28 段不同动作，包括舞蹈、蹲起和翻滚，不做逐动作微调。　<a href="https://supermimic.github.io/">SuperMimic · 项目主页</a></figcaption></figure>
+<div class="wmPair">
+<figure><video controls playsinline preload="none" poster="assets/wm-g1.jpg" aria-label="SuperMimic，2026 年 10 月。G1 在林地上的两次翻滚，真机录像。"><source src="https://supermimic.github.io/media/real/real_grove-roll-wide.mp4" type="video/mp4"></video><figcaption>G1 在落叶覆盖的林地上连续两次翻滚；训练只用过平整地面。　<a href="https://supermimic.github.io/">SuperMimic · 项目主页</a></figcaption></figure>
+<figure><video controls playsinline preload="none" poster="assets/wm-bay.webp" aria-label="独立的真机演示。海湾岸边，G1 侧滚起身再翻转回正。机上策略读参考动作和本体观测，输出关节目标。"><source src="https://supermimic.github.io/media/real/real_bay-wide.mp4" type="video/mp4"></video><figcaption>海湾岸边，G1 侧滚起身再翻转回正。机上运行的只有策略，世界模型不参与部署。　<a href="https://supermimic.github.io/">SuperMimic · 项目主页</a></figcaption></figure>
+</div>
+
+<h4 id="supermimic-downstream">延伸：同一个世界模型训练下游接口</h4>
+<p>动作跟踪需要完整的参考动作，实际使用时更常见的是“以某个速度往前走、同时转身”这类简单指令。SuperMimic 给每种指令配一个编码器，共用同一个解码器和世界模型。作者做了初步对比：速度编码器直接用速度跟踪奖励、通过世界模型以强化学习训练，对照组则用动作跟踪奖励做蒸馏。在 672 个阶跃速度指令上，强化学习版本有 650 个误差更小，蒸馏版本只有 15 个；中位相对误差 0.16 对 0.49；蒸馏版本在 7 个转速超过 2.8 弧度每秒的快速转身指令上全部摔倒，这些区域动作库里几乎没有数据。这部分只有单一随机种子，作者也称之为初步研究。</p>
+
+<h4 id="supermimic-lineage">放回谱系：它和其他“在模型里学”的方法差在哪</h4>
+<div class="reportTable" tabindex="0" role="region" aria-label="SuperMimic 与相关方法在轨迹展开和梯度来源上的对比"><table><thead><tr><th scope="col">方法</th><th scope="col">轨迹在哪展开</th><th scope="col">策略梯度从哪来</th><th scope="col">与 SuperMimic 的差别</th></tr></thead><tbody>
+<tr><th scope="row">Dreamer 系列</th><td>从图像学到的隐空间模型</td><td>沿想象轨迹反传</td><td>做法同源；SuperMimic 直接在本体状态空间建模，并上了人形真机</td></tr>
+<tr><th scope="row">SHAC、DiffMimic</th><td>可微模拟器</td><td>对模拟器求导</td><td>要求模拟器本身可微；SuperMimic 用普通模拟器，自己学可微模型</td></tr>
+<tr><th scope="row">DMO</th><td>模拟器</td><td>通过学到的模型求导</td><td>每次更新仍要跑模拟器，且一个策略只学一个任务</td></tr>
+<tr><th scope="row">RWM、RWM-U</th><td>学到的神经模拟器</td><td>PPO 试错估计</td><td>用的仍是高方差的 PPO 梯度</td></tr>
+<tr><th scope="row">PWM</th><td>预训练好的世界模型</td><td>通过模型求导</td><td>模型用其他策略的数据预训练；SuperMimic 用自己策略的数据在线拟合</td></tr>
+</tbody></table></div>
+<p>放回本专题的框架看，SuperMimic 与第三章的 GigaWorld-Policy、Fast-WAM 有一个共同点：<strong>世界模型只在训练期出现，部署时只留下策略</strong>。区别在于两者的用法：像素级 WAM 把“预测未来画面”当作额外监督，让表征学到物理；SuperMimic 把世界模型当作可以求导的练习场，直接为每个动作算出改进方向。前者解决开放场景中的视觉理解，后者解决已知身体在已知动作上的高效优化，两者几乎没有重叠。</p>
+
+<h4 id="supermimic-limits">局限</h4>
+<ul class="wmPoints">
+<li><strong>动力学只来自模拟器：</strong>世界模型没有用真机数据修正，真机表现仍取决于模拟器与随机化的覆盖范围。作者提到可以用真机数据微调模型，并借助其可微性做系统辨识，但尚未实现。</li>
+<li><strong>只有平地：</strong>筛数据时就删掉了楼梯、箱子、椅子等需要与地形或物体接触的动作，也没有涉及物体操作。地形与物体交互是作者正在做的工作。</li>
+<li><strong>真机证据仍以演示为主：</strong>论文第 4.4 节展示了四种动作，没有报告各动作在不同地面上的重复试验次数和成功率。</li>
+<li><strong>评测在训练集上：</strong>129,514 段的覆盖测试衡量的是训练动作的完成度，不是对未见动作的泛化。论文称多个随机种子训练都很稳定，但图中没有给出种子间的方差。</li>
+</ul>
+<div class="reportRefs"><a href="https://arxiv.org/pdf/2610.28480v3">SuperMimic · 论文第三版（2026.11.19）</a> · <a href="https://supermimic.github.io/">SuperMimic · 项目主页与原片</a> · <a href="https://supermimic.github.io/demo/">浏览器内交互演示</a> · <a href="https://nvlabs.github.io/GR00T-WholeBodyControl/">SONIC · 官方部署文档</a></div>
 
 <h3 id="giga-wbc">5.2 部署期纠偏：GigaBrain-WBC-0.5（2026 年 8 月）</h3>
 <p>与 SuperMimic 只在训练期利用动力学可微性不同，<strong>GigaBrain-WBC-0.5</strong> 让因果变换器同时预测动作、下一步本体状态与下一条运动指令分布，在<strong>部署期</strong>依据预测分布直接修正异常的参考运动指令，使全身控制器在真实环境接触扰动下保持稳定。</p>
@@ -643,7 +785,7 @@
 <tr><th scope="row"><a href="#wm-wam">分歧① 建模对象</a></th><td>把画面与动作绑在一起能直接得到真机策略，但“绑在一起更好”尚缺固定数据与算力的对照</td><td>UniPi、GR-1／GR-2、Genie Envisioner、Motus、DreamZero；1XWM 的误差传递</td></tr>
 <tr><th scope="row"><a href="#wm-video">分歧② 监督来源</a></th><td>向外吃纯视频有效，但补齐人手显式动作标签收益更大；向内合成数据能扩覆盖，尚缺等算力对照</td><td>DreamZero、G0.7（27/50 → 6/50）、Policy-0.6（52.5% → 65.0%）、EgoScale/GR00T 2；DreamGen、GigaWorld-0、VAG</td></tr>
 <tr><th scope="row"><a href="#wm-train">分歧③ 算力分配</a></th><td>训练期预测的收益扎实且可在部署时保留；执行期预测只在长尾情形值得付出延迟</td><td>FLARE、Fast-WAM 与 GigaWorld-Policy；Cosmos Policy、π₀.₇、GigaBrain-0.7 与 G0.7</td></tr>
-<tr><th scope="row"><a href="#wm-sim">离开策略</a></th><td>考场与练功房的天花板是反事实接触数据，世界模型是真机步数的放大器而非替代品</td><td>Ctrl-World、GigaWorld-1、SimFoundry；WMPO 方孔卡死；Ha 与 Schmidhuber 的梦中作弊</td></tr>
+<tr><th scope="row"><a href="#wm-sim">离开策略</a></th><td>考场与练功房的天花板是反事实接触数据与可微物理建模；可微动力学训练（如 SuperMimic）展现出很高潜力，但世界模型整体仍是真机步数的放大器而非替代品</td><td>SuperMimic；Ctrl-World、GigaWorld-1、SimFoundry；WMPO 方孔卡死；Ha 与 Schmidhuber 的梦中作弊</td></tr>
 <tr><th scope="row"><a href="#origins">四个象限</a></th><td>①是机器人领域的主战场；②已上真机但规划延迟高；③在全身控制上高效；④在 2026 年借 Atlas 与①汇合，进入机器人考场</td><td>序章四条源流；V-JEPA 2-AC；SuperMimic；Atlas 与 World Labs 实景迁移</td></tr>
 </tbody></table></div>
 
@@ -660,7 +802,7 @@
 <tr><th scope="row">1X</th><td>2024-09 EVE 做动作条件模拟；2026-01 的 1XWM 从预测视频反推 NEO 动作。</td><td>2024-01 公布 B 轮 1 亿美元，面向家用人形市场。</td><td>NEO 的<a href="#neo-tissue">抽纸实验</a>给出采样数、选片方式与预测误差传递案例。<a href="https://www.1x.tech/discover/world-model-self-learning">1XWM 报告</a></td></tr>
 <tr><th scope="row">NVIDIA</th><td>2025-01 Cosmos 平台；2026-01 Cosmos Policy；2 月 DreamDojo 与 DreamZero；11 月 Cosmos 3 双臂模拟器。</td><td>2026-03 GTC 将 DreamZero 列为 GR00T N2 预览的研究基础。</td><td>Cosmos Policy 给出直接策略与规划版在同一双臂上的得分与耗时对照。<a href="https://arxiv.org/html/2601.16163v1">Cosmos Policy</a> · <a href="https://arxiv.org/html/2602.15922v1">DreamZero</a></td></tr>
 <tr><th scope="row">Rhoda AI</th><td>2026-03-10 发布 DVA 技术说明，短段视频经逆动力学转为动作并重叠推理。</td><td>同日宣布 4.5 亿美元 A 轮、FutureVision 与工业试点。</td><td>公告称某组件加工评估每周期低于两分钟且无人干预，未披露连续运行时长、失败分母或直接策略对照。<a href="https://www.rhoda.ai/research/direct-video-action">DVA 报告</a></td></tr>
-<tr><th scope="row"><a href="companies/giga.html">极佳视界（GigaAI）</a></th><td>2025-10 GigaBrain-0、11 月 GigaWorld-0；2026 年密集发布 GigaWorld-1、GigaBrain-0.7 与 GigaWorld-Policy-0.6。</td><td>2026 年 3–6 月连续披露 Pre-B 近 10 亿元、B1 近 15 亿元、B2 10 亿元人民币融资。</td><td>一汽模具工厂有拆垛与搬运合作记录，未公开接管率与世界模型独立吞吐贡献。<a href="companies/giga.html">极佳视界企业专题</a></td></tr>
+<tr><th scope="row"><a href="companies/giga.html">极佳视界（GigaAI）</a></th><td>2025-10 GigaBrain-0、11 月 GigaWorld-0；2026 年密集发布 GigaWorld-1、GigaBrain-0.7、GigaWorld-Policy-0.6 与 GigaBrain-0.8-WAM。</td><td>2026 年 3–6 月连续披露 Pre-B 近 10 亿元、B1 近 15 亿元、B2 10 亿元人民币融资。</td><td>一汽模具工厂有拆垛与搬运合作记录，未公开接管率与世界模型独立吞吐贡献。<a href="companies/giga.html">极佳视界企业专题</a></td></tr>
 <tr><th scope="row"><a href="companies/gx.html">星海图</a> / <a href="companies/agi.html">智元</a> / <a href="companies/psi.html">灵初</a></th><td>智元 Genie Envisioner（GE-Act／GE-Sim）、灵初 Psi-R2／Psi-W0、星海图 Fast-WAM 与 G0.7 快慢双路径。</td><td>均已完成多轮大额融资并推进开源权重、多模态人类数据开放与整机试点。</td><td>G0.7 在同一检查点上公布 Fast 与 IDM 延迟和真机对照；GE-Act 与 Psi-R2 给出少样本真机微调结果。<a href="companies/gx.html#research-2">G0.7</a> · <a href="companies/agi.html#genie-envisioner">Genie Envisioner</a> · <a href="companies/psi.html#research-2">Psi-W0</a></td></tr>
 <tr><th scope="row"><a href="companies/gen.html">Generalist</a></th><td>2025-11 GEN-0、2026-04 GEN-1；公开反对把架构简单贴上“VLA 或世界模型”二元标签。</td><td>2026-06-04 宣布新融资 4 亿美元，累计超 5 亿美元，用于物理数据、算力与现场合作。</td><td>以压缩目标机适配预算 X 为衡量核心，GEN-1.5 区分零梯度示范与少量梯度适配成本。<a href="https://generalistai.com/blog/beyond-world-models">方法立场</a></td></tr>
 <tr><th scope="row"><a href="companies/pi.html#research-4">Physical Intelligence</a></th><td>2024-10 π₀，2026-04 π₀.₇ 引入异步视觉子目标图引导复杂指令。</td><td>2024-11 报道约 4 亿美元融资，未单列世界模型专项资金。</td><td>图 10 在同一模型上完成有图／无图真机消融，收益集中在复杂指令与反向搬运。<a href="https://arxiv.org/abs/2604.15483v1">π₀.₇</a></td></tr>

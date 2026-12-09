@@ -36,7 +36,7 @@
 <div class="reportTable" tabindex="0" role="region" aria-label="具身 Agent 五层控制接口对照表"><table><thead><tr><th scope="col">接口层级</th><th scope="col">代表工作</th><th scope="col">通用模型输出 → 底层执行</th><th scope="col">主要特性与局限</th></tr></thead><tbody>
 <tr><th scope="row"><a href="#before">L1 · 技能选择与反馈重排</a></th><td>SayCan、Inner Monologue</td><td>技能序列与失败后重选 → 既有抓取与导航策略</td><td>执行稳定性较高、反馈重规划清晰；能力边界受限于预定义技能库覆盖范围</td></tr>
 <tr><th scope="row"><a href="#motion">L2 · 代码与三维空间约束</a></th><td>Code as Policies、VoxPoser、Kwon 等</td><td>Python 程序、三维值图或末端位姿序列 → 感知接口与运动规划器</td><td>无需重新训练即可组合空间规则；依赖目标检测精度，缺乏力控与接触级修正</td></tr>
-<tr><th scope="row"><a href="#memory">L3 · 编排、记忆与阶段契约</a></th><td>Harness VLA、Pigey、BridgeVLA++、X-Harness、Situated Learning</td><td>跨步记忆、阶段图契约、子目标重排与后置条件校验 → VLA 或几何基元</td><td>标准同分布下接近纯 VLA，在分布偏移、遮挡记忆与长程多步骤接触任务上增益显著</td></tr>
+<tr><th scope="row"><a href="#memory">L3 · 编排、记忆与阶段契约</a></th><td>Harness VLA、Pigey、BridgeVLA++、Situated Learning</td><td>跨步记忆、阶段图契约、子目标重排与后置条件校验 → VLA 或几何基元</td><td>标准同分布下接近纯 VLA，在分布偏移、遮挡记忆与长程多步骤接触任务上增益显著</td></tr>
 <tr><th scope="row"><a href="#after">L4 · 通用模型直接输出末端目标</a></th><td>GPT-6 Astra、Robocurve、Embo-Harness、Mecka</td><td>每轮读取多视角图像输出末端位姿与夹爪指令 → 逆运动学控制器</td><td>宽容取放任务的零样本泛化较强；精密插接成功率偏低（2/20、0/50），单轮耗时 6–19 秒，自报完成误判率达 35.6%</td></tr>
 <tr><th scope="row"><a href="#efficiency">L5 · 本地固化程序与快学生模型</a></th><td>PyRUA-REAL、Pixel Code Policy、STRING、ZAP、Fast-RUA</td><td>开发期生成固定代码／物理图式或仿真蒸馏 4B–27B 模型 → 本地 CPU（&lt;19 ms）或快模型（&lt;1 s）</td><td>显著降低部署延迟与 API 成本；面对未预期的复杂接触异常（如以太网插接 0/4）仍需在线回退机制</td></tr>
 </tbody></table></div>
@@ -86,13 +86,12 @@
 </article>
 
 <article id="memory"><h2>二、冻结与条件化 VLA 的上层编排、记忆与阶段契约（L3）</h2>
-<p class="pillarLead"><strong>为何转向 L3：</strong>2024–2025 年预训练 VLA 接管了底层接触操作，解决了 L2“不会抓”的痛点，却暴露出纯端到端策略的两大新短板——只看当前一两帧导致<strong>没有跨步记忆</strong>（一遮挡就忘），以及缺乏显式状态约束导致<strong>长程误差不断累积</strong>。于是 2026 年夏天的 L3 路线不再让大模型重写底层动作，而是把它架在 VLA 之上专管记忆、重排与异常恢复（Harness VLA、Pigey、BridgeVLA++、X-Harness）。</p>
+<p class="pillarLead"><strong>为何转向 L3：</strong>2024–2025 年预训练 VLA 接管了底层接触操作，解决了 L2“不会抓”的痛点，却暴露出纯端到端策略的两大新短板——只看当前一两帧导致<strong>没有跨步记忆</strong>（一遮挡就忘），以及缺乏显式状态约束导致<strong>长程误差不断累积</strong>。于是 2026 年夏天的 L3 路线不再让大模型重写底层动作，而是把它架在 VLA 之上专管记忆、重排与异常恢复（Harness VLA、Pigey、BridgeVLA++）。</p>
 <div class="reportTable" tabindex="0" role="region" aria-label="L3 编排与记忆接口对照"><table><caption>L3 编排与记忆接口对照</caption><thead><tr><th scope="col">研究</th><th scope="col">保存或归纳的结构</th><th scope="col">执行时的控制分工</th></tr></thead>
 <tbody>
 <tr><th scope="row">Harness VLA</th><td>任务执行记录、失败摘要与可复用规则</td><td>上层检索后调整目标与接近位姿，调用冻结 VLA</td></tr>
 <tr><th scope="row">Pigey</th><td>上层推理上下文中的布局或演示顺序</td><td>根据先前观测拆分目标并验证完成情况，调用冻结 π₀.₅</td></tr>
 <tr><th scope="row">BridgeVLA++</th><td>动作策略内部的空间与交互历史</td><td>历史表征直接参与下一段动作生成</td></tr>
-<tr><th scope="row">X-Harness</th><td>开发期在 5–40 条回合上修订的离线 Python 程序</td><td>维护阶段与记忆，调用冻结 VLA 或 WAM，必要时在线救援</td></tr>
 <tr><th scope="row">Situated Learning</th><td>从无标注示范自动归纳的 Situation 阶段契约图</td><td>入口分支选择、异构编排几何基元与阶段条件 VLA、跃迁前后置条件校验</td></tr>
 </tbody></table></div>
 <section class="reportPart" id="memory-vla"><h3>2026 年 7 月 9 日 · Harness VLA 保存操作经验，供下次调用</h3>
@@ -118,12 +117,6 @@
 <p>与 Pigey 的外部规划器形成对照，BridgeVLA++ 在 VLA 内部同时编码持续的空间布局和先前的交互过程。当机器人回到外观相近的场景时，策略仍可利用先前的观测选择动作。作者在 RMBench 项目页分别公开了观察后抓取、物体复位和交换位置等任务的逐次仿真录像。</p>
 <figure><video controls playsinline preload="none" aria-label="RMBench 仿真，“Observe and Pick Up”任务的第 1 次演示。"><source src="https://bridgevla-plus.github.io/static/videos/sim/rmbench/observe_and_pick_up/trial_1.mp4" type="video/mp4"></source></video><figcaption>RMBench 仿真，“Observe and Pick Up”任务的第 1 次演示。</figcaption></figure>
 <div class="reportRefs"><a href="https://arxiv.org/abs/2608.05042v1">论文首版</a> · <a href="https://bridgevla-plus.github.io/">作者演示与任务选择</a></div>
-</section>
-<section class="reportPart" id="toward-agentic"><h3>11 月 25 日 · Toward Agentic Robotics：任务规划和已学动作怎样分工</h3>
-<p>X-Harness 让编码 Agent 在每项任务的 5–40 条训练回合上修订 Python 程序，模型权重保持冻结。程序维护阶段和记忆，执行已学动作时可以调用 VLA 或世界动作模型。测试时，八个仿真基准中有六个只运行已生成的程序，另外两个在触发特定条件时允许在线救援。</p>
-<p>同用 π₀.₅，在未改变测试条件的 LIBERO 上，单独策略为 97.2%，加入 Opus 生成的离线程序为 96.1%。在汇总四类变化的 LIBERO-PRO 上，两者分别为 58.6% 和 95.4%。固定动作策略后，这组对照揭示上层程序在哪些测试条件下有帮助。</p>
-<figure><video controls playsinline preload="none" poster="https://legend717.github.io/astra-guide-vla-website/assets/videos/stopcube-ep34-reset.jpg" aria-label="StopCube 仿真回合 34。方块第三次经过目标时，机器人要按下按钮让它停在目标处。"><source src="https://legend717.github.io/astra-guide-vla-website/assets/videos/stopcube-ep34.mp4" type="video/mp4"></source></video><figcaption>StopCube 仿真回合 34。方块第三次经过目标时，机器人要按下按钮让它停在目标处。</figcaption></figure>
-<div class="reportRefs"><a href="https://arxiv.org/html/2611.34778v1#S6.T1">论文表 1 · 模型与程序模板消融</a> · <a href="https://legend717.github.io/astra-guide-vla-website/">作者项目 · 仿真回合与日志</a> · <a href="https://arxiv.org/html/2611.34778v1#S6.T2">表 2 · 基准与策略对照</a></div>
 </section>
 </article>
 
@@ -275,7 +268,7 @@
 <ol>
 <li><strong>通用模型直接控制末端在宽容取放上表现稳定，但在精密接触与视角缺失条件下存在明显瓶颈：</strong>GPT-6 Astra 在方块入碗取得 19/20，而在同一装置的拼块入槽仅 2/20，RoboDojo 仿真插管为 0/50；在原成功 8/8 的布局上，仅保留右腕相机或反转笛卡尔坐标轴符号后，成功率分别降至 3/8 与 4/8。</li>
 <li><strong>模型自报完成信号不可直接作为真实成功标签或自动化奖励：</strong>Mecka 538 次真机评测中，三模型共 222 次自报完成，人工独立复核仅确认 143 次完整成功（64.4%），过程约束违规（如支架离桌）无法仅凭终帧识别；闭环纠错与后训练需引入独立状态校验器（如 InSync、Situated Learning 的后置条件验证）。</li>
-<li><strong>上层编排的主要净收益体现在分布偏移、跨步记忆与长程状态约束，而非标准同分布短任务：</strong>固定同一 π₀.₅ 权重，标准 LIBERO 上纯策略（97.2%）与加入离线程序（96.1%）接近，但在四类偏移的 LIBERO-PRO 上后者将成功率由 58.6% 提升至 95.4%；在遮挡复原记忆任务中 Pigey 取得 5/5（单独策略 0/5）；在 6 项接触密集型长程真机任务上，Situated Learning 以自动归纳的阶段契约与后置条件校验将宏平均成功率从 π₀.₅ 的 28% 提至 46%。</li>
+<li><strong>上层编排的主要净收益体现在分布偏移、跨步记忆与长程状态约束，而非标准同分布短任务：</strong>在遮挡复原记忆任务中 Pigey 取得 5/5（单独策略 0/5）；在 6 项接触密集型长程真机任务上，Situated Learning 以自动归纳的阶段契约与后置条件校验将宏平均成功率从 π₀.₅ 的 28% 提至 46%。</li>
 <li><strong>工程部署需将前沿通用模型移出高频控制回路，三条效率优化路径各有适用边界：</strong>单次生成多步代码单元或稀疏关键位姿可大幅削减调用轮次（PyRUA-Lean 17.0 → 8.7 次、SOLVE 154 → 36 次）；在具备示范且接触规律稳定的任务中，本地固化程序可将单次调用压至 CPU 低于 19 毫秒（Pixel Code Policy 19/20 对 π₀.₅ 5/20），但面对复杂接触（如以太网插接 0/4 对 10/17）仍需保留在线回退；仿真蒸馏学生模型（ZAP 6.2 秒对 Astra 19 秒、Fast-RUA 低于 1 秒）则用于承接高频在线决策。</li>
 </ol>
 <h3>尚待补齐的等预算真机检验协议</h3>
