@@ -3,15 +3,19 @@
   const form = document.querySelector('.tools');
   if (form) {
     const groups = [...document.querySelectorAll('.listing')];
+    const pillButtons = [...document.querySelectorAll('.trackPills button[data-track]')];
+    let activeTrack = '';
     function filter() {
       const words = form.elements.q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       let count = 0;
       for (const group of groups) {
         let visible = 0;
         for (const row of group.querySelectorAll('li')) {
+          const tracks = (row.dataset.tracks || '').split(/\s+/).filter(Boolean);
           const matches = words.every(w => (row.dataset.search+' '+row.textContent.toLowerCase()).includes(w)) &&
             (!form.elements.field.value || group.dataset.field === form.elements.field.value) &&
-            (!form.elements.market.value || row.dataset.market === form.elements.market.value);
+            (!form.elements.market.value || row.dataset.market === form.elements.market.value) &&
+            (!activeTrack || tracks.includes(activeTrack));
           row.hidden = !matches;
           if (matches) visible++;
         }
@@ -21,10 +25,21 @@
       document.querySelector('.count').textContent = count + ' 家企业';
       document.querySelector('.empty').hidden = count > 0;
     }
+    for (const btn of pillButtons) {
+      btn.addEventListener('click', () => {
+        activeTrack = btn.dataset.track || '';
+        for (const b of pillButtons) b.setAttribute('aria-pressed', String(b === btn));
+        filter();
+      });
+    }
     form.addEventListener('input', filter);
     form.addEventListener('change', filter);
     form.addEventListener('submit', e => e.preventDefault());
-    form.addEventListener('reset', () => requestAnimationFrame(filter));
+    form.addEventListener('reset', () => {
+      activeTrack = '';
+      for (const b of pillButtons) b.setAttribute('aria-pressed', String((b.dataset.track || '') === ''));
+      requestAnimationFrame(filter);
+    });
     window.addEventListener('pageshow', filter);
     filter();
   }

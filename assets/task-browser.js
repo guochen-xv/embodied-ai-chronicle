@@ -5,8 +5,14 @@
   const list = pick('list'), group = pick('group'), facet = pick('facet');
   const query = pick('query'), size = pick('size'), status = pick('status');
   const previous = pick('previous'), next = pick('next');
+  const drawerTitle = pick('drawer-title');
   let key, rows, page = 0;
 
+  const isEn = () => document.documentElement.lang === 'en';
+  const hasZh = s => /[\u4e00-\u9fff]/.test(s || '');
+  function prettyId(id) {
+    return String(id || '').replace(/_/g, ' ');
+  }
   function element(tag, text) {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -49,21 +55,40 @@
     options(facet, categories, '全部类别');
     facet.parentElement.hidden = !categories.length;
     query.value = '';
-    size.value = '20';
+    size.value = '12';
     page = 0;
+    if (drawerTitle) drawerTitle.textContent = dataset.name + ' 完整任务清单（共 ' + rows.length + ' 项，支持搜索与分组筛选）';
     render();
   }
-  function taskItem(row) {
-    const item = element('li'), heading = element('strong',row.title || row.id);
-    item.append(heading);
-    if (row.title && row.title !== row.id) item.append(element('code',row.id));
-    item.append(element('small',[
+  function taskItem(row, idx) {
+    const en = isEn();
+    const item = element('li');
+    const top = element('div'); top.className = 'catalog-item-top';
+    const titleWrap = element('div'); titleWrap.className = 'catalog-item-title';
+    const num = element('span', String(idx + 1).padStart(2, '0')); num.className = 'catalog-num';
+    if (en && hasZh(row.title) && row.id && !hasZh(row.id)) {
+      titleWrap.append(num, element('strong', prettyId(row.id)));
+      if (row.id.includes('_')) titleWrap.append(element('code', row.id));
+    } else if (en && hasZh(row.id) && row.note && !hasZh(row.note)) {
+      const chainNum = row.id.replace(/^链\s*/, 'Chain ');
+      titleWrap.append(num, element('strong', chainNum));
+    } else {
+      titleWrap.append(num, element('strong', row.title || row.id));
+      if (row.title && row.title !== row.id) titleWrap.append(element('code', row.id));
+    }
+    top.append(titleWrap);
+    const meta = element('div'); meta.className = 'catalog-item-meta';
+    const extraText = en && row.extra ? row.extra.replace(/^初始状态\s*/, 'Init: ').replace(/，/g, ', ') : row.extra;
+    const metaText = [
       row.group, row.category,
       row.number != null ? 'ID ' + row.number : '',
-      row.level != null ? '难度 ' + row.level : '', row.extra
-    ].filter(Boolean).join(' · ')));
-    if (row.note) item.append(element('p',row.note));
-    if (row.url) item.append(link(key === 'twin' ? '任务实现' : '任务说明',row.url));
+      row.level != null ? (en ? 'Level ' : '难度 ') + row.level : '', extraText
+    ].filter(Boolean).join(' · ');
+    if (metaText) meta.append(element('span', metaText));
+    if (row.url) meta.append(link(key === 'twin' ? '实现 ↗' : '说明 ↗', row.url));
+    top.append(meta);
+    item.append(top);
+    if (row.note) item.append(element('p', row.note));
     return item;
   }
   function render() {
@@ -80,7 +105,7 @@
     const limit = size.value === 'all' ? Math.max(1,count) : Number(size.value);
     const start = page * limit;
     list.start = start+1;
-    list.replaceChildren(...matches.slice(start,start+limit).map(taskItem));
+    list.replaceChildren(...matches.slice(start,start+limit).map((r, i) => taskItem(r, start + i)));
     status.textContent = count ? '第 '+(start+1)+'–'+Math.min(start+limit,count)+' 项，共 '+count+' 项' : '没有符合条件的任务';
     previous.disabled = page === 0;
     next.disabled = start+limit >= count;
@@ -102,4 +127,5 @@
   activate('dojo');
   followHash();
   window.addEventListener('hashchange',followHash);
+  new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();

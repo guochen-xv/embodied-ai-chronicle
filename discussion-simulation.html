@@ -17,7 +17,16 @@
 .reportStandalone figcaption, .reportStandalone caption { color:#526059; font-size:13px; line-height:1.65; margin:.4em 0; text-align:left }
 .films { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
 .films.three { grid-template-columns:repeat(3,minmax(0,1fr)) }
-.reportStandalone .films figure { margin:.5em 0 }
+.reportStandalone .films figure { margin:.5em 0; background:#fffdf7; border:1px solid #dcdfd4; border-radius:8px; padding:10px }
+.reportStandalone .films video, .demo-card video { width:100%; aspect-ratio:16/9; object-fit:contain; background:#121614; border-radius:6px }
+.demo-wall { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:16px 0 20px }
+.demo-card { background:#fffdf7; border:1px solid #d5d7cc; border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:7px }
+.demo-card figure { margin:0 }
+.demo-card-head { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.demo-badge { display:inline-block; padding:2px 8px; border-radius:999px; background:#edf1ea; color:#2b463a; font-weight:600; font-size:11.5px; white-space:nowrap }
+.demo-jump { font-size:12px; color:#2b5b6b; text-decoration:none; white-space:nowrap }
+.demo-jump:hover { text-decoration:underline }
+@media(max-width:860px){ .demo-wall { grid-template-columns:repeat(2,minmax(0,1fr)) } }
 .reportTable { max-width:100% }
 .reportStandalone .protocols { min-width:680px }
 .reportStandalone .protocols th:first-child { width:18% }
@@ -25,7 +34,7 @@
 .reportStandalone .protocols th:nth-child(3) { width:31% }
 .reportStandalone footer { border-top:1px solid var(--report-rule); padding-top:15px; margin-top:30px }
 @media(max-width:620px){
- .films,.films.three { grid-template-columns:1fr }
+ .films,.films.three,.demo-wall { grid-template-columns:1fr }
 
  .reportStandalone .protocols { min-width:0 }
  .protocols thead { position:absolute; clip-path:inset(100%); height:1px; width:1px; overflow:hidden }
@@ -39,19 +48,33 @@
 #task-directory button[aria-pressed="true"] {background:#304d41;color:white}
 #task-directory button:disabled {opacity:.45;cursor:default}
 .catalog-tabs button {scroll-margin-top:24px}
-.catalog-filters {margin:1em 0}
-.catalog-filters label:not([hidden]) {display:grid;gap:3px;font-size:14px}
+.catalog-drawer {margin:14px 0 6px;border:1px solid #d5d7cc;border-radius:8px;background:#faf9f3;padding:10px 14px}
+.catalog-drawer > summary {cursor:pointer;font-weight:600;font-size:14.5px;color:#2b463a;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.catalog-drawer > summary::-webkit-details-marker {display:none}
+.catalog-drawer > summary::after {content:"展开 ▾";font-size:12px;font-weight:500;color:#526059}
+.catalog-drawer[open] > summary::after {content:"收起 ▴"}
+html:lang(en) .catalog-drawer > summary::after {content:"Expand ▾"}
+html:lang(en) .catalog-drawer[open] > summary::after {content:"Collapse ▴"}
+.catalog-drawer[open] > summary {padding-bottom:10px;border-bottom:1px solid var(--report-rule)}
+.catalog-filters {margin:12px 0 8px}
+.catalog-filters label:not([hidden]) {display:grid;gap:3px;font-size:13px;color:#526059}
 .catalog-filters label:first-child {flex:1 1 200px}
 .catalog-filters input {width:100%;box-sizing:border-box}
-.catalog-paging {font-size:14px}
-.catalog-list {padding-left:2.6em}
-.catalog-list li {padding:8px 0;border-bottom:1px solid var(--report-rule);overflow-wrap:anywhere}
-.catalog-list li::marker {font-size:13px;color:#68796e}
-.catalog-list :is(code,strong,small) {display:block}
-.catalog-list code {font-size:12px;color:#526059}
-.reportStandalone .catalog-list p,.catalog-list a {font-size:14px}
+.catalog-paging {font-size:13px;color:#526059;margin-bottom:10px}
+.catalog-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:10px 0 4px}
+.catalog-list li {padding:10px 12px;border:1px solid #dcdfd4;border-radius:6px;background:#fffdf7;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}
+.catalog-item-top {display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.catalog-item-title {display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
+.catalog-num {font-size:11.5px;color:#7a887f;font-variant-numeric:tabular-nums}
+.catalog-list strong {font-size:14px;color:var(--report-ink)}
+.catalog-list code {font-size:11.5px;color:#627067;background:#f0f1ea;padding:1px 5px;border-radius:3px}
+.catalog-item-meta {display:flex;align-items:center;gap:8px;font-size:11.5px;color:#526059;flex-wrap:wrap}
+.catalog-item-meta a {font-size:12px;color:#2b5b6b;text-decoration:none;white-space:nowrap}
+.catalog-item-meta a:hover {text-decoration:underline}
+.reportStandalone .catalog-list p {font-size:13px;line-height:1.5;color:#4f5d55;margin:0}
+@media(max-width:720px){.catalog-list {grid-template-columns:1fr}}
 .catalog-examples {margin:14px 0 18px}
-.catalog-examples video {background:transparent}
+.catalog-examples video {background:#121614}
 .module-links {display:flex;flex-wrap:wrap;gap:12px 32px;margin:20px 0 0;padding:12px 0;border-top:1px solid var(--report-rule);font-size:18px;font-weight:600}
 .reportStandalone .use-case {margin:2.3em 0 0;border-top:1px solid var(--report-rule);scroll-margin-top:15px}
 .reportStandalone .use-case > h3 {font:600 24px/1.4 Georgia,"Songti SC",serif;margin:16px 0}
@@ -68,56 +91,80 @@
 <nav class="module-links" aria-label="专题模块"><a href="#benchmarks">Benchmark · 操作基准</a><a href="#applications">仿真应用</a></nav>
 </header>
 <article id="benchmarks"><h2>Benchmark · 操作基准</h2>
-<p>CALVIN 让机械臂连续执行五条指令，RoboDojo 则能给一次尚未完成的叠碗操作记部分分数。比较模型前，先看基准给机器人布置了什么任务、换了哪些初始条件，以及怎样判定成功。</p>
-<nav class="reportToc" aria-label="Benchmark 内容"><a href="#protocols">六套基准的评测协议</a><a href="#robodojo">RoboDojo 的评分与演示</a><a href="#libero-robustness">LIBERO-Plus 的扰动设计</a><a href="#task-directory">任务录像与完整目录</a><a href="#robosimready">RoboSimReady 的资产评测</a></nav>
-<section class="reportPart" id="protocols"><h3>评测协议对照</h3>
-<div class="reportTable"><table class="protocols"><caption>操作基准的训练与评测协议。次数对应所引论文或代码配置。</caption><thead><tr><th>基准 / 版本</th><th>本体与动作</th><th>训练与测试划分</th><th>计分与真机对照</th></tr></thead><tbody>
-<tr><th scope="row"><a href="https://github.com/mees/calvin">CALVIN</a><br>2021<br><a class="task-jump" href="#tasks-cal">查看任务</a></th><td data-label="动作">固定 Franka 单臂，常用末端相对位姿与夹爪动作。</td><td data-label="划分">经典 ABC→D 用三个场景训练，在第四个场景测试。由 34 项技能组成五步语言指令链。</td><td data-label="计分">官方脚本测试 1,000 条指令链。报告连续完成 1–5 步的比例和平均长度。判据读取仿真状态。</td></tr>
-<tr><th scope="row"><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO</a><br>2023<br><a class="task-jump" href="#tasks-lib">查看任务</a></th><td data-label="动作">仿真 Franka 单臂，末端平移、旋转与夹爪。</td><td data-label="划分">Spatial、Object、Goal 各 10 项。LIBERO-100 可拆成 90 项预训练及 10 项长任务。复用原训练示范时应注明套件。</td><td data-label="计分">检查物体关系等任务谓词。原仓库默认每任务 20 回合，可配置。每任务 50 条示范指训练集大小。</td></tr>
-<tr><th scope="row"><a href="https://robotwin-platform.github.io/">RoboTwin 2.0</a><br>2025.06<br><a class="task-jump" href="#tasks-twin">查看任务</a></th><td data-label="动作">双臂，支持关节位置或末端位姿及夹爪控制。</td><td data-label="划分">50 项任务。论文比较干净与随机化环境，并另选 5 个未见任务，用每项 50 条示范训练或微调。</td><td data-label="计分">按任务完成条件计成功，多任务测试脚本默认每项 100 回合。真机表 4 只涵盖四项双臂任务。</td></tr>
-<tr><th scope="row"><a href="https://github.com/sylvestf/LIBERO-plus">LIBERO-Plus</a><br>2025.10<br><a class="task-jump" href="#tasks-plus">查看任务</a></th><td data-label="动作">沿用 LIBERO 的机械臂与控制接口。</td><td data-label="划分">构造 10,030 个扰动任务实例，涉及物体布局、视角、手臂初态、语言、灯光、背景及传感器噪声。</td><td data-label="计分">除去多数模型都能解决的例子，测扰动下的仿真成功率。附录 F 的组合扰动另做 2,000 次重复试验。</td></tr>
-<tr><th scope="row"><a href="https://arxiv.org/html/2603.04356v1">RoboCasa365</a><br>2026.03 论文<br><a class="task-jump" href="#tasks-casa">查看任务</a></th><td data-label="动作">移动 Franka，20 Hz。7 维手臂与夹爪动作，另有底盘、躯干与模式控制。</td><td data-label="划分">365 个任务定义。人工预训练示范覆盖 300 项，论文选择 50 项目标任务，在单列的目标厨房中测试。</td><td data-label="计分">每个目标任务 30 回合，在时限内满足二元成功条件，再按任务平均。表 4 是仿真，表 5 另测四项真机任务。</td></tr>
-<tr><th scope="row"><a href="https://robodojo-benchmark.com/">RoboDojo</a><br>2026.07<br><a class="task-jump" href="#tasks-dojo">查看任务</a></th><td data-label="动作">Isaac Sim 双臂操作。真机使用 ARX X5、Piper 和 Piper X，支持关节或末端控制。</td><td data-label="划分">仿真 42 项，其中 8 项开放任务仅供测试。真机 18 项，每种本体各 6 项。</td><td data-label="计分">论文每个评测种子、每项仿真任务 50 回合，真机每项 10 次。分别记录阶段得分和完整成功率。</td></tr>
+<p>2021 至 2026 年，机器人操作基准经历了三代演进：早期的单臂标准桌面基准（CALVIN、LIBERO）很快被大模型刷到 95%–99% 趋近饱和；新一代基准随即沿三条线突围——用视角与光照扰动戳破捷径线索（LIBERO-Plus），转向双臂协作与百余任务厨房大场景（RoboTwin 2.0、RoboCasa365），并建立仿真与真机双轨同测（RoboDojo），进而延伸到检验 Agent 自动重建的仿真资产本身能否被物理交互（RoboSimReady）。</p>
+<nav class="reportToc" aria-label="Benchmark 内容"><a href="#protocols">一、六大基准 Demo 一览与协议对照</a><a href="#libero-robustness">二、LIBERO-Plus 的扰动压力测试</a><a href="#robodojo">三、RoboDojo 仿真与真机双轨对照</a><a href="#robosimready">四、RoboSimReady 的仿真资产大考</a><a href="#task-directory">五、任务录像与全量可检索目录</a></nav>
+
+<section class="reportPart" id="protocols"><h3>一、六大主流操作基准：代表 Demo 一览与评测协议</h3>
+<p>先看六套代表性基准各自的典型操作画面（点击右上角可直接跳至下方对应基准的完整双视频与可检索任务目录）：</p>
+<div class="demo-wall" aria-label="六大操作基准代表演示墙">
+<div class="demo-card"><div class="demo-card-head"><span class="demo-badge">CALVIN · 2021</span><a class="demo-jump task-jump" href="#tasks-cal">查看目录 ↓</a></div><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/cal-0.webp" aria-label="CALVIN 五步语言指令链：拉开抽屉并连续执行后续指令。"><source src="https://gr1-manipulation.github.io/static/videos/intro/calvin_0.mp4" type="video/mp4"></source></video><figcaption>五步语言指令链 · 单臂在 34 项技能中连续接续，前一步残局即下一步起点。</figcaption></figure></div>
+<div class="demo-card"><div class="demo-card-head"><span class="demo-badge">LIBERO · 2023</span><a class="demo-jump task-jump" href="#tasks-lib">查看目录 ↓</a></div><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/lib-bowl.webp" aria-label="LIBERO Spatial 套件：找到盘子与小烤碗之间的黑碗并放入盘中。"><source src="https://robo-harness.github.io/k1/assets/videos/libero-bowl.mp4?v=annotated" type="video/mp4"></source></video><figcaption>空间/物体/目标迁移 · 最常用的 VLA 试金石，按四套迁移套件拆分评测。</figcaption></figure></div>
+<div class="demo-card"><div class="demo-card-head"><span class="demo-badge">RoboTwin 2.0 · 2025.06</span><a class="demo-jump task-jump" href="#tasks-twin">查看目录 ↓</a></div><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/tw-block.webp" aria-label="RoboTwin 2.0 双臂交接积木：一侧夹爪抓起积木交给另一侧。"><source src="https://robotwin-platform.github.io/doc/tasks/task_video_clean/handover_block/aloha-agilex_world.mp4" type="video/mp4"></source></video><figcaption>双臂协同与随机化 · 50 项 ALOHA 双臂任务，同步对照干净与杂乱桌面。</figcaption></figure></div>
+<div class="demo-card"><div class="demo-card-head"><span class="demo-badge">LIBERO-Plus · 2025.10</span><a class="demo-jump task-jump" href="#tasks-plus">查看目录 ↓</a></div><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/plus-view.webp" aria-label="LIBERO-Plus 视角扰动失败案例：改变相机机位后 OpenVLA-OFT 打开抽屉失败。"><source src="https://sylvestf.github.io/LIBERO-plus/static/videos/case_study/cam/2025_09_09-01_38_16--openvla_oft--episode=474--success=False--task=open_the_middle_drawer_of_the_cabinet_view_346_15_.mp4" type="video/mp4"></source></video><figcaption>七维扰动抗作弊 · 10,030 个扰动实例，专查原版高分模型是否依赖机位捷径。</figcaption></figure></div>
+<div class="demo-card"><div class="demo-card-head"><span class="demo-badge">RoboCasa365 · 2026.03</span><a class="demo-jump task-jump" href="#tasks-casa">查看目录 ↓</a></div><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/sink-root.webp" aria-label="RoboCasa365 厨房多视角示范：打开水龙头。"><source src="https://pub-4433dcd10060475196ea5832312785f9.r2.dev/TurnOnSinkFaucet.mp4" type="video/mp4"></source></video><figcaption>移动厨房大场景 · 365 项原子与复合厨房任务，在独立留出厨房中检验泛化。</figcaption></figure></div>
+<div class="demo-card"><div class="demo-card-head"><span class="demo-badge">RoboDojo · 2026.07</span><a class="demo-jump task-jump" href="#tasks-dojo">查看目录 ↓</a></div><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/dojo-sequence.webp" aria-label="RoboDojo 记忆分组仿真任务：观察放入顺序后按相同顺序分拣。"><source src="https://robodojo-benchmark.com/doc/videos/tasks/imitate-sorting-sequence.mp4" type="video/mp4"></source></video><figcaption>虚实双轨同测 · 42 项仿真加 18 项三款真机双臂任务，区分阶段分与整项成功。</figcaption></figure></div>
+</div>
+
+<div class="reportTable"><table class="protocols"><caption>六套主流操作基准的训练与评测协议对照（次数取自各论文或官方默认脚本）</caption><thead><tr><th>基准 / 版本</th><th>本体与动作接口</th><th>训练与测试划分</th><th>计分口径与真机对照</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://github.com/mees/calvin">CALVIN</a><br>2021<br><a class="task-jump" href="#tasks-cal">查看任务</a></th><td data-label="动作">固定 Franka 单臂，末端相对位姿与夹爪控制。</td><td data-label="划分">经典 ABC→D 用三场景训练、第四场景测试；由 34 项技能组合五步语言链。</td><td data-label="计分">默认跑 1,000 条链，报告连续完成 1–5 步比例与平均链长（纯仿真状态判据）。</td></tr>
+<tr><th scope="row"><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO</a><br>2023<br><a class="task-jump" href="#tasks-lib">查看任务</a></th><td data-label="动作">仿真 Franka 单臂，末端平移、旋转与夹爪。</td><td data-label="划分">Spatial、Object、Goal 各 10 项；LIBERO-100 拆为 90 项预训练与 10 项长任务。</td><td data-label="计分">检查物体关系谓词，默认每任务 20 回合（每任务 50 条示范属训练集）。</td></tr>
+<tr><th scope="row"><a href="https://robotwin-platform.github.io/">RoboTwin 2.0</a><br>2025.06<br><a class="task-jump" href="#tasks-twin">查看任务</a></th><td data-label="动作">双臂平台，支持关节位置或末端位姿与夹爪。</td><td data-label="划分">50 项任务对照干净与随机化环境；另留 5 项未见任务（每项 50 条示范适配）。</td><td data-label="计分">多任务脚本默认每项 100 回合；论文表 4 另选 4 项双臂任务做真机对照。</td></tr>
+<tr><th scope="row"><a href="https://github.com/sylvestf/LIBERO-plus">LIBERO-Plus</a><br>2025.10<br><a class="task-jump" href="#tasks-plus">查看任务</a></th><td data-label="动作">沿用 LIBERO 单臂与控制接口。</td><td data-label="划分">10,030 个扰动实例，覆盖物体布局、视角、手臂初态、语言、灯光、背景与噪声。</td><td data-label="计分">剔除过易样本后测扰动成功率；附录 F 组合扰动另做 2,000 次重复试验。</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2603.04356v1">RoboCasa365</a><br>2026.03<br><a class="task-jump" href="#tasks-casa">查看任务</a></th><td data-label="动作">移动 Franka（20 Hz），含 7 维臂爪与底盘、躯干控制。</td><td data-label="划分">365 项厨房任务；300 项人工预训练示范，单列目标厨房测 50 项目标任务。</td><td data-label="计分">每目标任务 30 回合按二元成功平均；表 4 为仿真，表 5 另测 4 项真实厨房任务。</td></tr>
+<tr><th scope="row"><a href="https://robodojo-benchmark.com/">RoboDojo</a><br>2026.07<br><a class="task-jump" href="#tasks-dojo">查看任务</a></th><td data-label="动作">Isaac Sim 双臂；真机为 ARX X5、Piper 与 Piper X。</td><td data-label="划分">仿真 42 项（含 8 项留出开放任务）；真机 18 项（三款本体各 6 项）。</td><td data-label="计分">仿真每任务 50 回合（2,100 回合/种子），真机每项 10 次；分列阶段分与完整成功率。</td></tr>
 </tbody></table></div>
+<p>读懂任何一张操作榜单，至少要核对三件事：一是训练示范量与测试回合分母是否沿用默认脚本；二是测试场景是否真正留出新物体或新背景；三是得分究竟是“全流程一次做完的二元成功率”，还是允许部分得分的“阶段进度分”。不同基准的任务集与初态各异，绝不能拿仿真 99% 与真机 85% 直接相减来估算虚实落差。</p>
 <div class="reportRefs"><a href="https://github.com/mees/calvin/blob/main/calvin_models/calvin_agent/evaluation/evaluate_policy.py">CALVIN 测试脚本</a> · <a href="https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/libero/configs/eval/default.yaml">LIBERO 默认配置</a> · <a href="https://github.com/RoboTwin-Platform/RoboTwin/blob/main/scripts/eval_policy_multitask.py">RoboTwin 回合设置</a> · <a href="https://robotwin-platform.github.io/doc/usage/control-robot.html">双臂动作接口</a></div>
-<p>跨维智能等团队用 LIBERO 测 UNITAS 的任务成功率，又用 RoboTwin 测物体运动的三维预测误差。论文报告 LIBERO 成功率 99.8%，另选真机任务的平均成功率为 85%。两组任务和初始条件不同，无法从这两个平均值算出同一任务的虚实差距。</p>
-<div class="reportRefs"><a href="companies/dex.html#research-1">UNITAS · 实验、图 3 与代码</a></div>
 </section>
-<section class="reportPart" id="robodojo"><h3>2026 年 7 月 · RoboDojo 怎样在仿真和真机上评同一类操作</h3>
-<p>以叠碗为例。仿真里，机械臂要把三个碗依次套入，形成直立、稳定的一摞。真机使用 Piper 双臂，评测员还要看碗放在什么位置。桌面中央叠好两个碗记 0.3 分，三个都叠好记 1 分。因此一个策略可以提高平均得分，而完整任务成功率保持不变。</p>
-<figure><video controls playsinline preload="none" poster="assets/simulation-media/dojo-real.webp" aria-label="真机 · Piper 双臂叠碗。两段为作者的任务示范。"><source src="https://robodojo-benchmark.com/doc/videos/real-tasks/stack-bowls.mp4" type="video/mp4"></video><figcaption>真机 · Piper 双臂叠碗。两段为作者的任务示范。</figcaption></figure>
-<p class="reportRefs"><a href="#tasks-dojo" class="task-jump">对照 RoboDojo 的仿真叠碗录像</a></p>
-<p>仿真集按泛化、记忆、精细操作、长程操作和开放任务分组。例如记忆组要复现先前看到的分拣顺序，精细操作组要将钥匙插入锁孔。首版评测每个种子运行 2,100 个仿真回合，泛化组每项的 50 回合均分给标准布置与随机化布置。真机端预先记录初始布局，在各策略试验前按同一规程复位。两边各有独立的任务集和榜单，叠碗这类重合项目才适合进一步对照失败发生在哪一步。</p>
-<div class="reportRefs"><a href="https://arxiv.org/html/2607.04434v1">RoboDojo 首版 · 表 1–2、附录评测协议</a> · <a href="https://robodojo-benchmark.com/doc/sim-tasks/stack-bowls/">仿真叠碗规程</a> · <a href="https://robodojo-benchmark.com/doc/real-tasks/stack-bowls/">真机叠碗评分表</a></div></section>
-<section class="reportPart" id="libero-robustness"><h3>LIBERO-Plus 的难度来自怎样的样本选择</h3>
-<p>移动相机，机器人看到的手、目标和桌边就同时改变了。即使一条指令的含义完全相同，作者发现某些模型在改变视角或机械臂初态后，成功率可以从约 95% 跌到 30% 以下。测试集构造时还会剔除过易样本，并按扰动维度平衡数量。因此，论文适合用来定位策略依赖了哪些视觉或位置线索。要估计实际部署时的失败频率，还需要知道这类相机偏移在现场出现的频率。</p>
+
+<section class="reportPart" id="libero-robustness"><h3>二、原版 95% 为何跌破 30%？LIBERO-Plus 的扰动压力测试</h3>
+<p>当原版 LIBERO 被主流 VLA 刷到 95%–99% 后，一个尖锐问题浮现出来：策略究竟学会了泛化操作，还是死记住了固定机位下的像素捷径？LIBERO-Plus 沿用原版机械臂接口，构造 10,030 个涵盖视角、光照、物体布局、手臂初态、语言与传感器噪声的扰动实例，并剔除过易样本。移动相机镜头会同时改变夹爪、把手与桌边的投影——作者发现，部分原版高达约 95% 的模型，在改变视角或机械臂初态后成功率直接跌破 30%。</p>
+<div class="films">
+<figure><video controls playsinline preload="metadata" poster="assets/simulation-media/plus-view.webp" aria-label="视角扰动失败案例：打开中间抽屉，OpenVLA-OFT 未能对准把手。"><source src="https://sylvestf.github.io/LIBERO-plus/static/videos/case_study/cam/2025_09_09-01_38_16--openvla_oft--episode=474--success=False--task=open_the_middle_drawer_of_the_cabinet_view_346_15_.mp4" type="video/mp4"></source></video><figcaption>视角扰动失败 · 打开中间抽屉：相机微调机位后，OpenVLA-OFT 伸手抓空。</figcaption></figure>
+<figure><video controls playsinline preload="metadata" poster="assets/simulation-media/plus-light.webp" aria-label="照明扰动失败案例：把两把摩卡壶放上炉灶，OpenVLA-OFT 放置失败。"><source src="https://sylvestf.github.io/LIBERO-plus/static/videos/case_study/light/2025_09_11-14_40_49--openvla_oft--episode=153--success=False--task=put_both_moka_pots_on_the_stove_light_11.mp4" type="video/mp4"></source></video><figcaption>照明扰动失败 · 放置双摩卡壶：仅改变场景光照条件，同一策略即偏离炉灶目标。</figcaption></figure>
+</div>
+<p>这类压力测试最适合用来诊断策略到底依赖了哪些脆弱线索；若要据此估算真实产线的故障率，还需核对对应幅度的相机偏移或光照骤变在目标现场实际出现的频率。</p>
 <div class="reportRefs"><a href="https://arxiv.org/html/2510.13626v1">LIBERO-Plus · 扰动实验与附录 D、F</a> · <a href="https://sylvestf.github.io/LIBERO-plus">作者项目与扰动示例</a></div></section>
-<section class="reportPart" id="task-directory"><h3>任务录像与完整目录</h3>
+
+<section class="reportPart" id="robodojo"><h3>三、仿真与真机怎么评同一类操作？RoboDojo 双轨同测</h3>
+<p>只跑仿真榜单容易与真机脱节，但纯真机评测又难以大规模复现。2026 年 7 月的 RoboDojo 把 42 项仿真任务（分泛化、记忆、精细操作、长程与 8 项留出开放任务，每种子 2,100 回合）与 18 项真机双臂任务（ARX X5、Piper、Piper X 各 6 项、每项 10 次）纳入同一评测体系。以两侧重合的“叠碗”为例，下排录像可直接对照仿真布置与真机实验台差异：</p>
+<div class="films">
+<figure><video controls playsinline preload="metadata" poster="assets/simulation-media/dojo-real.webp" aria-label="真机 · Piper 双臂叠碗官方示范录像。"><source src="https://robodojo-benchmark.com/doc/videos/real-tasks/stack-bowls.mp4" type="video/mp4"></source></video><figcaption>真机端 · Piper 双臂叠碗：在桌面中央叠好两只记 0.3 分，三只稳妥套叠记 1 分。</figcaption></figure>
+<figure><video controls playsinline preload="metadata" poster="assets/simulation-media/dojo-sim.webp" aria-label="仿真 · Isaac Sim 标准场景双臂叠碗官方示范录像。"><source src="https://robodojo-benchmark.com/doc/videos/tasks/stack-bowls.mp4" type="video/mp4"></source></video><figcaption>仿真端 · Isaac Sim 双臂叠碗：要求三只碗稳定套成一摞，支持按标准与随机初态分组统计。</figcaption></figure>
+</div>
+<p>把阶段分与整项成功率分开报告，能一眼看出策略的真实进步落在哪一步：如果策略每次都稳定叠好两只碗却在第三只翻倒，阶段分已显著上升，而整项成功率依然为零。两侧榜单保持独立，三款真机本体承担的任务也各不相同，横向比较模型时必须固定本体与任务集。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2607.04434v1">RoboDojo 首版 · 表 1–2 与附录协议</a> · <a href="https://robodojo-benchmark.com/doc/sim-tasks/stack-bowls/">仿真叠碗规程</a> · <a href="https://robodojo-benchmark.com/doc/real-tasks/stack-bowls/">真机叠碗评分表</a></div></section>
+
+<section class="reportPart" id="robosimready"><h3>四、从评策略到评环境：RoboSimReady 的仿真资产可执行性大考</h3>
+<p>上述六套基准都是在“专家手工搭好的仿真器”里考机器人策略；到了 2026 年底，越来越多团队改用 Agent 从视频自动重建仿真环境，新的评测对象由此诞生——自动建出来的场景“看起来像厨房”且“能成功加载”，机器人真的能在里面拉开门、抓住物体吗？2026 年 12 月 1 日的 RoboSimReady 收录 325 个案例，分别评测房间视频重建场景、单物重建与双视角真机示范复现，并在 MuJoCo 与 Isaac Sim 双引擎下验收。</p>
+<figure><img src="assets/simulation-media/robosimready-protocol.webp" loading="lazy" alt="RoboSimReady 图 2。三行分别是场景、物体和示范，图中分列必过检查与分项计分。"><figcaption>RoboSimReady 图 2。三行分别对应场景重建、物体重建与示范复现，依次列出加载硬门槛与交互分项计分。</figcaption></figure>
+<p>结果暴露了“视觉逼真”与“物理可交互”之间的巨大断层：论文 §6.1 统计，在成功加载的公开场景中，机械臂有 67–71% 的概率顺利触达目标门前，但两引擎合计 3,213 次开门尝试中仅有 89 次真正把门拉开；握住把手却拉不开的失败尝试里，71% 的铰链关节移动甚至不足全行程的 2%。单靠外观渲染或导航到达率，根本查不出这类碰撞箱卡死与关节阻尼失真。</p>
+<div class="films">
+<figure><video controls playsinline preload="metadata" poster="assets/simulation-media/robosimready-scene.webp" aria-label="场景组 · 作者展示 Agent 自动生成的仿真厨房。"><source src="https://robosimready.github.io/assets/video/tracks/scene-sim.mp4" type="video/mp4"></source></video><figcaption>场景组 · 根据房间视频自动重建的仿真厨房及其物理交互检验。</figcaption></figure>
+<figure><video controls playsinline preload="metadata" aria-label="示范组 · 作者展示根据双视角录像在仿真中重放机器人轨迹。"><source src="https://robosimready.github.io/assets/video/tracks/demo-sim.mp4" type="video/mp4"></source></video><figcaption>示范组 · 根据外部相机录像重建场景并检验机器人动作轨迹的仿真重放。</figcaption></figure>
+</div>
+<p>表 2 给每次资产构建限时 45 分钟，最高综合分为 43.4/100（Claude Opus 5.5 的 MuJoCo 组）。这一基准直接把前半篇的“评测”与后半篇的“Real-to-Sim 仿真应用”衔接起来：只有资产先过物理交互关，后续在重建场景里训练和评测策略才有意义。</p>
+<div class="reportRefs"><a href="https://arxiv.org/html/2612.00957v1#S5.T2">论文表 2 · 分组评分与预算</a> · <a href="https://arxiv.org/html/2612.00957v1#S6.SS1">§6.1 · 接触、关节与轨迹重放失败</a> · <a href="https://robosimready.github.io/explore.html#atlas">官方完整目录 · 325 个案例</a> · <a href="#real2worlds2real">对照 · Real2Worlds2Real 真机试验</a></div>
+</section>
+
+<section class="reportPart" id="task-directory"><h3>五、按基准深查：双视频示例与全量可检索任务目录</h3>
+<p>下方切换任一基准，即可查看该套基准的成对官方任务录像，并按关键词、分组或类别检索全部官方任务定义与链接。</p>
 <div class="catalog-tabs" role="group" aria-label="选择基准">
 <button type="button" id="tasks-dojo" data-benchmark="dojo">RoboDojo</button><button type="button" id="tasks-cal" data-benchmark="cal">CALVIN</button><button type="button" id="tasks-lib" data-benchmark="lib">LIBERO</button><button type="button" id="tasks-twin" data-benchmark="twin">RoboTwin 2.0</button><button type="button" id="tasks-plus" data-benchmark="plus">LIBERO-Plus</button><button type="button" id="tasks-casa" data-benchmark="casa">RoboCasa365</button></div>
 <p data-field="description"></p><div class="reportRefs catalog-sources" data-field="sources"></div>
 <div data-field="examples" class="catalog-examples" aria-label="所选基准的仿真任务示例"></div>
-<template id="clips-dojo"><div class="films"><figure><video controls playsinline preload="none" poster="assets/simulation-media/dojo-sim.webp" aria-label="叠碗 · 标准场景，双臂将三个碗依次套叠。"><source src="https://robodojo-benchmark.com/doc/videos/tasks/stack-bowls.mp4" type="video/mp4"></video><figcaption>叠碗 · 标准场景，双臂将三个碗依次套叠。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/dojo-sequence.webp" aria-label="模仿分拣顺序 · 观察物品放入的先后，再按相同顺序分拣。"><source src="https://robodojo-benchmark.com/doc/videos/tasks/imitate-sorting-sequence.mp4" type="video/mp4"></video><figcaption>模仿分拣顺序 · 观察物品放入的先后，再按相同顺序分拣。</figcaption></figure></div><div class="reportRefs"><a href="https://robodojo-benchmark.com/doc/sim-tasks/">RoboDojo 任务手册</a></div></template>
-<template id="clips-cal"><div class="films"><figure><video controls playsinline preload="none" poster="assets/simulation-media/cal-0.webp" aria-label="拉开抽屉 · GR-1 在 CALVIN 中执行的指令序列，从拉动抽屉把手开始。"><source src="https://gr1-manipulation.github.io/static/videos/intro/calvin_0.mp4" type="video/mp4"></video><figcaption>拉开抽屉 · GR-1 在 CALVIN 中执行的指令序列，从拉动抽屉把手开始。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/cal-1.webp" aria-label="向左推滑门 · 这一段从横向移动柜门开始，当前指令显示在画面下方。"><source src="https://gr1-manipulation.github.io/static/videos/intro/calvin_1.mp4" type="video/mp4"></video><figcaption>向左推滑门 · 这一段从横向移动柜门开始，当前指令显示在画面下方。</figcaption></figure></div><div class="reportRefs"><a href="https://gr1-manipulation.github.io/">GR-1 作者的 CALVIN 实验</a></div></template>
-<template id="clips-lib"><div class="films"><figure><video controls playsinline preload="none" poster="assets/simulation-media/lib-bowl.webp" aria-label="Spatial · 找到盘子与小烤碗之间的黑碗，把它放到盘上。K1 团队的仿真录像。"><source src="https://robo-harness.github.io/k1/assets/videos/libero-bowl.mp4?v=annotated" type="video/mp4"></video><figcaption>Spatial · 找到盘子与小烤碗之间的黑碗，把它放到盘上。K1 团队的仿真录像。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/lib-drawer.webp" aria-label="Goal · 打开柜子中间的抽屉。画面同时标出 K1 对把手的定位和执行步骤。"><source src="https://robo-harness.github.io/k1/assets/videos/libero-drawer.mp4?v=annotated" type="video/mp4"></video><figcaption>Goal · 打开柜子中间的抽屉。画面同时标出 K1 对把手的定位和执行步骤。</figcaption></figure></div><div class="reportRefs"><a href="https://robo-harness.github.io/k1/">RoboHarness K1 · LIBERO 任务录像</a></div></template>
-<template id="clips-twin"><div class="films"><figure><video controls playsinline preload="none" poster="assets/simulation-media/tw-bowls.webp" aria-label="叠两个碗 · ALOHA-AgileX 双臂，固定外部视角。"><source src="https://robotwin-platform.github.io/doc/tasks/task_video_clean/stack_bowls_two/aloha-agilex_world.mp4" type="video/mp4"></video><figcaption>叠两个碗 · ALOHA-AgileX 双臂，固定外部视角。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/tw-block.webp" aria-label="交接积木 · 一侧夹爪抓起积木，再交给另一侧夹爪。"><source src="https://robotwin-platform.github.io/doc/tasks/task_video_clean/handover_block/aloha-agilex_world.mp4" type="video/mp4"></video><figcaption>交接积木 · 一侧夹爪抓起积木，再交给另一侧夹爪。</figcaption></figure></div><div class="reportRefs"><a href="https://robotwin-platform.github.io/doc/tasks/stack_bowls_two.html">叠碗任务</a> · <a href="https://robotwin-platform.github.io/doc/tasks/handover_block.html">交接积木任务</a></div></template>
-<template id="clips-plus"><div class="films"><figure><video controls playsinline preload="none" poster="assets/simulation-media/plus-view.webp" aria-label="视角扰动 · 打开中间抽屉。OpenVLA-OFT 在此回合失败。"><source src="https://sylvestf.github.io/LIBERO-plus/static/videos/case_study/cam/2025_09_09-01_38_16--openvla_oft--episode=474--success=False--task=open_the_middle_drawer_of_the_cabinet_view_346_15_.mp4" type="video/mp4"></video><figcaption>视角扰动 · 打开中间抽屉。OpenVLA-OFT 在此回合失败。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/plus-light.webp" aria-label="照明扰动 · 把两把摩卡壶都放上炉灶。OpenVLA-OFT 在此回合失败。"><source src="https://sylvestf.github.io/LIBERO-plus/static/videos/case_study/light/2025_09_11-14_40_49--openvla_oft--episode=153--success=False--task=put_both_moka_pots_on_the_stove_light_11.mp4" type="video/mp4"></video><figcaption>照明扰动 · 把两把摩卡壶都放上炉灶。OpenVLA-OFT 在此回合失败。</figcaption></figure></div><div class="reportRefs"><a href="https://github.com/sylvestf/LIBERO-plus/tree/main/static/videos/case_study">LIBERO-Plus 作者的扰动案例</a></div></template>
-<template id="clips-casa"><div class="films"><figure><video controls playsinline preload="none" poster="assets/simulation-media/kettle-root.webp" aria-label="合上电水壶盖 · CloseElectricKettleLid，多视角仿真示范。"><source src="https://pub-4433dcd10060475196ea5832312785f9.r2.dev/CloseElectricKettleLid.mp4" type="video/mp4"></video><figcaption>合上电水壶盖 · CloseElectricKettleLid，多视角仿真示范。</figcaption></figure><figure><video controls playsinline preload="none" poster="assets/simulation-media/sink-root.webp" aria-label="打开水龙头 · TurnOnSinkFaucet，多视角仿真示范。"><source src="https://pub-4433dcd10060475196ea5832312785f9.r2.dev/TurnOnSinkFaucet.mp4" type="video/mp4"></video><figcaption>打开水龙头 · TurnOnSinkFaucet，多视角仿真示范。</figcaption></figure></div><div class="reportRefs"><a href="https://robocasa.ai/docs/build/html/tasks/atomic_tasks.html">RoboCasa365 原子任务录像</a></div></template>
+<template id="clips-dojo"><div class="films"><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/dojo-sim.webp" aria-label="叠碗 · 标准场景，双臂将三个碗依次套叠。"><source src="https://robodojo-benchmark.com/doc/videos/tasks/stack-bowls.mp4" type="video/mp4"></video><figcaption>叠碗 · 标准场景，双臂将三个碗依次套叠。</figcaption></figure><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/dojo-sequence.webp" aria-label="模仿分拣顺序 · 观察物品放入的先后，再按相同顺序分拣。"><source src="https://robodojo-benchmark.com/doc/videos/tasks/imitate-sorting-sequence.mp4" type="video/mp4"></video><figcaption>模仿分拣顺序 · 观察物品放入的先后，再按相同顺序分拣。</figcaption></figure></div><div class="reportRefs"><a href="https://robodojo-benchmark.com/doc/sim-tasks/">RoboDojo 任务手册</a></div></template>
+<template id="clips-cal"><div class="films"><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/cal-0.webp" aria-label="拉开抽屉 · GR-1 在 CALVIN 中执行的指令序列，从拉动抽屉把手开始。"><source src="https://gr1-manipulation.github.io/static/videos/intro/calvin_0.mp4" type="video/mp4"></video><figcaption>拉开抽屉 · GR-1 在 CALVIN 中执行的指令序列，从拉动抽屉把手开始。</figcaption></figure><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/cal-1.webp" aria-label="向左推滑门 · 这一段从横向移动柜门开始，当前指令显示在画面下方。"><source src="https://gr1-manipulation.github.io/static/videos/intro/calvin_1.mp4" type="video/mp4"></video><figcaption>向左推滑门 · 这一段从横向移动柜门开始，当前指令显示在画面下方。</figcaption></figure></div><div class="reportRefs"><a href="https://gr1-manipulation.github.io/">GR-1 作者的 CALVIN 实验</a></div></template>
+<template id="clips-lib"><div class="films"><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/lib-bowl.webp" aria-label="Spatial · 找到盘子与小烤碗之间的黑碗，把它放到盘上。K1 团队的仿真录像。"><source src="https://robo-harness.github.io/k1/assets/videos/libero-bowl.mp4?v=annotated" type="video/mp4"></video><figcaption>Spatial · 找到盘子与小烤碗之间的黑碗，把它放到盘上。K1 团队的仿真录像。</figcaption></figure><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/lib-drawer.webp" aria-label="Goal · 打开柜子中间的抽屉。画面同时标出 K1 对把手的定位和执行步骤。"><source src="https://robo-harness.github.io/k1/assets/videos/libero-drawer.mp4?v=annotated" type="video/mp4"></video><figcaption>Goal · 打开柜子中间的抽屉。画面同时标出 K1 对把手的定位和执行步骤。</figcaption></figure></div><div class="reportRefs"><a href="https://robo-harness.github.io/k1/">RoboHarness K1 · LIBERO 任务录像</a></div></template>
+<template id="clips-twin"><div class="films"><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/tw-bowls.webp" aria-label="叠两个碗 · ALOHA-AgileX 双臂，固定外部视角。"><source src="https://robotwin-platform.github.io/doc/tasks/task_video_clean/stack_bowls_two/aloha-agilex_world.mp4" type="video/mp4"></video><figcaption>叠两个碗 · ALOHA-AgileX 双臂，固定外部视角。</figcaption></figure><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/tw-block.webp" aria-label="交接积木 · 一侧夹爪抓起积木，再交给另一侧夹爪。"><source src="https://robotwin-platform.github.io/doc/tasks/task_video_clean/handover_block/aloha-agilex_world.mp4" type="video/mp4"></video><figcaption>交接积木 · 一侧夹爪抓起积木，再交给另一侧夹爪。</figcaption></figure></div><div class="reportRefs"><a href="https://robotwin-platform.github.io/doc/tasks/stack_bowls_two.html">叠碗任务</a> · <a href="https://robotwin-platform.github.io/doc/tasks/handover_block.html">交接积木任务</a></div></template>
+<template id="clips-plus"><div class="films"><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/plus-view.webp" aria-label="视角扰动 · 打开中间抽屉。OpenVLA-OFT 在此回合失败。"><source src="https://sylvestf.github.io/LIBERO-plus/static/videos/case_study/cam/2025_09_09-01_38_16--openvla_oft--episode=474--success=False--task=open_the_middle_drawer_of_the_cabinet_view_346_15_.mp4" type="video/mp4"></video><figcaption>视角扰动 · 打开中间抽屉。OpenVLA-OFT 在此回合失败。</figcaption></figure><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/plus-light.webp" aria-label="照明扰动 · 把两把摩卡壶都放上炉灶。OpenVLA-OFT 在此回合失败。"><source src="https://sylvestf.github.io/LIBERO-plus/static/videos/case_study/light/2025_09_11-14_40_49--openvla_oft--episode=153--success=False--task=put_both_moka_pots_on_the_stove_light_11.mp4" type="video/mp4"></video><figcaption>照明扰动 · 把两把摩卡壶都放上炉灶。OpenVLA-OFT 在此回合失败。</figcaption></figure></div><div class="reportRefs"><a href="https://github.com/sylvestf/LIBERO-plus/tree/main/static/videos/case_study">LIBERO-Plus 作者的扰动案例</a></div></template>
+<template id="clips-casa"><div class="films"><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/kettle-root.webp" aria-label="合上电水壶盖 · CloseElectricKettleLid，多视角仿真示范。"><source src="https://pub-4433dcd10060475196ea5832312785f9.r2.dev/CloseElectricKettleLid.mp4" type="video/mp4"></video><figcaption>合上电水壶盖 · CloseElectricKettleLid，多视角仿真示范。</figcaption></figure><figure><video controls playsinline preload="metadata" poster="assets/simulation-media/sink-root.webp" aria-label="打开水龙头 · TurnOnSinkFaucet，多视角仿真示范。"><source src="https://pub-4433dcd10060475196ea5832312785f9.r2.dev/TurnOnSinkFaucet.mp4" type="video/mp4"></video><figcaption>打开水龙头 · TurnOnSinkFaucet，多视角仿真示范。</figcaption></figure></div><div class="reportRefs"><a href="https://robocasa.ai/docs/build/html/tasks/atomic_tasks.html">RoboCasa365 原子任务录像</a></div></template>
+<details class="catalog-drawer" data-field="drawer"><summary><span data-field="drawer-title">查看完整任务清单</span></summary>
 <div class="catalog-filters"><label>搜索任务<input data-field="query" type="search" placeholder="输入名称、指令或编号"></label><label>任务分组<select data-field="group"></select></label><label hidden>任务类别<select data-field="facet"></select></label></div>
-<div class="catalog-paging"><span aria-live="polite" data-field="status"></span><label>每页 <select data-field="size"><option value="20">20 项</option><option value="100">100 项</option><option value="all">全部</option></select></label><button type="button" data-field="previous">上一页</button><button type="button" data-field="next">下一页</button></div>
+<div class="catalog-paging"><span aria-live="polite" data-field="status"></span><label>每页 <select data-field="size"><option value="12">12 项</option><option value="30">30 项</option><option value="100">100 项</option><option value="all">全部</option></select></label><button type="button" data-field="previous">上一页</button><button type="button" data-field="next">下一页</button></div>
 <ol class="catalog-list" data-field="list"></ol>
+</details>
 <noscript>交互目录需要启用 JavaScript。可从上表中的基准名称进入官方任务清单。</noscript></section>
-<section class="reportPart" id="robosimready"><h3>12 月 1 日 · RoboSimReady：场景能加载以后，机器人能做什么？</h3>
-<p>RoboSimReady 测的是 Agent 生成的仿真资产。三个评测组分别要求根据房间视频复建可交互场景、根据照片或视频重建物体、根据两段外部相机录像复现真机示范。MuJoCo 和 Isaac Sim 使用相同的输入和验收原则，各自对生成资产进行测试。官方目录收录 325 个案例。</p>
-<figure><img src="assets/simulation-media/robosimready-protocol.webp" loading="lazy" alt="RoboSimReady 图 2。三行分别是场景、物体和示范，图中分列必过检查与分项计分。"><figcaption>RoboSimReady 图 2。三行分别是场景、物体和示范，图中分列必过检查与分项计分。</figcaption></figure>
-<p>场景通过加载后，机械臂还要找到目标，抓住把手并实际拉开门。论文第 6.1 节统计，在可加载的公开场景中，机器人触达目标的比例为 67–71%；两个引擎合计 3,213 次开门尝试中仅 89 次成功。握住后仍拉不开时，作者发现 71% 的失败尝试只使关节移动了不到全行程的 2%。单看房间外观或机器人能否抵达门前，很难发现这类关节问题。</p>
-<div class="films">
-<figure><video controls playsinline preload="none" poster="https://robosimready.github.io/assets/video/tracks/scene-sim.webp" aria-label="场景组 · 作者展示生成的仿真厨房。"><source src="https://robosimready.github.io/assets/video/tracks/scene-sim.mp4" type="video/mp4"></video><figcaption>场景组 · 作者展示生成的仿真厨房。</figcaption></figure>
-<figure><video controls playsinline preload="none" poster="https://robosimready.github.io/assets/video/tracks/demo-sim.webp" aria-label="示范组 · 作者展示机器人轨迹在仿真中的重放。"><source src="https://robosimready.github.io/assets/video/tracks/demo-sim.mp4" type="video/mp4"></video><figcaption>示范组 · 作者展示机器人轨迹在仿真中的重放。</figcaption></figure>
-</div>
-<p>表 2 给每次构建 45 分钟，最高综合分为 43.4/100，来自 Claude Opus 5.5 的 MuJoCo 组。综合分为三组指标的平均值。生成资产能否改善真实机械臂的策略，可对照本页 Real2Worlds2Real 的独立真机试验。</p>
-<div class="reportRefs"><a href="https://arxiv.org/html/2612.00957v1#S5.T2">论文表 2 · 分组评分与预算</a> · <a href="https://arxiv.org/html/2612.00957v1#S6.SS1">§6.1 · 接触、关节与轨迹重放失败</a> · <a href="https://robosimready.github.io/explore.html#atlas">官方完整目录 · 325 个案例</a> · <a href="#real2worlds2real">Real2Worlds2Real 的真机试验</a></div>
-</section>
 </article>
 <article id="applications"><h2>仿真应用</h2>
 <p>一套仿真环境可以生成示范，供模仿学习使用。它也可以让策略反复试错，学习零件接触后怎样调整位姿。已有策略还可以在上机之前进入仿真环境，检查它会在哪一步失败。人类操作视频还提供了另一种起点。通过重建物体、校正接触，研究者可以在仿真里试验人手的动作如何迁移到机器人。</p>

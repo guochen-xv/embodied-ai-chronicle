@@ -70,9 +70,10 @@
 <p class="reportRefs"><a href="https://arxiv.org/html/2611.30516v1#S4.T4">JEPA-ICL 表 4</a> · <a href="https://arxiv.org/html/2609.24170v1#S4.SS5">RoboDojo §4.5 与表 3 配对实验</a></p>
 
 <h3>机制分叉：冻结权重（Zero-Gradient ICL） vs 测试时快速权重（RoboTTT / WAM-TTT）</h3>
-<p>GEN-1.5、HOST 与 Entangle 都坚持测试期权重完全不动，全靠前向注意力消化示范；但面对电路装配这类步骤繁杂的新布局，纯前向窗口容量很快见顶。2026 年 7 月同期出现的两条测试时训练路线给出了折中解法：RoboTTT 在推理期把观测与动作历史写入快速权重，通过轻量梯度更新动态刷新循环状态，在双臂新电路布局装配上凭单条示范做到 6/10 完整成功（对比无快速权重的 GDN 基线 0/10，平均进度 65%）；WAM-TTT 则在观看人类视频时用自监督视频预测微调轻量记忆模块、同时保持主干冻结，在桌面清理任务上（每组 10 次）把进度分从取消测试时更新的 40.0% 拉到 100%。从“只读示范”走向“边看示范边微调一小块快权重”，成为 2026 年下半年最明显的机制转向。</p>
-<figure><a href="assets/research-media/nvidia/robottt-assembly.webp"><img loading="lazy" src="assets/research-media/nvidia/robottt-assembly.webp" alt="RoboTTT 图 5 展示三种装配任务的步骤；新电路布局的完整成功次数另见表 2。"></a><figcaption>RoboTTT 图 5。三种双臂装配步骤示意；新电路布局单示范测试中，测试时快速权重更新将完整成功率从 0/10 提至 6/10。　<a href="https://arxiv.org/html/2607.15275v1">图像与原文</a></figcaption></figure>
-<p class="reportRefs"><a href="https://arxiv.org/html/2607.15275v1">RoboTTT · arXiv:2607.15275</a> · <a href="https://arxiv.org/html/2607.06988v1#S4.T2">WAM-TTT 表 2</a> · <a href="https://arxiv.org/html/2609.38173v1#S3.F2">SimpleICL · 分布外视觉条件消融</a></p>
+<p>GEN-1.5、HOST 与 Entangle 都坚持测试期权重完全不动，全靠前向注意力消化示范；但面对电路装配这类步骤繁杂的新布局，纯前向窗口容量与延迟很快见顶。2026 年 7 月同期出现的两条测试时训练路线给出了折中解法：RoboTTT 在 GR00T N1.7 上嵌入快权重层，经 16 张 GB200 长序列预训练及 8 小时同族电路数据（覆盖 80 种配置）后训练，推理期在单张 RTX 5090 上以 30 Hz 将长达 8,000 步的历史流式写入快权重且延迟恒定；在留出的未见电路组合上，凭单条人类视频做到 6/10 完整成功（对比无快权重的 GDN 基线 0/10，平均进度 65%）。</p>
+<p>同期 WAM-TTT 则基于 LDA（Qwen3-VL-4B 与 DiT-L），先用成对人机数据解冻主干做元训练，部署时冻结主干、仅对极小快权重 MLP（头宽 48、隐宽 128）观看人类视频跑 1 步内循环 SGD 即固定执行。读其成绩需看清主表与场景前提：9 项任务本身在标准实验室已训过，搬到未见家庭环境的 Table 1 主表（每项 25 次）中，平均进度分从不加 TTT 的 32.5% 升至 46.2%（+13.7 个百分点）；单项桌面清理消融（Table 2，每组 10 次）才从 40.0% 升至 100%，一旦去掉前期元训练即暴跌至 9.0%。两项工作共同说明，TTT 并非给任意开源基模外挂插件就能“看啥学啥”，而是用昂贵的一次性离线元训练与同族数据，换取部署现场秒级（1 步 SGD）或流式（30 Hz）的新配置与新场景适配。</p>
+<figure><a href="assets/research-media/nvidia/robottt-assembly.webp"><img loading="lazy" src="assets/research-media/nvidia/robottt-assembly.webp" alt="RoboTTT 图 5 展示三种装配任务的步骤；新电路布局的完整成功次数另见表 2。"></a><figcaption>RoboTTT 图 5。三种双臂装配步骤示意；在 8 小时同族电路数据后训练基础上，留出未见电路组合的单示范测试将完整成功率从 0/10 提至 6/10。　<a href="https://arxiv.org/html/2607.15275v1">图像与原文</a></figcaption></figure>
+<p class="reportRefs"><a href="https://arxiv.org/html/2607.15275v1">RoboTTT · arXiv:2607.15275</a> · <a href="https://arxiv.org/html/2607.06988v1#S4.T1">WAM-TTT 表 1（九任务主表）与表 2</a> · <a href="https://arxiv.org/html/2609.38173v1#S3.F2">SimpleICL · 分布外视觉条件消融</a></p>
 </section></article>
 
 <article id="field"><h2>四、一段示范够不够上线？长任务现实与全篇总结</h2><section class="reportPart">
@@ -101,7 +102,7 @@
 <tr><th scope="row"><a href="https://arxiv.org/html/2611.28732v2#S5.T2">Entangle (2026.11)</a></th><td>单段普通人类视频</td><td>权重冻结 + 轨迹配对预训练</td><td>六项真机细节扣分制 83.5/100（配错同任务视频跌至 41.3）</td></tr>
 <tr><th scope="row"><a href="https://arxiv.org/html/2611.30516v1#S4.T4">JEPA-ICL (2026.11)</a></th><td>现场 vs 训练集双臂示范</td><td>权重冻结</td><td>双臂齿轮啮合：无示范 12/20 → 训练示范 13/20 → 现场示范 16/20</td></tr>
 <tr><th scope="row"><a href="https://arxiv.org/html/2609.24170v1#S4.SS5">RoboDojo (2026.09)</a></th><td>异布局图像+位姿或文本轨迹</td><td>通用模型上下文输入</td><td>340 配对布局：无示范 22.9% → 图像位姿 17.9% → 文本 12.9%</td></tr>
-<tr><th scope="row"><a href="https://arxiv.org/html/2607.15275v1">RoboTTT / WAM-TTT (2026.07)</a></th><td>单条新布局示范或人类视频</td><td>测试时快速权重 / 记忆微调</td><td>新电路完整装配 6/10 vs 0/10；清桌进度分 40.0% → 100%</td></tr>
+<tr><th scope="row"><a href="https://arxiv.org/html/2607.15275v1">RoboTTT / WAM-TTT (2026.07)</a></th><td>单条新配置示范或新场景人类视频</td><td>前期元训练基模 + 测试时 30 Hz 流式 / 1 步快权重更新</td><td>同族 8 小时后训练留出新电路配置 6/10 vs 0/10；9 项未见家庭场景进度均值 32.5% → 46.2%</td></tr>
 <tr><th scope="row"><a href="https://www.skild.ai/blogs/s1#fig-scaling">Skild S1 (2026.08)</a></th><td>单段长任务示范</td><td>权重冻结（允许失败后人工恢复）</td><td>4–8 分钟未见长任务累计步骤 66% vs 语言 9%（折合 ~380 条微调）</td></tr>
 </tbody></table></div>
 </section></article>
