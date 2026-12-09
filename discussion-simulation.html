@@ -299,10 +299,10 @@ html:lang(en) .catalog-drawer[open] > summary::after {content:"Collapse ▴"}
 <figure><img src="assets/simulation-media/real2sim/rialto-teaser.webp" loading="lazy" alt="RialTo 将真实场景重建到仿真，再进行策略训练和真机执行"><figcaption>RialTo 的 real-to-sim-to-real 流程。真实场景的几何和视觉信息进入仿真，策略在仿真里探索，再回到真实场景。</figcaption></figure>
 <p><strong>关键对照证据：</strong>在开抽屉任务中，直接使用目标抽屉的实景重建模型训练，回到真机原场景的成功率为 90%；若换成 Objaverse 通用资产库里的四款抽屉随机训练，真机成功率仅为 10%。这表明针对特定现场的几何重建能显著缩小域差，但跨不同型号抽屉的泛化仍需额外验证。</p>
 <div class="reportRefs"><a href="https://arxiv.org/html/2403.03949v1">RialTo · 图 1–4、图 7 的抽屉对照</a> · <a href="https://arxiv.org/abs/2403.03949">论文摘要</a></div></section>
-<section class="reportPart" id="dexmimicgen"><h4>2024–2025 · DexMimicGen：从 60 条遥操作示范扩增出 2.1 万条双臂轨迹</h4>
-<p><strong>痛点与做法：</strong>双臂协作与灵巧手操作遥操作采集成本极高。DexMimicGen 将少量双臂遥操作示范按物体拆分为独立子任务，在新的物体初始位置下分别变换两条手臂的局部轨迹，并在双手交接等关键阶段施加同步或先后时序约束，随后交由仿真器执行并自动过滤碰撞失败的回合。</p>
+<section class="reportPart" id="dexmimicgen"><h4>2024–2025 · DexMimicGen：拆解双臂子任务、对齐时序并扩增 2.1 万条轨迹</h4>
+<p><strong>痛点与做法：</strong>单臂 MimicGen 只需围绕单个物体做刚体坐标变换，但一旦扩展到双臂协作（如左手递杯、右手接杯）与灵巧手操作，两只手各自独立变换轨迹后，往往出现<strong>“接物手还没伸到位、递物手就提前松开”</strong>的时间错位。DexMimicGen 的具体做法分四步：<strong>① 按物体拆分段落</strong>——把一条双臂遥操作示范切分为多个以物体为中心的子任务段（例如“左手抓起工件”与“右手在交接区承接”）；<strong>② 独立坐标系变换</strong>——当桌面物体换了新位置时，将各子任务段分别变换到对应物体的新局部坐标系下；<strong>③ 施加双臂同步/先后约束</strong>——在交接或协同按压等关键节点引入时序约束，强制对齐两臂到达交接位姿的时间点；<strong>④ 仿真物理回放过滤</strong>——由仿真器实际执行拼接后的双臂运动，自动剔除自碰撞或掉落失败的回合，仅保留成功轨迹。</p>
 <figure><video controls playsinline preload="none" poster="assets/simulation-media/real2sim/dexmimicgen-teaser.webp" aria-label="DexMimicGen 的双臂示范和仿真轨迹生成"><source src="https://dexmimicgen.github.io/resources/full-overview.mp4" type="video/mp4"></source></video><figcaption>DexMimicGen 项目录像。少量人类示范被拆成子任务，再在不同初始状态下合成为双臂轨迹。</figcaption></figure>
-<p><strong>关键对照证据：</strong>九项仿真任务仅用 60 条源示范便合成约 2.1 万条有效轨迹。在真机双臂分拣对照中，研究者分别用 4 条原始示范和 40 条仿真扩增示范训练 Diffusion Policy，在红、蓝目标杯上各测 10 次，真机成功率由 0% 跃升至 90%。不过，这一阶段仍需依赖真实机器人完成初始示范采集。</p>
+<p><strong>关键对照证据：</strong>九项仿真任务仅用 60 条源示范便自动合成约 2.1 万条有效双臂轨迹（随后被 NVIDIA GR00T N1 用于大规模预训练数据生成）。在真机双臂分拣对照中，研究者分别用 4 条原始遥操作示范和 40 条仿真扩增示范训练 Diffusion Policy，在红、蓝目标杯上各测 10 次，真机成功率由 0% 跃升至 90%。不过，这一阶段仍需依赖真实机器人完成初始遥操作示范采集。</p>
 <div class="reportRefs"><a href="https://arxiv.org/html/2410.24185v1">DexMimicGen 原文 · 图 1、3、4、6</a> · <a href="https://dexmimicgen.github.io/">项目页与任务录像</a> · <a href="https://arxiv.org/html/2503.14734v1">GR00T N1 · 仿真数据来源</a></div></section>
 </section>
 <section id="r2s-stage2" class="use-case"><h3>3.4 单图与人手视频建练功房：摆脱扫描仪与真机遥操作</h3>
