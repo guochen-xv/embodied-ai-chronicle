@@ -321,6 +321,10 @@
 <figure><video controls playsinline preload="metadata" aria-label="双灵巧手真机弹琴，作者提供的近景录像。"><source src="https://vme0522.github.io/PyRUA-Dex/static/videos/real/clips/piano-close.mp4" type="video/mp4"></source></video><figcaption>双灵巧手真机弹琴，作者提供的近景录像。</figcaption></figure>
 <div class="reportRefs"><a href="https://arxiv.org/abs/2611.33144v1">11 月 24 日论文首版</a> · <a href="https://vme0522.github.io/PyRUA-Dex/">作者演示 · 真机与仿真</a></div>
 </section>
+<section class="reportPart" id="string-agent"><h4>11 月 29 日 · STRING：保存可迁移的“物理图式”而非任务专属代码</h4>
+<p>PyRUA-Dex 与 Pixel Code Policy 将探索或示范经验沉淀为特定任务的本地程序，但这类代码在跨材质、跨任务时容易过拟合。李飞飞、吴佳俊团队的 <strong>STRING</strong>（arXiv:2611.39251）则让 Agent 在暴露接触反力与滑移量的多物理场仿真（STRING World）中排练单段人类视频，从中抽取出由力学角色、接触关系与力范围谓词构成的<strong>物理图式（Physical Schema）</strong>（例如将“打绳结”提炼的“支撑重分配”图式迁移至“洗牌”），再编译为真机执行目标。在双臂 YAM 与 Sharpa 灵巧手 10 项可变形操作（各 20 次）上，STRING 零遥操作平均成功率达 50.0%（无图式裸基线 1.0%–2.5%），但在线推演使单回合平均耗时达 7.5 分钟（详见<a href="discussion-simulation.html#string-world">机器人仿真专题</a>）。</p>
+<div class="reportRefs"><a href="https://arxiv.org/abs/2611.39251">STRING · arXiv:2611.39251（11 月 29 日）</a> · <a href="discussion-simulation.html#string-world">仿真专题 · 多物理场与图式对照</a></div>
+</section>
 </details>
 </section>
 <section class="phaseGroup" id="agent-posttraining"><h3>哪些能力可以训练到学生模型里？</h3>
