@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>机器人强化学习：从真机试错到 VLA 后训练 · 具身纪事</title><link rel="stylesheet" href="assets/report.css"><style>.reportStandalone main{max-width:920px}.reportToc{margin:1.2rem 0}.reportPart h3{margin-top:1.5rem}.reportPart figure{margin:1.25rem 0}.reportPart img,.reportPart video{display:block;width:auto;height:auto;max-width:100%;max-height:580px;margin-inline:auto}.reportPart video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#111614;border-radius:4px}.reportPart figcaption,caption{font-size:.88rem;color:#48574d;line-height:1.65;margin:.5rem 0;text-align:left}.reportTable table{min-width:640px}.reportToc a{display:inline-block}.reportPart h3[id],.reportPart p[id]{scroll-margin-top:1rem}.mediaPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0}.mediaPair figure{margin:0;min-width:0}@media(max-width:650px){.mediaPair{grid-template-columns:1fr;gap:1rem}}footer{margin-top:2rem}a:focus-visible,.reportTable:focus-visible{outline:2px solid #28596c;outline-offset:3px}</style><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head><body class="reportStandalone">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>机器人强化学习：从真机试错到 VLA 后训练 · 具身纪事</title><link rel="stylesheet" href="assets/report.css"><style>.reportStandalone main{max-width:920px}.reportToc{margin:1.2rem 0}.reportPart h3{margin-top:1.5rem}.reportPart figure{margin:1.25rem 0}.reportPart img,.reportPart video{display:block;width:auto;height:auto;max-width:100%;max-height:580px;margin-inline:auto}.reportPart video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#111614;border-radius:4px}.reportPart figcaption,caption{font-size:.88rem;color:#48574d;line-height:1.65;margin:.5rem 0;text-align:left}.reportTable table{min-width:640px}.reportToc a{display:inline-block}.reportPart h3[id],.reportPart p[id]{scroll-margin-top:1rem}.mediaPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0}.mediaPair figure{margin:0;min-width:0}@media(max-width:650px){.mediaPair{grid-template-columns:1fr;gap:1rem}}.pillarLead{padding:10px 14px;border-left:3px solid #a5472c;background:#faf8f2;font-size:14px;line-height:1.75;margin:.8em 0 1.4em}.reportTable a{color:#28596c;font-weight:600;text-decoration:underline;text-underline-offset:3px}.reportStandalone article{scroll-margin-top:16px}footer{margin-top:2rem}a:focus-visible,.reportTable:focus-visible{outline:2px solid #28596c;outline-offset:3px}</style><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head><body class="reportStandalone">
 <header class="top"><div class="navwrap"><a class="brand" href="index.html#timeline" data-home><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
 </div></header>
@@ -8,10 +8,20 @@
 <h1>机器人强化学习：从真机试错到 VLA 后训练</h1>
 <p>在腿足运动控制与已知几何的刚体装配中，并行仿真配合强化学习已经能够直接迁移到真机（刚体装配案例见<a href="discussion-simulation.html#transfer">机器人仿真专题</a>）。但面向开放物体的视觉操作，受限于复杂接触建模、手工奖励设计与真机复位开销，长期难以靠从零试错跑通。2024 年之后，随着扩散策略与视觉语言动作模型（VLA）接管基础操作能力，机器人强化学习的重心转向在预训练策略之上做后训练。</p>
 <p>本文以 2025–2026 年的真机操作与 VLA 后训练为主轴，围绕四道核心问题展开：如何直接更新生成式 VLA 权重；冻结大模型时改哪一层最划算；怎样用通用评价模型与世界模型替代手工奖励和真机步数；以及多机集群与持续部署中的真实人工成本。每项工作均区分训练采样与独立评测口径。</p>
-<nav class="reportToc" aria-label="专题目录"><a href="#qt">一、前史基线：真机试错与人工接管</a> <a href="#action">二、直接更新生成式策略与 VLA</a> <a href="#frozen">三、冻结大 VLA，改外围快路径</a> <a href="#world">四、替代手工奖励与真机步数</a> <a href="#rsi">五、机群扩展与持续部署的成本账</a></nav></header>
+<nav class="reportToc" aria-label="专题目录"><a href="#rl-taxonomy">问题界定与分类</a> <a href="#qt">一、前史基线：真机试错与人工接管</a> <a href="#action">二、直接更新生成式策略与 VLA</a> <a href="#frozen">三、冻结大 VLA，改外围快路径</a> <a href="#world">四、替代手工奖励与真机步数</a> <a href="#rsi">五、机群扩展与持续部署的成本账</a> <a href="#rl-conclusions">六、结论与检验协议</a></nav></header>
+
+<article id="rl-taxonomy"><h2>问题界定：真机操作与 VLA 后训练的四条路径与代价账</h2><div class="reportPart">
+<p class="pillarLead">比较不同的机器人强化学习系统，不能只看最终成功率，必须同时核对四个正交维度：参数更新发生在哪一层（全量 VLA、外围轻量控制器还是残差蒸馏）、试错步数落在仿真、世界模型还是真机、奖励信号来自手工分类器还是通用评价模型，以及复位与人工接管是否计入总墙钟时间。</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="机器人操作强化学习四类路径对照表"><table><thead><tr><th scope="col">路径分类</th><th scope="col">代表工作</th><th scope="col">更新对象与交互介质</th><th scope="col">核心增益与主要代价</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#action">直接更新生成式策略与 VLA</a></th><td>DPPO、RL-100、π_RL、RECAP / π*₀.₆</td><td>穿过扩散或流匹配链做策略梯度，或按优势条件分轮重训 VLA</td><td>能力上限最高，可显著提升吞吐与柔性操作可靠性；全参在线采样或分轮重训周转重</td></tr>
+<tr><th scope="row"><a href="#frozen">冻结大 VLA，改外围快路径</a></th><td>DSRL、RL Token、PLD、Real-Time EXPO-FT</td><td>冻结大基座，仅优化潜空间噪声、轻量残差头或高频实时编辑层</td><td>保留预训练泛化，10 分钟至小时级真机数据即可见效并缓解推理延迟；受限于基座行为支撑集</td></tr>
+<tr><th scope="row"><a href="#world">替代手工奖励与真机步数</a></th><td>VLAC、WMPO</td><td>通用 VLM 过程进度评价器，或在动作条件视频世界模型中展开想象回合</td><td>省去逐任务视觉分类器或放大真机轨迹利用率；受限于视觉遮挡与接触瞬间视频幻觉</td></tr>
+<tr><th scope="row"><a href="#rsi">机群扩展与持续自治部署</a></th><td>SOP、FIND</td><td>多台真机异步流式回传云端更新，或单台桌面在可逆任务库中自主调度</td><td>并行机群可将收敛墙钟压缩过半；物理边缘异常（约 6.6% 回合）与补料工位仍需人工兜底</td></tr>
+</tbody></table></div>
+</div></article>
 
 <article id="qt"><h2>一、2018–2024 · 前史基线：真机试错的三道门槛与人工接管</h2><div class="reportPart">
-<p>在 VLA 出现之前，两项代表性真机工作划出了机器人操作强化学习的起跑线：QT-Opt 证明了真机从失败中学习闭环动作的可行性，同时暴露了样本量、奖励定义与环境复位三道门槛；六年后，HIL-SERL 借助示范底座与人工接管，首次把真机强化学习压进小时级的精密装配。</p>
+<p class="pillarLead"><strong>演进起点：</strong>在 VLA 出现之前，QT-Opt 证明了真机从失败中学习闭环动作的可行性，却暴露出 58 万次样本、手工奖励与自复位料箱三道门槛；六年后 HIL-SERL 借助 20 条示范与实时人工接管，首次把真机 RL 压进小时级精密装配——但也留下了下一代必须攻克的难题：如何把这种能力嫁接到通用扩散策略和十亿级 VLA 上？</p>
 
 <h3>QT-Opt（2018）：靠自复位料箱撑起的 58 万次真机试错</h3>
 <p>QT-Opt 把摄像头装在机械臂肩侧，每一步为移动末端与开合夹爪的候选动作估计 Q 值（执行该动作并继续操作所能得到的预期回报）。先把球拨出角落虽延迟闭爪，却提高最终抓起概率；用整次尝试的终局结果更新 Q 值，这类试探性前置动作才得以保留。成功判定依赖松爪前后的料箱图像差，免去了逐帧标注抓点。</p>
@@ -31,7 +41,7 @@
 </div></article>
 
 <article id="action"><h2>二、2024–2025 · 直接更新生成式策略与 VLA 权重</h2><div class="reportPart">
-<p>当操作基座从单步高斯策略演进为多步去噪的扩散策略、进而演进为流匹配（Flow Matching）VLA 后，最直接的问题浮出水面：模型在一次决策中经由多步迭代生成一段动作块，标准策略梯度如何计算动作似然？在真机上又能否承受在线策略梯度的采样代价？这一路线沿着“扩散策略梯度 → 真机离线-在线扩散 → 流匹配 VLA 在线 RL → 真机优势条件迭代”四步推进。</p>
+<p class="pillarLead"><strong>为何转向直接更新 VLA：</strong>当操作基座从单步小策略演进为多步去噪扩散策略与流匹配 VLA 后，标准策略梯度无法直接穿透迭代去噪链，真机也承受不起海量在轨试错。这一路线由此沿“扩散策略梯度（DPPO）→ 真机离线-在线扩散（RL-100）→ 流匹配 VLA 在线 RL（π_RL）→ 避开策略梯度、用优势条件做真机多轮重训（RECAP / π*₀.₆）”四步突围。</p>
 
 <h3 id="dppo">DPPO（2024 年 9 月）：把去噪链纳入策略梯度</h3>
 <p>DPPO 将扩散策略的多步去噪过程视作一条两层马尔可夫决策链，使 PPO 策略梯度能够穿过内部去噪步直接更新扩散网络。需要区分的是：去噪步数发生在模型内部计算，而机器人实际执行的是最终动作块的前缀，二者属于不同的实验变量。</p>
@@ -62,7 +72,7 @@
 </div></article>
 
 <article id="frozen"><h2>三、2025–2026 · 冻结大 VLA，改外围快路径</h2><div class="reportPart">
-<p>直接重训十亿级 VLA 既耗算力、又容易破坏预训练的泛化能力，而且大模型自身的推理延迟在高动态任务中会造成观测过期。另一股在 2025–2026 年迅速成熟的主线选择冻结大 VLA 权重，把强化学习收敛到更轻的接口上——沿袭早年残差控制（Johannink 等，2018）的思路，分化出四种清晰改法：调输入噪声、外挂快头并在部署时保留、残差探索后蒸馏回基座，以及专治大模型推理延迟的高频实时编辑。</p>
+<p class="pillarLead"><strong>为何转向冻结大基座：</strong>全参重训十亿级 VLA 既耗算力、单轮周转重，又容易破坏预训练泛化，而且大模型同步推理延迟在高动态任务中会让观测迅速过期。2025–2026 年的工程主线因此转向冻结大 VLA、只在轻量外围接口上跑 RL——分化出调初始噪声（DSRL）、保留局部快头（RL Token）、残差探索后蒸馏回基座（PLD）与高频实时编辑（Real-Time EXPO-FT）四种改法。</p>
 
 <h3 id="steering">DSRL（2025 年 6 月）：不改权重，只在初始噪声空间做导向</h3>
 <p>DSRL 冻结已训练的扩散/流基座，只学一个小策略，依据当前观测为去噪过程挑选初始噪声。同一场景下，不同潜空间噪声经冻结基座变换后会落到不同的动作轨迹上；强化学习在这里只负责选噪声，原有策略仍承担运动平滑性与操作先验。用于真机适配 π₀ 时，启动烤面包机从 5/20 升至 18/20，把勺子放到盘中从 15/20 升至 19/20（需注意后者基线本已较高，剩余可改进空间仅 5 次失败）。这种改法的上限受限于冻结基座自身的行为支撑集：基座从未覆盖过的接触动作，仅靠调噪声难以凭空生成。</p>
@@ -74,11 +84,11 @@
 <p class="reportRefs"><a href="https://arxiv.org/html/2506.15799v1#S1.F1">DSRL 图 1 · 策略结构</a> · <a href="https://arxiv.org/html/2506.15799v1#S5.F9">图 9 · π₀ 真机对照</a> · <a href="https://diffusion-steering.github.io/">作者项目页与更多录像</a></p>
 
 <h3 id="rlt">RL Token（2026 年 4 月）：压缩 VLA 状态，部署时保留局部快控制器</h3>
-<p>Xu 等人先用目标任务示范适配 π₀.₆，在其最后一层视觉语言表征上训练编码器，将高维观测压成单个紧凑向量（RL Token），在线训练期间固定 VLA 权重。小型 actor 读取该向量、本体状态与 VLA 建议的动作片段，输出实际执行动作，并通过约束使其探索保持在基础策略附近；部署时，该局部控制器继续参与关键阶段的执行。</p>
+<p>Physical Intelligence（Xu 等人）先用目标任务示范适配 π₀.₆，在其最后一层视觉语言表征上训练编码器，将高维观测压成单个紧凑向量（RL Token，1×2048），在线训练期间固定 VLA 权重。小型 actor 读取该向量、本体状态与 VLA 建议的动作片段，输出实际执行动作，并通过约束使其探索保持在基础策略附近；部署时，该局部控制器继续参与关键阶段的执行。</p>
 <figure><a href="assets/rl/rlt.webp"><img loading="lazy" src="assets/rl/rlt.webp" alt="编码器通过表征重建得到紧凑状态。这个向量随观察而变；RECAP 的正优势条件则用来指定动作质量。"></a><figcaption>RL Token 图 2。编码器通过表征重建得到紧凑状态；在线期间冻结 VLA，只更新轻量 actor 与 critic。　<a href="https://arxiv.org/html/2604.23073v1#S4.F2">原图与图注</a></figcaption></figure>
 <p>四项真机任务为拧螺钉、穿扎带、插网线与插充电器：先采 1–10 小时示范，再跑 400–1,000 个 RL 回合（人工负责终局打分、必要纠正以及在基础策略与关键阶段之间切换）。论文扣除复位开销后计得 15 分钟至 5 小时有效机器人数据——例如网线插接的关键阶段累计 5 分钟有效数据，对应约 40 分钟实际操作时间。基础策略本就能插进网线，图 5 的成功率变化不大，但关键阶段速度提升至约三倍；若以 ResNet-10 替代 RL Token，吞吐下降约 50%。</p>
 <figure><video playsinline controls preload="metadata" aria-label="RL Token 作者的网线插接对照。基础策略已经能完成插接，图 5 的成功率变化很小，关键阶段的速度约为原来的三倍。"><source src="https://website.pi-asset.com/rlt/eth_comparison_compressed.mp4" type="video/mp4"></source></video><figcaption>RL Token 作者的网线插接对照。基础策略已经能完成插接，图 5 的成功率变化很小，关键阶段的速度约为原来的三倍。　<a href="https://www.pi.website/research/rlt">作者发布页</a></figcaption></figure>
-<p class="reportRefs"><a href="https://arxiv.org/html/2604.23073v1#alg1">RL Token 算法 1</a> · <a href="https://arxiv.org/html/2604.23073v1#S6.F4">图 4–5 · 吞吐与成功率</a> · <a href="https://arxiv.org/html/2604.23073v1#S6.F7">图 7–9 · 网线消融与耗时</a></p>
+<p class="reportRefs"><a href="https://arxiv.org/html/2604.23073v1#alg1">RL Token 算法 1</a> · <a href="https://arxiv.org/html/2604.23073v1#S6.F4">图 4–5 · 吞吐与成功率</a> · <a href="https://arxiv.org/html/2604.23073v1#S6.F7">图 7–9 · 网线消融与耗时</a> · <a href="companies/pi.html#rlt">Physical Intelligence 企业专题</a></p>
 
 <h3 id="pld">PLD（2025 年 11 月）：训练期用残差探索，部署前蒸馏回通用 VLA</h3>
 <p>与 RL Token 在部署时保留专用控制器不同，PLD 把残差策略视作纠正数据的生成器。先冻结基础 VLA，按任务训练加性残差控制器；采数据时先让基础 VLA 独立跑一段，再由残差控制器接管，从而专门覆盖偏抓、对孔失败等基础策略自己会踩进的状态分布。随后用这批恢复轨迹监督微调通用 VLA，部署时即可移除各任务的专用残差头。</p>
@@ -99,7 +109,7 @@
 </div></article>
 
 <article id="world"><h2>四、2025–2026 · 替代手工奖励与真机试错步数</h2><div class="reportPart">
-<p>即便策略更新本身变得轻量，真机强化学习仍受制于两项隐性成本：谁来在每一步告诉机器人“做对了多少”（HIL-SERL 的双腕二分类器需逐任务采集训练，且对光照变化脆弱），以及能否不在昂贵易损的真机上硬跑大量试错回合。2025–2026 年的突破集中在通用视觉进度评价器与视频世界模型两条路线上。</p>
+<p class="pillarLead"><strong>为何要替代奖励与真机步数：</strong>即便策略更新变轻了，真机 RL 仍被两项隐性成本卡住：一是每换一个任务就得重训脆弱的视觉成功分类器，二是昂贵易损的真机经不起大量试错。2025–2026 年的解法分别从“用通用 VLM 进度评价器取代逐任务分类器（VLAC）”与“把部分试错搬进视频世界模型（WMPO）”两条路切入——后者同时暴露了接触瞬间视频幻觉的硬伤。</p>
 
 <h3 id="vlac">VLAC（2025 年 9 月）：把通用 VLM 做成统一的动作-进度评价器</h3>
 <p>在大多数真机 RL 系统里，奖励函数仍是逐任务定制的弱环：终局二元奖励过于稀疏，手工视觉分类器则无法跨任务复用。上海人工智能实验室等提出的 VLAC（Vision-Language-Action-Critic，基于 InternVL 骨干）通过成对视觉观测与语言指令，直接预测两帧之间的稠密任务进度增量与完成判定；借助提示词切换，同一模型能够交替输出进度评价 token 与动作 token，将策略与通用过程奖励模型合二为一。</p>
@@ -110,7 +120,7 @@
 <p class="reportRefs"><a href="https://arxiv.org/html/2509.15937v1">VLAC · arXiv:2509.15937</a> · <a href="https://github.com/InternRobotics/VLAC">开源仓库与权重</a></p>
 
 <h3>WMPO（2025 年 11 月）：在视频世界模型里跑策略优化，以及接触幻觉的硬伤</h3>
-<p>另一条降本思路是把试错从物理世界搬进视频世界模型。WMPO 将 VLA 输出的动作送入动作条件视频模型，自回归生成后续观测，由学习到的奖励模型为多条想象轨迹打分并计算相对优势更新策略（注：另一种用世界模型辅助真机 RL 的方式是仅用其预测未来状态与价值作训练信号，见<a href="discussion-world-models.html#giga-ramp">世界模型专题 · GigaBrain-0.5M* RAMP</a>）。在 MimicGen 四项仿真任务上，基础策略平均成功率 33.6%；将来自原环境的轨迹预算从 128 增至 1,280，WMPO 从 47.1% 升至 57.6%。</p>
+<p>另一条降本思路是把试错从物理世界搬进视频世界模型。WMPO 将 VLA 输出的动作送入动作条件视频模型，自回归生成后续观测，由学习到的奖励模型为多条想象轨迹打分并计算相对优势更新策略（注：另一种用世界模型辅助真机 RL 的方式是仅用其预测未来状态与价值作训练信号，见<a id="ramp" href="discussion-world-models.html#giga-ramp">世界模型专题 · GigaBrain-0.5M* RAMP</a>）。在 MimicGen 四项仿真任务上，基础策略平均成功率 33.6%；将来自原环境的轨迹预算从 128 增至 1,280，WMPO 从 47.1% 升至 57.6%。</p>
 <p>真机测试检验 5 毫米间隙的方孔套杆：200 条专家示范微调基础策略，再采 128 条真机轨迹适配世界模型，同条件各测 30 次，基础策略、离线 DPO 与 WMPO 分别为 53%、60%、70%。比数字更值得警惕的是附录记录的一次典型误判：前几帧姿态几乎一致，实物在最后一刻卡住，但视频模型生成的画面漏掉了这次刚体接触，进而给出虚高的成功奖励。</p>
 <figure><a href="assets/rl/stuck.webp"><img loading="lazy" src="assets/rl/stuck.webp" alt="对照最后一帧，方孔零件在真机测试中卡住了。"></a><figcaption>WMPO 附录图 9。最后一帧中，方孔零件在真机上卡住，视频模型未预测到这一接触状态。　<a href="https://arxiv.org/html/2511.09515v1#S10.F9">原图与图注</a></figcaption></figure>
 <p>只要策略优化的采样完全依赖生成画面，策略就会不可避免地学会利用世界模型的物理盲区（reward hacking）。因此截至 2026 年底，世界模型更像真机步数的放大器，而无法替代最终的真机接触验证。</p>
@@ -118,7 +128,7 @@
 </div></article>
 
 <article id="rsi"><h2>五、2026 · 机群扩展与持续部署的成本账</h2><div class="reportPart">
-<p>单台机器人跑通一两轮后训练之后，产业部署面临的真正问题浮现出来：如何把后训练扩展到多机并行以压缩墙钟时间？在无人看守的连续运行中，复位、卡滞与任务调度究竟还要花掉多少人工？</p>
+<p class="pillarLead"><strong>为何走向机群与持续自治：</strong>单台机器人跑通一两轮后训练之后，产业落地真正撞上的墙从“算法能不能学会”变成了“时间与人工账”：单机收敛太慢怎么靠多机并联压缩墙钟（SOP）？号称无人值守的连续运行中，物理卡滞与跌落究竟还要花掉多少人工复位（FIND）？</p>
 
 <h3 id="sop">SOP（2026 年 1 月）：把在线后训练从单机推向物理机群</h3>
 <p>RECAP 仍采用离线分轮收集与重训的节奏，单机采集耗时成为主要瓶颈。智元研究院（Pan、Jianlan Luo 等）提出的 SOP（Scalable Online Post-Training）搭建了一套分布式多机在线后训练架构：多台真机并行执行共享的通用 VLA，将自主轨迹与操作员接管信号实时流式上传至云端学习器，云端异步更新策略并持续下发回机群。该系统与具体算法解耦，文中同时以 HG-DAgger 与多任务 RECAP 实例化，在叠衣、纸盒组装与商超补货三项接触密集型真机任务上保持单一共享策略。</p>
@@ -151,5 +161,18 @@
 
 <p>产线吞吐量必须把复位、人工接管与停机时间算进同一本账。2025–2026 年的进展已基本打通“在预训练 VLA 上用强化学习提效”的算法路径——无论是优势条件重训、外挂快控制器，还是机群并行更新——但距离真正无人值守的递归自我改进（RSI），核心瓶颈正从“策略能否学会”转移到“物理世界的异常恢复成本”以及“不改参数时的上层执行编排”（后者与基于 Agent 框架的自我改进路径分属不同技术栈，详见<a href="reports/robodojo-rsi.html">RoboDojo 与具身 RSI 调查</a>与<a href="discussion-agents.html">具身 Agent 专题</a>）。</p>
 <p class="reportRefs"><a href="discussion-scaling.html">专题 · 机器人数据与规模实验</a> · <a href="discussion-world-models.html">专题 · 世界模型</a> · <a href="reports/robodojo-rsi.html">专题调查 · 具身 RSI 边界</a></p>
+</div></article>
+
+<article id="rl-conclusions"><h2>六、截至 2026 年底的可核查结论与待补检验协议</h2><div class="reportPart">
+<p>在区分训练平滑曲线与独立评测分母、有效机器人时长与含复位墙钟时间的前提下，截至 2026 年底可归纳四条可核查结论：</p>
+<ol>
+<li><strong>在预训练扩散策略与 VLA 上做后训练，已稳定突破纯模仿学习的可靠性与吞吐上限：</strong>RL-100 在动态 Push-T 与双臂折毛巾上将模仿基线拉升至 50/50；RECAP / π*₀.₆ 在折衣与纸盒组装上将吞吐提高约 50% 至 2 倍；π_RL 在并行仿真中将流匹配 VLA 拉升至 97.6%–98.3%（LIBERO）。</li>
+<li><strong>冻结大 VLA、只优化外围快路径，已成为 2026 年真机低样本与高动态任务的主流工程解法：</strong>RL Token 在关键插接阶段提速约 3 倍，PLD 通过残差探索蒸馏在杂乱抓取上取得 28/30 对 12/30，Real-Time EXPO-FT 则在 10 分钟无接管在线预算内将四项高动态任务均值从 42% 提至 97%。</li>
+<li><strong>通用视觉进度评价器正在替代逐任务手工分类器，但视频世界模型尚不能独立替代真机接触验证：</strong>VLAC 无需单任务奖励即可在约 200 回合内将四项真机任务从约 30% 提至约 90%；而 WMPO 的 5 毫米套杆卡死误判表明，在缺少精细物理接触约束前，生成式世界模型更适合作为真机样本放大器。</li>
+<li><strong>机群并行显著压缩了算法收敛墙钟，但无人值守自治的核心瓶颈已转移至物理异常恢复：</strong>SOP 通过 4 机并联将达到 0.8 成功率的墙钟时间从 173.6 分钟压至 71.7 分钟，而 FIND 在 6 小时 456 回合连续运行中仍有 30 次（6.6%）不可逆物理卡滞与跌落必须由人到场复位。</li>
+</ol>
+<h3>尚待补齐的对照检验协议</h3>
+<p>针对“全参优势条件重训、外挂快控制器与残差蒸馏哪条更划算”这一部署选型问题，现有文献仍缺统一的等总成本真机对照协议——即固定同一预训练 VLA 底座、同一组精密装配与柔性操作任务，以及相同的总墙钟时间与人工值守工时（含示范采集、复位、接管与奖励标注），统一报告独立盲测的零干预整回合成功率、每小时有效吞吐与单位成功件人工工时。</p>
+<p class="reportRefs"><a href="#rl-taxonomy">问题界定与分类</a> · <a href="discussion-simulation.html#sim-training">仿真专题 · 仿真 RL 迁移</a> · <a href="discussion-world-models.html#wm-rl">世界模型专题 · 想象中跑 RL</a> · <a href="discussion-agents.html#recovery">具身 Agent 专题 · 失败判定与训练</a></p>
 </div></article>
 <footer><a href="index.html#timeline">← 返回双线时间轴</a></footer></main></body></html>

@@ -1,173 +1,384 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"><title>Figure · 企业专题 · 具身纪事</title><link rel="stylesheet" href="../assets/companies.css"><script defer src="../assets/companies.js"></script><link rel="stylesheet" href="../assets/language.css"><script defer src="../assets/english.js"></script><script defer src="../assets/language.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="top"><div class="navwrap"><a class="brand" href="../index.html#timeline"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="../index.html#timeline" data-nav="timeline">历史年鉴</a><a href="../index.html#index" data-nav="index">事件索引</a><a href="index.html" class="active" aria-current="page">企业专题</a><a href="../index.html#about" data-nav="about">阅读指南</a></nav>
-</div></header><main class="wrap detail" id="main"><nav class="crumbs" aria-label="当前位置"><a href="index.html">企业专题</a> <span>/</span> <a href="index.html#group-1">整机与部署</a></nav>
+</div></header><main class="wrap detail" id="main">
+<nav class="crumbs" aria-label="当前位置"><a href="index.html">企业专题</a> <span>/</span> <a href="index.html#group-1">整机与部署</a></nav>
 
 <header class="hero detailHead">
 <h1>Figure</h1>
-<p class="deck">全栈垂直整合人形标杆：四年迭代四代整机、双系统 Helix 与 BMW 产线实战</p>
-<p class="summary">Figure 代表与 Physical Intelligence 截然相反的终极押注——<strong>全栈自研硬件、执行器、灵巧手、控制模型（Helix）与自建产线（BotQ）</strong>。从 2024 年 3 月接入 OpenAI 递苹果的 Figure 01，到在 BMW 美国工厂累计搬运超 9 万件钣金的 Figure 02，再到装入掌心相机与指尖触觉、把全身平衡和跨房间操作统一进单一控制栈的 Figure 03 × Helix 02／2.5，它提供了全球最密集的工业与家庭真机演进样本。</p>
+<p class="deck">全栈垂直整合人形标杆：四年四代整机、三代 Helix 与 BMW 工厂到 30 户住宅</p>
+<p class="summary">Figure 代表与纯软件大脑（PI / Generalist）截然相反的终极押注——<strong>全栈自研整机硬件、专有执行器、灵巧手、控制模型（Helix）与自建制造产线（BotQ）</strong>。本页先用三幅发展图表与四代硬件实拍对比建立全局坐标，再严格按 <strong>2022 → 2024 → 2025 → 2026</strong> 的时间推进顺序，还原硬件、算法、资本与工厂现场如何一步步相互倒逼演进。</p>
 </header>
 
 <nav class="subnav" aria-label="专题导览">
 <a href="#snapshot">一、企业画像</a>
-<a href="#evolution">二、整机与 Helix 双线演进</a>
-<a href="#evidence">三、BMW 产线与 30 户住宅实证</a>
-<a href="#positioning">四、行业坐标</a>
-<a href="#history">五、精简大事记</a>
+<a href="#charts">二、发展图谱</a>
+<a href="#hardware-diff">三、四代硬件对比</a>
+<a href="#history">四、编年演进史</a>
+<a href="#evidence">五、实证与坐标</a>
 <a href="../discussion-scaling.html#homes">数据规模专题 ↗</a>
-<a href="../discussion-companies.html#figure">整机部署比较 ↗</a>
 </nav>
 
 <section class="dossierCard" id="snapshot" aria-label="企业核心画像">
-<span class="anchorAlias" id="founders"></span><span class="anchorAlias" id="ch-M-fig-start"></span>
+<span class="anchorAlias" id="founders"></span>
 <div class="coreBet"><strong>核心赌注：</strong>通用人形机器人的瓶颈不只是算法，而是手部传感、本体可靠度、数据采集与高频控制的深度耦合——只有像造飞机或电动车一样把整机硬件、专有执行器、BotQ 制造与 Helix 模型全栈攥在手里，才能把工厂单工位跑通并复制到家庭。</div>
 <dl class="profileGrid">
-<div class="profileCell"><dt>成立与创始基因</dt><dd>2022 年由连续创业者 Brett Adcock（Vettery、Archer Aviation 联合创始人）出资创立于加州，早期集结 IHMC 双足控制权威 Jerry Pratt 与来自 Boston Dynamics / Google 的 Gabe Nelson 等核心工程班底。</dd></div>
-<div class="profileCell"><dt>硬件四代演进</dt><dd>Figure 01（原型演示）→ Figure 02（线束内藏、16 自由度第四代手、BMW 焊装主力）→ Figure 03（掌心相机 + 柔顺指尖触觉、大规模量产设计）→ Figure 04（2026-10 全员会露出轮廓，重点重造类人指尖接触）。</dd></div>
-<div class="profileCell"><dt>软件控制栈（Helix）</dt><dd><strong>Helix 1.0</strong>（7–9 Hz VLM 慢系统 + 200 Hz 上半身快策略）→ <strong>Helix 02</strong>（新增 System 0 全身平衡运控 + 手部触觉融合）→ <strong>Helix 2.5</strong>（Index 人类数据预训练，30 户陌生住宅盲测）。</dd></div>
+<div class="profileCell"><dt>成立与创始基因</dt><dd>2022 年由连续创业者 Brett Adcock（Vettery、Archer Aviation 联合创始人）出资创立于加州，早期集结 IHMC 双足控制权威 Jerry Pratt 与来自 Boston Dynamics / Google 的 Gabe Nelson。</dd></div>
+<div class="profileCell"><dt>硬件四代演进</dt><dd><strong>F.01</strong>（裸金属骨架原型）→ <strong>F.02</strong>（全内藏线束、16 自由度手、BMW 主力）→ <strong>F.03</strong>（全织物柔顺包覆 + 掌心相机与指尖触觉）→ <strong>F.04</strong>（2026-10 预告，四轮重造类人指尖手）。</dd></div>
+<div class="profileCell"><dt>软件控制栈（Helix）</dt><dd><strong>Helix 1.0</strong>（7–9 Hz VLM + 200 Hz 上半身快控）→ <strong>Helix 02</strong>（新增 System 0 全身平衡运控 + 触觉融合）→ <strong>Helix 2.5</strong>（Index 人类数据预训练，30 户陌生住宅盲测）。</dd></div>
 <div class="profileCell"><dt>算力与制造基建</dt><dd>自建人形制造工厂 BotQ；2026 年 9 月与 Nscale 签署最多 10 万块 GPU 的算力战略合作，支撑大规模视觉—运动模型训练。</dd></div>
-<div class="profileCell"><dt>资本与估值里程碑</dt><dd>2023-05 A 轮 7,000 万美元 → 2024-02 B 轮 6.75 亿美元（估值 26 亿）→ 2025-09 C 轮承诺资本超 10 亿美元，<strong>投后估值 390 亿美元</strong>，为全球估值最高的独立人形公司。</dd></div>
-<div class="profileCell"><dt>商业化与客户验证</dt><dd>全栈闭源。BMW 美国 Spartanburg 工厂客户复核确认：Figure 02 在十个月内累计搬运超 9 万件钣金、运行约 1,250 小时，参与逾 3 万辆 X3 相关工序；2026-06 Figure 03 切入厂内物流排序。</dd></div>
+<div class="profileCell"><dt>资本与估值跃迁</dt><dd>2023-05 A 轮 7,000 万美元 → 2024-02 B 轮 6.75 亿美元（估值 26 亿）→ 2025-09 C 轮承诺资本超 10 亿美元，<strong>投后估值 390 亿美元</strong>。</dd></div>
+<div class="profileCell"><dt>最强客户与真机验证</dt><dd>BMW 官方复核 F.02 十个月累计搬运超 9 万件钣金（约 1,250 小时、参与逾 3 万辆 X3 工序）；Helix 2.5 在 30 户陌生住宅严格整项盲评达 56%。</dd></div>
 </dl>
 </section>
 
-<section class="dossierSection" id="evolution">
-<span class="anchorAlias" id="research"></span><span class="anchorAlias" id="films"></span>
-<h2>二、硬件与 Helix 模型双线演进：如何一步步打通全身灵巧操作？</h2>
-<p class="sectionLead">Figure 的独特之处在于<strong>硬件迭代与模型架构严格咬合</strong>：先用 Figure 02 跑通固定工位双臂与快慢分层 VLA，发现头部相机易被手臂遮挡、且欠缺脚部移动耦合后，直接在 Figure 03 上把相机塞进掌心、指尖加上触觉，并用 Helix 02 的 System 0 打通全身运控。</p>
+<section class="dossierSection" id="charts">
+<h2>二、发展脉络图谱：估值跃迁、三线泳道与双战场实测</h2>
+<p class="sectionLead">用三张量化与结构图表，先看清 Figure 四年间资本估值如何随技术节点跃迁、硬件／算法／商业三线如何对齐推进，以及工厂与家庭两个主战场的真实进度。</p>
 
-<div class="reportTable" tabindex="0" role="region" aria-label="Figure 整机与 Helix 算法双线演进对照表">
+<figure class="devChart">
+<svg viewBox="0 0 860 320" role="img" aria-label="Figure 2022至2026年硬件、算法与商业三线并行演进泳道图">
+  <rect x="0" y="0" width="860" height="320" fill="#fffdf8"/>
+  <text x="18" y="26" font-size="15" font-weight="700" fill="#1d2621">图 1 · Figure 2022–2026 硬件 × Helix 算法 × 商业现场三线演进泳道</text>
+  <!-- Year Grid -->
+  <line x1="120" y1="46" x2="840" y2="46" stroke="#c8cdc0" stroke-width="1"/>
+  <g font-size="12" font-weight="700" fill="#50625a" font-family="IBM Plex Mono, monospace">
+    <text x="155" y="64" text-anchor="middle">2022</text>
+    <text x="275" y="64" text-anchor="middle">2023</text>
+    <text x="415" y="64" text-anchor="middle">2024</text>
+    <text x="585" y="64" text-anchor="middle">2025</text>
+    <text x="760" y="64" text-anchor="middle">2026</text>
+  </g>
+  <line x1="215" y1="50" x2="215" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="340" y1="50" x2="340" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="495" y1="50" x2="495" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="670" y1="50" x2="670" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <!-- Swimlane backgrounds -->
+  <rect x="16" y="76" width="826" height="66" rx="4" fill="#f3f5ee"/>
+  <rect x="16" y="152" width="826" height="66" rx="4" fill="#f8f4ee"/>
+  <rect x="16" y="228" width="826" height="66" rx="4" fill="#f2f5f6"/>
+  <!-- Lane Labels -->
+  <text x="26" y="106" font-size="13" font-weight="700" fill="#254d3d">硬件整机</text>
+  <text x="26" y="124" font-size="11" fill="#5a6a62">四代本体与手</text>
+  <text x="26" y="182" font-size="13" font-weight="700" fill="#a5472c">模型算法</text>
+  <text x="26" y="200" font-size="11" fill="#7a5b50">VLM 到 Helix</text>
+  <text x="26" y="258" font-size="13" font-weight="700" fill="#28596c">资本与现场</text>
+  <text x="26" y="276" font-size="11" fill="#526a73">融资、BMW与算力</text>
+  <!-- Lane 1: Hardware nodes -->
+  <line x1="155" y1="109" x2="805" y2="109" stroke="#254d3d" stroke-width="2" opacity="0.35"/>
+  <rect x="128" y="92" width="76" height="34" rx="4" fill="#254d3d"/><text x="166" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">原型启动</text>
+  <rect x="352" y="92" width="66" height="34" rx="4" fill="#254d3d"/><text x="385" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">F.01 原型</text>
+  <rect x="424" y="92" width="76" height="34" rx="4" fill="#254d3d"/><text x="462" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">F.02 上线</text>
+  <rect x="568" y="92" width="98" height="34" rx="4" fill="#254d3d"/><text x="617" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">F.03 掌心触觉</text>
+  <rect x="752" y="92" width="84" height="34" rx="4" fill="#254d3d"/><text x="794" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">F.02退役/F.04</text>
+  <!-- Lane 2: Models -->
+  <line x1="385" y1="185" x2="780" y2="185" stroke="#a5472c" stroke-width="2" opacity="0.35"/>
+  <rect x="352" y="168" width="96" height="34" rx="4" fill="#a5472c"/><text x="400" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">OpenAI 递苹果</text>
+  <rect x="504" y="168" width="88" height="34" rx="4" fill="#a5472c"/><text x="548" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Helix 1.0 双系统</text>
+  <rect x="676" y="168" width="82" height="34" rx="4" fill="#a5472c"/><text x="717" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Helix 02 全身</text>
+  <rect x="764" y="168" width="72" height="34" rx="4" fill="#a5472c"/><text x="800" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Helix 2.5</text>
+  <!-- Lane 3: Capital & Field -->
+  <line x1="255" y1="261" x2="800" y2="261" stroke="#28596c" stroke-width="2" opacity="0.35"/>
+  <rect x="228" y="244" width="78" height="34" rx="4" fill="#28596c"/><text x="267" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">A轮 $70M</text>
+  <rect x="348" y="244" width="118" height="34" rx="4" fill="#28596c"/><text x="407" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">BMW协议+B轮$2.6B</text>
+  <rect x="504" y="244" width="80" height="34" rx="4" fill="#28596c"/><text x="544" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">C轮 $39B</text>
+  <rect x="590" y="244" width="76" height="34" rx="4" fill="#28596c"/><text x="628" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">BMW 9万件</text>
+  <rect x="676" y="244" width="82" height="34" rx="4" fill="#28596c"/><text x="717" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">F.03 Hall 52</text>
+  <rect x="764" y="244" width="72" height="34" rx="4" fill="#28596c"/><text x="800" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">10万 GPU</text>
+</svg>
+<figcaption>三条发展脉络高度咬合：每次硬件升级（F.02 内藏线束、F.03 掌心相机与触觉）都紧随现场瓶颈，随后驱动新一代 Helix 模型与产线工序升级。</figcaption>
+</figure>
+
+<div class="chartPair">
+<figure class="devChart">
+<svg viewBox="0 0 430 270" role="img" aria-label="Figure 融资轮次与估值跃迁图（2023至2025）">
+  <rect x="0" y="0" width="430" height="270" fill="#fffdf8"/>
+  <text x="14" y="24" font-size="14" font-weight="700" fill="#1d2621">图 2 · 融资额与投后估值跃迁（美元）</text>
+  <!-- Gridlines -->
+  <line x1="52" y1="215" x2="405" y2="215" stroke="#8b968e" stroke-width="1"/>
+  <line x1="52" y1="165" x2="405" y2="165" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="52" y1="115" x2="405" y2="115" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="52" y1="65" x2="405" y2="65" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <g font-size="10.5" fill="#68766e" font-family="IBM Plex Mono, monospace" text-anchor="end">
+    <text x="46" y="219">0</text>
+    <text x="46" y="169">130亿</text>
+    <text x="46" y="119">260亿</text>
+    <text x="46" y="69">390亿</text>
+  </g>
+  <!-- Valuation Bars (scale: 390 -> 150px height, y=65..215) -->
+  <!-- Series A: funding 0.7B, val undisclosed -->
+  <rect x="82" y="211" width="38" height="4" rx="2" fill="#28596c"/>
+  <text x="101" y="203" text-anchor="middle" font-size="10.5" font-weight="700" fill="#28596c">$0.7亿</text>
+  <text x="101" y="188" text-anchor="middle" font-size="10" fill="#77827b">估值未公开</text>
+  <text x="101" y="234" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d2621">2023.05 A轮</text>
+  <text x="101" y="250" text-anchor="middle" font-size="10" fill="#68766e">首代样机研发</text>
+
+  <!-- Series B: funding 6.75B, val 26B (height=10px) -->
+  <rect x="192" y="205" width="38" height="10" rx="2" fill="#254d3d"/>
+  <text x="211" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#254d3d">估值 $26亿</text>
+  <text x="211" y="181" text-anchor="middle" font-size="10" fill="#28596c">融资 $6.75亿</text>
+  <text x="211" y="234" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d2621">2024.02 B轮</text>
+  <text x="211" y="250" text-anchor="middle" font-size="10" fill="#68766e">签BMW商业协议</text>
+
+  <!-- Series C: committed >10B, val 390B (height=150px) -->
+  <rect x="310" y="65" width="46" height="150" rx="3" fill="#a5472c"/>
+  <text x="333" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#a5472c">估值 $390亿</text>
+  <text x="333" y="138" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">承诺 &gt;$10亿</text>
+  <text x="333" y="154" text-anchor="middle" font-size="10" fill="#fdebe4">19个月 ×15</text>
+  <text x="333" y="234" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d2621">2025.09 C轮</text>
+  <text x="333" y="250" text-anchor="middle" font-size="10" fill="#68766e">Helix+BotQ产能</text>
+</svg>
+<figcaption>B 轮至 C 轮仅 19 个月估值跃升 15 倍（26 亿 → 390 亿美元）；C 轮官方口径为承诺资本超 10 亿美元。</figcaption>
+</figure>
+
+<figure class="devChart">
+<svg viewBox="0 0 430 270" role="img" aria-label="Figure 工厂吞吐与30户家庭盲测进度对比图">
+  <rect x="0" y="0" width="430" height="270" fill="#fffdf8"/>
+  <text x="14" y="24" font-size="14" font-weight="700" fill="#1d2621">图 3 · 两大核心现场的实测进度与缺口</text>
+
+  <!-- Section A: BMW Factory Throughput -->
+  <text x="14" y="54" font-size="12" font-weight="700" fill="#254d3d">A. 工业产线 · BMW 钣金上料节拍（件/小时）</text>
+  <rect x="14" y="64" width="396" height="24" rx="3" fill="#eceee4"/>
+  <rect x="14" y="64" width="294" height="24" rx="3" fill="#254d3d"/>
+  <text x="22" y="80" font-size="11.5" font-weight="600" fill="#fff">实际均值 ≈ 72 件/时（9万+件 / 1,250h）</text>
+  <text x="404" y="80" text-anchor="end" font-size="10.5" font-weight="700" fill="#50625a">74%</text>
+  <rect x="14" y="94" width="396" height="20" rx="3" fill="#d5dcd6"/>
+  <text x="22" y="108" font-size="11" fill="#254d3d">理论连续上限 ≈ 97 件/时（按 37 秒目标节拍估算）</text>
+  <text x="14" y="131" font-size="10.5" fill="#68766e">差值含供料等待、复位与停机，逐班接管数尚未公开</text>
+
+  <line x1="14" y1="146" x2="410" y2="146" stroke="#e4e6dc"/>
+
+  <!-- Section B: Helix 2.5 30-Home Blind Eval -->
+  <text x="14" y="168" font-size="12" font-weight="700" fill="#a5472c">B. 家庭零样本 · Helix 2.5（30 户陌生住宅整项盲评）</text>
+  <rect x="14" y="178" width="396" height="22" rx="3" fill="#f3ede9"/>
+  <rect x="14" y="178" width="36" height="22" rx="3" fill="#9a8d86"/>
+  <text x="58" y="193" font-size="11.5" font-weight="600" fill="#5a524d">9% · 从头训练基线（无人类数据预训练）</text>
+
+  <rect x="14" y="208" width="396" height="26" rx="3" fill="#f3ede9"/>
+  <rect x="14" y="208" width="222" height="26" rx="3" fill="#a5472c"/>
+  <text x="22" y="225" font-size="11.5" font-weight="700" fill="#fff">56% · 加入 Index 人类预训练（+47 点）</text>
+  <text x="404" y="225" text-anchor="end" font-size="10.5" font-weight="600" fill="#8b5d4e">待突破 44%</text>
+  <text x="14" y="252" font-size="10.5" fill="#68766e">采用严格全有/全无验收（须全部清理完才计成功），零权重微调</text>
+</svg>
+<figcaption>左/上：BMW 产线吞吐依据客户 9 万+ 件与 1,250 小时估算；下：Helix 2.5 30 户陌生住宅三任务盲评数据。</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="dossierSection" id="hardware-diff">
+<h2>三、四代本体与灵巧手演进对照（Figure 01 → 04）</h2>
+<p class="sectionLead">为什么 Figure 四年内把整机改了四代、灵巧手改了五轮？把四代实拍放在一起，就能一眼看懂每一次结构大改都在回应上一代在工厂或家庭暴露出的具体短板。</p>
+
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/figure-lineup.webp" alt="2026年10月全员会上并列展示的四代 Figure 整机（F.01、F.02、F.03 与 F.04 轮廓）。"><figcaption>2026 年 10 月 22 日全员会官方四代同框对比：从外露线束的金属原型（F.01）、刚性全内藏外壳（F.02）、柔顺织物包覆与掌心触觉（F.03）到预告中的 F.04 轮廓。 <a href="https://x.com/adcock_brett/status/2113291696725516506" target="_blank" rel="noopener noreferrer">全员会原片 ↗</a></figcaption></figure>
+
+<div class="hwCompareGrid">
+  <div class="hwCard">
+    <img loading="lazy" src="../assets/figure01-apple.webp" alt="Figure 01 实拍：裸露金属骨架、外露黑色线束管路与早期机械手。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2024.03 · 第一代原型</span>
+      <h4>Figure 01：验证概念的裸露金属原型</h4>
+      <ul>
+        <li><strong>外观结构</strong>：抛光镀铬躯干，肩肘与手臂关节可见明显外露线束管路。</li>
+        <li><strong>感知与大脑</strong>：早期外接 OpenAI 视觉语言模型，验证桌面口头对话递物。</li>
+        <li><strong>历史定位</strong>：证明行走原型能跨过“桌面识物并伸手抓取”门槛，尚不具备进厂耐久度。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hwCard">
+    <img loading="lazy" src="../assets/demo-figure02.webp" alt="Figure 02 实拍：哑光深灰一体化刚性外骨骼、线束完全内藏、16 自由度第四代手。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2024.08 · 工厂主力一代</span>
+      <h4>Figure 02：全内藏线束与 16 自由度第四代手</h4>
+      <ul>
+        <li><strong>外观结构</strong>：哑光深灰一体化刚性外壳，将全部线束收入机身内部，躯干电池升至 2.25 kWh。</li>
+        <li><strong>感知与算力</strong>：集成 6 路 RGB 相机，机载推理算力增至前代 3 倍，配备 16 自由度第四代手。</li>
+        <li><strong>历史定位</strong>：在 BMW 焊装工位跑出 9 万+ 件钣金与 Helix 1.0 双机协作，2026-09 大部分退役。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hwCard">
+    <img loading="lazy" src="../assets/demo-f03bmw.jpg" alt="Figure 03 在 BMW Hall 52 实拍：全织物柔顺包覆机身与一体化流线轮廓。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2025.10 · 量产与家用形态</span>
+      <h4>Figure 03：柔顺织物外覆 + 面向规模制造重造</h4>
+      <ul>
+        <li><strong>外观结构</strong>：告别硬金属外甲，改用类似潜水服的柔顺织物全包覆外壳，降低防夹与家庭碰撞风险。</li>
+        <li><strong>工程取向</strong>：围绕 BotQ 大规模产线装配重新设计部件，兼顾 BMW Hall 52 移动物流与 30 户住宅盲测。</li>
+        <li><strong>核心升级</strong>：首次搭载全身运控 Helix 02（System 0），打破 F.02 固定工位局限。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hwCard">
+    <img loading="lazy" src="../assets/figure03-hand.webp" alt="Figure 03 掌心近景相机与柔顺指尖触觉传感器特写。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2025.10 → 2026.10 · 手部关键跃迁</span>
+      <h4>从 F.03 掌心相机触觉，到 F.04 类人指尖目标</h4>
+      <ul>
+        <li><strong>F.03 破局点</strong>：在掌心嵌入近景相机解决“头部视角被手臂遮挡”，并换装柔顺指尖触觉感知薄卡片与软布。</li>
+        <li><strong>F.04 预告方向</strong>：手部方案已历经四轮重写，核心目标是复现人类指尖接触点与紧凑执行器走线。</li>
+        <li><strong>底层规律</strong>：灵巧手的迭代速度持续快于整机本体，接触感知决定操作上限。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="reportTable" tabindex="0" role="region" aria-label="Figure 四代硬件关键规格演进表">
 <table>
-<thead><tr><th scope="col">演进阶段</th><th scope="col">硬件载体变化</th><th scope="col">软件与模型升级</th><th scope="col">解决的核心工程瓶颈</th></tr></thead>
+<thead><tr><th scope="col">代际</th><th scope="col">发布时间</th><th scope="col">外壳与线束</th><th scope="col">手部与近距感知</th><th scope="col">配套模型与代表任务</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="#ch-P-fig-01">第一代原型</a><br><small>2024.03–08</small></th><td>Figure 01 → Figure 02（内藏线束、6 路 RGB、16 自由度手、算力 ×3）</td><td>早期接入 OpenAI VLM 做桌面对话递物，随后全面转向自研控制栈</td><td>从能走路的样机跨过“看懂桌面物体并伸手抓取”的门槛，具备进厂采数硬件基础</td></tr>
-<tr><th scope="row"><a href="#research-1">Helix 1.0</a><br><small>2025.02</small></th><td>两台 Figure 02 协同作业</td><td><strong>快慢双系统 VLA</strong>：7–9 Hz VLM 理解语义，200 Hz 快策略直驱上肢、手腕与手指</td><td>解决大模型延迟与精细手部高频修正的矛盾，同一权重驱动双机协作整理未见物品</td></tr>
-<tr><th scope="row"><a href="#research-2">Figure 03 × Helix 02</a><br><small>2025.10–2026.01</small></th><td>掌心嵌入式近景相机 + 柔顺指尖触觉传感器，面向规模化制造设计</td><td>新增 <strong>System 0 全身运控层</strong>（千小时人动数据 + 仿真强化学习），融合手掌视觉与指尖触觉</td><td>解除“站桩桌面”限制，实现跨房间行走、拉洗碗机门与全身重心动态补偿（连续 4 分钟厨房收纳）</td></tr>
-<tr><th scope="row"><a href="#research-3">Helix 2.5 &amp; F.04 预告</a><br><small>2026.09–10</small></th><td>退役大部分 F.02 集中资源；全员会露出 Figure 04 轮廓（四轮改版灵巧手）</td><td>大规模 Index 人类数据预训练，固定权重在 30 户陌生真实住宅执行严格整项盲评</td><td>验证人类交互预训练对家庭零样本迁移的独立增益（盲评整项成功率 9% → 56%）</td></tr>
+<tr><th scope="row">Figure 01</th><td>2024.03</td><td>镀铬金属躯干，关节外露线束</td><td>早期五指机械手，仅靠头部视觉</td><td>OpenAI VLM · 桌面口头对话递苹果</td></tr>
+<tr><th scope="row">Figure 02</th><td>2024.08</td><td>深灰刚性外骨骼，线束全内藏，2.25 kWh 电池</td><td>6 路 RGB + 16 自由度第四代手，算力 ×3</td><td>Helix 1.0 · 双机整理杂货 + BMW 9 万件钣金上料</td></tr>
+<tr><th scope="row">Figure 03</th><td>2025.10</td><td>全柔顺织物防撞外覆，面向 BotQ 量产设计</td><td>掌心嵌入式近景相机 + 柔顺指尖触觉传感器</td><td>Helix 02 / 2.5 · 4 分钟厨房收纳、BMW Hall 52、30 户住宅</td></tr>
+<tr><th scope="row">Figure 04</th><td>2026.10（预告）</td><td>全员会仅公开轮廓，终版规格待定</td><td>四轮改版灵巧手，目标复现类人指尖接触点</td><td>下一代模型栈（配合 Nscale 10 万 GPU 算力合作）</td></tr>
 </tbody>
 </table>
 </div>
+</section>
 
-<article class="techBlock" id="hardware-gen" aria-label="硬件四代演进：从 F.01 原型到掌心相机 F.03 与 F.04 轮廓">
-<span class="anchorAlias" id="ch-P-fig-01"></span><span class="anchorAlias" id="ch-P-fig-02"></span><span class="anchorAlias" id="ch-P-fig-03"></span><span class="anchorAlias" id="ch-P-fig-04"></span><span class="anchorAlias" id="ch-P-fig-ret"></span>
-<span class="techTag">硬件主线 · 2024–2026 · 为什么“手”永远比整机改得更快？</span>
-<h3>四代整机与五代灵巧手：从线束内藏到把相机和触觉装进手掌</h3>
-<p>Figure 的硬件迭代高度围绕“现场抓放痛点”展开：2024 年 8 月的 <strong>Figure 02</strong> 解决了整机工程化（藏线、2.25 kWh 躯干电池、16 自由度第四代手）；但随着实际抓取深入，头部相机俯视桌面时被机械臂遮挡、薄卡片和软布抓稳后无法确认接触状态成为最大短板。因此 2025 年 10 月的 <strong>Figure 03</strong> 直接在掌心嵌入近景相机并换装柔顺指尖触觉；2026 年 9 月公司果断退役大部分 F.02 机队以避免维护分散精力，并在 10 月全员会上亮出 <strong>Figure 04</strong> 轮廓——即便到第四代，手部执行器、走线与指尖接触点复现依然是最高优先级。</p>
-<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/figure-lineup.webp" alt="2026 年 10 月全员会上并列展示的四代 Figure 整机，最右侧为 Figure 04 轮廓。"><figcaption>2026 年 10 月 22 日全员会同框的四代 Figure 机型演进（右一为 F.04 轮廓）。 <a href="https://x.com/adcock_brett/status/2113291696725516506" target="_blank" rel="noopener noreferrer">全员会原片 ↗</a></figcaption></figure>
-<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/figure03-hand.webp" alt="Figure 03 手部特写：掌心近景相机与柔顺指尖触觉传感器。"><figcaption>Figure 03 灵巧手关键改动：将近距离相机装入掌心解决头部视角遮挡，并用柔顺指尖触觉提供接触瞬间反馈。 <a href="https://www.figure.ai/news/introducing-figure-03" target="_blank" rel="noopener noreferrer">Figure 03 发布页 ↗</a></figcaption></figure>
+<section class="dossierSection" id="history">
+<span class="anchorAlias" id="research"></span><span class="anchorAlias" id="films"></span>
+<span class="anchorAlias" id="ch-K47"></span><span class="anchorAlias" id="ch-K48"></span>
+<h2>四、2022–2026 编年演进：硬件、Helix 与现场闭环</h2>
+<p class="sectionLead">按 2022 年创立至 2026 年 10 月的时间顺序，将资本节点、四代整机、Helix 三代算法与 BMW／住宅实战放在同一条主线上展开。</p>
+
+<!-- ==================== ERA 1: 2022 - 2024 ==================== -->
+<div class="eraHead"><span class="eraYear">2022 — 2024.08</span><h3>创立集结、B 轮重注与工业化定型（F.01 → F.02）</h3></div>
+
+<article class="techBlock" id="era-2022" aria-label="2022至2024年初：创立、A轮、BMW协议与B轮">
+<span class="anchorAlias" id="ch-M-fig-start"></span><span class="anchorAlias" id="ch-M-fig-seriesa"></span><span class="anchorAlias" id="ch-M-fig-bmwagreement"></span><span class="anchorAlias" id="ch-M-fig-seriesb"></span>
+<span class="techTag">2022.05 → 2024.02 · 团队与资本奠基</span>
+<h3>从《Master Plan》到 B 轮 26 亿美元估值与 BMW 敲门砖</h3>
+<p><strong>2022 年 5 月</strong>，连续创业者 Brett Adcock（先后创办 Vettery 与电动垂直起降飞机公司 Archer Aviation）个人出资启动 Figure 并发布《Master Plan》，明确选择“让双足人形适应已为人类建好的工厂与物流工装”，并招入 IHMC 双足控制权威 Jerry Pratt（2015 DARPA 亚军带队人）与来自 Boston Dynamics / Google 的 Gabe Nelson。</p>
+<p><strong>2023 年 5 月</strong>，公司完成 7,000 万美元 A 轮（Parkway 领投）；<strong>2024 年 1 月</strong>迅速签下与 <strong>BMW 美国 Spartanburg 工厂</strong>的商业合作协议；次月（<strong>2024 年 2 月</strong>）借势完成 <strong>6.75 亿美元 B 轮融资</strong>，估值跃升至 <strong>26 亿美元</strong>。</p>
+<figure class="researchFigure"><img loading="lazy" src="../assets/founders/fig.webp" alt="Figure 早期人形原型与创始人合影。"><figcaption>Figure 早期人形样机与创始团队合影（Parkway A 轮投资回顾资料）。 <a href="https://www.figure.ai/master-plan" target="_blank" rel="noopener noreferrer">Master Plan ↗</a> · <a href="https://research.contrary.com/report/figure" target="_blank" rel="noopener noreferrer">A/B 轮资料 ↗</a></figcaption></figure>
+</article>
+
+<article class="techBlock" id="era-2024-hw" aria-label="2024年3月与8月：Figure 01 破圈与 Figure 02 工程定型">
+<span class="anchorAlias" id="ch-P-fig-01"></span><span class="anchorAlias" id="ch-P-fig-02"></span>
+<span class="techTag">2024.03 → 2024.08 · 首代出圈与二代工程化</span>
+<h3>2024.03 Figure 01 对话递苹果 → 2024.08 Figure 02 全内藏上线</h3>
+<p><strong>2024 年 3 月 13 日</strong>，Figure 01 发布桌面对话递苹果演示：接入 OpenAI 多模态模型理解口头请求与桌面物体，再由自研底层控制网络伸手递出苹果，成为 2024 年全球具身破圈的代表视频。五个月后的 <strong>8 月 6 日</strong>，<strong>Figure 02</strong> 正式发布，彻底告别外露线束，集成 6 路 RGB、16 自由度第四代手、2.25 kWh 躯干电池与 3 倍机载算力，随即投入 BMW 产线采数与试跑。</p>
 <div class="videoStrip">
-<figure class="filmPanel" id="film-1"><a class="playFilm" href="https://www.youtube.com/watch?v=Sq1QZB5baNw" data-kind="embed" data-stream="https://www.youtube-nocookie.com/embed/Sq1QZB5baNw?autoplay=1&amp;playsinline=1&amp;rel=0" aria-expanded="false" aria-controls="screen-1"><span class="playMark" aria-hidden="true">▶</span><span>Figure 01 桌面对话递苹果（2024.03 起点）</span></a><div class="screen" id="screen-1" hidden></div><figcaption><span>早期接入 OpenAI 模型完成场景理解与单臂递交。</span> <a href="https://www.youtube.com/watch?v=Sq1QZB5baNw" target="_blank" rel="noopener noreferrer">原片 ↗</a></figcaption></figure>
-<figure class="filmPanel" id="film-3"><a class="playFilm" href="https://www.figure.ai/news/introducing-figure-03" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/3qKsEKxeLfgwZfRAW3Rh02/1aeaf213d3d35ae1f69917d1ba30f52a/Video_Dexterity_Tri-View_10825A.mp4" aria-expanded="false" aria-controls="screen-3"><span class="playMark" aria-hidden="true">▶</span><span>Figure 03 掌心相机与指尖精细抓取（2025.10）</span></a><div class="screen" id="screen-3" hidden></div><figcaption><span>三视角同框展示果蔬、软布与薄卡片抓取中的掌心视野与接触。</span> <a href="https://www.figure.ai/news/introducing-figure-03" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-1"><a class="playFilm" href="https://www.youtube.com/watch?v=Sq1QZB5baNw" data-kind="embed" data-stream="https://www.youtube-nocookie.com/embed/Sq1QZB5baNw?autoplay=1&amp;playsinline=1&amp;rel=0" aria-expanded="false" aria-controls="screen-1"><span class="playMark" aria-hidden="true">▶</span><span>2024.03 · Figure 01 桌面对话递苹果原片</span></a><div class="screen" id="screen-1" hidden></div><figcaption><span>OpenAI 语义理解 + 自研底层抓握控制，验证“听懂请求并伸手交接”。</span> <a href="https://www.youtube.com/watch?v=Sq1QZB5baNw" target="_blank" rel="noopener noreferrer">原片 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-2"><a class="playFilm" href="https://www.youtube.com/watch?v=0SRVJaOg9Co" data-kind="embed" data-stream="https://www.youtube-nocookie.com/embed/0SRVJaOg9Co?autoplay=1&amp;playsinline=1&amp;rel=0" aria-expanded="false" aria-controls="screen-2"><span class="playMark" aria-hidden="true">▶</span><span>2024.08 · Figure 02 整机发布片（全内藏线束与 16 自由度手）</span></a><div class="screen" id="screen-2" hidden></div><figcaption><span>第二代工业级人形形态定型，为随后 BMW 产线连续运行打下硬件基础。</span> <a href="https://www.youtube.com/watch?v=0SRVJaOg9Co" target="_blank" rel="noopener noreferrer">原片 ↗</a></figcaption></figure>
 </div>
 </article>
 
-<article class="techBlock finding" id="research-1" aria-label="Helix 1.0：快慢双系统 VLA">
+<!-- ==================== ERA 2: 2025 ==================== -->
+<div class="eraHead"><span class="eraYear">2025.02 — 2025.11</span><h3>Helix 1.0 自立、390 亿估值与 BMW 9 万件首战</h3></div>
+
+<article class="techBlock finding" id="research-1" aria-label="2025年2月 Helix 1.0：快慢双系统 VLA">
 <span class="anchorAlias" id="research-1-event"></span><span class="anchorAlias" id="ch-K33"></span>
-<span class="techTag">模型架构一 · 2025.02 · 快慢双系统解耦</span>
-<h3>Helix 1.0：7–9 Hz 语义慢系统 + 200 Hz 运动快系统</h3>
-<p>整理杂货时，听懂“把东西递给对面”只需几百毫秒更新一次语义，但伸手接住另一台机器人递来的物体却需要毫秒级实时纠偏。<strong>Helix</strong> 将视觉语言理解与高频连续控制彻底解耦：慢系统（System 2）以约 7–9 Hz 输出潜语义表征；快系统（System 1）以 <strong>200 Hz</strong> 同时读取该表征与实时视觉，直接驱动头部、躯干、双臂与 16 自由度手指。两台 Figure 02 运行完全相同的权重站在台面两侧，即可协作完成未见家庭物品的传递与归置。</p>
+<span class="techTag">2025.02.20 · 算法自立 · 快慢双系统 VLA</span>
+<h3>Helix 1.0：结束外部 VLM 依赖，以 7–9 Hz 慢系统 + 200 Hz 快系统驱动双机协作</h3>
+<p>整理杂货时，理解“把东西递给对面”只需几百毫秒，但接住另一台机器人移动中的手却需要毫秒级闭环修正。2025 年 2 月，Figure 终止外部大模型合作并推出完全自研的 <strong>Helix 1.0</strong>：视觉语言慢系统（System 2）以 <strong>7–9 Hz</strong> 更新语义潜表征，运动快系统（System 1）以 <strong>200 Hz</strong> 同时读取该表征与实时相机画面，直驱头、躯干、双臂与 16 自由度手指。两台 Figure 02 运行同一套权重即可在台面两侧协同分拣从未见过的日用品。</p>
 <div class="videoStrip">
-<figure class="filmPanel" id="film-7"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/2a4YQTPs9dnzYKWZQ6c2ni/78812ae00c3232d684e6e5e7ef748a36/VLA_Full_Quality_MASTER_21925A.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/2a4YQTPs9dnzYKWZQ6c2ni/78812ae00c3232d684e6e5e7ef748a36/VLA_Full_Quality_MASTER_21925A.mp4" aria-expanded="false" aria-controls="screen-7"><span class="playMark" aria-hidden="true">▶</span><span>Helix 双机协作整理杂货</span></a><div class="screen" id="screen-7" hidden></div><figcaption><span>两台 Figure 02 共享同一套权重，根据搭档动作实时交接物品。</span> <a href="https://www.figure.ai/news/helix" target="_blank" rel="noopener noreferrer">Helix 报告 ↗</a></figcaption></figure>
-<figure class="filmPanel" id="film-research-1-1"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/1Xb3IbRlWHGT0weCRRNtjf/e5de4605f6ed5467889519ab6ffafa64/COOKIE.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/1Xb3IbRlWHGT0weCRRNtjf/e5de4605f6ed5467889519ab6ffafa64/COOKIE.mp4" aria-expanded="false" aria-controls="screen-research-1-1"><span class="playMark" aria-hidden="true">▶</span><span>双机小件精细传递特写</span></a><div class="screen" id="screen-research-1-1" hidden></div><figcaption><span>展示高频率局部手眼修正如何应对移动中的交接目标。</span> <a href="https://www.figure.ai/news/helix" target="_blank" rel="noopener noreferrer">Helix 报告 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-7"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/2a4YQTPs9dnzYKWZQ6c2ni/78812ae00c3232d684e6e5e7ef748a36/VLA_Full_Quality_MASTER_21925A.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/2a4YQTPs9dnzYKWZQ6c2ni/78812ae00c3232d684e6e5e7ef748a36/VLA_Full_Quality_MASTER_21925A.mp4" aria-expanded="false" aria-controls="screen-7"><span class="playMark" aria-hidden="true">▶</span><span>2025.02 · Helix 1.0 双机同权重协作整理杂货</span></a><div class="screen" id="screen-7" hidden></div><figcaption><span>两台 Figure 02 共享同一模型权重，实时配合传递未见家庭物品。</span> <a href="https://www.figure.ai/news/helix" target="_blank" rel="noopener noreferrer">Helix 报告 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-research-1-1"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/1Xb3IbRlWHGT0weCRRNtjf/e5de4605f6ed5467889519ab6ffafa64/COOKIE.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/1Xb3IbRlWHGT0weCRRNtjf/e5de4605f6ed5467889519ab6ffafa64/COOKIE.mp4" aria-expanded="false" aria-controls="screen-research-1-1"><span class="playMark" aria-hidden="true">▶</span><span>2025.02 · Helix 1.0 双机小件精细传递特写</span></a><div class="screen" id="screen-research-1-1" hidden></div><figcaption><span>展示 200 Hz 快系统面对动态目标的局部手眼修正。</span> <a href="https://www.figure.ai/news/helix" target="_blank" rel="noopener noreferrer">Helix 报告 ↗</a></figcaption></figure>
 </div>
-<div class="refs researchSources"><a href="https://www.figure.ai/news/helix" target="_blank" rel="noopener noreferrer">Figure · Helix 架构与实验 ↗</a></div>
+<div class="refs researchSources"><a href="https://www.figure.ai/news/helix" target="_blank" rel="noopener noreferrer">Figure · Helix 1.0 架构与实验 ↗</a></div>
 </article>
 
-<article class="techBlock finding" id="research-2" aria-label="Helix 02：加入 System 0 打通全身移动操作">
+<article class="techBlock" id="era-2025-c-f03" aria-label="2025年9月至10月：C轮390亿估值与Figure 03发布">
+<span class="anchorAlias" id="ch-K34"></span><span class="anchorAlias" id="ch-P-fig-03"></span>
+<span class="techTag">2025.09.16 → 2025.10.09 · 390 亿估值与第三代整机</span>
+<h3>C 轮估值飙至 390 亿美元；不到一个月发布掌心相机触觉整机 Figure 03</h3>
+<p><strong>2025 年 9 月 16 日</strong>，Figure 宣布 C 轮承诺资本超 <strong>10 亿美元</strong>、投后估值达 <strong>390 亿美元</strong>（19 个月估值暴涨 15 倍），资金指向 BotQ 量产工厂与大规模数据训练。仅三周后的 <strong>10 月 9 日</strong>，<strong>Figure 03</strong> 亮相：针对 F.02 暴露出的头部视角遮挡与接触盲区，在掌心嵌入近景相机并换装柔顺指尖触觉，同时以柔顺织物包覆全身、面向量产重新设计。</p>
+<figure class="filmPanel" id="film-3"><a class="playFilm" href="https://www.figure.ai/news/introducing-figure-03" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/3qKsEKxeLfgwZfRAW3Rh02/1aeaf213d3d35ae1f69917d1ba30f52a/Video_Dexterity_Tri-View_10825A.mp4" aria-expanded="false" aria-controls="screen-3"><span class="playMark" aria-hidden="true">▶</span><span>2025.10 · Figure 03 掌心相机与指尖精细抓取三视角原片</span></a><div class="screen" id="screen-3" hidden></div><figcaption><span>同框展示果蔬、软布与薄卡片抓取中的掌心近距视野与触觉反馈。</span> <a href="https://www.figure.ai/news/introducing-figure-03" target="_blank" rel="noopener noreferrer">Figure 03 发布页 ↗</a> · <a href="https://www.figure.ai/news/series-c" target="_blank" rel="noopener noreferrer">C 轮公告 ↗</a></figcaption></figure>
+</article>
+
+<article class="techBlock" id="era-2025-bmw" aria-label="2025年11月：Figure 02 BMW 11个月生产复盘">
+<span class="anchorAlias" id="ch-K35"></span>
+<span class="techTag">2025.11.19 · 首次规模产线成绩单</span>
+<h3>BMW 美国工厂 11 个月复盘：Figure 02 累计上料超 90,000 件钣金</h3>
+<p><strong>2025 年 11 月 19 日</strong>，Figure 公布在 BMW 美国 Spartanburg 工厂长达 11 个月的焊装工位复盘：Figure 02 反复从料架抓取钣金件、转身送入高公差焊接夹具，累计运行超过 <strong>1,250 小时</strong>、精准搬运<strong>超过 90,000 件钣金</strong>，支持约 30,000 辆汽车相关工序（平均约 72 件/小时，对应目标 37 秒节拍与每班零接管）。</p>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/bmw.webp" alt="Figure 02 在 BMW 美国 Spartanburg 工厂焊装工位抓取并上料钣金件。"><figcaption>Figure 02 在 BMW Spartanburg 工厂焊装工位作业现场：从料架取下钣金件并精准送入高公差焊接夹具。 <a href="https://www.figure.ai/news/production-at-bmw" target="_blank" rel="noopener noreferrer">Figure 生产报告 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-0"><a class="playFilm" href="https://www.figure.ai/news/production-at-bmw" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/2fhO8Txwv7qK3hSxtyANqe/e6b814d2e72dcb12d4d9219b4d672247/BMW_Clip_Wide.mp4" aria-expanded="false" aria-controls="screen-0"><span class="playMark" aria-hidden="true">▶</span><span>2025.11 · Figure 02 在 BMW 产线钣金上料现场实录</span></a><div class="screen" id="screen-0" hidden></div><figcaption><span>十个月累计超 9 万件钣金上料工序实拍原片。</span> <a href="https://www.figure.ai/news/production-at-bmw" target="_blank" rel="noopener noreferrer">原片 ↗</a></figcaption></figure>
+</article>
+
+<!-- ==================== ERA 3: 2026 ==================== -->
+<div class="eraHead"><span class="eraYear">2026.01 — 2026.10</span><h3>全身运控、Hall 52 升级、30 户盲测与 F.04 预告</h3></div>
+
+<article class="techBlock finding" id="research-2" aria-label="2026年1月 Helix 02：加入 System 0 打通全身移动操作">
 <span class="anchorAlias" id="research-2-event"></span><span class="anchorAlias" id="ch-P-fig-hel02"></span>
-<span class="techTag">模型架构二 · 2026.01 · 全身运控与手部触觉闭环</span>
-<h3>Helix 02：加入 System 0，把平衡、迈步与灵巧抓放合一</h3>
-<p>Helix 1.0 仍停留在桌前上半身操作。一旦要拉开洗碗机门、转身跨房间把餐具放进橱柜，手上的拉力会直接破坏全身重心，脚的站位又决定手臂能否够到。<strong>Helix 02</strong> 在快慢系统下方引入 <strong>System 0 全身运动控制层</strong>（基于逾千小时人类运动数据与仿真强化学习训练），使上层操作意图能无缝调动躯干和双腿，并首次将 Figure 03 的掌心视觉与指尖触觉接入控制回路，跑通了约 4 分钟无重置、无人工干预的跨房间厨房整理，并给出开关手部传感器的直接对照录像。</p>
+<span class="techTag">2026.01.27 · 全身三层架构 · System 0 + 掌心视觉触觉</span>
+<h3>Helix 02：加入 System 0 全身平衡运控，打通 4 分钟无重置跨房间厨房整理</h3>
+<p>Helix 1.0 只管桌前上半身；一旦要拉开洗碗机门、转身跨房间把餐具放进橱柜，手上的拉力会直接破坏重心。<strong>2026 年 1 月 27 日</strong>发布的 <strong>Helix 02</strong> 在快慢系统下方新增 <strong>System 0 全身运控层</strong>（用逾千小时人类运动数据 + 仿真强化学习训练），并首次将 Figure 03 的掌心相机与指尖触觉融进闭环，跑通了约 <strong>4 分钟无重置、无人工干预</strong>的跨房间厨房收纳，并公开了开关手部传感器的直接对照录像。</p>
 <div class="videoStrip">
-<figure class="filmPanel" id="film-research-2-1"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/1cKhxhvotDvkyJx2rfq2IN/94f100629ab7a0bdb37d5b248f8f5760/Kitchen_Tidy_MP4_Compressed.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/1cKhxhvotDvkyJx2rfq2IN/94f100629ab7a0bdb37d5b248f8f5760/Kitchen_Tidy_MP4_Compressed.mp4" aria-expanded="false" aria-controls="screen-research-2-1"><span class="playMark" aria-hidden="true">▶</span><span>Helix 02 连续四分钟跨房间厨房收纳</span></a><div class="screen" id="screen-research-2-1" hidden></div><figcaption><span>无中途重置：迈步、拉洗碗机、双手取盘、转身收纳一气呵成。</span> <a href="https://www.figure.ai/news/helix-02" target="_blank" rel="noopener noreferrer">Helix 02 报告 ↗</a></figcaption></figure>
-<figure class="filmPanel" id="film-4"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/21mBdGqjGKhKNDFaj8Km9o/511c689af0765c49efea64a6f1c3b64d/W-WOUT_HAND_SENSING_Bottle_2.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/21mBdGqjGKhKNDFaj8Km9o/511c689af0765c49efea64a6f1c3b64d/W-WOUT_HAND_SENSING_Bottle_2.mp4" aria-expanded="false" aria-controls="screen-4"><span class="playMark" aria-hidden="true">▶</span><span>瓶子操作：开启 vs. 关闭手部传感对照</span></a><div class="screen" id="screen-4" hidden></div><figcaption><span>直接对照掌心视觉与指尖触觉在遮挡与接触阶段的独立贡献。</span> <a href="https://www.figure.ai/news/helix-02" target="_blank" rel="noopener noreferrer">Helix 02 报告 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-research-2-1"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/1cKhxhvotDvkyJx2rfq2IN/94f100629ab7a0bdb37d5b248f8f5760/Kitchen_Tidy_MP4_Compressed.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/1cKhxhvotDvkyJx2rfq2IN/94f100629ab7a0bdb37d5b248f8f5760/Kitchen_Tidy_MP4_Compressed.mp4" aria-expanded="false" aria-controls="screen-research-2-1"><span class="playMark" aria-hidden="true">▶</span><span>2026.01 · Helix 02 连续四分钟跨房间厨房收纳</span></a><div class="screen" id="screen-research-2-1" hidden></div><figcaption><span>无中途重置：迈步、拉洗碗机、双手取盘、转身收纳一气呵成。</span> <a href="https://www.figure.ai/news/helix-02" target="_blank" rel="noopener noreferrer">Helix 02 报告 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-4"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/21mBdGqjGKhKNDFaj8Km9o/511c689af0765c49efea64a6f1c3b64d/W-WOUT_HAND_SENSING_Bottle_2.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/21mBdGqjGKhKNDFaj8Km9o/511c689af0765c49efea64a6f1c3b64d/W-WOUT_HAND_SENSING_Bottle_2.mp4" aria-expanded="false" aria-controls="screen-4"><span class="playMark" aria-hidden="true">▶</span><span>2026.01 · 瓶子操作：开启 vs. 关闭手部传感对照</span></a><div class="screen" id="screen-4" hidden></div><figcaption><span>直观展示掌心相机与指尖触觉在遮挡和接触阶段的独立作用。</span> <a href="https://www.figure.ai/news/helix-02" target="_blank" rel="noopener noreferrer">Helix 02 报告 ↗</a></figcaption></figure>
 </div>
 <div class="refs researchSources"><a href="https://www.figure.ai/news/helix-02" target="_blank" rel="noopener noreferrer">Figure · Helix 02 技术报告 ↗</a></div>
 </article>
 
-<article class="techBlock finding" id="research-3" aria-label="Helix 2.5：30 户陌生真实住宅严格盲测">
-<span class="anchorAlias" id="research-3-event"></span><span class="anchorAlias" id="ch-P-fig-hel25"></span>
-<span class="techTag">模型架构三 · 2026.09 · 人类预训练与陌生住宅盲测</span>
-<h3>Helix 2.5：30 户陌生湾区住宅零样本盲测，整项成功率 9% → 56%</h3>
-<p>家庭泛化最容易被“精心挑选的一段演示”误导。<strong>Helix 2.5</strong> 设立了一套颇具说服力的严格盲测协议：把收拾玩具、叠毛巾、整理床铺搬进湾区 <strong>30 户真实陌生住宅</strong>，每项任务固定同一检查点且进屋后零权重更新，采用全有或全无的严格判据（例如地面散落玩具必须全部收进篮才算成功）。在固定模型架构与下游数据的控制变量对照中，加入大规模 <strong>Index 人类交互数据预训练</strong>后，三类家务的零样本整项盲评成功率由从头训练的 <strong>9% 跃升至 56%</strong>——既验证了预训练对跨环境泛化的硬增益，也坦诚暴露了距离家庭商用仍有逾四成未完成空间。</p>
-<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/research-media/hardware/fig-2-0.webp" alt="Helix 2.5 图 1：30 户未见住宅盲测中，从头训练（9%）与加入 Index 人类数据预训练（56%）的任务成功率对照。"><figcaption>Helix 2.5 图 1：严格固定下游数据与检查点，量化 Index 人类数据预训练在 30 户陌生住宅中带来的零样本成功率跃迁。 <a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization" target="_blank" rel="noopener noreferrer">盲测报告 ↗</a></figcaption></figure>
+<article class="techBlock" id="era-2026-bmw2" aria-label="2026年2月至6月：BMW官方复核与Figure 03进驻Hall 52">
+<span class="anchorAlias" id="ch-K78"></span><span class="anchorAlias" id="ch-P-fig-bmw03"></span>
+<span class="techTag">2026.02.27 → 2026.06.30 · 客户背书与产线工序升级</span>
+<h3>BMW 官方独立复核 9 万件成绩；Figure 03 重返 Hall 52 做移动物流排序</h3>
+<p><strong>2026 年 2 月 27 日</strong>，BMW 集团官方发布回顾，独立确认 Figure 02 在 Spartanburg 工厂 10 个月运行约 1,250 小时、行走约 120 万步、搬运超 9 万件钣金并支持逾 3 万辆 X3 相关工序（同时披露其德国工厂新试点选用的是 Hexagon AEON）。四个月后的 <strong>6 月 30 日</strong>，<strong>Figure 03 × Helix 02</strong> 进驻 Spartanburg Hall 52，任务从固定夹具上料升级为全身移动物流：配取零件并推拉万向轮料车。</p>
+<figure class="filmPanel" id="film-5"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/33JKTQMBo0UKCR26Q7yOkW/61957b991034ab0b99ca439f1b70dfb5/F03_x_BMW_MP4.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/33JKTQMBo0UKCR26Q7yOkW/61957b991034ab0b99ca439f1b70dfb5/F03_x_BMW_MP4.mp4" aria-expanded="false" aria-controls="screen-5"><span class="playMark" aria-hidden="true">▶</span><span>2026.06 · Figure 03 × Helix 02 在 BMW Hall 52 物流排序与推拉料车</span></a><div class="screen" id="screen-5" hidden></div><figcaption><span>工序从定点上料升级为全身走动、拉动料车与精细抓放协同。</span> <a href="https://www.figure.ai/news/f-03-at-bmw" target="_blank" rel="noopener noreferrer">发布页 ↗</a> · <a href="https://www.press.bmwgroup.com/global/article/detail/T0455864EN/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time" target="_blank" rel="noopener noreferrer">BMW 官方复核 ↗</a></figcaption></figure>
+</article>
+
+<article class="techBlock finding" id="research-3" aria-label="2026年9月：10万GPU合作与Helix 2.5 30户陌生住宅盲测">
+<span class="anchorAlias" id="ch-K36"></span><span class="anchorAlias" id="research-3-event"></span><span class="anchorAlias" id="ch-P-fig-hel25"></span>
+<span class="techTag">2026.09.03 → 2026.09.17 · 10 万 GPU 算力合作 &amp; 30 户住宅盲测</span>
+<h3>签下最多 10 万 GPU 算力合作；Helix 2.5 30 户陌生住宅零样本盲测 9% → 56%</h3>
+<p><strong>2026 年 9 月 3 日</strong>，Figure 宣布与 Nscale 签署最多 <strong>10 万块 GPU</strong> 的战略算力合作。两周后的 <strong>9 月 17 日</strong>，团队发布 <strong>Helix 2.5</strong> 严格家庭盲评：将收拾玩具、叠毛巾、铺床三项家务搬入湾区 <strong>30 户完全未见的真实住宅</strong>，固定检查点零权重更新，采用全有/全无的严苛整项判据。固定下游任务数据后，加入大规模 <strong>Index 人类交互预训练</strong>令整项成功率由从头训练的 <strong>9% 跃升至 56%</strong>。</p>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/research-media/hardware/fig-2-0.webp" alt="Helix 2.5 图 1：30 户未见住宅盲测中，从头训练（9%）与加入 Index 人类预训练（56%）的任务成功率对照。"><figcaption>Helix 2.5 图 1：严格固定下游数据与检查点，量化 Index 人类预训练在 30 户陌生住宅中的零样本硬增益。 <a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization" target="_blank" rel="noopener noreferrer">盲测报告 ↗</a> · <a href="https://www.figure.ai/news/figure-and-nscale-sign-strategic-partnership" target="_blank" rel="noopener noreferrer">10 万 GPU 合作 ↗</a></figcaption></figure>
 <div class="videoStrip">
-<figure class="filmPanel" id="film-6"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/3o0Slich33yfh6rGIrnfjU/34a724da8c10868d0e403d9d52b85c13/3_Task_Overview_91726A.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/3o0Slich33yfh6rGIrnfjU/34a724da8c10868d0e403d9d52b85c13/3_Task_Overview_91726A.mp4" aria-expanded="false" aria-controls="screen-6"><span class="playMark" aria-hidden="true">▶</span><span>30 户陌生住宅三项家务实录</span></a><div class="screen" id="screen-6" hidden></div><figcaption><span>使用住户真实家具与日常物品的零样本执行实录。</span> <a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
-<figure class="filmPanel" id="film-research-3-2"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/2QJpTc21jVGwJDgR7izDlQ/68a7d5871785f87a8edb28fc8cd83ad6/Chaotic_Reset_x3_91726B.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/2QJpTc21jVGwJDgR7izDlQ/68a7d5871785f87a8edb28fc8cd83ad6/Chaotic_Reset_x3_91726B.mp4" aria-expanded="false" aria-controls="screen-research-3-2"><span class="playMark" aria-hidden="true">▶</span><span>两轮盲测之间的随机打乱重置录像</span></a><div class="screen" id="screen-research-3-2" hidden></div><figcaption><span>展示评测如何打乱初始布局以检验真实鲁棒性。</span> <a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-6"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/3o0Slich33yfh6rGIrnfjU/34a724da8c10868d0e403d9d52b85c13/3_Task_Overview_91726A.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/3o0Slich33yfh6rGIrnfjU/34a724da8c10868d0e403d9d52b85c13/3_Task_Overview_91726A.mp4" aria-expanded="false" aria-controls="screen-6"><span class="playMark" aria-hidden="true">▶</span><span>2026.09 · Helix 2.5 在 30 户陌生住宅的三项家务实录</span></a><div class="screen" id="screen-6" hidden></div><figcaption><span>在真实住户家具与杂乱物品环境下零微调执行。</span> <a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-research-3-2"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/2QJpTc21jVGwJDgR7izDlQ/68a7d5871785f87a8edb28fc8cd83ad6/Chaotic_Reset_x3_91726B.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/2QJpTc21jVGwJDgR7izDlQ/68a7d5871785f87a8edb28fc8cd83ad6/Chaotic_Reset_x3_91726B.mp4" aria-expanded="false" aria-controls="screen-research-3-2"><span class="playMark" aria-hidden="true">▶</span><span>2026.09 · 两轮住宅测试之间的随机打乱重置录像</span></a><div class="screen" id="screen-research-3-2" hidden></div><figcaption><span>完整展示盲测团队如何随机重置物体位置，确保零样本初始条件真实。</span> <a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
 </div>
-<div class="refs researchSources"><a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization" target="_blank" rel="noopener noreferrer">Figure · Helix 2.5 30 户住宅盲评 ↗</a><a href="../discussion-scaling.html#homes">本站数据规模专题</a></div>
+</article>
+
+<article class="techBlock" id="era-2026-f04" aria-label="2026年9月30日至10月22日：F.02退役与F.04轮廓预告">
+<span class="anchorAlias" id="ch-P-fig-ret"></span><span class="anchorAlias" id="ch-P-fig-04"></span>
+<span class="techTag">2026.09.30 → 2026.10.22 · 机队代际切换</span>
+<h3>果断退役大部分 F.02 机队，全员会亮出 Figure 04 轮廓与第四代手部重写</h3>
+<p><strong>2026 年 9 月 30 日</strong>，Figure 宣布退役大部分 F.02（仅总部留存少量纪念样机），理由非常务实：随着 F.03 机队扩大，维护旧机和拆解专有执行器会分散 F.04 研发精力。三周后的 <strong>10 月 22 日</strong>，Brett Adcock 在全员会上将 F.01–F.04 四代同框展示，并指出第四代核心发力点依然是<strong>复现人类指尖接触点的灵巧手重写</strong>。</p>
+<div class="videoStrip">
+<figure class="filmPanel" id="film-8"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/1mgDpkoLsg6lFsfPo6fvWN/564ac7fa3001d83e52b75fe9f567a238/FILM.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/1mgDpkoLsg6lFsfPo6fvWN/564ac7fa3001d83e52b75fe9f567a238/FILM.mp4" aria-expanded="false" aria-controls="screen-8"><span class="playMark" aria-hidden="true">▶</span><span>2026.09 · Figure 02 退役纪录片</span></a><div class="screen" id="screen-8" hidden></div><figcaption><span>回顾 F.02 从发布、BMW 9 万件上料到退出一线维护的完整生命周期。</span> <a href="https://www.figure.ai/news/f-02-decommission" target="_blank" rel="noopener noreferrer">退役公告 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-9"><a class="playFilm" href="https://x.com/adcock_brett/status/2113291696725516506" data-kind="video" data-stream="https://video.twimg.com/amplify_video/2113288608526544896/vid/avc1/1280x720/imU_HNdqjYzAsiS_.mp4?tag=29#t=660" aria-expanded="false" aria-controls="screen-9"><span class="playMark" aria-hidden="true">▶</span><span>2026.10 · 全员会原片（约第 11 分钟四代同框与 F.04 轮廓）</span></a><div class="screen" id="screen-9" hidden></div><figcaption><span>Brett Adcock 逐代回顾结构演进并阐述 F.04 手部接触目标。</span> <a href="https://x.com/adcock_brett/status/2113291696725516506" target="_blank" rel="noopener noreferrer">原帖 ↗</a></figcaption></figure>
+</div>
 </article>
 </section>
 
 <section class="dossierSection" id="evidence">
-<span class="anchorAlias" id="ch-K35"></span><span class="anchorAlias" id="ch-K78"></span><span class="anchorAlias" id="ch-P-fig-bmw03"></span>
-<h2>三、工厂实战：BMW 两代试点到底跑出了什么？</h2>
-<p class="sectionLead">在所有人形机器人公司中，Figure 拥有迄今最扎实的<strong>第三方工业客户复核记录</strong>：2026 年 2 月，BMW 集团官方发布回顾，确认 Figure 02 在美国 Spartanburg 工厂十个月内累计运行约 <strong>1,250 小时</strong>、走约 120 万步、精准取放<strong>超过 90,000 件</strong>焊装钣金件，参与支持逾 30,000 辆 BMW X3 的生产。2026 年 6 月，<strong>Figure 03 × Helix 02</strong> 重返 Spartanburg 工厂 Hall 52，任务也从定点上料升级为配件排序与拉动万向轮料车。</p>
-<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/bmw.webp" alt="Figure 02 在 BMW 美国工厂焊装工位抓取并上料钣金件。"><figcaption>Figure 02 在 BMW Spartanburg 工厂焊装工位作业现场：从料架取下钣金件并精准送入高公差焊接夹具。 <a href="https://www.figure.ai/news/production-at-bmw" target="_blank" rel="noopener noreferrer">Figure 生产回顾 ↗</a> · <a href="https://www.press.bmwgroup.com/global/article/detail/T0455864EN/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time" target="_blank" rel="noopener noreferrer">BMW 官方复核 ↗</a></figcaption></figure>
-<div class="videoStrip">
-<figure class="filmPanel" id="film-0"><a class="playFilm" href="https://www.figure.ai/news/production-at-bmw" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/2fhO8Txwv7qK3hSxtyANqe/e6b814d2e72dcb12d4d9219b4d672247/BMW_Clip_Wide.mp4" aria-expanded="false" aria-controls="screen-0"><span class="playMark" aria-hidden="true">▶</span><span>Figure 02 在 BMW 产线钣金上料实录</span></a><div class="screen" id="screen-0" hidden></div><figcaption><span>十个月累计超 9 万件钣金上料工序原片。</span> <a href="https://www.figure.ai/news/production-at-bmw" target="_blank" rel="noopener noreferrer">原片 ↗</a></figcaption></figure>
-<figure class="filmPanel" id="film-5"><a class="playFilm" href="https://videos.ctfassets.net/qx5k8y1u9drj/33JKTQMBo0UKCR26Q7yOkW/61957b991034ab0b99ca439f1b70dfb5/F03_x_BMW_MP4.mp4" data-kind="video" data-stream="https://videos.ctfassets.net/qx5k8y1u9drj/33JKTQMBo0UKCR26Q7yOkW/61957b991034ab0b99ca439f1b70dfb5/F03_x_BMW_MP4.mp4" aria-expanded="false" aria-controls="screen-5"><span class="playMark" aria-hidden="true">▶</span><span>Figure 03 × Helix 02 在 BMW 物流排序与推拉料车</span></a><div class="screen" id="screen-5" hidden></div><figcaption><span>2026-06 工序从定点夹具上料升级为全身移动配料。</span> <a href="https://www.figure.ai/news/f-03-at-bmw" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
-</div>
+<span class="anchorAlias" id="synthesis"></span>
+<h2>五、已验证实证、开放边界与全球人形坐标</h2>
 <div class="evidenceSplit">
 <div class="evidenceBox verified">
 <h3>已验证的硬实证</h3>
 <ul>
 <li><strong>客户背书的工业作业量</strong>：BMW 独立确认 90,000+ 件钣金搬运与 1,250 小时运行，打破人形机器人“只拍宣传片不下厂”的质疑。</li>
-<li><strong>全栈快速闭环能力</strong>：从发现视野遮挡到把掌心相机与触觉做进 F.03 再部署回 BMW Hall 52，软硬件迭代周期压缩在一年内。</li>
-<li><strong>严格家庭盲评方法论</strong>：Helix 2.5 30 户陌生住宅整项计分（9% → 56%）建立了业内少见的诚实分母。</li>
+<li><strong>软硬件高速协同闭环</strong>：从发现 F.02 视野遮挡到把掌心相机与指尖触觉做进 F.03 并部署回 BMW Hall 52，迭代周期压缩在一年内。</li>
+<li><strong>诚实的家庭盲评方法论</strong>：Helix 2.5 30 户陌生住宅全有/全无整项计分（9% → 56%）建立了业内少见的透明分母。</li>
 </ul>
 </div>
 <div class="evidenceBox open">
 <h3>尚未公开 / 待验证边界</h3>
 <ul>
-<li><strong>真实接管率与单位件成本</strong>：37 秒装载节拍与每班零接管是目标值；实际平均每小时约 72 件与理论 97 件之间的等待、停机与人工复位工时尚未逐班公开。</li>
-<li><strong>扩单与跨客户复制</strong>：BMW 2026 年德国工厂新试点选用的是 Hexagon AEON 而非 Figure；Figure 03 尚缺累计班次与多客户复购披露。</li>
-<li><strong>跨代策略迁移损耗</strong>：F.02 退役后，原有数据与策略有多少可无损迁移至换装掌心相机与新执行器的 F.03／F.04 尚未披露。</li>
+<li><strong>真实接管率与单位件成本</strong>：37 秒装载节拍与每班零接管是目标值；实际约 72 件/小时与理论 97 件/小时之间的停机、等待与人工复位工时尚未逐班公开。</li>
+<li><strong>扩单与多客户复制</strong>：BMW 2026 年德国工厂新试点选用 Hexagon AEON；F.03 尚缺累计班次与多客户商业复购披露。</li>
+<li><strong>跨代策略迁移损耗</strong>：F.02 退役后，原有数据与策略有多少能无损迁移至换装掌心相机与新执行器的 F.03／F.04 尚未公布。</li>
 </ul>
 </div>
 </div>
-</section>
 
-<section class="dossierSection" id="positioning">
-<span class="anchorAlias" id="synthesis"></span>
-<h2>四、行业坐标：Figure 在全球人形阵营中的位置</h2>
-<p class="sectionLead">在全球全栈人形与具身整机阵营中，Figure 的战略打法最值得与 <strong>Tesla Optimus</strong>、<strong>1X</strong> 及中国代表 <strong>智元 / 宇树</strong> 横向对读：</p>
 <div class="reportTable" tabindex="0" role="region" aria-label="Figure 与全球头部整机公司战略对照">
 <table>
 <thead><tr><th scope="col">对比维度</th><th scope="col">Figure</th><th scope="col">Tesla Optimus</th><th scope="col">1X（NEO）</th><th scope="col">智元 AGIBOT / 宇树 Unitree</th></tr></thead>
 <tbody>
-<tr><th scope="row">核心打法</th><td>全栈自研硬件 + Helix 双系统模型，先切汽车工业再冲家庭</td><td>依托车企制造供应链与海量内部工厂场景自循环（Fremont 产线）</td><td>轻量化绳驱直奔家庭消费级，用远程专家协助（Expert Mode）兜底</td><td>宇树以高性价比量产本体 + 开源工具领跑全球科研；智元覆盖全栈数据（AgiBot World）、WAM 与门店 24 小时试点</td></tr>
-<tr><th scope="row">控制与模型栈</th><td>快慢双系统 VLA + System 0 全身运控 + 掌心视觉触觉</td><td>端到端视觉闭环操作 + 关节自标定（高度闭源）</td><td>视频世界模型 1XWM + 逆动力学反推动作</td><td>宇树 UnifoLM 开源双模式；智元 Genie Envisioner（GE-Act / GE-Sim）与 GO-3</td></tr>
-<tr><th scope="row">最强实证点</th><td>BMW 客户官方复核 9 万件钣金 + 30 户陌生住宅盲测</td><td>集团级资本支出与量产制造工程体系</td><td>首个公开消费级预订（$20,000）与透明展示 1XWM 抽纸失败案例</td><td>宇树科创板 IPO 与全球最大第三方开发者装机量；智元 6 台便利店 24 小时 1,730 项任务试验</td></tr>
+<tr><th scope="row">核心打法</th><td>全栈自研硬件 + Helix 双系统模型，先切汽车工业再冲家庭</td><td>依托车企制造供应链与海量内部工厂场景自循环（Fremont 产线）</td><td>轻量化绳驱直奔家庭消费级，用远程专家协助（Expert Mode）兜底</td><td>宇树以高性价比量产本体 + 开源工具领跑科研；智元覆盖数据、WAM 与门店 24 小时试点</td></tr>
+<tr><th scope="row">控制与模型栈</th><td>快慢双系统 VLA + System 0 全身运控 + 掌心视觉触觉</td><td>端到端视觉闭环操作 + 关节自标定（高度闭源）</td><td>视频世界模型 1XWM + 逆动力学反推动作</td><td>宇树 UnifoLM 开源双模式；智元 Genie Envisioner 与 GO-3</td></tr>
+<tr><th scope="row">最强实证点</th><td>BMW 客户官方复核 9 万件钣金 + 30 户陌生住宅盲测（56%）</td><td>集团级资本支出与量产制造工程体系</td><td>首个公开消费级预订（$20,000）与透明展示 1XWM 抽纸失败</td><td>宇树科创板 IPO 与全球最大科研装机量；智元便利店 24 小时 1,730 项任务</td></tr>
 </tbody>
 </table>
 </div>
 <div class="reportRefs"><a href="tes.html">对比档案 · Tesla</a> · <a href="one.html">对比档案 · 1X</a> · <a href="agi.html">对比档案 · 智元</a> · <a href="unit.html">对比档案 · 宇树</a> · <a href="../discussion-companies.html#figure">整机部署与单位作业成本分析</a></div>
 </section>
 
-<section class="dossierSection" id="history">
-<span class="anchorAlias" id="ch-K47"></span><span class="anchorAlias" id="ch-K48"></span>
-<h2>五、精简大事记与原始出处</h2>
-<details class="milestoneDetails" open>
-<summary>展开／收起关键里程碑（2022–2026，按时间排列）</summary>
-<ol class="milestoneList">
-<li><time datetime="2022">2022</time><div><strong>公司创立</strong>：Brett Adcock 创立 Figure 并发布《Master Plan》，招揽 Jerry Pratt（IHMC）与 Gabe Nelson（Boston Dynamics / Google），锁定以人形形态进入现有工厂与物流环境。<a href="https://www.figure.ai/master-plan" target="_blank" rel="noopener noreferrer">Master Plan ↗</a></div></li>
-<li id="ch-M-fig-seriesa"><time datetime="2023-05-24">2023-05-24</time><div><strong>完成 7,000 万美元 A 轮融资</strong>（Parkway 领投），启动首代人形样机研发。<a href="https://techcrunch.com/2023/05/24/2546360/" target="_blank" rel="noopener noreferrer">TechCrunch ↗</a></div></li>
-<li id="ch-M-fig-bmwagreement"><time datetime="2024-01">2024-01</time><div><strong>与 BMW 达成美国工厂商业合作协议</strong>，切入 Spartanburg 汽车产线试点。<a href="https://research.contrary.com/report/figure" target="_blank" rel="noopener noreferrer">资料 ↗</a></div></li>
-<li id="ch-M-fig-seriesb"><time datetime="2024-02">2024-02</time><div><strong>完成 6.75 亿美元 B 轮融资</strong>，估值升至 26 亿美元。<a href="https://research.contrary.com/report/figure" target="_blank" rel="noopener noreferrer">资料 ↗</a></div></li>
-<li><time datetime="2024-03-13">2024-03-13</time><div><strong>Figure 01 桌面递苹果演示</strong>：接入 OpenAI 视觉语言模型，完成口头请求理解与抓取递交。<a href="https://www.youtube.com/watch?v=Sq1QZB5baNw" target="_blank" rel="noopener noreferrer">原片 ↗</a></div></li>
-<li><time datetime="2024-08-06">2024-08-06</time><div><strong>发布 Figure 02</strong>：线束全内藏、6 路相机、16 自由度第四代灵巧手、算力提升至前代 3 倍。<a href="https://www.prnewswire.com/news-releases/figure-unveils-figure-02-its-second-generation-humanoid-setting-new-standards-in-ai-and-robotics-302214889.html" target="_blank" rel="noopener noreferrer">发布稿 ↗</a></div></li>
-<li><time datetime="2025-02-20">2025-02-20</time><div><strong>发布 Helix 1.0</strong>：自研快慢双系统 VLA（7–9 Hz VLM + 200 Hz 快控制），双机同权重协作整理未见物品。<a href="https://www.figure.ai/news/helix" target="_blank" rel="noopener noreferrer">Helix ↗</a></div></li>
-<li id="ch-K34"><time datetime="2025-09-16">2025-09-16</time><div><strong>公布 C 轮承诺资本超 10 亿美元</strong>，投后估值达 390 亿美元，投入 BotQ 制造产能与模型扩张。<a href="https://www.figure.ai/news/series-c" target="_blank" rel="noopener noreferrer">C 轮公告 ↗</a></div></li>
-<li><time datetime="2025-10-09">2025-10-09</time><div><strong>发布 Figure 03</strong>：掌心嵌入近景相机，换装柔顺指尖触觉传感器，面向规模化制造重新设计。<a href="https://www.figure.ai/news/introducing-figure-03" target="_blank" rel="noopener noreferrer">Figure 03 ↗</a></div></li>
-<li><time datetime="2025-11-19">2025-11-19</time><div><strong>发布 BMW 11 个月生产复盘</strong>：报告 F.02 累计上料超 9 万件钣金、运行超 1,250 小时；次年 2 月获 BMW 官方复核确认。<a href="https://www.figure.ai/news/production-at-bmw" target="_blank" rel="noopener noreferrer">Figure 报告 ↗</a> · <a href="https://www.press.bmwgroup.com/global/article/detail/T0455864EN/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-for-the-first-time" target="_blank" rel="noopener noreferrer">BMW 复核 ↗</a></div></li>
-<li><time datetime="2026-01-27">2026-01-27</time><div><strong>发布 Helix 02</strong>：加入 System 0 全身运控层与手部传感融合，完成 4 分钟无重置跨房间厨房整理。<a href="https://www.figure.ai/news/helix-02" target="_blank" rel="noopener noreferrer">Helix 02 ↗</a></div></li>
-<li><time datetime="2026-06-30">2026-06-30</time><div><strong>Figure 03 进驻 BMW Hall 52</strong>：由定点上料升级为物流配件排序与移动推拉料车。<a href="https://www.figure.ai/news/f-03-at-bmw" target="_blank" rel="noopener noreferrer">发布页 ↗</a></div></li>
-<li id="ch-K36"><time datetime="2026-09-03">2026-09-03</time><div><strong>与 Nscale 签署最多 10 万 GPU 算力合作</strong>，支撑下一代模型训练规模。<a href="https://www.figure.ai/news/figure-and-nscale-sign-strategic-partnership" target="_blank" rel="noopener noreferrer">公告 ↗</a></div></li>
-<li><time datetime="2026-09-17">2026-09-17</time><div><strong>发布 Helix 2.5 30 户住宅盲测</strong>：Index 人类数据预训练将陌生住宅严格整项成功率由 9% 提至 56%。<a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization" target="_blank" rel="noopener noreferrer">报告 ↗</a></div></li>
-<li><time datetime="2026-09-30">2026-09-30</time><div><strong>退役大部分 F.02 并预告 Figure 04（10-22）</strong>：集中资源推进 F.03 机队与第四代类人指尖灵巧手。<a href="https://www.figure.ai/news/f-02-decommission" target="_blank" rel="noopener noreferrer">F.02 退役 ↗</a> · <a href="https://x.com/adcock_brett/status/2113291696725516506" target="_blank" rel="noopener noreferrer">全员会 ↗</a></div></li>
-</ol>
-</details>
-</section>
-
-<nav class="moreLinks" aria-label="延伸阅读"><a target="_blank" rel="noopener noreferrer" href="https://www.figure.ai/">Figure 官网 ↗</a><a href="index.html">全部 73 家企业专题</a><a href="../discussion-companies.html#tech-matrix">技术栈全景矩阵</a></nav><footer class="foot">具身纪事　·　资料截至 2026 年 11 月 30 日</footer></main></body></html>
+<nav class="moreLinks" aria-label="延伸阅读"><a target="_blank" rel="noopener noreferrer" href="https://www.figure.ai/">Figure 官网 ↗</a><a href="index.html">全部 73 家企业专题</a><a href="../discussion-companies.html#tech-matrix">技术栈全景矩阵</a></nav>
+<footer class="foot">具身纪事　·　资料截至 2026 年 11 月 30 日</footer></main></body></html>

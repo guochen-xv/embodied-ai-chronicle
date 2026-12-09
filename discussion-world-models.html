@@ -4,6 +4,52 @@
 .reportStandalone .paperVideo{width:auto;max-width:100%;max-height:510px;aspect-ratio:auto;object-fit:contain}.reportStandalone .wmPair{align-items:start}.paperComparison{margin:18px 0}.paperComparison summary{font-size:15px}.paperComparison figure{margin-top:8px}.paperMux{display:grid;justify-items:start;gap:7px}.paperMux img{width:100%}.paperMux button{font:inherit;padding:5px 14px;color:#264f5c;border:1px solid #78928a;background:transparent;border-radius:4px;cursor:pointer}.paperMux video{width:100%}.paperMux [hidden]{display:none}
 .pillarLead{padding:10px 14px;border-left:3px solid #a5472c;background:#faf8f2;font-size:14px;line-height:1.75;margin:.8em 0 1.4em}
 .reportTable a{color:#28596c;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.wmAlignWrap{margin:20px -200px 28px;padding:8px 0;background:transparent;border:0;display:grid;grid-template-columns:284px 1fr 284px;align-items:center;gap:14px 18px}
+.wmAxisEnd{grid-column:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:600;color:#2b3630}
+.wmAxisEnd.top{grid-row:1}.wmAxisEnd.bot{grid-row:3}
+.wmAxisEnd img,.wmAxisSide img{width:280px;height:168px;object-fit:cover;border-radius:8px;border:1px solid #cfd3c9;box-shadow:0 2px 8px rgba(0,0,0,.08);background:#f4f3ec}
+.wmAxisSide{grid-row:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;font-size:13px;font-weight:600;color:#2b3630;line-height:1.35}
+.wmAxisSide.left{grid-column:1}.wmAxisSide.right{grid-column:3}
+.wmAlignPlane{grid-row:2;grid-column:2;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:8px 0}
+.wmAlignPlane::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:#6b7971;transform:translateX(-50%);pointer-events:none}
+.wmAlignPlane::after{content:"";position:absolute;top:50%;left:0;right:0;height:1.5px;background:#6b7971;transform:translateY(-50%);pointer-events:none}
+@media(max-width:1360px){.wmAlignWrap{margin:20px -60px 28px;grid-template-columns:210px 1fr 210px}.wmAxisEnd img,.wmAxisSide img{width:206px;height:124px}}
+@media(max-width:1000px){.wmAlignWrap{margin:18px 0 26px;grid-template-columns:1fr}.wmAxisEnd,.wmAxisSide,.wmAlignPlane{grid-column:1;grid-row:auto}.wmAlignPlane{grid-template-columns:1fr;gap:14px}.wmAlignPlane::before,.wmAlignPlane::after{display:none}}
+.wmAlignCard{position:relative;z-index:1;background:#fffdf7;border:1.5px solid #d5d4c8;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.wmAlignCard.c-wam{border-color:#a5472c}.wmAlignCard.c-phys{border-color:#2b5b49}.wmAlignCard.c-3d{border-color:#6c5e42}.wmAlignCard.c-jepa{border-color:#28596c}
+.wmAlignHead{padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.c-wam .wmAlignHead{background:#f9efe9}.c-phys .wmAlignHead{background:#ebf3ef}.c-3d .wmAlignHead{background:#f4f1e8}.c-jepa .wmAlignHead{background:#eaf1f4}
+.wmAlignHead a{font:700 14.5px Georgia,"Songti SC",serif;text-decoration:none}
+.c-wam .wmAlignHead a{color:#8f3820}.c-phys .wmAlignHead a{color:#21483a}.c-3d .wmAlignHead a{color:#52462f}.c-jepa .wmAlignHead a{color:#1e4656}
+.wmAlignBadge{font-size:11px;font-weight:600;color:#fff;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.c-wam .wmAlignBadge{background:#a5472c}.c-phys .wmAlignBadge{background:#2b5b49}.c-3d .wmAlignBadge{background:#6c5e42}.c-jepa .wmAlignBadge{background:#28596c}
+.wmAlignImg{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid #e4e4da;background:#f4f3ec}
+.wmAlignMeta{padding:9px 12px 11px}
+.wmAlignMeta p{margin:0 0 4px;font-size:12.5px;line-height:1.5;color:#3d4a43}
+.wmAlignMeta p:last-child{margin-bottom:0}
+.wmVsWrap{margin:16px 0 24px;display:grid;gap:12px}
+.wmVsColsHead{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;text-align:center;font:700 14.5px Georgia,"Songti SC",serif;gap:8px;padding:0 4px}
+.wmVsColsHead .vla{color:#1e4656}.wmVsColsHead .wam{color:#8f3820}.wmVsColsHead .mid{font-size:11.5px;color:#6a7870;font-family:-apple-system,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.wmVsRow{display:grid;grid-template-columns:1fr 64px 1fr;align-items:stretch;gap:8px}
+.wmVsBox{background:#fffdf7;border:1.5px solid #d5d4c8;border-radius:8px;padding:11px 14px;display:flex;flex-direction:column;gap:4px}
+.wmVsBox.vla{border-color:#9ab6c2;background:#f7fafb}.wmVsBox.wam{border-color:#d8a99a;background:#fcf7f5}
+.wmVsBox strong{font-size:13.5px;color:#1f2722;line-height:1.4}
+.wmVsBox.vla strong{color:#1e4656}.wmVsBox.wam strong{color:#8f3820}
+.wmVsTitle{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.wmMath{font:italic 14px/1.2 "STIX Two Math","Cambria Math",Georgia,serif;padding:2px 8px;border-radius:5px;background:rgba(255,255,255,.78);border:1px solid #d5dcd8;color:#1f2722;white-space:nowrap;letter-spacing:.02em}
+.wmMath .op{font-style:normal;margin:0 1px}.wmMath sub{font-style:italic;font-size:.72em;vertical-align:-.22em}
+.wmVsBox.vla .wmMath{border-color:#b8cdd6;color:#173a48}.wmVsBox.wam .wmMath{border-color:#e2bfb3;color:#7a2d18}
+.wmVsBox p{margin:0;font-size:12.5px;line-height:1.55;color:#3d4a43}
+.wmVsMid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.wmVsPill{width:34px;height:34px;border-radius:50%;background:#2b3630;color:#fffdf7;font:700 11.5px/34px Georgia,serif;letter-spacing:.04em}
+.wmVsDim{font-size:11px;font-weight:600;color:#4a5850;line-height:1.25}
+.wmVsMerge{background:#edf4f0;border:1.5px solid #2b5b49;border-radius:8px;padding:12px 16px;display:grid;gap:8px;margin-top:2px}
+.wmVsMergeHead{font:700 14px Georgia,"Songti SC",serif;color:#21483a}
+.wmVsMergeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wmVsMergeCard{background:#fffdf7;border:1px solid #b5cfc2;border-radius:6px;padding:9px 12px;font-size:12.5px;line-height:1.55;color:#35443c}
+.wmVsMergeCard strong{display:block;color:#21483a;margin-bottom:2px}
+@media(max-width:740px){.wmVsColsHead{display:none}.wmVsRow{grid-template-columns:1fr;gap:6px}.wmVsMid{flex-direction:row;padding:2px 0}.wmVsMergeGrid{grid-template-columns:1fr}}
+@media(max-width:780px){.wmAxisGridWrap{grid-template-columns:1fr}.wmAxisSide{flex-direction:row;justify-content:center}.wmAlignPlane{grid-template-columns:1fr;gap:14px}.wmAlignPlane::before,.wmAlignPlane::after{display:none}}
 </style><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head><body class="reportStandalone">
 <header class="top"><div class="navwrap"><a class="brand" href="index.html#timeline" data-home><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
@@ -11,65 +57,123 @@
 <main>
 <header><div class="topicMeta"><small>专题讨论 · 资料截至 2026 年 11 月 30 日</small><div class="topicLinks"><a href="companies/nv.html#history">NVIDIA 专题</a><a href="companies/giga.html">极佳视界企业专题</a><a href="discussion-rl.html">强化学习与自进化专题</a><a href="discussion-tactile.html">触觉专题</a></div></div>
 <h1>机器人怎样用世界模型？</h1>
-<p>过去两年里，“世界模型”成了具身智能里歧义最大的标签之一：有人指的是<strong>基于视频底座的像素级世界动作模型（WAM）</strong>，有人指的是<strong>只在抽象隐空间预测的 JEPA 架构</strong>，有人用来做<strong>可微物理动力学反传</strong>，还有人指的是<strong>可漫游三维空间重建</strong>。即便在机器人操作内部，它在训练前合成示范、训练期未来监督、执行期在线想象、闭环策略评测与想象内强化学习五个环节里，面对的瓶颈和检验标准也完全不同。本专题先厘清四类技术物种与 WAM／VLA 边界，再沿着 2023–2026 年的范式演进与三大核心争论逐一核对真机证据。</p>
-<nav class="reportToc" aria-label="专题目录"><a href="#uses">概念定界与总览</a><a href="#wm-wam">一、WAM 架构演进</a><a href="#wm-train">二、测试时要不要“画未来”？</a><a href="#wm-data">三、数据、评测与想象内 RL</a><a href="#supermimic">四、可微物理动力学</a><a href="#voices">五、传播史、资本与结论</a></nav></header>
+<p>过去两年里，“世界模型”成了具身智能里歧义最大的标签之一：有人指的是<strong>基于视频底座的像素级世界动作模型（WAM）</strong>，有人指的是<strong>只在抽象隐空间预测的 JEPA 架构</strong>，有人用来做<strong>可微物理动力学反传</strong>，还有人指的是<strong>可漫游三维空间重建</strong>。即便在机器人操作内部，它在训练前合成示范、训练期未来监督、执行期在线想象、闭环策略评测与想象内强化学习五个环节里，面对的瓶颈和检验标准也完全不同。本专题先厘清四类技术物种与 WAM／VLA 边界，再按<strong>“世界模型在机器人闭环中扮演什么角色”</strong>这一条主线组织正文，逐一核对真机证据。</p>
+<nav class="reportToc" aria-label="专题目录"><a href="#uses">概念定界与总览</a><a href="#wm-wam">一、直接做策略：WAM</a><a href="#wm-train">二、训练信号还是执行期规划器</a><a href="#wm-data">三、外部赋能：数据、评测与想象内 RL</a><a href="#supermimic">四、正交路径：可微动力学</a><a href="#verdict">五、结论与检验协议</a><a href="#voices">附录：传播史与资本格局</a></nav></header>
 
-<article id="uses"><h2>开篇定界：四种“世界模型”、WAM 与 VLA 之辩、五类用途</h2><section class="reportPart">
-<p>在讨论任何一篇世界模型论文前，必须先区分两个正交维度：<strong>第一，模型究竟在哪个表示空间里预测状态演化？第二，预测结果在机器人的研发与运行闭环中承担什么角色？</strong></p>
+<article id="uses"><h2>开篇定界：四种“世界模型”、WAM 与 VLA 之辩、七种接入方式</h2><section class="reportPart">
+<p>在讨论任何一篇世界模型论文前，必须先区分两个正交维度：<strong>第一，模型究竟在哪个表示空间里预测状态演化？第二，预测结果在机器人的研发与运行闭环中承担什么角色？</strong>第一个维度用下方象限图给技术物种定位；第二个维度是正文唯一的切分标准，见第 3 节的七种接入方式。</p>
 
 <h3 id="taxonomy">1. 四种“世界模型”的本质区分</h3>
-<p>同样挂着“世界模型”之名，以下四类技术路线在预测对象、物理约束与真机控制距离上截然不同：</p>
-<div class="reportTable" tabindex="0" role="region" aria-label="四种世界模型技术物种对照表"><table><thead><tr><th scope="col">技术物种</th><th scope="col">预测对象与核心机制</th><th scope="col">代表工作</th><th scope="col">优势与典型短板</th></tr></thead><tbody>
-<tr><th scope="row"><a href="#wm-wam">像素级视频模型与 WAM</a></th><td>在视频潜空间或像素空间预测未来帧，并与动作联合去噪或接逆动力学反推</td><td>UniPi、GR-1/2、UWM、WorldVLA、Genie Envisioner、DreamZero、LingBot-VA、Fast-WAM</td><td>直接继承互联网与人类第一视角视频的物理运动先验；短板是推理延迟高、接触细节易产生像素幻觉</td></tr>
-<tr><th scope="row"><a href="#trials">抽象隐空间模型（JEPA 等）</a></th><td>不重建冗余像素，只在编码器特征空间预测动作导致的语义与状态变化</td><td>I-JEPA、V-JEPA 2-AC、FLARE、Lumo-2</td><td>跳过高维像素重建开销，表征更紧贴控制需求；短板是缺乏直观可视化诊断，零样本规划仍依赖目标图像或显式搜索</td></tr>
-<tr><th scope="row"><a href="#supermimic">可微物理动力学模型</a></th><td>在机器人本体状态空间预测关节、触地与速度演化，并支持沿轨迹直接求导</td><td>Dreamer、SuperMimic、GigaBrain-WBC-0.5</td><td>吞吐量极高、梯度可沿多步物理轨迹反传，适合全身控制与高动态动作；短板是不直接处理开放场景语义与视觉泛化</td></tr>
-<tr><th scope="row"><a href="#voices">三维空间智能与场景生成</a></th><td>重建或生成可交互三维几何场景（网格、高斯溅射等），输出可漫游环境资产</td><td>World Labs Marble、SimFoundry</td><td>提供多视角几何一致的三维环境，可用于虚实迁移训练场；本身不是动作策略，仍需对接物理引擎与真机校准</td></tr>
-</tbody></table></div>
+<p>同样挂着“世界模型”之名，以下四类技术路线按“预测表示空间（横轴）× 真机控制距离（纵轴）”落在四个截然不同的象限：</p>
+<div class="wmAlignWrap" role="region" aria-label="四种世界模型二维象限图">
+<div class="wmAxisEnd top"><img src="assets/world-models/axis-eva.jpg" loading="lazy" alt="EVA"><span>↑ 直接入环控制</span></div>
+<div class="wmAxisSide left"><img src="assets/world-models/axis-minecraft.jpg" loading="lazy" alt="Minecraft"><span>← 像素 / 3D 外观</span></div>
+<div class="wmAlignPlane">
+<div class="wmAlignCard c-wam">
+<div class="wmAlignHead"><a href="#wm-wam">① 像素级视频与 WAM</a><span class="wmAlignBadge">视觉运动先验</span></div>
+<img class="wmAlignImg" src="assets/world-models/gr2.webp" loading="lazy" alt="像素级视频模型与 WAM 代表画面">
+<div class="wmAlignMeta"><p>UniPi、GR-1/2、UWM、DreamZero、Fast-WAM</p><p>联合预测未来帧与动作；善用无动作视频，短板是高延迟与接触幻觉。</p></div>
+</div>
+<div class="wmAlignCard c-phys">
+<div class="wmAlignHead"><a href="#supermimic">③ 可微物理动力学</a><span class="wmAlignBadge">梯度沿轨迹反传</span></div>
+<img class="wmAlignImg" src="assets/world-models/giga-wbc.webp" loading="lazy" alt="可微物理动力学与全身控制代表画面">
+<div class="wmAlignMeta"><p>Dreamer、SuperMimic、GigaBrain-WBC-0.5</p><p>在本体状态空间预测并直接求导；吞吐极高，不处理开放视觉语义。</p></div>
+</div>
+<div class="wmAlignCard c-3d">
+<div class="wmAlignHead"><a href="#wm-eval">④ 三维空间智能与场景生成</a><span class="wmAlignBadge">可漫游 3D 资产</span></div>
+<img class="wmAlignImg" src="assets/simulation-media/real2sim/r2w-fig.webp" loading="lazy" alt="三维空间智能与实景重建代表画面">
+<div class="wmAlignMeta"><p>World Labs Marble、SimFoundry</p><p>生成多视角一致的三维训练场；本身不是策略，需对接物理校准。</p></div>
+</div>
+<div class="wmAlignCard c-jepa">
+<div class="wmAlignHead"><a href="#trials">② 抽象隐空间（JEPA 等）</a><span class="wmAlignBadge">跳过像素重建</span></div>
+<img class="wmAlignImg" src="assets/world-models/ijepa.webp" loading="lazy" alt="抽象隐空间 JEPA 代表画面">
+<div class="wmAlignMeta"><p>I-JEPA、V-JEPA 2-AC、FLARE、Lumo-2</p><p>在编码器特征空间预测状态变化；省去像素开销，缺乏直观诊断。</p></div>
+</div>
+</div>
+<div class="wmAxisSide right"><img src="assets/world-models/axis-matrix.jpg" loading="lazy" alt="The Matrix"><span>抽象特征 / 动力学 →</span></div>
+<div class="wmAxisEnd bot"><span>↓ 离线训练场与推演</span><img src="assets/world-models/axis-gta6.jpg" loading="lazy" alt="GTA VI"></div>
+</div>
+<p class="note">象限只标出技术物种，不对应章节：同一物种可以扮演不同角色。①中的视频模型可以直接输出动作（第一章），也可以只在训练期提供监督（2.1），还可以充当评测环境（3.2）；②中的 JEPA 与①中的像素子目标都在执行期参与决策，因此同在 2.2；④本身不是策略，在正文中以评测环境的角色出现（3.2 的 SimFoundry），其概念与资本叙事见附录。</p>
 
 <h3 id="wam-vs-vla">2. WAM 与 VLA 的核心范式分歧</h3>
 <p>2025–2026 年机器人操作领域最集中的架构争论，是从静态图文大模型出发的 <strong>VLA（视觉—语言—动作模型）</strong> 与从视频生成模型出发的 <strong>WAM（世界动作模型）</strong> 之间的路线之争：</p>
-<div class="reportTable" tabindex="0" role="region" aria-label="WAM 与 VLA 架构对照表"><table><thead><tr><th scope="col">比较维度</th><th scope="col">主流 VLA 路线（视觉—语言—动作）</th><th scope="col">WAM 路线（世界动作模型）</th></tr></thead><tbody>
-<tr><th scope="row">预训练底座与先验</th><td>多模态大语言模型（静态图文对齐），擅长指令理解、物体识别与常识推理</td><td>视频扩散或自回归视频底座（时空帧预测），天然包含三维连续运动、遮挡与物理因果先验</td></tr>
-<tr><th scope="row">无动作视频的利用率</th><td>难以直接利用海量无动作标注的人类与互联网视频，高度依赖带关节标签的机器人遥操</td><td>可通过设置独立模态噪声步、视频共训或统一词表，直接吸收互联网视频与人类第一视角录像</td></tr>
-<tr><th scope="row">长程与跨本体迁移</th><td>跨形态或未见视角下容易过拟合表层外观，需大量目标机微调数据</td><td>利用未来状态预测约束视觉动力学，在跨本体迁移与复杂形变操作中展现出更高的数据效率</td></tr>
-<tr><th scope="row">部署延迟与误差风险</th><td>单次前向直接输出动作块，延迟通常在数十毫秒级，易于高频闭环</td><td>若测试时显式生成未来视频，延迟常升至数百毫秒乃至数秒，且视频预测误差会直接传递到下游动作</td></tr>
-<tr><th scope="row">2026 年融合趋势</th><td colspan="2">两条路线正迅速合流：一端在 VLA 中加入未来特征监督或异步视觉子目标（FLARE、π₀.₇）；另一端在 WAM 中剥离测试时视频渲染、只保留训练期视频目标（Fast-WAM、GigaWorld-Policy-0.5、星海图 G0.7 快速路径）。</td></tr>
-</tbody></table></div>
+<div class="wmVsWrap" role="region" aria-label="VLA 与 WAM 三层本质分歧对照">
+<div class="wmVsColsHead"><span class="vla">VLA（视觉—语言—动作）</span><span class="mid">本质分歧</span><span class="wam">WAM（世界动作模型）</span></div>
 
-<h3>3. 按使用环节划分的五类用途与评价指标</h3>
-<p>比较任何一篇世界模型论文前，先核对三个问题：<strong>预测什么、在哪个阶段使用、以及用什么实验口径衡量收益</strong>。下表汇总 2023–2026 年七种典型接入方式，点击路线名可直接跳到对应章节。</p>
-<div class="reportTable" tabindex="0" role="region" aria-label="使用预测的模块对照表"><table><thead><tr><th scope="col">使用预测的模块</th><th scope="col">输入 → 预测量</th><th scope="col">使用阶段</th><th scope="col">评价指标</th></tr></thead><tbody>
-<tr><th scope="row"><a href="#wm-wam">动作生成（WAM）· UWM / WorldVLA / DreamZero / LingBot-VA</a></th><td>观测与指令 → 未来视频与动作联合分布，或先画后反推</td><td>真机执行回路</td><td>固定采样预算后的零样本／跨本体成功率与闭环频率</td></tr>
-<tr><th scope="row"><a href="#wm-train">训练期未来监督 · FLARE / DiT4DiT / Fast-WAM / GigaWorld-Policy</a></th><td>当前观测 → 未来视觉特征或潜帧</td><td>训练时作为辅助目标，部署只解码动作</td><td>固定示范、去掉视频共训的消融增益与实测推理延迟</td></tr>
-<tr><th scope="row"><a href="#wm-online">在线规划与视觉子目标 · V-JEPA 2-AC / Cosmos Policy / π₀.₇ / G0.7</a></th><td>候选动作或子任务 → 未来表征、期望子目标图与任务价值</td><td>真机每轮决策前或异步规划层</td><td>同模型快慢路径／有图无图对照、单次决策耗时与单位时间吞吐</td></tr>
-<tr><th scope="row"><a href="#wm-data">训练前数据增广 · DreamGen / GigaWorld-0 / VAG</a></th><td>指令与首帧 → 操作视频，再补或同步生成配对动作</td><td>训练前数据管线</td><td>同等真机数据下新增的可执行任务与外观／位姿泛化</td></tr>
-<tr><th scope="row"><a href="#wm-eval">闭环策略评测 · EVE / Ctrl-World / DreamDojo / GigaWorld-1 / Cosmos 3</a></th><td>待测策略的动作 → 下一次多视角观测</td><td>上线前闭环试跑</td><td>模拟与真机的策略排序一致性及逐任务校准偏差</td></tr>
-<tr><th scope="row"><a href="#wm-rl">想象中强化学习 · WMPO / Psi-W0</a></th><td>策略探索动作 → 想象轨迹与成败反馈</td><td>离线或在线策略优化</td><td>同数据预算下的真机提升，以及接触幻觉与奖励作弊率</td></tr>
-<tr><th scope="row"><a href="#supermimic">可微动力学训练 · SuperMimic / GigaBrain-WBC-0.5</a></th><td>身体状态与动作 → 后续本体状态与运动分布</td><td>沿可微轨迹反传更新策略或在线纠偏</td><td>达到指定回报的计算量、动作覆盖率与真机迁移表现</td></tr>
+<div class="wmVsRow">
+<div class="wmVsBox vla"><div class="wmVsTitle"><strong>条件反应映射</strong><span class="wmMath" aria-label="p(a_t | o_t, l)">p<span class="op">(</span>a<sub>t</sub> <span class="op">|</span> o<sub>t</sub><span class="op">,</span> l<span class="op">)</span></span></div><p>看图直接猜“示范者此刻会怎么动”，无需显式理解动作引发的物理后果；同分布下极快，但遇扰动缺乏内在物理校验。</p></div>
+<div class="wmVsMid"><span class="wmVsPill">VS</span><span class="wmVsDim">建模对象</span></div>
+<div class="wmVsBox wam"><div class="wmVsTitle"><strong>因果状态演化</strong><span class="wmMath" aria-label="p(o_{t+1}, a_t | o_t, l)">p<span class="op">(</span>o<sub>t+1</sub><span class="op">,</span> a<sub>t</sub> <span class="op">|</span> o<sub>t</sub><span class="op">,</span> l<span class="op">)</span></span></div><p>把动作锚定在“动作引起的世界变化”上；动作不再是孤立关节数字，而是驱动物理状态转移的因果干预。</p></div>
+</div>
+
+<div class="wmVsRow">
+<div class="wmVsBox vla"><strong>稀缺的人类动作意图</strong><p>只能靠带关节标签的遥操作间接摸索物理规律，监督信号强绑定特定本体，难以直接消化海量无动作视频。</p></div>
+<div class="wmVsMid"><span class="wmVsPill">VS</span><span class="wmVsDim">监督来源</span></div>
+<div class="wmVsBox wam"><strong>无限的物理世界演化本身</strong><p>下一帧画面本身就在持续监督重力、碰撞与形变规律；天然吸收互联网与第一视角无动作视频，只是这一本质的副产品。</p></div>
+</div>
+
+<div class="wmVsRow">
+<div class="wmVsBox vla"><strong>训练期权重压缩（System 1）</strong><p>把物理直觉压进单次前向传播，延迟仅数十毫秒、易于高频闭环，但难以在测试时展开反事实推理。</p></div>
+<div class="wmVsMid"><span class="wmVsPill">VS</span><span class="wmVsDim">算力分配</span></div>
+<div class="wmVsBox wam"><strong>测试时推演接口（System 2）</strong><p>天然支持在内部推演候选后果再筛选动作；代价是显式画未来耗时升至百毫秒至秒级，且接触细节易出像素幻觉。</p></div>
+</div>
+
+<div class="wmVsMerge">
+<div class="wmVsMergeHead">↓ 2026 年合流本质：架构标签正在消融，真正的分水岭收敛为两道工程问题</div>
+<div class="wmVsMergeGrid">
+<div class="wmVsMergeCard"><strong>① 表征是否受物理演化约束？</strong>训练期用未来特征或视频预测作监督，部署期剥离像素渲染以保留低延迟（FLARE、Fast-WAM、GigaWorld-Policy-0.5）。</div>
+<div class="wmVsMergeCard"><strong>② 推理期是否按不确定性分配算力？</strong>高频常规动作走百毫秒直觉路径，仅在复杂指令或遮挡时触发视觉子目标或视频规划（π₀.₇、GigaBrain-0.7、星海图 G0.7）。</div>
+</div>
+</div>
+</div>
+
+<h3 id="roles">3. 七种接入方式：正文的切分标准</h3>
+<p>比较任何一篇世界模型论文前，先核对三个问题：<strong>预测什么、在哪个阶段使用、以及用什么实验口径衡量收益</strong>。下表按世界模型在机器人闭环中承担的角色，汇总 2023–2026 年七种典型接入方式；每一行对应正文一节，点击路线名可直接跳转。</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="使用预测的模块对照表"><table><thead><tr><th scope="col">正文</th><th scope="col">使用预测的模块</th><th scope="col">输入 → 预测量</th><th scope="col">使用阶段</th><th scope="col">评价指标</th></tr></thead><tbody>
+<tr><td>第一章</td><th scope="row"><a href="#wm-wam">动作生成（WAM）· UWM / Motus / DreamZero / LingBot-VA</a></th><td>观测与指令 → 未来视频与动作联合分布，或先画后反推</td><td>真机执行回路</td><td>固定采样预算后的零样本／跨本体成功率与闭环频率</td></tr>
+<tr><td>2.1</td><th scope="row"><a href="#wm-train">训练期未来监督 · FLARE / DiT4DiT / Fast-WAM / GigaWorld-Policy</a></th><td>当前观测 → 未来视觉特征或潜帧</td><td>训练时作为辅助目标，部署只解码动作</td><td>固定示范、去掉视频共训的消融增益与实测推理延迟</td></tr>
+<tr><td>2.2</td><th scope="row"><a href="#wm-online">在线规划与视觉子目标 · V-JEPA 2-AC / Cosmos Policy / π₀.₇ / G0.7</a></th><td>候选动作或子任务 → 未来表征、期望子目标图与任务价值</td><td>真机每轮决策前或异步规划层</td><td>同模型快慢路径／有图无图对照、单次决策耗时与单位时间吞吐</td></tr>
+<tr><td>3.1</td><th scope="row"><a href="#wm-data">训练前数据增广 · DreamGen / GigaWorld-0 / VAG</a></th><td>指令与首帧 → 操作视频，再补或同步生成配对动作</td><td>训练前数据管线</td><td>同等真机数据下新增的可执行任务与外观／位姿泛化</td></tr>
+<tr><td>3.2</td><th scope="row"><a href="#wm-eval">闭环策略评测 · EVE / Ctrl-World / DreamDojo / GigaWorld-1 / Cosmos 3</a></th><td>待测策略的动作 → 下一次多视角观测</td><td>上线前闭环试跑</td><td>模拟与真机的策略排序一致性及逐任务校准偏差</td></tr>
+<tr><td>3.3</td><th scope="row"><a href="#wm-rl">想象中强化学习 · WMPO / Psi-W0</a></th><td>策略探索动作 → 想象轨迹与成败反馈</td><td>离线或在线策略优化</td><td>同数据预算下的真机提升，以及接触幻觉与奖励作弊率</td></tr>
+<tr><td>第四章</td><th scope="row"><a href="#supermimic">可微动力学训练 · SuperMimic / GigaBrain-WBC-0.5</a></th><td>身体状态与动作 → 后续本体状态与运动分布</td><td>沿可微轨迹反传更新策略或在线纠偏</td><td>达到指定回报的计算量、动作覆盖率与真机迁移表现</td></tr>
 </tbody></table></div>
+<p class="note">表中前六行严格按闭环角色划分：第一章是世界模型本身就是策略；第二章是世界模型参与策略，但预测只出现在训练期（2.1）或执行期（2.2）；第三章是世界模型不出动作，只给外部策略当数据工厂、考场与练功房。第七行是唯一的例外：可微动力学按表示空间单列，因为 SuperMimic（在模型内训练策略）与 GigaBrain-WBC-0.5（部署期在线纠偏）按角色本应分属 3.3 与 2.2，但二者共享本体状态空间，与像素路线正交，放在一起比较更能看清这条路线的取舍。</p>
 </section></article>
 
-<article id="wm-wam"><h2>一、WAM 的崛起与核心架构演进（2023–2026）</h2><section class="reportPart">
-<p class="pillarLead"><strong>核心主线：</strong>把视频生成模型变成机器人策略，经历了四个清晰的架构跃迁：① <strong>先画后推</strong>（UniPi、1XWM：文生视频加独立逆动力学）；② <strong>视频预训练联合输出</strong>（GR-1/2、Genie Envisioner、UnifoLM-WMA-0）；③ <strong>统一单模型耦合模态</strong>（UWM 的独立扩散时间步、WorldVLA 的统一自回归词表）；④ <strong>2026 闭环异步实时 WAM</strong>（LingBot-VA、DreamZero、Rhoda DVA），试图在高频真机回路中把“想象未来”压缩到毫秒至百毫秒级。</p>
+<article id="wm-wam"><h2>一、直接做策略本体：像素级 WAM 的架构演进与实时化（2023–2026）</h2><section class="reportPart">
+<p class="pillarLead"><strong>核心主线：</strong>本章只收录世界模型本身就是策略、直接输出动作的工作。把视频生成模型变成机器人策略，经历了四个清晰的架构跃迁：① <strong>先画后推</strong>（UniPi、1XWM：文生视频加独立逆动力学）；② <strong>视频预训练联合输出</strong>（GR-1/2、Genie Envisioner、UnifoLM-WMA-0）；③ <strong>统一单模型耦合模态</strong>（UWM 的独立扩散时间步、Motus 的三专家 Mixture-of-Transformers 与隐动作）；④ <strong>2026 闭环异步实时 WAM</strong>（LingBot-VA、DreamZero、Rhoda DVA），试图在高频真机回路中把“想象未来”压缩到毫秒至百毫秒级。</p>
 
-<h3>1.1 源头与奠基：UniPi（2023）与 GR-1／GR-2（2023–2024）</h3>
+<h3>1.1 源头与奠基：UniPi 两阶段、GR-1／GR-2 联合学习，以及两阶段路线的 2026 延续 1XWM</h3>
 <p><strong>UniPi（2023 年 2 月）</strong>是最早将序贯决策表述为“文本条件视频生成”的代表工作之一：先由视频扩散模型根据指令和当前图像生成未来视觉规划，再用独立训练的逆动力学模型把相邻画面转换为机械臂动作。这条两阶段管线验证了互联网视频先验可以迁移到操作规划，但也暴露出两个长期痛点——生成的画面未必满足机械臂运动学约束，且两阶段串联误差会层层放大。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2302.00111v1">UniPi · 2023 首版</a></div>
 <p><strong>GR-1 与 GR-2（2023–2024）</strong>改走端到端联合学习：GR-1 先在视频上预训练，再利用带有动作标签的机器人示范，学习根据语言、视觉观测和本体状态预测动作与未来图像。GR-2 将预训练规模扩展到 3,800 万段视频。通用视频提供了物体运动和交互的观测，机器人示范则建立了这些变化与可执行动作之间的对应关系。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2312.13139v1">GR-1 · 2023 首版</a> · <a href="https://arxiv.org/abs/2410.06158v1">GR-2 · 2024 首版</a></div>
 <figure><video class="paperVideo" controls playsinline preload="none" poster="assets/world-models/gr1-poster.webp" aria-label="GR-1 真机开抽屉。手先接近把手，建立接触后再向外拉；作者把这段和 CALVIN 的仿真片分开发布。"><source src="https://gr1-manipulation.github.io/static/videos/real_exp/open_the_drawer.mp4" type="video/mp4"></video><figcaption>GR-1 真机开抽屉。手先接近把手，建立接触后再向外拉；作者把这段和 CALVIN 的仿真片分开发布。　<a href="https://gr1-manipulation.github.io/">GR-1 · 真机视频</a></figcaption></figure>
 <figure><a href="assets/world-models/gr2.webp"><img loading="lazy" src="assets/world-models/gr2.webp" alt="GR-2 图 8，真机料箱拣选。每行记录一次连续抓取，测试物包括透明、可变形和反光物体。"></a><figcaption>GR-2 图 8，真机料箱拣选。每行记录一次连续抓取，测试物包括透明、可变形和反光物体。　<a href="https://arxiv.org/html/2410.06158v1#S3.F8">GR-2 · 图 8</a></figcaption></figure>
 
-<h3 id="uwm">1.2 统一模型架构破局：UWM（2025.04）与 WorldVLA（2025.06）</h3>
-<p>2025 年上半年，研究者不再把视频生成器和策略网络拼成两段流水线，而是探索用<strong>单个统一架构同时建模视觉演化与动作分布</strong>，代表性的两条路线分别是扩散解耦（UWM）与自回归统一词表（WorldVLA）。</p>
+<h4>两阶段路线的 2026 延续 · 1XWM：从预测视频反推 NEO 动作与误差传递实录</h4>
+<p>1 月 12 日，1X 发布 1XWM。它根据当前画面和语言指令预测后续视频，再用逆动力学模型从视频推断 NEO 的动作。技术报告对单项任务重复测试 30 次。在另行报告的抽纸实验中，采样一次时的成功率为 30%，从八段候选视频中择优时为 45%。作者允许人工筛选候选视频。这 15 个百分点包含增加采样和筛选的共同影响。</p><div class="reportRefs"><a href="https://www.1x.tech/discover/world-model-self-learning">1X · 1XWM 方法与逐任务结果</a></div>
+<figure id="neo-tissue"><div class="paperMux"><img src="assets/world-models/neo-wm.webp" loading="lazy" alt="NEO 面前的纸巾盒，左边是模型预测，右边是真机画面"><button type="button" id="play-neo">播放抽纸对照</button><video hidden controls playsinline preload="none" aria-label="1XWM 抽纸的预测与真机对照"></video><span role="status"></span></div><figcaption>1XWM 抽纸实验。左侧为模型预测，右侧为 NEO 执行相应动作的相机记录。纸巾与纸盒在抓取后的相对运动反映了两者接触状态的变化。　<a href="https://www.1x.tech/discover/world-model-self-learning">1X · 1XWM 方法与逐任务结果</a></figcaption></figure>
+<p>作者记录了一种失败模式：模型预测纸盒随纸巾一起抬起，真机也执行了相应的错误动作。这个例子说明视频预测的误差可以传递到执行阶段。与直接动作策略比较时，还需控制训练数据量、候选采样数和筛选方式。</p><div class="reportRefs"><a href="https://www.1x.tech/discover/world-model-self-learning">1X · 1XWM 方法与逐任务结果</a> · <a href="https://www.1x.tech/discover/1x-world-model">1X · EVE 世界模型与挑战</a></div>
+
+<h3 id="uwm">1.2 统一模型架构破局：UWM（2025.04）与 Motus（2025.12）</h3>
+<p>2025 年，研究者不再把视频生成器和策略网络拼成两段流水线，而是探索用<strong>统一架构同时建模视觉演化与动作分布</strong>，代表性的两条路线分别是单一扩散解耦（UWM）与三专家混合变换器（Motus）。</p>
 <h4>UWM：用独立扩散时间步同时吃进有动作与无动作视频</h4>
 <figure class="archFig"><a href="assets/world-models/arch-uwm.png"><img loading="lazy" src="assets/world-models/arch-uwm.png" alt="UWM 论文图 2 架构：单一扩散变换器为动作与下一观测分配独立扩散时间步，训练期可混合无动作视频，推理期可切换策略、前向动力学或逆动力学模式。"></a><figcaption>UWM 论文图 2 架构：在同一个扩散变换器中为动作与下一帧观测分配各自独立的扩散时间步；输入无动作视频时只需将动作噪声步置为完全加噪，即可自然吸收大规模人类与纯视频数据。　<a href="https://arxiv.org/abs/2504.02792v1">UWM · arXiv:2504.02792</a></figcaption></figure>
-<p><strong>UWM（Unified World Models，2025 年 4 月）</strong>提出了一个简洁而影响深远的数学设计：在同一个扩散变换器里同时去噪动作块与未来图像潜表示，但为两种模态分配<strong>相互独立的扩散时间步</strong>。当遇到没有动作标签的纯视频数据时，只需在训练中将动作模态保持在纯噪声状态，模型仍能照常学习视频演化；而在推理阶段，通过控制两个时间步的遮蔽组合，同一组权重可以自由切换为策略模型、前向动力学模型、逆动力学模型或纯视频生成器。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2504.02792v1">UWM · 首版全文</a> · <a href="https://unifiedworldmodels.github.io/">UWM · 项目页</a></div>
+<p><strong>UWM（Unified World Models，2025 年 4 月）</strong>提出了一个简洁而影响深远的数学设计：在同一个扩散变换器里同时去噪动作块与未来图像潜表示，但为两种模态分配<strong>相互独立的扩散时间步</strong>。当遇到没有动作标签的纯视频数据时，只需在训练中将动作模态保持在纯噪声状态，模型仍能照常学习视频演化；而在推理阶段，通过控制两个时间步的遮蔽组合，同一组权重可以自由切换为策略模型、前向动力学模型、逆动力学模型或纯视频生成器。</p>
+<figure><video class="paperVideo" controls playsinline preload="none" aria-label="UWM 官方演示录像：同一扩散变换器在不同模态时间步下切换策略、前向预测与逆动力学。"><source src="https://weirdlabuw.github.io/uwm/static/videos/teaser.mp4" type="video/mp4"></video><figcaption>UWM 官方演示录像：单一扩散变换器通过独立时间步同时吸收无动作视频并支持多模式推理。　<a href="https://weirdlabuw.github.io/uwm/">UWM · 项目主页</a></figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/abs/2504.02792v1">UWM · 首版全文</a> · <a href="https://weirdlabuw.github.io/uwm/">UWM · 项目主页</a></div>
 
-<h4 id="worldvla">WorldVLA：自回归统一视觉—语言—动作世界模型与误差隔离</h4>
-<figure class="archFig"><a href="assets/world-models/arch-worldvla.png"><img loading="lazy" src="assets/world-models/arch-worldvla.png" alt="WorldVLA 论文图 2 架构：单一自回归模型统一文本、图像与动作词元，左侧作为动作模型由指令和图像预测动作块，右侧作为世界模型由图像和动作预测下一帧。"></a><figcaption>WorldVLA 论文图 2 架构：将文本、图像与动作离散化为统一词表，让单一自回归模型同时承担策略（看图出动作）与世界模型（看图和动作预测下一帧）两项任务。　<a href="https://arxiv.org/abs/2506.21539v1">WorldVLA · arXiv:2506.21539</a></figcaption></figure>
-<p><strong>WorldVLA（2025 年 6 月）</strong>则在自回归范式下把 VLA 与世界模型合二为一：动作模型与视频预测模型共享全部参数，互相提供物理理解与视觉因果约束。更重要的是，论文指出了自回归生成动作块时容易出现的<strong>逐步误差累积</strong>问题，并提出专门的注意力掩码策略——在生成当前动作步时屏蔽先前预测动作的直接干扰，只依据视觉与指令上下文解码，显著改善了多步动作块的连贯性。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2506.21539v1">WorldVLA · 首版全文</a></div>
+<h4 id="motus">Motus（2025 年 12 月）：三专家混合变换器（MoT）与光流隐动作统一五类范式</h4>
+<figure class="archFig"><a href="https://motus-robotics.github.io/assets/motus/png/block.png"><img loading="lazy" src="https://motus-robotics.github.io/assets/motus/png/block.png" alt="Motus 架构总览：Mixture-of-Transformers 耦合理解、视频生成与动作专家，统一五类具身范式。"></a><figcaption>Motus 架构总览：通过 Mixture-of-Transformers 与三模态联合注意力耦合理解、视频与动作三专家，在单一模型内统一五类具身范式。　<a href="https://motus-robotics.github.io/motus">Motus · 项目主页</a></figcaption></figure>
+<p><strong>Motus（Unified Latent Action World Model，arXiv:2512.13030）</strong>进一步打破了“理解、视频生成、动作控制各自为战”的割裂格局：它采用 <strong>Mixture-of-Transformers（MoT）</strong> 架构与三模态联合注意力，将预训练理解专家（Qwen3-VL-2B）、视频生成专家（Wan2.2-5B）与动作专家深度耦合，并借助 UniDiffuser 风格的多模态噪声调度器，在单一框架内无缝切换 <strong>VLA、世界模型（WM）、逆动力学（IDM）、视频生成（VGM）与视频—动作联合预测</strong>五种范式。为了吃进海量无动作标注的互联网与人类第一视角视频，Motus 通过光流提取像素级“隐动作（Latent Actions）”打通跨本体预训练金字塔，后续并衍生出面向部署提速的 Motubrain 与面向自进化灵巧操作的 Motus2。</p>
+<div class="wmPair">
+<figure><video controls playsinline preload="none" aria-label="Motus 真机双臂叠黑色 T 恤演示。"><source src="https://motus-robotics.github.io/assets/motus/videos/fold_t_shirt/fold_black_t_shirt_neatly_using_both_hands.mp4" type="video/mp4"></video><figcaption>Motus 真机演示 · 双臂叠黑色 T 恤。　<a href="https://motus-robotics.github.io/motus">作者项目页</a></figcaption></figure>
+<figure><video controls playsinline preload="none" aria-label="Motus 真机双臂滴滤咖啡机冲泡演示。"><source src="https://motus-robotics.github.io/assets/motus/videos/brew_coffee_using_drip_coffee_machine_using_both_hands/ac_one/observations_4.mp4" type="video/mp4"></video><figcaption>Motus 真机演示 · 双臂滴滤咖啡机冲泡。　<a href="https://motus-robotics.github.io/motus">作者项目页</a></figcaption></figure>
+</div>
+<div class="reportRefs"><a href="https://arxiv.org/abs/2512.13030">Motus · arXiv:2512.13030</a> · <a href="https://motus-robotics.github.io/motus">Motus · 项目主页</a> · <a href="https://github.com/thu-ml/Motus">开源仓库</a></div>
 
 <h3 id="genie-envisioner">1.3 工业级双接口底座：Genie Envisioner（2025.08）与 UnifoLM-WMA-0（2025.09）</h3>
-<p>2025 年下半年，整机厂商开始把“策略执行”与“动作条件仿真”放进同一视频底座，直接面向真机双臂与人形硬件开放模型与代码。</p>
+<p>2025 年下半年，整机厂商开始把“策略执行”与“动作条件仿真”放进同一视频底座，直接面向真机双臂与人形硬件开放模型与代码。本节着重讨论执行接口；仿真接口（GE-Sim 与 UnifoLM 的仿真模式）承担的是评测角色，与 <a href="#wm-eval">3.2</a> 的闭环策略模拟器属于同一类用法。</p>
 <h4>Genie Envisioner：同一视频底座分出执行器（GE-Act）与神经网络模拟器（GE-Sim）</h4>
 <p>智元、新加坡国立大学与北航于 2025 年 8 月公开 <strong>Genie Envisioner</strong>。共同底座 GE-Base 从指令和观测学习机器人交互的视频表征：接上流匹配动作解码器即成为策略模型 <strong>GE-Act</strong>；给定外部动作预测下一段观测则成为神经网络模拟器 <strong>GE-Sim</strong>，同时配套发布具身世界模型评测集 EWMBench。在未见过的新本体 AgileX Cobot Magic 包装实验中，作者仅补充一小时遥操作数据，便完成了折盒、放入指定物体、盖盖与盖章的长程任务——盖住物体后机器人仍需依靠历史视觉上下文记住应选哪枚印章。</p>
 <figure><a href="assets/research-media/agibot/gev1-fig.webp"><img loading="lazy" src="assets/research-media/agibot/gev1-fig.webp" alt="Genie Envisioner 图 2。Cobot Magic 完成第一轮包装，盒盖关闭后，先前放入的物体已离开视野。"></a><figcaption>Genie Envisioner 图 2。Cobot Magic 完成第一轮包装，盒盖关闭后，先前放入的物体已离开视野。　<a href="https://arxiv.org/html/2508.05635v1">Genie Envisioner · 原文图 2</a> · <a href="companies/agi.html#genie-envisioner">智元企业专题</a></figcaption></figure>
@@ -81,13 +185,8 @@
 <figure><video class="paperVideo" controls playsinline preload="metadata" aria-label="UnifoLM-WMA-0 真机演示：宇树 G1 将相机装入盒子，右上角同步显示世界模型预期画面。"><source src="https://unigen-x.github.io/unifolm-world-model-action.github.io/assets/videos/real_exp/real_g1_pack_camera.mp4" type="video/mp4"></video><figcaption><strong>UnifoLM-WMA-0 · G1 装相机真机演示</strong>　右上角同步叠加模型预测的未来画面，可直观对照抓取与入盒接触偏差。　<a href="https://unigen-x.github.io/unifolm-world-model-action.github.io/">作者项目页</a></figcaption></figure>
 <div class="reportRefs"><a href="https://unigen-x.github.io/unifolm-world-model-action.github.io/">UnifoLM-WMA-0 · 项目页</a> · <a href="companies/unit.html#research-2">宇树企业时间线</a></div>
 
-<h3>1.4 2026 闭环 WAM 爆发：1XWM、LingBot-VA、DreamZero 与 Rhoda DVA</h3>
-<p>进入 2026 年，WAM 的核心工程挑战从“能不能生成动作”转向<strong>“能不能在真机上高频闭环、避免预测误差越滚越大”</strong>。四项密集发布的工作给出了不同解法。</p>
-
-<h4>2026 年 1 月 · 1XWM：从预测视频反推 NEO 动作与误差传递实录</h4>
-<p>1 月 12 日，1X 发布 1XWM。它根据当前画面和语言指令预测后续视频，再用逆动力学模型从视频推断 NEO 的动作。技术报告对单项任务重复测试 30 次。在另行报告的抽纸实验中，采样一次时的成功率为 30%，从八段候选视频中择优时为 45%。作者允许人工筛选候选视频。这 15 个百分点包含增加采样和筛选的共同影响。</p><div class="reportRefs"><a href="https://www.1x.tech/discover/world-model-self-learning">1X · 1XWM 方法与逐任务结果</a></div>
-<figure id="neo-tissue"><div class="paperMux"><img src="assets/world-models/neo-wm.webp" loading="lazy" alt="NEO 面前的纸巾盒，左边是模型预测，右边是真机画面"><button type="button" id="play-neo">播放抽纸对照</button><video hidden controls playsinline preload="none" aria-label="1XWM 抽纸的预测与真机对照"></video><span role="status"></span></div><figcaption>1XWM 抽纸实验。左侧为模型预测，右侧为 NEO 执行相应动作的相机记录。纸巾与纸盒在抓取后的相对运动反映了两者接触状态的变化。　<a href="https://www.1x.tech/discover/world-model-self-learning">1X · 1XWM 方法与逐任务结果</a></figcaption></figure>
-<p>作者记录了一种失败模式：模型预测纸盒随纸巾一起抬起，真机也执行了相应的错误动作。这个例子说明视频预测的误差可以传递到执行阶段。与直接动作策略比较时，还需控制训练数据量、候选采样数和筛选方式。</p><div class="reportRefs"><a href="https://www.1x.tech/discover/world-model-self-learning">1X · 1XWM 方法与逐任务结果</a> · <a href="https://www.1x.tech/discover/1x-world-model">1X · EVE 世界模型与挑战</a></div>
+<h3>1.4 2026 实时闭环：LingBot-VA、DreamZero 与 Rhoda DVA</h3>
+<p>进入 2026 年，WAM 的核心工程挑战从“能不能生成动作”转向<strong>“能不能在真机上高频闭环、避免预测误差越滚越大”</strong>。<a href="#neo-tissue">1XWM 的抽纸实验</a>已经展示了误差如何传到执行端；以下三项密集发布的工作给出了不同解法。</p>
 
 <h4 id="lingbot-va">2026 年 1 月 · LingBot-VA：混合变换器自回归扩散与异步真机闭环</h4>
 <figure class="archFig"><a href="assets/world-models/arch-lingbot-va.png"><img loading="lazy" src="assets/world-models/arch-lingbot-va.png" alt="LingBot-VA 论文图 2 架构：混合变换器在共享隐空间中交替执行自回归视频与动作扩散，通过实时真机观测更新键值缓存并异步并行推理与执行。"></a><figcaption>LingBot-VA 论文图 2 架构：采用混合变换器（MoT）在同一序列里交替生成视频帧潜表示与动作块，每步将真实相机观测回填进键值缓存，防止开环想象漂移，并让模型推理与机械臂执行异步重叠。　<a href="https://arxiv.org/abs/2601.21998v1">LingBot-VA · arXiv:2601.21998</a></figcaption></figure>
@@ -102,12 +201,13 @@
 <p>3 月 10 日，Rhoda AI 同步公布 4.5 亿美元 A 轮融资与直接视频动作模型（DVA）。其核心思路同样是压缩视频预测进入闭环的等待时间：在机器人执行当前动作段的同时，后台已基于最新相机观测重叠计算下一段短视频并经逆动力学转为动作。</p>
 <figure><a href="assets/world-models/rhoda.webp"><img loading="lazy" src="assets/world-models/rhoda.webp" alt="Rhoda 的 DVA 报告图 3。相邻两轮预测在时间上重叠。机器人执行当前动作段时，模型已开始计算下一段。"></a><figcaption>Rhoda 的 DVA 报告图 3。相邻两轮预测在时间上重叠。机器人执行当前动作段时，模型已开始计算下一段。　<a href="https://www.rhoda.ai/research/direct-video-action">Rhoda · 同日技术报告</a></figcaption></figure>
 <div class="reportRefs"><a href="https://www.rhoda.ai/research/direct-video-action">Rhoda · 直接视频动作技术报告</a> · <a href="#capital">资本与工业试点披露口径</a></div>
+<p class="pillarLead"><strong>本章留下的问题：</strong>上述实时化方案都在压缩“测试时显式画未来”的等待时间，但没有回答这一步是否必要。延迟以百毫秒计，预测误差还会直接传到执行端。如果 WAM 的增益主要来自训练期学到的表征，部署时完全可以不画未来——这正是第二章要拆开的问题。</p>
 </section></article>
 
-<article id="wm-train"><h2>二、2026 核心争论：测试时到底需不需要“画未来”？</h2><section class="reportPart">
-<p class="pillarLead"><strong>核心科学问题：</strong>WAM 在 2025–2026 年展现出强劲的数据效率，但一个尖锐的消融问题很快浮出水面——<strong>这份增益究竟来自“训练期引入了视频预测目标（学到了物理表征）”，还是来自“测试时真的把未来视频画了出来”？</strong>2026 年的多项关键实验把这一争论拆成了两条泾渭分明的路线：训练期共训、部署期剥离视频渲染（2.1），以及把预测真正留在执行期做显式规划、隐空间预测或视觉子目标（2.2）。</p>
+<article id="wm-train"><h2>二、做训练信号还是执行期规划器：测试时到底需不需要“画未来”？</h2><section class="reportPart">
+<p class="pillarLead"><strong>核心科学问题：</strong>本章的世界模型同样服务于策略本身，但预测只出现在一个时期：要么只在训练期充当监督信号、部署时剥离（2.1），要么留在执行期充当规划器、子目标生成器或价值评估器（2.2）。这两节正对应开篇“合流本质”里的两道工程问题。WAM 在 2025–2026 年展现出强劲的数据效率，但一个尖锐的消融问题很快浮出水面——<strong>这份增益究竟来自“训练期引入了视频预测目标（学到了物理表征）”，还是来自“测试时真的把未来视频画了出来”？</strong>2026 年的多项关键实验把这一争论拆成了两条泾渭分明的路线：训练期共训、部署期剥离视频渲染（2.1），以及把预测真正留在执行期做显式规划、隐空间预测或视觉子目标（2.2）。</p>
 
-<h3>2.1 训练期视频共训，部署时只解码动作：FLARE → DiT4DiT → Fast-WAM → GigaWorld-Policy</h3>
+<h3>2.1 只做训练信号，部署时只解码动作：FLARE → DiT4DiT → Fast-WAM → GigaWorld-Policy</h3>
 
 <h4>FLARE（2025 年 5 月）：固定同一批示范，检验未来特征监督的独立收益</h4>
 <p><strong>FLARE 改变了同一批示范的用法。</strong>以开抽屉为例，一条已有示范既记录了夹爪怎样移动，也拍到了稍后抽屉打开的状态。训练时，策略一边学示范动作，一边让内部表征与后续实拍画面的视觉特征对齐。它延续了 GR-1 用未来观测辅助动作学习的思路，把监督目标从未来图像换成了编码后的特征；部署时直接输出动作。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2312.13139v1">GR-1 · 2023 首版</a> · <a href="https://arxiv.org/html/2505.15659v1">FLARE · 表 1 与 §4.2</a></div>
@@ -132,8 +232,8 @@
 <figure><video class="paperVideo" width="820" controls playsinline preload="metadata" aria-label="灵巧手真机发牌"><source src="https://open-gigaai.github.io/giga-world-policy/demos/demo-01.mp4" type="video/mp4"></video><figcaption><strong>灵巧手真机发牌</strong>　GigaWorld-Policy-0.6 真机发牌。影片展示一段完整执行，表 4 的成功率按四项任务分别计算后取平均。　<a href="https://open-gigaai.github.io/giga-world-policy/">作者发布页</a></figcaption></figure>
 <div class="reportRefs"><a href="https://arxiv.org/html/2603.17240v1">GigaWorld-Policy · 表 3、5</a> · <a href="https://arxiv.org/html/2607.13960v1">GigaWorld-Policy-0.5 · 表 4</a> · <a href="https://arxiv.org/html/2611.40739v1">GigaWorld-Policy-0.6 · 表 4–5</a> · <a href="companies/giga.html#world-policy">极佳视界企业时间线</a></div>
 
-<h3 id="wm-online">2.2 把预测留在执行期：潜空间规划、价值筛选、视觉子目标与同模型快慢对照</h3>
-<p>另一派研究者坚持：面对<strong>困难初始条件、多步遮挡、复杂组合指令或未知分布</strong>，纯前向直出动作仍会失误，必须把预测模型留在执行回路里——要么在隐空间搜索动作（V-JEPA 2-AC、Lumo-2），要么并行展开候选动作并打分（Cosmos Policy），要么异步生成视觉子目标图与进展价值（π₀.₇、GigaBrain-0.5M*／0.7），要么在同一检查点上提供快慢双路径按需切换（星海图 G0.7）。</p>
+<h3 id="wm-online">2.2 留在执行期做规划器：隐空间规划、价值筛选、视觉子目标与同模型快慢对照</h3>
+<p>另一派研究者坚持：面对<strong>困难初始条件、多步遮挡、复杂组合指令或未知分布</strong>，纯前向直出动作仍会失误，必须把预测模型留在执行回路里——要么在隐空间搜索动作（V-JEPA 2-AC、Lumo-2），要么并行展开候选动作并打分（Cosmos Policy），要么异步生成视觉子目标图与进展价值（π₀.₇、GigaBrain-0.5M*／0.7），要么在同一检查点上提供快慢双路径按需切换（星海图 G0.7）。本节跨越了开篇象限图的两格：V-JEPA 2-AC 与 Lumo-2 在抽象隐空间预测（象限②），Cosmos Policy、π₀.₇ 与 G0.7 预测潜帧或像素子目标（象限①）；按闭环角色它们都是执行期规划器，因此放在一起比较。</p>
 
 <h4 id="trials">表征空间在线规划：V-JEPA 2-AC（2025.06）</h4>
 <p>6 月发表的 V-JEPA 2-AC 把未来观测的视觉表征直接用在真机决策中，沿用了 LeCun 在 2022 年提出的 JEPA 架构。给定一张目标图像，例如杯子已经放到指定位置，规划器比较几组候选动作，选出预测结果最接近目标表征的一组。Franka 执行后重新观测，再规划下一段动作。</p><div class="reportRefs"><a href="https://openreview.net/forum?id=BZ5a1r-kVsf">LeCun · 2022 论文，第 6–7 页</a> · <a href="https://arxiv.org/html/2506.09985v1">V-JEPA 2 · 表 2、3 与规划协议</a></div>
@@ -152,7 +252,7 @@
 <figure class="archFig"><a href="assets/yearbook-media/arch-cosmos-policy.jpg"><img loading="lazy" src="assets/yearbook-media/arch-cosmos-policy.jpg" alt="Cosmos Policy 架构：将本体状态、动作块与价值潜帧注入视频扩散序列"></a><figcaption>Cosmos Policy 架构：将机器人本体状态、动作块与价值估计作为潜帧注入视频扩散模型序列，在同一去噪过程中联合建模状态转移与动作价值。　<a href="https://arxiv.org/html/2601.16163v1">Cosmos Policy · 原文架构</a></figcaption></figure>
 <p>1 月 22 日公开的 Cosmos Policy 用模型给几组候选动作打分。为检验先预测动作后果能否改善选择，研究者选取困难初始条件，在真机上测试将糖放入碗中和装入密封袋两项任务。图 7 给出两项任务的平均进度得分：直接策略为 <strong>59.5</strong>，直接估计候选动作价值为 <strong>61.3</strong>，预测未来状态后再估值为 <strong>72.0</strong>。论文另行报告的 93.6 分来自四项任务的直接策略评估，测试条件不同。</p><div class="reportRefs"><a href="https://arxiv.org/html/2601.16163v1#S5.F7">Cosmos Policy · 图 7</a> · <a href="https://arxiv.org/html/2601.16163v1">Cosmos Policy · §5.3、附录 A.4.2</a></div>
 <figure><a href="assets/wm-planning-score.webp"><img loading="lazy" src="assets/wm-planning-score.webp" alt="图 7。灰色是直接策略，蓝色直接估计动作价值，紫色先预测未来。装袋这一项的得分从 70 到 84。"></a><figcaption>图 7。灰色是直接策略，蓝色直接估计动作价值，紫色先预测未来。装袋这一项的得分从 70 到 84。　<a href="https://arxiv.org/html/2601.16163v1#S5.F7">Cosmos Policy · 图 7</a></figcaption></figure>
-<p>仅用成功示范训练时，模型未能预测夹爪在拉链滑块上打滑。团队将 505 条已有执行轨迹和新增的 143 条轨迹用于微调预测模型和估值模型。直接策略用一张 H100 生成一个动作块耗时 <strong>0.95 秒</strong>；规划策略用八张 H100 并行评估八个动作块耗时 <strong>4.9 秒</strong>。在这两项静态桌面任务中，加入未来状态预测提高了平均任务进度，但显著增加了算力与单次决策延迟。</p>
+<p>仅用成功示范训练时，模型未能预测夹爪在拉链滑块上打滑，这与 <a href="#wm-rl">3.3</a> 讨论的“成功轨迹偏差”同源。团队将 505 条已有执行轨迹和新增的 143 条轨迹用于微调预测模型和估值模型。直接策略用一张 H100 生成一个动作块耗时 <strong>0.95 秒</strong>；规划策略用八张 H100 并行评估八个动作块耗时 <strong>4.9 秒</strong>。在这两项静态桌面任务中，加入未来状态预测提高了平均任务进度，但显著增加了算力与单次决策延迟。</p>
 <details><summary>播放 ALOHA 装袋真机原片</summary><figure><video controls playsinline preload="none" width="820" aria-label="Cosmos Policy 装袋真机与未来预测"><source src="https://research.nvidia.com/labs/cosmos-lab/cosmos-policy/assets/cosmos_policy_aloha_put_candy_in_bag.mp4" type="video/mp4"></video><figcaption>ALOHA 执行装袋任务时的观测与预测。　<a href="https://research.nvidia.com/labs/cosmos-lab/cosmos-policy/">原始发布页</a></figcaption></figure></details>
 <figure><a href="assets/wm-predict-contact.webp"><img loading="lazy" src="assets/wm-predict-contact.webp" alt="图 6。加入策略执行数据前后，同一类开袋动作的失败在预测画面里变得可见。"></a><figcaption>图 6。加入策略执行数据前后，同一类开袋动作的失败在预测画面里变得可见。　<a href="https://arxiv.org/html/2601.16163v1#S5.F6">Cosmos Policy · 图 6</a></figcaption></figure>
 
@@ -194,10 +294,11 @@
 <p>到了 2026 年 11 月，星海图的 <strong>G0.7</strong> 直接在同一套联合训练权重上同时开放了两条推理路径：<strong>视频／逆动力学路径</strong>先生成未来画面再推断动作，<strong>快速路径</strong>跳过视频生成直接输出动作段，并支持读取长达五分钟的历史观测。报告把同精度 BF16 延迟、FP8 部署延迟以及多口径真机成功率并排给出，使研究者第一次能在完全相同的权重上直接权衡“画未来”的时延代价与动作收益。此外，在指定零样本抓放测试中，G0.7 在 R1 Pro 上 25 次完成 12 次，在 R1 Lite 上 50 次完成 27 次，而移除人类第一视角预训练的 G0.7-Robot 在 R1 Lite 上仅完成 6 次，再次印证了人类视频预训练对 WAM 泛化的核心作用。</p>
 <figure><a href="assets/research-media/model/galaxea-fast-idm.webp"><img loading="lazy" src="assets/research-media/model/galaxea-fast-idm.webp" alt="星海图原文图 3：同一 G0.7 检查点的快速路径与视频逆动力学路径对照。右图分别列出 BF16 同精度延迟与 FP8 部署延迟，左图给出不同评测口径。"></a><figcaption>星海图原文图 3：同一 G0.7 检查点的快速路径（Fast）与视频路径（IDM）对照，直观给出推理延迟与各评测口径下的表现权衡。　<a href="https://www.galaxea-ai.com/model-g07.html#g2">星海图 · G0.7</a> · <a href="companies/gx.html#research-2">星海图企业专题</a></figcaption></figure>
 <div class="reportRefs"><a href="https://arxiv.org/abs/2611.31822v1">G0.7 · 论文首版与摘要</a> · <a href="https://www.galaxea-ai.com/model.html">星海图模型目录</a></div>
+<p class="pillarLead"><strong>本章小结：</strong>前两章的世界模型都在策略内部，第三章转向另一种角色：世界模型不出动作，只给现有策略生产数据、提供考场或充当强化学习的练功房。</p>
 </section></article>
 
-<article id="wm-data"><h2>三、数据增广、闭环评测与想象中跑 RL —— 以及“反事实缺失”硬伤</h2><section class="reportPart">
-<p class="pillarLead"><strong>核心主线：</strong>除了直接充当策略，世界模型还承担着三项重资产工程任务：① 训练前合成操作示范（3.1）；② 上线前充当闭环策略模拟器（3.2）；③ 在想象轨迹里直接运行强化学习（3.3）。越往后走，一个共同的底层硬伤越突出——<strong>只用成功遥操训出来的视频模型不懂“失败后物理世界会怎样”，一旦遇到精细刚体接触，就会产生乐观幻觉，导致策略评估失真与奖励作弊</strong>。</p>
+<article id="wm-data"><h2>三、做外部赋能引擎：数据增广、闭环评测与想象内 RL —— 以及共同的“反事实缺失”天花板</h2><section class="reportPart">
+<p class="pillarLead"><strong>核心主线：</strong>本章的世界模型不直接替代策略，而是给现有策略当数据工厂、考场与练功房：① 训练前合成操作示范（3.1）；② 上线前充当闭环策略模拟器（3.2）；③ 在想象轨迹里直接运行强化学习（3.3）。越往后走，一个共同的底层硬伤越突出——<strong>只用成功遥操训出来的视频模型不懂“失败后物理世界会怎样”，一旦遇到精细刚体接触，就会产生乐观幻觉，导致策略评估失真与奖励作弊</strong>。</p>
 
 <h3>3.1 训练前数据增广：DreamGen、GigaWorld-0 与 VAG</h3>
 <p>2023 年 9 月，极佳视界团队成员参与发表 DriveDreamer，用道路结构约束生成驾驶视频；到 2025 年，这一思路迁移到机械臂操作，核心瓶颈变成<strong>如何给生成视频配上物理一致的动作标签</strong>——只改衣物颜色纹理时原动作可复用，一旦改变物体摆位或合成全新任务，就必须靠逆动力学反推，或同步去噪生成配对动作。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2309.09777v1">DriveDreamer · 首版</a></div>
@@ -216,7 +317,7 @@
 <div class="reportRefs"><a href="https://arxiv.org/html/2510.19430v1">GigaBrain-0 · 图 17</a> · <a href="https://arxiv.org/html/2511.19861v1">GigaWorld-0 · §3、§5.3</a> · <a href="https://arxiv.org/html/2604.09330v1">VAG · §4.4，图 11</a> · <a href="companies/giga.html#brain-0">极佳视界企业时间线</a></div>
 
 <h3 id="wm-eval">3.2 闭环策略模拟器与排名校准：EVE → Ctrl-World → DreamDojo → GigaWorld-1 → Cosmos 3</h3>
-<p>离线数据集测不出闭环累积误差，纯真机复测成本高且环境易漂移。把动作条件视频世界模型变成交互式评测环境，关键检验标准不是画面逼真度，而是<strong>模拟分数与真机策略排序能否逐任务对齐</strong>。</p>
+<p>离线数据集测不出闭环累积误差，纯真机复测成本高且环境易漂移。把动作条件视频世界模型变成交互式评测环境，关键检验标准不是画面逼真度，而是<strong>模拟分数与真机策略排序能否逐任务对齐</strong>。本节同时收录基于三维重建与物理仿真的 SimFoundry（开篇象限④）：按闭环角色它同样是评测环境，可与视频路线直接比对校准误差。</p>
 
 <h4>2024 年 9 月 · 1X EVE：动作条件视频环境与跨时期评测漂移</h4>
 <p>1X 于 2024 年 9 月公开 EVE 世界模型，以机器人动作和当前观测为条件生成后续相机画面，并记录了同一叠衣策略在约 50 天真机观测期内的表现漂移，凸显了可复现评测环境的需求。</p><div class="reportRefs"><a href="https://www.1x.tech/discover/1x-world-model">1X · EVE 世界模型与挑战</a></div>
@@ -228,7 +329,11 @@
 
 <h4 id="ctrl-world">2025 年 10 月 · Ctrl-World（ICLR 2026）：大规模多视角可控评测与想象轨迹微调</h4>
 <figure class="archFig"><a href="assets/world-models/arch-ctrlworld.png"><img loading="lazy" src="assets/world-models/arch-ctrlworld.png" alt="Ctrl-World 论文图 1 架构：多视角动作条件视频世界模型与位姿条件记忆检索，用于策略闭环排序校准与想象轨迹微调策略提升。"></a><figcaption>Ctrl-World 论文图 1 架构：在 DROID（9.5 万条轨迹、564 个场景）上训练多视角动作条件世界模型，结合位姿条件记忆检索维持超过 20 秒的长程一致性；右侧给出模拟与真机评分线性拟合（y = 0.87x − 0.04）及想象轨迹微调带来的平均 44.7% 策略提升。　<a href="https://arxiv.org/abs/2510.10125v1">Ctrl-World · arXiv:2510.10125</a></figcaption></figure>
-<p>斯坦福与清华团队发表的 <strong>Ctrl-World（ICLR 2026）</strong>把可控世界模型评测推上了大规模开放真实场景：模型在 DROID 数据集（9.5 万条轨迹、564 个真实环境）上训练，同时建模多相机视角并通过<strong>位姿条件记忆检索</strong>保持超过 20 秒的物体与背景一致性。团队在未见场景中对通用策略（如 π₀）做了零样本闭环排名校准，模拟得分与真机得分呈现高度正相关；更进一步，把世界模型内筛选出的“想象成功轨迹”用于监督微调，在真机未见指令上将策略平均成功率提升了 <strong>44.7%</strong>。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2510.10125v1">Ctrl-World · 首版全文</a> · <a href="https://ctrl-world.github.io/">Ctrl-World · 项目页</a></div>
+<p>斯坦福与清华团队发表的 <strong>Ctrl-World（ICLR 2026）</strong>把可控世界模型评测推上了大规模开放真实场景：模型在 DROID 数据集（9.5 万条轨迹、564 个真实环境）上训练，同时建模多相机视角并通过<strong>位姿条件记忆检索</strong>保持超过 20 秒的物体与背景一致性。团队在未见场景中对通用策略（如 π₀）做了零样本闭环排名校准，模拟得分与真机得分呈现高度正相关；更进一步，把世界模型内筛选出的“想象成功轨迹”用于监督微调，在真机未见指令上将策略平均成功率提升了 <strong>44.7%</strong>。这一步已从评测进入想象内训练，同样受 <a href="#wm-rl">3.3</a> 所述反事实缺失的约束。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2510.10125v1">Ctrl-World · 首版全文</a> · <a href="https://ctrl-world.github.io/">Ctrl-World · 项目页</a></div>
+<div class="wmPair">
+<figure><video controls playsinline preload="none" aria-label="Ctrl-World 真机对照原片（Ground Truth）。"><source src="https://ctrl-world.github.io/media/videos/comparison/figure8_0_gt.mp4" type="video/mp4"></video><figcaption>Ctrl-World · 真机实拍（Ground Truth）。　<a href="https://ctrl-world.github.io/">作者项目页</a></figcaption></figure>
+<figure><video controls playsinline preload="none" aria-label="Ctrl-World 动作条件多视角闭环推演预测视频。"><source src="https://ctrl-world.github.io/media/videos/comparison/figure8_0_pred.mp4" type="video/mp4"></video><figcaption>Ctrl-World · 动作条件闭环推演预测。　<a href="https://ctrl-world.github.io/">作者项目页</a></figcaption></figure>
+</div>
 
 <h4>2026 年 2–11 月 · DreamDojo、SimFoundry、GigaWorld-1 与 Cosmos 3 校准对照</h4>
 <p>2026 年，多家团队陆续给出更严格的真机对角线校准。2 月的 <strong>DreamDojo</strong> 比较了待测策略在生成环境与真机中的评分并验证基于模型的规划；6 月的 <strong>SimFoundry</strong> 展示了三维重建与物理仿真的任务级误差波动——同样一套重建流程，GR00T N1.7 在放笔入杯任务上真机与仿真均为 88%，而 π₀.₅ 在收纳记号笔任务上真机为 60%、仿真却只有 20%。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2602.06949v1">DreamDojo · 技术报告</a> · <a href="https://arxiv.org/abs/2606.28276v1">SimFoundry · 首版</a></div>
@@ -247,7 +352,7 @@
 <p>11 月开源的 <strong>Cosmos 3 双臂视频模拟器</strong>沿着 EVE 与 GigaWorld-1 的方向，在智元与 YAM 双臂平台上由动作生成下一段观测；要将其作为上线准入门槛，同样需要逐任务公布模拟与真机的排名校准曲线。</p><div class="reportRefs"><a href="companies/nv.html#cosmos3">Cosmos 3 · 双臂视频模拟器</a> · <a href="https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Bimanual">NVIDIA · 双臂模拟器模型卡</a></div>
 <figure><video class="paperVideo" controls playsinline preload="none" poster="assets/world-models/c3-mirror.webp" aria-label="Cosmos 3 双臂模拟器。上排是智元，下排是 YAM；四格都是给定机器人动作后生成的观测，按原速展示前 15 秒。"><source src="https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Bimanual/resolve/main/images/cosmos3-nano-sim-bimanual-overview.mp4" type="video/mp4"></video><figcaption>Cosmos 3 双臂模拟器。上排是智元，下排是 YAM；四格都是给定机器人动作后生成的观测，按原速展示前 15 秒。　<a href="https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Bimanual">NVIDIA · 双臂模拟器模型卡</a></figcaption></figure>
 
-<h3 id="wm-rl">3.3 世界模型内跑强化学习与“成功轨迹偏差”硬伤：WMPO 与灵初 Psi-W0</h3>
+<h3 id="wm-rl">3.3 想象内 RL 与“成功轨迹偏差”：WMPO 与灵初 Psi-R2／Psi-W0</h3>
 <p>如果世界模型足够逼真，能否干脆让策略在视频世界模型里做强化学习，把昂贵的真机试错搬进算力集群？2025 年底至 2026 年的实证揭示了这一方向最致命的瓶颈：<strong>反事实与失败数据缺失导致的接触幻觉</strong>。</p>
 
 <h4 id="wmpo">WMPO（2025 年 11 月）：视频世界模型内的策略优化与刚体接触幻觉</h4>
@@ -262,10 +367,10 @@
 <div class="reportRefs"><a href="https://www.psibot.ai/%E7%81%B5%E5%88%9D%E6%99%BA%E8%83%BD%E6%96%B0%E4%B8%80%E4%BB%A3%E5%85%B7%E8%BA%AB%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83%EF%BC%8C%E5%85%A8%E7%90%83%E6%9C%80%E5%A4%A7%E4%BA%BA%E7%B1%BB%E6%89%8B%E9%83%A8/">灵初原始发布与数据开放口径</a> · <a href="companies/psi.html#research-2">灵初企业时间线</a></div>
 </section></article>
 
-<article id="supermimic"><h2>四、像素之外的硬核路径：可微物理动力学与全身运动世界模型</h2><section class="reportPart">
-<p class="pillarLead"><strong>核心主线：</strong>并非所有世界模型都长成视频扩散的样子。在人形全身运动控制领域，状态空间低维而物理接触剧烈，把世界模型建在<strong>本体动力学空间</strong>上，既可以在训练期沿可微轨迹直接反传梯度（SuperMimic），也可以在真机在线控制时修正异常参考运动指令（GigaBrain-WBC-0.5）。</p>
+<article id="supermimic"><h2>四、跳出像素的正交路径：可微物理动力学与全身运动世界模型</h2><section class="reportPart">
+<p class="pillarLead"><strong>核心主线：</strong>并非所有世界模型都长成视频扩散的样子。在人形全身运动控制领域，状态空间低维而物理接触剧烈，把世界模型建在<strong>本体动力学空间</strong>上，既可以在训练期沿可微轨迹直接反传梯度（SuperMimic），也可以在真机在线控制时修正异常参考运动指令（GigaBrain-WBC-0.5）。本章是全文唯一按表示空间而非闭环角色单列的一章：两项工作按角色本应分属 3.3 与 2.2，但它们共享本体状态空间这一表示，与前三章的像素路线正交。</p>
 
-<h3>SuperMimic（2026 年 10 月）：沿可微动力学轨迹反传的全身动作跟踪</h3>
+<h3>4.1 SuperMimic（2026 年 10 月）：沿可微动力学轨迹反传的全身动作跟踪</h3>
 <p>SuperMimic 使用世界模型训练宇树 G1 跟踪参考动作。训练时，模型预测足部接触地面后机器人的身体状态，跟踪误差通过预测轨迹反向传播到策略参数。真机执行翻滚时，机器人仅运行训练好的策略。</p><div class="reportRefs"><a href="https://arxiv.org/pdf/2610.28480v1">SuperMimic · 首版全文</a></div>
 <figure><video controls playsinline preload="none" poster="assets/wm-g1.jpg" aria-label="SuperMimic，2026 年 10 月。G1 在林地上的两次翻滚，真机录像。"><source src="https://supermimic.github.io/media/real/real_grove-roll-wide.mp4" type="video/mp4"></video><figcaption>SuperMimic，2026 年 10 月。G1 在林地上的两次翻滚，真机录像。　<a href="https://supermimic.github.io/">SuperMimic · 作者项目与原片</a></figcaption></figure>
 <p>人体动作经重定向后，给出 G1 各时刻的参考姿态。真机的触地时刻和足底摩擦会偏离训练条件。跟踪策略根据参考动作和本体观测修正关节目标，以减小实际姿态与参考姿态之间的误差。</p>
@@ -286,14 +391,30 @@
 <figure><video class="paperVideo" controls playsinline preload="none" poster="assets/world-models/sonic-movie.webp" aria-label="作为对照的 SONIC。片中为 SONIC 部署程序在 MuJoCo 中的运行记录。179 段失败来自 SuperMimic 对 SONIC 公开权重的独立评测。"><source src="https://nvlabs.github.io/GR00T-WholeBodyControl/_static/sim2sim.mp4" type="video/mp4"></video><figcaption>作为对照的 SONIC。片中为 SONIC 部署程序在 MuJoCo 中的运行记录。179 段失败来自 SuperMimic 对 SONIC 公开权重的独立评测。　<a href="https://nvlabs.github.io/GR00T-WholeBodyControl/">SONIC · 官方部署文档</a></figcaption></figure>
 <p>论文第 4.4 节展示了同一策略在 G1 上执行跳步、侧滚和翻转，部署前无需逐动作微调。作者未报告各动作在不同地面上的重复试验次数和成功率，因此真机证据限于所展示动作的迁移可行性。</p>
 
-<h3 id="giga-wbc">在线运动纠偏对照：GigaBrain-WBC-0.5（2026 年 8 月）</h3>
+<h3 id="giga-wbc">4.2 在线运动纠偏对照：GigaBrain-WBC-0.5（2026 年 8 月）</h3>
 <p>与 SuperMimic 只在训练期利用动力学可微性不同，<strong>GigaBrain-WBC-0.5</strong> 让因果变换器同时预测动作、下一步本体状态与下一条运动指令分布，在<strong>部署期</strong>依据预测分布直接修正异常的参考运动指令，使全身控制器在真实环境接触扰动下保持稳定。</p>
 <figure><a href="assets/world-models/giga-wbc.webp"><img loading="lazy" src="assets/world-models/giga-wbc.webp" alt="GigaBrain-WBC-0.5 图 5。作者将相同参考指令提供给 SONIC 与新控制器，对照两者在真实环境接触中的表现。"></a><figcaption>GigaBrain-WBC-0.5 图 5。作者将相同参考指令提供给 SONIC 与新控制器，对照两者在真实环境接触中的表现。　<a href="https://arxiv.org/html/2608.18234v1">作者原文</a></figcaption></figure>
 <div class="reportRefs"><a href="https://arxiv.org/html/2608.18234v1">GigaBrain-WBC-0.5 · 图 2、5</a> · <a href="companies/giga.html#wbc">极佳视界企业时间线</a></div>
 </section></article>
 
-<article id="voices"><h2>五、“世界模型”的传播史、资本格局与“超越标签之争”</h2><section class="reportPart">
-<h3>5.1 概念传播史：LeCun、Sora 与李飞飞如何把不同路线推入同一场讨论</h3>
+<article id="verdict"><h2>五、超越标签之争：截至 2026 年底的可核查结论与待补检验协议</h2><section class="reportPart">
+<h3 id="beyond-wm">Generalist《Going Beyond World Models &amp; VLAs》的视角转换</h3>
+<p>2026 年 4 月 7 日，Generalist 的 Pete Florence 团队发表立场文章《Going Beyond World Models &amp; VLAs》，披露 GEN-1 约 <strong>99% 的参数从头训练</strong>，既不依赖静态图文大模型，也不受限于现成视频生成器。文章提出了一把跳出架构标签之争的工程标尺：<strong>固定任务、成功标准与执行速度，看不同路线能否把新任务所需的目标机器人适配数据预算 X 从小时压缩到分钟乃至秒</strong>。这一提问方式切中了 2026 年学术与产业争论的实质——世界模型本身不是目的，能否在同等算力与延迟下降低目标机适配成本、提升长尾鲁棒性，才是最终判据。</p><div class="reportRefs"><a href="https://generalistai.com/blog/beyond-world-models">Generalist · Going Beyond World Models &amp; VLAs</a> · <a href="companies/gen.html#research-7">Generalist 企业专题</a></div>
+
+<h3>截至 2026 年底的四条可核查结论</h3>
+<ol>
+<li><strong>训练期加入视频或未来特征预测目标，收益已获得跨团队、跨范式的扎实验证。</strong><a href="#wm-train">→ 2.1</a> 无论是 FLARE 的特征对齐、UWM 的独立扩散时间步、Fast-WAM 的视频共训拆解，还是 GigaWorld-Policy 与 G0.7 的真机消融，都一致指向同一结论：视频预测目标显著提升了数据效率与跨本体／长尾泛化能力，且这一收益大部分可以在部署时剥离像素生成来保留。</li>
+<li><strong>测试时显式“画未来”并非普适解，只在高不确定性与复杂组合任务上值得付出延迟代价。</strong><a href="#wm-online">→ 2.2</a> V-JEPA 2-AC（约 16 秒／次）与 Cosmos Policy 规划版（八卡 4.9 秒）展现了显式搜索与预测估值的上限，但也暴露了高昂时延。2026 年更务实的收敛形态是<strong>分层异步与双路径切换</strong>：常规高频控制走百毫秒级快速路径，仅在复杂指令、遮挡或新环境切换时调用视觉子目标（π₀.₇、GigaBrain-0.7）或视频规划路径（G0.7）。</li>
+<li><strong>闭环评测与想象内 RL 的天花板不是画质，而是“反事实物理接触”数据。</strong><a href="#wm-data">→ 3.1–3.3</a> Ctrl-World、DreamDojo 与 GigaWorld-1 已证明闭环排序校准在多类任务上可行，但 WMPO 的方孔卡死误判、Cosmos Policy 的拉链打滑与 SimFoundry 的任务级偏差反复提醒：只要世界模型缺少失败与精细接触轨迹，就无法彻底替代真机接触验证，更像真机步数的放大器。</li>
+<li><strong>可微本体动力学世界模型在全身高动态控制上走出了一条与像素视频完全正交的高效路线。</strong><a href="#supermimic">→ 4.1–4.2</a> SuperMimic 用 1/64 模拟步数与超十倍吞吐量证明，当状态空间明确且存在可微动力学代理时，沿预测轨迹直接求导远比无模型采样更省算力。</li>
+</ol>
+
+<h3>尚缺的等预算真机检验协议</h3>
+<p>要彻底裁决在线规划与直接动作策略的部署价值，社区仍缺一项严格的<strong>等预算对照</strong>：在同一真机环境与未见物体集合上，固定训练数据总量、硬件算力与决策时间上限，交替运行直接策略、训练期视频共训策略、直接动作估值与在线预测估值，同时记录<strong>单位时间任务完成量、人工接管次数与失败恢复率</strong>。若以生成环境替代上线前测试，则必须按任务族公布多策略的真机排序相关性与逐任务校准偏差。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2603.16666v1">Fast-WAM</a> · <a href="https://arxiv.org/abs/2611.31822v1">G0.7</a> · <a href="https://arxiv.org/abs/2510.10125v1">Ctrl-World</a> · <a href="https://arxiv.org/html/2511.09515v1#S10.F9">WMPO</a> · <a href="https://generalistai.com/blog/beyond-world-models">Generalist</a></div>
+</section></article>
+
+<article id="voices"><h2>附录：“世界模型”的传播史与资本格局</h2><section class="reportPart">
+<h3>A. 概念传播史：LeCun、Sora 与李飞飞如何把不同路线推入同一场讨论</h3>
 <p>LeCun 在 2022 年 6 月 27 日的立场论文中提出，世界模型根据候选动作序列预测未来状态，代价函数评估这些状态。两天后，《机器之心》刊出中文编译；2023 年 6 月，媒体在介绍静态图像遮挡表征预测工作 I-JEPA 时开始采用“LeCun 世界模型”的表述。</p><div class="reportRefs"><a href="https://openreview.net/forum?id=BZ5a1r-kVsf">LeCun · 2022 论文，第 6–7 页</a> · <a href="https://m.thepaper.cn/newsDetail_forward_18780722">机器之心编译 · 2022-06-29</a> · <a href="https://www.thepaper.cn/newsDetail_forward_23476671">机器之心报道 · 2023-06-15</a></div>
 <div class="wmPair">
 <figure><a href="assets/world-models/lec-diagram.webp"><img loading="lazy" src="assets/world-models/lec-diagram.webp" alt="LeCun 2022 年论文图 2。黄色行动者提议动作，绿色世界模型推演后果，红色代价模块评估代价。"></a><figcaption>LeCun 2022 年论文图 2。行动者提议动作，世界模型推演后果，代价模块评估代价。　<a href="https://openreview.net/forum?id=BZ5a1r-kVsf">LeCun · 2022 论文</a></figcaption></figure>
@@ -311,9 +432,9 @@
 <p>样本包括 7 个技术团队或机构、5 家媒体和 3 家投资机构，按所收录材料的公开月份排列。该样本适用于核对公开表述的先后顺序，无法估计全网讨论量。</p>
 <div class="reportTable" tabindex="0" role="region" aria-label="月份对照表"><table><thead><tr><th scope="col">月份</th><th scope="col">独立媒体</th><th scope="col">技术主体</th><th scope="col">投资方</th></tr></thead><tbody><tr><th scope="row">2022-06</th><td><a href="https://m.thepaper.cn/newsDetail_forward_18780722">机器之心</a></td><td><a href="https://openreview.net/forum?id=BZ5a1r-kVsf">LeCun（Meta / NYU）</a></td><td>—</td></tr><tr><th scope="row">2024-02</th><td><a href="https://www.thepaper.cn/newsDetail_forward_26406802">甲子光年</a></td><td><a href="https://openai.com/index/video-generation-models-as-world-simulators/">OpenAI</a></td><td>—</td></tr><tr><th scope="row">2024-09</th><td><a href="https://www.qbitai.com/2024/09/190786.html">量子位</a></td><td><a href="https://www.qbitai.com/2024/09/190786.html">World Labs（官宣由量子位转述）</a>、<a href="https://www.1x.tech/discover/1x-world-model">1X</a></td><td><a href="https://a16z.com/announcement/investing-in-world-labs/">a16z</a></td></tr><tr><th scope="row">2025-01</th><td>—</td><td><a href="https://arxiv.org/abs/2501.03575v1">NVIDIA</a></td><td>—</td></tr><tr><th scope="row">2025-11</th><td><a href="https://news.cnyes.com/news/id/6239159">鉅亨網</a></td><td>—</td><td>—</td></tr><tr><th scope="row">2026-02</th><td>—</td><td>—</td><td><a href="https://adsknews.autodesk.com/en/news/autodesk-invests-in-world-labs/">Autodesk</a></td></tr><tr><th scope="row">2026-03</th><td>—</td><td><a href="https://amilabs.xyz/updates">AMI Labs</a></td><td><a href="https://cathayinnovation.com/advanced-machine-intelligence-ami-is-enabling-the-next-ai-revolution-built-on-foundational-world-models/">Cathay Innovation</a></td></tr><tr><th scope="row">2026-04</th><td><a href="https://podcast.latepost.com/157">晚点</a></td><td><a href="https://generalistai.com/blog/beyond-world-models">Generalist（方法立场）</a></td><td>—</td></tr></tbody></table></div>
 </details>
-</section></article>
+</section>
 
-<article id="capital"><h2>5.2 融资用途、技术路线与真机披露对照</h2><section class="reportPart">
+<section class="reportPart" id="capital"><h3>B. 融资用途、技术路线与真机披露对照</h3>
 <p>2026 年 3 月 10 日，AMI Labs 宣布完成 <strong>10.3 亿美元</strong>融资，将世界模型列为核心研究方向；同日，Rhoda AI 宣布完成 <strong>4.5 亿美元 A 轮</strong>融资并公开<a href="#rhoda-dva">直接视频动作模型（DVA）</a>与工业试点（其首席科学家 Eric Ryan Chan 此前在 World Labs 负责生成模型架构）。下表对照十家代表团队在技术首发、融资用途与真机证据上的公开披露口径。</p><div class="reportRefs"><a href="https://amilabs.xyz/updates">AMI Labs · 3 月 10 日融资公告</a> · <a href="https://www.rhoda.ai/news/press-release">Rhoda · 公司公告与人员履历</a></div>
 <div class="reportTable" tabindex="0" role="region" aria-label="公司／团队对照表"><table><thead><tr><th scope="col">公司／团队</th><th scope="col">技术首发与公开用词</th><th scope="col">融资或产品进入市场</th><th scope="col">真机或客户证据</th></tr></thead><tbody>
 <tr><th scope="row">World Labs</th><td>2024-09 以“大世界模型”公开亮相；2025-11-12 发布可探索三维场景的 Marble。</td><td>2024-09 累计约 2.3 亿美元；2026-02-18 新融资 10 亿美元（含 Autodesk 2 亿美元战略投资）。</td><td>Autodesk 方向为空间设计；2026-07 发布实景重建用于机器人训练案例，未披露客户现场长期运行结果。<a href="https://www.worldlabs.ai/blog/marble-world-model">Marble</a> · <a href="https://www.worldlabs.ai/blog/real-to-sim-to-real">实景重建案例</a></td></tr>
@@ -329,20 +450,4 @@
 <details class="paperComparison"><summary>附 · NVIDIA Cosmos 平台首份技术报告（2025.01）的定位</summary>
 <figure><a href="assets/world-models/cosmos0.webp"><img loading="lazy" src="assets/world-models/cosmos0.webp" alt="Cosmos 首份技术报告图 2。通用世界模型通过后训练分化到驾驶和机器人等任务。"></a><figcaption>Cosmos 首份技术报告图 2。通用世界模型通过后训练分化到驾驶和机器人等任务。　<a href="https://arxiv.org/html/2501.03575v1">Cosmos · 首版图 2</a></figcaption></figure>
 </details>
-</section></article>
-
-<article id="verdict"><h2>5.3 超越标签之争：2026 年底的四条清晰结论与检验协议</h2><section class="reportPart">
-<h3 id="beyond-wm">Generalist《Going Beyond World Models &amp; VLAs》的视角转换</h3>
-<p>2026 年 4 月 7 日，Generalist 的 Pete Florence 团队发表立场文章《Going Beyond World Models &amp; VLAs》，披露 GEN-1 约 <strong>99% 的参数从头训练</strong>，既不依赖静态图文大模型，也不受限于现成视频生成器。文章提出了一把跳出架构标签之争的工程标尺：<strong>固定任务、成功标准与执行速度，看不同路线能否把新任务所需的目标机器人适配数据预算 X 从小时压缩到分钟乃至秒</strong>。这一提问方式切中了 2026 年学术与产业争论的实质——世界模型本身不是目的，能否在同等算力与延迟下降低目标机适配成本、提升长尾鲁棒性，才是最终判据。</p><div class="reportRefs"><a href="https://generalistai.com/blog/beyond-world-models">Generalist · Going Beyond World Models &amp; VLAs</a> · <a href="companies/gen.html#research-7">Generalist 企业专题</a></div>
-
-<h3>截至 2026 年底的四条可核查结论</h3>
-<ol>
-<li><strong>训练期加入视频或未来特征预测目标，收益已获得跨团队、跨范式的扎实验证。</strong>无论是 FLARE 的特征对齐、UWM 的独立扩散时间步、Fast-WAM 的视频共训拆解，还是 GigaWorld-Policy 与 G0.7 的真机消融，都一致指向同一结论：视频预测目标显著提升了数据效率与跨本体／长尾泛化能力，且这一收益大部分可以在部署时剥离像素生成来保留。</li>
-<li><strong>测试时显式“画未来”并非普适解，只在高不确定性与复杂组合任务上值得付出延迟代价。</strong>V-JEPA 2-AC（约 16 秒／次）与 Cosmos Policy 规划版（八卡 4.9 秒）展现了显式搜索与预测估值的上限，但也暴露了高昂时延。2026 年更务实的收敛形态是<strong>分层异步与双路径切换</strong>：常规高频控制走百毫秒级快速路径，仅在复杂指令、遮挡或新环境切换时调用视觉子目标（π₀.₇、GigaBrain-0.7）或视频规划路径（G0.7）。</li>
-<li><strong>闭环评测与想象内 RL 的天花板不是画质，而是“反事实物理接触”数据。</strong>Ctrl-World、DreamDojo 与 GigaWorld-1 已证明闭环排序校准在多类任务上可行，但 WMPO 的方孔卡死误判、Cosmos Policy 的拉链打滑与 SimFoundry 的任务级偏差反复提醒：只要世界模型缺少失败与精细接触轨迹，就无法彻底替代真机接触验证，更像真机步数的放大器。</li>
-<li><strong>可微本体动力学世界模型在全身高动态控制上走出了一条与像素视频完全正交的高效路线。</strong>SuperMimic 用 1/64 模拟步数与超十倍吞吐量证明，当状态空间明确且存在可微动力学代理时，沿预测轨迹直接求导远比无模型采样更省算力。</li>
-</ol>
-
-<h3>尚缺的等预算真机检验协议</h3>
-<p>要彻底裁决在线规划与直接动作策略的部署价值，社区仍缺一项严格的<strong>等预算对照</strong>：在同一真机环境与未见物体集合上，固定训练数据总量、硬件算力与决策时间上限，交替运行直接策略、训练期视频共训策略、直接动作估值与在线预测估值，同时记录<strong>单位时间任务完成量、人工接管次数与失败恢复率</strong>。若以生成环境替代上线前测试，则必须按任务族公布多策略的真机排序相关性与逐任务校准偏差。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2603.16666v1">Fast-WAM</a> · <a href="https://arxiv.org/abs/2611.31822v1">G0.7</a> · <a href="https://arxiv.org/abs/2510.10125v1">Ctrl-World</a> · <a href="https://arxiv.org/html/2511.09515v1#S10.F9">WMPO</a> · <a href="https://generalistai.com/blog/beyond-world-models">Generalist</a></div>
 </section></article><nav><a href="index.html#timeline">← 返回双线时间轴</a>　<a href="companies/nv.html#cosmos-policy">NVIDIA · Cosmos Policy</a>　<a href="companies/giga.html">极佳视界企业专题</a></nav></main><script src="assets/world-models/neo-player.js" defer></script></body></html>

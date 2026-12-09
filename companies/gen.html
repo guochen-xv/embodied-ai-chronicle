@@ -1,114 +1,322 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"><title>Generalist · 企业专题 · 具身纪事</title><link rel="stylesheet" href="../assets/companies.css"><script defer src="../assets/companies.js"></script><link rel="stylesheet" href="../assets/language.css"><script defer src="../assets/english.js"></script><script defer src="../assets/language.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="top"><div class="navwrap"><a class="brand" href="../index.html#timeline"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="../index.html#timeline" data-nav="timeline">历史年鉴</a><a href="../index.html#index" data-nav="index">事件索引</a><a href="index.html" class="active" aria-current="page">企业专题</a><a href="../index.html#about" data-nav="about">阅读指南</a></nav>
-</div></header><main class="wrap detail" id="main"><nav class="crumbs" aria-label="当前位置"><a href="index.html">企业专题</a> <span>/</span> <a href="index.html#group-0">模型与数据</a></nav>
+</div></header><main class="wrap detail" id="main">
+<nav class="crumbs" aria-label="当前位置"><a href="index.html">企业专题</a> <span>/</span> <a href="index.html#group-0">模型与数据</a></nav>
 
 <header class="hero detailHead">
 <h1>Generalist</h1>
-<p class="deck">拒绝“VLA / 世界模型”二元标签：用 50 万小时人类物理交互数据把新任务适配压缩到几秒</p>
-<p class="summary">由前 Google DeepMind（PaLM-E / RT-2）与 Boston Dynamics 核心班底创立的 Generalist，走出了一条与主流 VLM 嫁接截然不同的路：<strong>约 99% 参数从头训练原生交互基座</strong>，用超大规模人类穿戴采集保留真实接触反应时序（“物理常识”），沿着 <strong>GEN-0（规模律与防僵化）→ GEN-1（1 小时适配达 99% 可靠性）→ GEN-1.5（3–12 秒单示范零梯度上下文学习）</strong> 连续把目标机器人的新任务适配预算 <i>X</i> 从小时压到分钟乃至秒。</p>
+<p class="deck">原生交互基模与具身 ICL 标杆：从 50 万小时人类物理交互到 3–12 秒零梯度上手</p>
+<p class="summary">由前 Google DeepMind（PaLM-E / RT-2）与 Boston Dynamics 核心班底创立的 Generalist，走出了与主流 VLM 嫁接截然不同的路线：<strong>约 99% 参数从头训练原生交互基座</strong>，用大规模无迟滞人类穿戴采集保留真实毫秒级接触反应时序（“物理常识”），把目标机器人的新任务适配预算 <i>X</i> 从 <strong>550 小时 → 5.6 小时 → 1 小时 → 3–12 秒</strong> 连续压缩四个数量级。</p>
 </header>
 
 <nav class="subnav" aria-label="专题导览">
 <a href="#snapshot">一、企业画像</a>
-<a href="#evolution">二、三代模型与核心机制</a>
-<a href="#evidence">三、数据飞轮与实证边界</a>
-<a href="#positioning">四、行业坐标</a>
-<a href="#history">五、精简大事记</a>
+<a href="#charts">二、发展图谱</a>
+<a href="#paradigm-diff">三、范式与接口对比</a>
+<a href="#history">四、编年演进史</a>
+<a href="#evidence">五、实证与坐标</a>
 <a href="../discussion-scaling.html#gen0">规模实验专题 ↗</a>
 <a href="../discussion-icl.html#gen15">上下文学习专题 ↗</a>
 </nav>
 
 <section class="dossierCard" id="snapshot" aria-label="企业核心画像">
 <span class="anchorAlias" id="founders"></span>
-<div class="coreBet"><strong>核心赌注：</strong>通用操作真正的标尺不是“叫 VLA 还是世界模型”，而是固定任务难度与执行速度后，能否把新任务所需的目标机器人适配数据预算 <i>X</i> 从小时压到分钟乃至秒。只要人类穿戴数据保留了真实毫秒级反应时序，大规模原生预训练就会涌现出单示范上下文学习（ICL）。</div>
+<div class="coreBet"><strong>核心赌注：</strong>通用操作真正的工程标尺不是“叫 VLA 还是世界模型”，而是固定任务难度与执行速度后，能否把新任务所需的目标机器人适配数据预算 <i>X</i> 从小时压到分钟乃至秒。只要人类穿戴数据保留了真实的毫秒级接触反应时序，大规模原生预训练就会涌现出单示范上下文学习（ICL）。</div>
 <dl class="profileGrid">
 <div class="profileCell"><dt>成立与创始基因</dt><dd>2024 年创立。三位联合创始人兼具顶会学习与硬核整机基因：CEO Pete Florence（MIT 博士、DeepMind PaLM-E / RT-2 核心）、首席科学家 Andy Zeng（DeepMind、早期手持数采先驱）、CTO Andrew Barry（前 Boston Dynamics 资深工程师）。</dd></div>
-<div class="profileCell"><dt>核心模型族谱</dt><dd>100 Hz 视觉运动预览 → <strong>GEN-0</strong>（27 万小时规模律与反向 KL 配比）→ <strong>GEN-1</strong>（50 万小时预训练 + 1 小时适配达 99% 熟练度）→ <strong>GEN-1.5</strong>（30 秒滚动上下文单示范 ICL）。</dd></div>
-<div class="profileCell"><dt>数据哲学：物理常识</dt><dd>摒弃高延迟遥操，采用自研无迟滞人类穿戴采集（累计超 50 万小时）+ 约 9,000 种夹爪/工具变体覆盖，保留接触滑落时的真实毫秒级反应时序。</dd></div>
+<div class="profileCell"><dt>三代模型族谱</dt><dd>100 Hz 视觉运动预览 → <strong>GEN-0</strong>（27 万+ 小时规模律与防僵化）→ <strong>GEN-1</strong>（50 万+ 小时从头训练、1 小时适配达 99%）→ <strong>GEN-1.5</strong>（30 秒上下文单示范零梯度 ICL）。</dd></div>
+<div class="profileCell"><dt>数据壁垒：物理常识</dt><dd>摒弃高延迟遥操，采用自研无迟滞人类穿戴同构夹爪（累计 50 万+ 小时）+ 约 9,000 种夹爪/工具变体覆盖，保留接触滑落时的本能反应时序。</dd></div>
 <div class="profileCell"><dt>架构特色</dt><dd>GEN-1 约 <strong>99% 参数从头训练</strong>，既不依赖静态图文大模型，也不受限于现成视频生成器；直出 100 Hz 高频连续动作，支持运行途中热更换末端工具。</dd></div>
-<div class="profileCell"><dt>资本与估值里程碑</dt><dd>2026-06 宣布完成 4 亿美元融资（Radical Ventures 领投，累计超 5 亿美元）；2026-08 媒体报道追加近 2 亿美元、估值达 30 亿美元。</dd></div>
-<div class="profileCell"><dt>商业化与开放程度</dt><dd>模型与数据全闭源；资金投向物理交互数据采集、算力基建与客户现场回流，主打跨协作臂与工业包装/装配快速上线。</dd></div>
+<div class="profileCell"><dt>资本与估值里程碑</dt><dd>2026-06 宣布完成 4 亿美元融资（Radical Ventures 领投，累计超 5 亿美元）；2026-08 媒体报道追加近 2 亿美元、估值达 <strong>30 亿美元</strong>。</dd></div>
+<div class="profileCell"><dt>商业化与开放程度</dt><dd>模型权重、穿戴采集硬件与数据配比全闭源；资金投向物理交互数据采集、算力基建与客户现场回流，主打跨协作臂与工业包装／装配快速上线。</dd></div>
 </dl>
 </section>
 
-<section class="dossierSection" id="evolution">
-<span class="anchorAlias" id="research"></span><span class="anchorAlias" id="films"></span>
-<h2>二、技术主线：从规模律、物理常识到单示范上下文学习</h2>
-<p class="sectionLead">Generalist 的十篇公开研究环环相扣：先立住“100 Hz 跨臂视觉运动控制”与“规模律真的能传到真机”（GEN-0），再把高频熟练度与跨工具适配打到产线级（GEN-1），最终在 GEN-1.5 跨过“零梯度看一次示范即上手”的临界点。</p>
+<section class="dossierSection" id="charts">
+<h2>二、发展脉络图谱：三线泳道、预算 <i>X</i> 压缩与真机跃迁</h2>
+<p class="sectionLead">用三张量化与结构图，先看清 Generalist 如何在两年内把目标机新任务适配预算 <i>X</i> 压缩近四个数量级，以及数据、模型与资本如何咬合推进。</p>
+
+<figure class="devChart">
+<svg viewBox="0 0 860 320" role="img" aria-label="Generalist 2024至2026年数据采集、GEN模型与资本现场三线演进泳道图">
+  <rect x="0" y="0" width="860" height="320" fill="#fffdf8"/>
+  <text x="18" y="26" font-size="15" font-weight="700" fill="#1d2621">图 1 · Generalist 2024–2026 数据采集 × GEN 模型 × 资本与现场三线泳道</text>
+  <!-- Year Grid -->
+  <line x1="120" y1="46" x2="840" y2="46" stroke="#c8cdc0" stroke-width="1"/>
+  <g font-size="12" font-weight="700" fill="#50625a" font-family="IBM Plex Mono, monospace">
+    <text x="170" y="64" text-anchor="middle">2024</text>
+    <text x="310" y="64" text-anchor="middle">2025 H1–Q3</text>
+    <text x="455" y="64" text-anchor="middle">2025 Q4</text>
+    <text x="615" y="64" text-anchor="middle">2026 H1</text>
+    <text x="775" y="64" text-anchor="middle">2026 Q3</text>
+  </g>
+  <line x1="230" y1="50" x2="230" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="390" y1="50" x2="390" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="525" y1="50" x2="525" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="705" y1="50" x2="705" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <!-- Swimlane backgrounds -->
+  <rect x="16" y="76" width="826" height="66" rx="4" fill="#f3f5ee"/>
+  <rect x="16" y="152" width="826" height="66" rx="4" fill="#f8f4ee"/>
+  <rect x="16" y="228" width="826" height="66" rx="4" fill="#f2f5f6"/>
+  <!-- Lane Labels -->
+  <text x="26" y="106" font-size="13" font-weight="700" fill="#254d3d">数据与工具</text>
+  <text x="26" y="124" font-size="11" fill="#5a6a62">穿戴与末端变体</text>
+  <text x="26" y="182" font-size="13" font-weight="700" fill="#a5472c">模型与范式</text>
+  <text x="26" y="200" font-size="11" fill="#7a5b50">从头训到 ICL</text>
+  <text x="26" y="258" font-size="13" font-weight="700" fill="#28596c">资本与现场</text>
+  <text x="26" y="276" font-size="11" fill="#526a73">跨城部署与估值</text>
+  <!-- Lane 1: Data & Tools -->
+  <line x1="170" y1="109" x2="795" y2="109" stroke="#254d3d" stroke-width="2" opacity="0.35"/>
+  <rect x="130" y="92" width="88" height="34" rx="4" fill="#254d3d"/><text x="174" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">穿戴数采启动</text>
+  <rect x="404" y="92" width="104" height="34" rx="4" fill="#254d3d"/><text x="456" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">27万+小时语料</text>
+  <rect x="540" y="92" width="144" height="34" rx="4" fill="#254d3d"/><text x="612" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">物理常识+50万小时</text>
+  <rect x="720" y="92" width="112" height="34" rx="4" fill="#254d3d"/><text x="776" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">千手9,000变体</text>
+  <!-- Lane 2: Models -->
+  <line x1="310" y1="185" x2="795" y2="185" stroke="#a5472c" stroke-width="2" opacity="0.35"/>
+  <rect x="248" y="168" width="124" height="34" rx="4" fill="#a5472c"/><text x="310" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">100Hz预览+积木</text>
+  <rect x="404" y="168" width="104" height="34" rx="4" fill="#a5472c"/><text x="456" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">GEN-0 规模律</text>
+  <rect x="540" y="168" width="144" height="34" rx="4" fill="#a5472c"/><text x="612" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">GEN-1 99%熟练度</text>
+  <rect x="720" y="168" width="112" height="34" rx="4" fill="#a5472c"/><text x="776" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">GEN-1.5 零梯度ICL</text>
+  <!-- Lane 3: Capital & Field -->
+  <line x1="170" y1="261" x2="795" y2="261" stroke="#28596c" stroke-width="2" opacity="0.35"/>
+  <rect x="130" y="244" width="88" height="34" rx="4" fill="#28596c"/><text x="174" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">三人创立</text>
+  <rect x="248" y="244" width="124" height="34" rx="4" fill="#28596c"/><text x="310" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Flexiv/UR5跨臂</text>
+  <rect x="540" y="244" width="144" height="34" rx="4" fill="#28596c"/><text x="612" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">GTC跨城+$4亿融资</text>
+  <rect x="720" y="244" width="112" height="34" rx="4" fill="#28596c"/><text x="776" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">估值达 $30亿</text>
+</svg>
+<figcaption>三条发展线环环相扣：无迟滞人类穿戴采集先攒出 27 万 → 50 万+ 小时底座，再按半年一代的速度把模型从规模律验证推进至 3–12 秒单示范上下文学习。</figcaption>
+</figure>
+
+<div class="chartPair">
+<figure class="devChart">
+<svg viewBox="0 0 430 270" role="img" aria-label="Generalist 新任务目标机适配预算 X 数量级压缩对比图">
+  <rect x="0" y="0" width="430" height="270" fill="#fffdf8"/>
+  <text x="14" y="24" font-size="14" font-weight="700" fill="#1d2621">图 2 · 目标机新任务适配预算 X 压缩（对数尺度）</text>
+  <text x="14" y="42" font-size="10.5" fill="#68766e">从 550 小时满配压至 3–12 秒零梯度物理提示（越短代表上线越快）</text>
+
+  <!-- Bar 1: 550+ hr (log10(1980000s)=6.30 -> 396px) -->
+  <text x="14" y="66" font-size="11" font-weight="700" fill="#50625a">满配目标机示范对照（550+ 小时 · 79% 成功率）</text>
+  <rect x="14" y="72" width="396" height="20" rx="3" fill="#c7cec6"/>
+  <text x="404" y="86" text-anchor="end" font-size="10.5" font-weight="700" fill="#2d3a34">~2,000,000 秒</text>
+
+  <!-- Bar 2: GEN-0 5.6 hr (log10(20160s)=4.30 -> 270px) -->
+  <text x="14" y="110" font-size="11" font-weight="700" fill="#28596c">GEN-0 固定盲测预算（5.6 小时 · 57% 成功率）</text>
+  <rect x="14" y="116" width="270" height="20" rx="3" fill="#28596c"/>
+  <text x="278" y="130" text-anchor="end" font-size="10.5" font-weight="600" fill="#fff">20,160 秒</text>
+
+  <!-- Bar 3: GEN-1 1 hr (log10(3600s)=3.56 -> 224px) -->
+  <text x="14" y="154" font-size="11" font-weight="700" fill="#254d3d">GEN-1 产线级适配（~1 小时 · 99% 熟练度）</text>
+  <rect x="14" y="160" width="224" height="20" rx="3" fill="#254d3d"/>
+  <text x="232" y="174" text-anchor="end" font-size="10.5" font-weight="600" fill="#fff">3,600 秒</text>
+
+  <!-- Bar 4: GEN-1.5 5 min + 10 steps (log10(300s)=2.48 -> 156px) -->
+  <text x="14" y="198" font-size="11" font-weight="700" fill="#b36a2e">GEN-1.5 轻量微调（5 分钟 + 10 步 · 83% 成功率）</text>
+  <rect x="14" y="204" width="156" height="20" rx="3" fill="#b36a2e"/>
+  <text x="164" y="218" text-anchor="end" font-size="10.5" font-weight="600" fill="#fff">300 秒</text>
+
+  <!-- Bar 5: GEN-1.5 3-12s zero-gradient (log10(8s)=0.90 -> 58px) -->
+  <text x="14" y="242" font-size="11" font-weight="700" fill="#a5472c">GEN-1.5 零梯度 ICL（3–12 秒单示范 · 59% 成功率）</text>
+  <rect x="14" y="248" width="58" height="20" rx="3" fill="#a5472c"/>
+  <text x="80" y="262" font-size="10.5" font-weight="700" fill="#a5472c">3–12 秒（冻结权重）</text>
+</svg>
+<figcaption>横轴按对数时间刻度绘制，直观呈现 Generalist 核心工程目标：把目标机适配预算 <i>X</i> 从百小时级一路压到秒级。</figcaption>
+</figure>
+
+<figure class="devChart">
+<svg viewBox="0 0 430 270" role="img" aria-label="Generalist 三代模型真机闭环成功率与融资规模图">
+  <rect x="0" y="0" width="430" height="270" fill="#fffdf8"/>
+  <text x="14" y="24" font-size="14" font-weight="700" fill="#1d2621">图 3 · 三代真机成功率跃迁与资本刻度</text>
+
+  <!-- GEN-0 -->
+  <text x="14" y="54" font-size="11.5" font-weight="700" fill="#28596c">GEN-0（固定 5.6h 下游，预训练 17% → 100%）</text>
+  <rect x="14" y="62" width="396" height="20" rx="3" fill="#eceee4"/>
+  <rect x="14" y="62" width="24" height="20" rx="3" fill="#9a8d86"/>
+  <rect x="14" y="62" width="226" height="20" rx="3" fill="#28596c" opacity="0.88"/>
+  <rect x="14" y="62" width="24" height="20" rx="3" fill="#5e6e6a"/>
+  <text x="246" y="76" font-size="11" font-weight="700" fill="#28596c">6% → 57%（+51 点）</text>
+
+  <!-- GEN-1 -->
+  <text x="14" y="106" font-size="11.5" font-weight="700" fill="#254d3d">GEN-1（50 万+ 小时从头训 + ~1h 适配，速度 ×3）</text>
+  <rect x="14" y="114" width="396" height="20" rx="3" fill="#eceee4"/>
+  <rect x="14" y="114" width="392" height="20" rx="3" fill="#254d3d"/>
+  <rect x="14" y="114" width="253" height="20" rx="3" fill="#467360"/>
+  <text x="22" y="128" font-size="11" font-weight="600" fill="#fff">基线 64%</text>
+  <text x="400" y="128" text-anchor="end" font-size="11" font-weight="700" fill="#fff">99% 熟练度</text>
+
+  <!-- GEN-1.5 -->
+  <text x="14" y="158" font-size="11.5" font-weight="700" fill="#a5472c">GEN-1.5（10 项未见短任务：零梯度 vs. 10 步微调）</text>
+  <rect x="14" y="166" width="396" height="20" rx="3" fill="#f3ede9"/>
+  <rect x="14" y="166" width="329" height="20" rx="3" fill="#b36a2e"/>
+  <rect x="14" y="166" width="234" height="20" rx="3" fill="#a5472c"/>
+  <text x="22" y="180" font-size="11" font-weight="600" fill="#fff">零梯度 59%</text>
+  <text x="338" y="180" text-anchor="end" font-size="11" font-weight="700" fill="#fff">83%</text>
+
+  <line x1="14" y1="200" x2="410" y2="200" stroke="#e4e6dc"/>
+  <text x="14" y="220" font-size="11.5" font-weight="700" fill="#1d2621">资本与数据底座（截至 2026.08）</text>
+  <rect x="14" y="230" width="124" height="28" rx="3" fill="#f3f5ee" stroke="#d5d8cc"/><text x="76" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#254d3d">50万+ 小时采集</text>
+  <rect x="148" y="230" width="126" height="28" rx="3" fill="#f2f5f6" stroke="#c8d6dc"/><text x="211" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#28596c">累融 &gt;$5亿</text>
+  <rect x="284" y="230" width="126" height="28" rx="3" fill="#f8f4ee" stroke="#e2cfc4"/><text x="347" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#a5472c">估值 $30亿</text>
+</svg>
+<figcaption>注：三代测试集与预算口径各不相同，不可直接跨行比绝对值，每行展示的是各自论文里的同口径跃迁。</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="dossierSection" id="paradigm-diff">
+<h2>三、数据接口与三代范式直观对照（穿戴同构 → 100 Hz 熟练度 → 零梯度 ICL）</h2>
+<p class="sectionLead">Generalist 不自研人形整机，但把“人手穿戴夹爪与机器人末端同构”做成了最深的物理护城河。下面四幅实拍一眼看懂这套采集—控制—提示闭环。</p>
+
+<div class="hwCompareGrid">
+  <div class="hwCard">
+    <img loading="lazy" src="../assets/company-films/gen-0-camera.jpg" alt="GEN-0 俯视双臂装盒作业实拍，黄色网格夹爪以 100 Hz 连续闭环工作。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2025.11 · GEN-0 规模律起点</span>
+      <h4>GEN-0：证明 27 万小时交互预训练可传导至真机</h4>
+      <ul>
+        <li><strong>控制接口</strong>：100 Hz 连续视觉运动输出，跨六轴／七轴协作臂部署。</li>
+        <li><strong>核心实验</strong>：固定 5.6 小时下游预算，预训练占比 17% → 100% 时成功率 6% → 57%。</li>
+        <li><strong>工程洞察</strong>：1B 小模型在大算力下早于 6B/7B 出现“僵化”，必须用反向 KL 保住多模态多样性。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hwCard">
+    <img loading="lazy" src="../assets/company-films/gen-1-box.jpg" alt="GEN-1 原速连续折叠硬纸盒实拍，展示高节拍双手配合与自恢复。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2026.04 · GEN-1 产线熟练度</span>
+      <h4>GEN-1：50 万小时从头训练，1 小时适配至 99%</h4>
+      <ul>
+        <li><strong>架构立场</strong>：约 99% 参数从头训练，不绑死静态 VLM 或视频模型标签。</li>
+        <li><strong>耐力实测</strong>：连续折 T 恤 86 次、折盒 200+ 次、装积木 1,800+ 次，速度约提 3 倍。</li>
+        <li><strong>跨城迁移</strong>：演示波士顿 → 旧金山 → GTC 展馆按日跨场地稳定部署。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hwCard">
+    <img loading="lazy" src="../assets/icl-study/gen-human.webp" alt="人类操作员佩戴同款黄色网格夹爪直接拉动拉链袋，记录无迟滞人类物理交互示范。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2026.01–08 · 人类穿戴同构接口</span>
+      <h4>物理常识之源：人手直戴同款黄色网格夹爪</h4>
+      <ul>
+        <li><strong>无迟滞反应</strong>：绕开遥操作延迟，完整保留物体滑落、受力变形时的毫秒级人手本能补抓。</li>
+        <li><strong>形态零鸿沟</strong>：人手端与机器人端采用完全同构的黄色格栅夹指与近距视角。</li>
+        <li><strong>工具扩展</strong>：《千手计划》将覆盖范围扩至约 9,000 种夹爪、刮刀与螺丝刀变体。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hwCard">
+    <img loading="lazy" src="../assets/icl-study/gen-robot.webp" alt="双臂机器人装配同款黄色网格夹爪，冻结权重后直接依据单段人类示范拉开拉链袋。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2026.08 · GEN-1.5 单示范上下文</span>
+      <h4>GEN-1.5：把 3–12 秒示范当“提示词”直接上手</h4>
+      <ul>
+        <li><strong>零梯度推理</strong>：冻结全部权重，将单段 3–12 秒传感—动作示范塞入 30 秒滚动上下文窗口。</li>
+        <li><strong>真机对照</strong>：10 项未见短操作上，零梯度单示范达 59%；5 分钟 + 10 步微调升至 83%。</li>
+        <li><strong>跨源提示</strong>：支持双任务串联提示、仿真示范提示真机以及人手现场直教。</li>
+      </ul>
+    </div>
+  </div>
+</div>
 
 <div class="reportTable" tabindex="0" role="region" aria-label="Generalist 三代模型演进对照表">
 <table>
-<thead><tr><th scope="col">模型代际与时间</th><th scope="col">核心验证问题</th><th scope="col">预训练与目标适配预算</th><th scope="col">关键实验与真机结果</th></tr></thead>
+<thead><tr><th scope="col">模型代际</th><th scope="col">发布时间</th><th scope="col">核心验证问题</th><th scope="col">预训练与适配预算</th><th scope="col">代表真机指标</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="#research-3">GEN-0</a><br><small>2025.11</small></th><td>扩大物理交互预训练能否真正提升真机闭环成功率？不同参数规模何时会“僵化”？</td><td>27 万+ 小时预训练；下游固定 5.6 小时目标示范（另设 550+ 小时满配对照）</td><td>固定 5.6 小时预算下，预训练占比 17% → 100% 时真机平均成功率 <strong>6% → 57%</strong>（全量目标数据达 79%）；1B 模型早于 6B/7B 遇平台；引入反向 KL 散度评估多模态行为多样性</td></tr>
-<tr><th scope="row"><a href="#research-6">GEN-1</a><br><small>2026.04</small></th><td>能否在极少目标机数据下达到产线级高可靠、高节拍与意外恢复？</td><td>50 万+ 小时人类交互预训练（99% 参数从头训）；每任务约 <strong>1 小时</strong>目标机数据</td><td>选定任务平均成功率由 64% 提至 <strong>99%</strong>、速度约 3×；连续折 T 恤 86 次、折盒 200+ 次、装积木 1,800+ 次；支持运行途中热换螺丝刀/刮刀/夹钳</td></tr>
-<tr><th scope="row"><a href="#research-10">GEN-1.5</a><br><small>2026.08</small></th><td>冻结权重、只把一段 3–12 秒示范放进上下文窗口，机器人能立刻学会新技能吗？</td><td>连续预训练 8 个多月；<strong>零梯度</strong>（3–12 秒示范）vs. <strong>10 步微调</strong>（5 分钟数据）</td><td>短时操作（拉拉链、开罐等）：零梯度单示范平均成功率 <strong>59%</strong>；5 分钟数据 + 10 步梯度更新升至 <strong>83%</strong>；支持双任务串联提示与仿真示范提示真机</td></tr>
+<tr><th scope="row"><a href="#research-3">GEN-0</a></th><td>2025.11</td><td>物理交互规模律能否传到真机？小模型何时会僵化？</td><td>27 万+ 小时预训练；固定 5.6 小时目标示范</td><td>盲测成功率 <strong>6% → 57%</strong>（满配 550h 达 79%）；引入反向 KL 评估多样性</td></tr>
+<tr><th scope="row"><a href="#research-6">GEN-1</a></th><td>2026.04</td><td>极少目标机数据下能否做到产线级高可靠与高节拍？</td><td>50 万+ 小时（99% 从头训）；约 <strong>1 小时</strong>目标机适配</td><td>选定任务 64% → <strong>99%</strong>、速度约 ×3；折盒 200+ 次、装积木 1,800+ 次；千手热换工具</td></tr>
+<tr><th scope="row"><a href="#research-10">GEN-1.5</a></th><td>2026.08</td><td>冻结权重、仅凭 3–12 秒示范能否零梯度学会新技能？</td><td>连续预训练 8+ 月；<strong>3–12 秒零梯度</strong> vs. 5 分钟 10 步微调</td><td>10 项短操作零梯度 <strong>59%</strong>，10 步微调 <strong>83%</strong>；支持双任务串联与跨源提示</td></tr>
+<tr><th scope="row"><a href="#gen-1-6">GEN-1.6</a></th><td>2026.12（最新）</td><td>能否将原生预训练算力与周期压缩近两个数量级并突破长上下文记忆？</td><td>仅用前代 <strong>1.4% 算力</strong>、从头预训练 <strong>1 天</strong>（原 8 个月）</td><td>预训练效率 <strong>71×</strong>；未见任务误差降 15%；多模态记忆 3.2×、长上下文回忆 <strong>20% → 99%</strong></td></tr>
 </tbody>
 </table>
 </div>
+</section>
 
-<article class="techBlock finding" id="research-1" aria-label="早期基础：100 Hz 跨臂视觉运动控制与目标条件积木搭建">
+<section class="dossierSection" id="history">
+<span class="anchorAlias" id="research"></span><span class="anchorAlias" id="films"></span>
+<h2>四、2024–2026 编年演进：从 100 Hz 跨臂到零梯度上下文学习</h2>
+<p class="sectionLead">按 2024 年创立至 2026 年 8 月的时间顺序，将创始集结、规模律实证、物理常识、GEN-1 熟练度、融资跃迁与 GEN-1.5 串联在同一条演进脉络上。</p>
+
+<!-- ==================== ERA 1: 2024 - 2025.11 ==================== -->
+<div class="eraHead"><span class="eraYear">2024 — 2025.11</span><h3>创立集结、100 Hz 跨臂预览与 GEN-0 规模律破局</h3></div>
+
+<article class="techBlock finding" id="research-1" aria-label="2024创立与2025年6至9月：100 Hz 跨臂控制与目标条件积木搭建">
 <span class="anchorAlias" id="research-1-event"></span><span class="anchorAlias" id="research-2-event"></span><span class="anchorAlias" id="research-2"></span>
-<span class="techTag">基石 · 2025.06–09 · 100 Hz 高频闭环与目标条件对照</span>
-<h3>从 100 Hz 跨臂分拣到“看样品搭积木”：厘清目标条件与动作示范</h3>
-<p>在 2025 年 6 月的首份研究预览中，Generalist 明确了底层控制接口：直接吃图像与传感输入、实时输出 <strong>100 Hz 连续动作</strong>，并在七轴 Flexiv Rizon 4 与六轴 UR5 之间演示了跨本体、跨场地的紧固件分拣。同年 9 月的积木搭建实验（4 色 × 3 块 2×4 积木，理论 99,840 种组合）展示机器人在看过目标样品后自主规划装配顺序——这验证的是<strong>目标终态条件控制</strong>，也清晰区分了“复制眼前终态”与后来 GEN-1.5“从一段动作轨迹推断新技能”之间的边界。</p>
-<figure class="filmPanel" id="film-research-2-1"><a class="playFilm" href="https://generalistai.com/assets/pages/blog/the-robots-build-now-too/assets/youtube/eF9PqpPB0MM.mp4" data-kind="video" data-stream="https://generalistai.com/assets/pages/blog/the-robots-build-now-too/assets/youtube/eF9PqpPB0MM.mp4" aria-expanded="false" aria-controls="screen-research-2-1"><span class="playMark" aria-hidden="true">▶</span><span>看积木样品复现目标结构（100 Hz 视觉运动闭环）</span></a><div class="screen" id="screen-research-2-1" hidden></div><figcaption><span>策略读取目标终态后自主决定取块顺序与凸点对齐压合。</span> <a href="https://generalistai.com/blog/the-robots-build-now-too" target="_blank" rel="noopener noreferrer">原文 ↗</a></figcaption></figure>
+<span class="techTag">2024 → 2025.09 · 创始班底、100 Hz 跨臂闭环与目标条件边界</span>
+<h3>三人班底确立 100 Hz 底层接口，用“看样品搭积木”厘清目标条件与动作提示</h3>
+<p><strong>2024 年</strong>，Pete Florence、Andy Zeng 与 Andrew Barry 联合创立 Generalist，从起步就押注高频原生视觉运动控制与无迟滞人类穿戴采集。<strong>2025 年 6 月</strong>的首份研究预览确立了 <strong>100 Hz 连续动作输出</strong>，并在七轴 Flexiv Rizon 4 与六轴 UR5 之间演示跨本体紧固件分拣；同年 <strong>9 月</strong>的积木实验（4 色 × 3 块 2×4 积木，理论 99,840 种组合）展示机器人在看过目标样品后自主规划压合顺序——验证的是“目标终态条件”，也划清了它与后来 GEN-1.5“动作轨迹上下文提示”的区别。</p>
+<figure class="researchFigure"><img loading="lazy" src="../assets/founders/gen.webp" alt="Generalist 三位联合创始人 Pete Florence、Andy Zeng 与 Andrew Barry 合影。"><figcaption>三位联合创始人（左起：Pete Florence、Andy Zeng、Andrew Barry），兼顾前沿机器人学习、手持数采直觉与高可靠整机工程。 <a href="https://radical.vc/portfolio/generalist/" target="_blank" rel="noopener noreferrer">Radical Ventures ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-research-2-1"><a class="playFilm" href="https://generalistai.com/assets/pages/blog/the-robots-build-now-too/assets/youtube/eF9PqpPB0MM.mp4" data-kind="video" data-stream="https://generalistai.com/assets/pages/blog/the-robots-build-now-too/assets/youtube/eF9PqpPB0MM.mp4" aria-expanded="false" aria-controls="screen-research-2-1"><span class="playMark" aria-hidden="true">▶</span><span>2025.09 · 看积木样品复现目标结构（100 Hz 视觉运动闭环）</span></a><div class="screen" id="screen-research-2-1" hidden></div><figcaption><span>策略读取目标终态后自主决定取块顺序与凸点对齐压合。</span> <a href="https://generalistai.com/blog/the-robots-build-now-too" target="_blank" rel="noopener noreferrer">原文 ↗</a></figcaption></figure>
 <div class="refs researchSources"><a href="https://generalistai.com/blog/research-preview" target="_blank" rel="noopener noreferrer">Research Preview ↗</a><a href="https://generalistai.com/blog/the-robots-build-now-too" target="_blank" rel="noopener noreferrer">The Robots Build Now, Too ↗</a></div>
 </article>
 
-<article class="techBlock finding" id="research-3" aria-label="GEN-0：27 万小时物理交互规模律、模型僵化与反向 KL">
+<article class="techBlock finding" id="research-3" aria-label="2025年11月 GEN-0：27 万小时物理交互规模律、模型僵化与反向 KL">
 <span class="anchorAlias" id="research-3-event"></span>
-<span class="techTag">阶段一 · 2025.11 · GEN-0 规模律与防僵化发现</span>
-<h3>GEN-0：证明物理交互规模律能传到真机，并揭示“小模型僵化”</h3>
-<p>机器人领域长期争论：验证集上的动作预测损失（MSE）下降，到底能不能转化为真机闭环成功率？<strong>GEN-0</strong> 用超过 <strong>27 万小时</strong>的物理交互语料给出了系统实证：</p>
-<p><strong>1）小模型僵化现象（Ossification）</strong>：图 1 追踪不同参数量（1B / 6B / 7B）在留出任务上的下一动作预测误差，发现 1B 小模型在大算力下较早出现平台期甚至泛化停滞，而 6B–7B 模型能持续吸收超大规模物理交互数据。</p>
-<p><strong>2）真机盲测与反向 KL 数据配比</strong>：图 3 固定下游任务预算为 <strong>5.6 小时</strong>，随着预训练数据占比从 17% 提到 100%，真机平均成功率从 <strong>6% 跃升至 57%</strong>（使用 550+ 小时全量任务数据达 79%）。同时，团队在表 1 用<strong>均方误差 + 反向 KL 散度</strong>联合衡量八种数据配比——不仅看预测是否贴近单条示范，还检验模型是否保留了多种合理操作模式（为后续 RL 留出探索多样性）。</p>
-<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/research/generalist-ossification.webp" alt="GEN-0 图 1：不同参数量模型（1B/6B/7B）的留出任务下一动作预测误差随归一化预训练算力变化曲线。"><figcaption>GEN-0 图 1：不同参数规模的预测误差随预训练算力变化，1B 模型较早遇平台，6B/7B 持续收益。 <a href="https://generalistai.com/blog/gen-0" target="_blank" rel="noopener noreferrer">GEN-0 原文 ↗</a></figcaption></figure>
-<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/research/generalist-real_robot_success_rate_scaling.webp" alt="GEN-0 图 3：固定 5.6 小时下游预算下，扩大预训练数据对真机闭环平均成功率的提升。"><figcaption>GEN-0 图 3：固定下游示范为 5.6 小时时，扩大预训练数据直接拉升真机闭环成功率（6% → 57%）。 <a href="https://generalistai.com/blog/gen-0" target="_blank" rel="noopener noreferrer">GEN-0 原文 ↗</a></figcaption></figure>
-<figure class="filmPanel" id="film-1"><a class="playFilm" href="https://generalistai.com/assets/pages/blog/gen-0/assets/camera_pack_top.mp4" data-kind="video" data-stream="https://generalistai.com/assets/pages/blog/gen-0/assets/camera_pack_top.mp4" aria-expanded="false" aria-controls="screen-1"><span class="playMark" aria-hidden="true">▶</span><span>GEN-0 俯视相机装盒实录</span></a><div class="screen" id="screen-1" hidden></div><figcaption><span>GEN-0 真机连续装盒演示原片。</span> <a href="https://generalistai.com/blog/gen-0" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
+<span class="techTag">2025.11.04 · GEN-0 · 物理交互规模律与防僵化发现</span>
+<h3>GEN-0：首次在盲测中证明预训练规模律直达真机，并揭示“小模型僵化”</h3>
+<p><strong>2025 年 11 月 4 日</strong>，Generalist 用逾 <strong>27 万小时</strong>物理交互语料回答了机器人领域的长期争论——验证集动作损失下降到底能不能转化为真机成功率？<strong>图 1</strong> 追踪 1B / 6B / 7B 模型随算力变化的预测误差，揭示 1B 小模型在大算力下会较早进入“僵化（Ossification）”平台，而 6B–7B 持续受益；<strong>图 3</strong> 固定下游预算为 <strong>5.6 小时</strong>，预训练数据占比从 17% 提至 100% 时，真机盲测平均成功率由 <strong>6% 跃升至 57%</strong>（550+ 小时满配达 79%）。团队还引入<strong>反向 KL 散度</strong>评估八种数据配比，确保模型保留多种合理操作模式而非坍缩为单一轨迹。</p>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/research/generalist-ossification.webp" alt="GEN-0 图 1：不同参数量模型（1B/6B/7B）的留出任务下一动作预测误差随归一化预训练算力变化曲线。"><figcaption>GEN-0 图 1：1B 模型在大算力下较早遇到平台期，6B/7B 模型持续吸收大规模物理交互语料。 <a href="https://generalistai.com/blog/gen-0" target="_blank" rel="noopener noreferrer">GEN-0 原文 ↗</a></figcaption></figure>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/research/generalist-real_robot_success_rate_scaling.webp" alt="GEN-0 图 3：固定 5.6 小时下游预算下，扩大预训练数据对真机闭环平均成功率的提升。"><figcaption>GEN-0 图 3：固定下游示范 5.6 小时，扩大预训练数据直接将真机闭环成功率由 6% 拉升至 57%。 <a href="https://generalistai.com/blog/gen-0" target="_blank" rel="noopener noreferrer">GEN-0 原文 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-1"><a class="playFilm" href="https://generalistai.com/assets/pages/blog/gen-0/assets/camera_pack_top.mp4" data-kind="video" data-stream="https://generalistai.com/assets/pages/blog/gen-0/assets/camera_pack_top.mp4" aria-expanded="false" aria-controls="screen-1"><span class="playMark" aria-hidden="true">▶</span><span>2025.11 · GEN-0 俯视相机双臂装盒实录</span></a><div class="screen" id="screen-1" hidden></div><figcaption><span>GEN-0 真机连续装盒原速演示。</span> <a href="https://generalistai.com/blog/gen-0" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
 <div class="refs researchSources"><a href="https://generalistai.com/blog/gen-0" target="_blank" rel="noopener noreferrer">GEN-0 完整报告 ↗</a><a href="../discussion-scaling.html#gen0">本站规模实验专题</a></div>
 </article>
 
-<article class="techBlock finding" id="research-6" aria-label="GEN-1：物理常识、99% 连续熟练度与千手工具热切换">
-<span class="anchorAlias" id="research-4-event"></span><span class="anchorAlias" id="research-4"></span><span class="anchorAlias" id="research-5-event"></span><span class="anchorAlias" id="research-5"></span><span class="anchorAlias" id="research-6-event"></span><span class="anchorAlias" id="research-7-event"></span><span class="anchorAlias" id="research-7"></span><span class="anchorAlias" id="research-9-event"></span><span class="anchorAlias" id="research-9"></span>
-<span class="techTag">阶段二 · 2026.01–07 · 物理常识、GEN-1 熟练度与千手末端泛化</span>
-<h3>GEN-1：为什么坚持人类穿戴数采、从头训练与“超越世界模型／VLA 标签”？</h3>
-<p><strong>1）《物理常识》的数据论点</strong>（2026.01）：Andy Zeng 等指出，物体滑落时人手会在意识到之前本能补抓；高延迟、缺触感的遥操作会迫使操作员放慢速度并改变动作分布，事后倍速播放也还原不了真实接触反应时序——这正是 Generalist 重仓可穿戴人类采集的底层原因。</p>
-<p><strong>2）GEN-1 熟练度与跨场景上线</strong>（2026.03–04）：预训练扩至 <strong>50 万+ 小时</strong>且约 <strong>99% 参数从头训练</strong>，叠加后训练与执行经验学习后，在约 1 小时目标机数据适配下将选定任务平均成功率从 64% 推至 <strong>99%</strong>、速度约提 3 倍，并给出连续折 T 恤 86 次、折盒 200+ 次、装积木 1,800+ 次及波士顿→旧金山→GTC 展馆按日跨场地迁移的记录。随后在《Going Beyond World Models &amp; VLAs》中明确提出：不再纠结架构标签，以<strong>压缩目标机适配数据预算 <i>X</i></strong> 为唯一工程标尺。</p>
-<p><strong>3）《千手计划》末端热切换</strong>（2026.07）：将螺丝刀、夹钳、刮刀及约 <strong>9,000 种双指夹爪变体</strong>纳入训练（适配不同工具的参数相对范数变化仅 2.5%–11.4%），演示了策略在执行中途被人换掉工具后，仅凭视觉实时切换接触力学策略。</p>
-<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/research-media/model/gen1-three-tasks.webp" alt="GEN-1 三项核心任务成功率对照：对比基线、GEN-0 与 GEN-1 的整套系统表现。"><figcaption>GEN-1 核心任务成功率跃迁（按官方报告图 1–3 重绘）：相比 GEN-0，系统级迭代将选定高难操作推向接近 99% 熟练度。 <a href="https://generalistai.com/blog/gen-1" target="_blank" rel="noopener noreferrer">GEN-1 原文 ↗</a></figcaption></figure>
-<div class="videoStrip">
-<figure class="filmPanel" id="film-2"><a class="playFilm" href="https://generalistai.com/assets/pages/blog/gen-1/assets/generalist-gen1-box-folding-handheld-1x.mp4" data-kind="video" data-stream="https://generalistai.com/assets/pages/blog/gen-1/assets/generalist-gen1-box-folding-handheld-1x.mp4" aria-expanded="false" aria-controls="screen-2"><span class="playMark" aria-hidden="true">▶</span><span>GEN-1 原速折叠纸盒实录</span></a><div class="screen" id="screen-2" hidden></div><figcaption><span>展示高节拍、流利连续折盒与自恢复。</span> <a href="https://generalistai.com/blog/gen-1" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
-<figure class="filmPanel" id="film-research-9-1"><a class="playFilm" href="https://generalistai.com/assets/pages/blog/towards-machines-with-a-thousand-hands/assets/videos/generalist-spatula.mp4" data-kind="video" data-stream="https://generalistai.com/assets/pages/blog/towards-machines-with-a-thousand-hands/assets/videos/generalist-spatula.mp4" aria-expanded="false" aria-controls="screen-research-9-1"><span class="playMark" aria-hidden="true">▶</span><span>千手实验：执行中途热换末端工具</span></a><div class="screen" id="screen-research-9-1" hidden></div><figcaption><span>运行中替换末端工具，同一策略实时调整面接触施力方式。</span> <a href="https://generalistai.com/blog/towards-machines-with-a-thousand-hands" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
-</div>
-<div class="refs researchSources"><a href="https://generalistai.com/blog/physical-commonsense" target="_blank" rel="noopener noreferrer">Physical Commonsense ↗</a><a href="https://generalistai.com/blog/gen-1" target="_blank" rel="noopener noreferrer">GEN-1 ↗</a><a href="https://generalistai.com/blog/beyond-world-models" target="_blank" rel="noopener noreferrer">Beyond World Models &amp; VLAs ↗</a><a href="https://generalistai.com/blog/towards-machines-with-a-thousand-hands" target="_blank" rel="noopener noreferrer">Thousand Hands ↗</a></div>
+<!-- ==================== ERA 2: 2026.01 - 2026.06 ==================== -->
+<div class="eraHead"><span class="eraYear">2026.01 — 2026.06</span><h3>物理常识、GEN-1 99% 熟练度与 4 亿美元重资加注</h3></div>
+
+<article class="techBlock finding" id="research-6" aria-label="2026年1月至6月：物理常识、GEN-1 熟练度、方法立场与4亿美元融资">
+<span class="anchorAlias" id="research-4-event"></span><span class="anchorAlias" id="research-4"></span><span class="anchorAlias" id="research-5-event"></span><span class="anchorAlias" id="research-5"></span><span class="anchorAlias" id="research-6-event"></span><span class="anchorAlias" id="research-7-event"></span><span class="anchorAlias" id="research-7"></span><span class="anchorAlias" id="research-8-event"></span><span class="anchorAlias" id="research-8"></span><span class="anchorAlias" id="ch-K31"></span>
+<span class="techTag">2026.01 → 2026.06 · 物理常识、GEN-1 突破与 4 亿美元融资</span>
+<h3>《物理常识》立论 → GEN-1 1 小时适配达 99% → 融资 4 亿美元</h3>
+<p><strong>2026 年 1 月 29 日</strong>，团队在《物理常识》中阐明为何抛弃遥操：物体滑落时人手会在意识到之前本能补抓，高延迟遥操作会扭曲动作分布，倍速播放也还原不了真实接触时序。<strong>3 月 24 日</strong>演示波士顿→旧金山→GTC 展馆按日跨城迁移后，<strong>4 月 2 日</strong>发布 <strong>GEN-1</strong>：预训练扩至 <strong>50 万+ 小时</strong>且约 <strong>99% 参数从头训练</strong>，在约 1 小时目标机数据适配下将选定任务平均成功率从 64% 推至 <strong>99%</strong>、速度约提 3 倍（连续折 T 恤 86 次、折盒 200+ 次、装积木 1,800+ 次）。</p>
+<p>五天后的 <strong>4 月 7 日</strong>，团队发表《Going Beyond World Models &amp; VLAs》，呼吁停止架构标签之争，以<strong>压缩目标机预算 <i>X</i></strong> 为唯一标尺。<strong>6 月 4 日</strong>，公司宣布完成 <strong>4 亿美元新融资</strong>（Radical Ventures 领投，累计超 5 亿美元），资金全部投向物理数据飞轮与客户现场回流。</p>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/research-media/model/gen1-three-tasks.webp" alt="GEN-1 三项核心任务成功率对照：对比基线、GEN-0 与 GEN-1 的整套系统表现。"><figcaption>GEN-1 核心任务成功率跃迁（按官方报告图 1–3 重绘）：叠加后训练与经验学习后，三项高难操作逼近 99% 熟练度。 <a href="https://generalistai.com/blog/gen-1" target="_blank" rel="noopener noreferrer">GEN-1 原文 ↗</a> · <a href="https://generalistai.com/blog/accelerating-the-next-phase-of-physical-ai" target="_blank" rel="noopener noreferrer">4 亿美元融资公告 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-2"><a class="playFilm" href="https://generalistai.com/assets/pages/blog/gen-1/assets/generalist-gen1-box-folding-handheld-1x.mp4" data-kind="video" data-stream="https://generalistai.com/assets/pages/blog/gen-1/assets/generalist-gen1-box-folding-handheld-1x.mp4" aria-expanded="false" aria-controls="screen-2"><span class="playMark" aria-hidden="true">▶</span><span>2026.04 · GEN-1 原速折叠纸盒实录（高节拍连续作业与自恢复）</span></a><div class="screen" id="screen-2" hidden></div><figcaption><span>1× 原速展示 GEN-1 的折盒熟练度与卡滞自恢复。</span> <a href="https://generalistai.com/blog/gen-1" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
+<div class="refs researchSources"><a href="https://generalistai.com/blog/physical-commonsense" target="_blank" rel="noopener noreferrer">Physical Commonsense ↗</a><a href="https://generalistai.com/blog/gen-1" target="_blank" rel="noopener noreferrer">GEN-1 ↗</a><a href="https://generalistai.com/blog/beyond-world-models" target="_blank" rel="noopener noreferrer">Beyond World Models &amp; VLAs ↗</a></div>
 </article>
 
-<article class="techBlock finding" id="research-10" aria-label="GEN-1.5：30 秒物理上下文实现零梯度单示范学习（ICL）">
+<!-- ==================== ERA 3: 2026.07 - 2026.08 ==================== -->
+<div class="eraHead"><span class="eraYear">2026.07 — 2026.08</span><h3>千手末端热切换、GEN-1.5 零梯度 ICL 与 30 亿美元估值</h3></div>
+
+<article class="techBlock" id="research-9" aria-label="2026年7月千手计划：9000种工具变体与执行中途热切换">
+<span class="anchorAlias" id="research-9-event"></span>
+<span class="techTag">2026.07.23 · 《千手计划》 · 9,000 种末端变体泛化</span>
+<h3>《千手计划》：覆盖 9,000 种工具变体，演示执行中途被人热换末端工具</h3>
+<p><strong>2026 年 7 月 23 日</strong>，Generalist 公布《Towards Machines with a Thousand Hands》：将螺丝刀、夹钳、刮刀及约 <strong>9,000 种双指夹爪变体</strong>纳入训练（适配不同工具的参数相对范数变化仅 2.5%–11.4%），演示策略在运行途中被人工换掉工具后，仅凭视觉实时切换接触力学策略。</p>
+<figure class="filmPanel" id="film-research-9-1"><a class="playFilm" href="https://generalistai.com/assets/pages/blog/towards-machines-with-a-thousand-hands/assets/videos/generalist-spatula.mp4" data-kind="video" data-stream="https://generalistai.com/assets/pages/blog/towards-machines-with-a-thousand-hands/assets/videos/generalist-spatula.mp4" aria-expanded="false" aria-controls="screen-research-9-1"><span class="playMark" aria-hidden="true">▶</span><span>2026.07 · 千手实验：执行中途热换末端工具</span></a><div class="screen" id="screen-research-9-1" hidden></div><figcaption><span>运行中替换末端工具，同一策略实时调整面接触施力方式。</span> <a href="https://generalistai.com/blog/towards-machines-with-a-thousand-hands" target="_blank" rel="noopener noreferrer">Thousand Hands 原文 ↗</a></figcaption></figure>
+</article>
+
+<article class="techBlock finding" id="research-10" aria-label="2026年8月 GEN-1.5：30 秒物理上下文零梯度单示范学习与 30 亿美元估值">
 <span class="anchorAlias" id="research-10-event"></span>
-<span class="techTag">阶段三 · 2026.08 · GEN-1.5 具身单示范上下文学习（ICL）</span>
-<h3>GEN-1.5：冻结权重、看 3–12 秒示范就能直接上手新任务</h3>
-<p><strong>GEN-1.5</strong> 把新任务适配预算 <i>X</i> 从 GEN-1 的“1 小时”直接压缩到了“几秒”：模型连续预训练逾八个月，未设计特殊元学习内外循环，而是在推理期把一段 <strong>3–12 秒的完整传感—动作示范</strong>（可来自手持夹爪或机器人）直接放进 <strong>30 秒上下文窗口</strong>，其余窗口保留实时滚动观测，<strong>全程冻结模型权重</strong>输出闭环动作。</p>
-<p><strong>关键对照（图 2）</strong>：在拉拉链、开罐等十项短时新操作上，<strong>3–12 秒示范 + 零梯度更新</strong>达到 <strong>59% 平均成功率</strong>；若给每项任务 <strong>5 分钟数据 + 仅 10 步梯度更新</strong>，平均成功率跃升至 <strong>83%</strong>。团队还展示了串联两段物理提示、用仿真示范提示真机以及人手在场直接模仿的能力——证明物理示范本身正像大语言模型的“提示词”一样成为新接口。</p>
-<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/research-media/model/gen15-adaptation.webp" alt="GEN-1.5 图 2：零梯度单示范（59%）与 5 分钟数据 10 步微调（83%）在十项短时任务上的平均成功率对照。"><figcaption>GEN-1.5 图 2（重绘）：对比零梯度 3–12 秒物理提示（59%）与 5 分钟 10 步轻量微调（83%）两种快速适配成本。 <a href="https://generalistai.com/blog/gen-1.5" target="_blank" rel="noopener noreferrer">GEN-1.5 原文 ↗</a> · <a href="../discussion-icl.html#gen15">上下文学习专题详读</a></figcaption></figure>
+<span class="techTag">2026.08.19 → 2026.08.25 · GEN-1.5 单示范 ICL &amp; 30 亿美元估值</span>
+<h3>GEN-1.5：冻结权重、看 3–12 秒示范零梯度达 59%，一周后估值升至 30 亿美元</h3>
+<p><strong>2026 年 8 月 19 日</strong>，<strong>GEN-1.5</strong> 将新任务适配预算 <i>X</i> 从 1 小时压到秒级：连续预训练逾八个月，未设计特殊元学习内外循环，而是在推理期将一段 <strong>3–12 秒传感—动作示范</strong>直接塞入 <strong>30 秒上下文窗口</strong>，其余窗口保留滚动实时观测、<strong>全程冻结权重</strong>输出闭环动作。在拉拉链、开罐等十项未见短操作上，<strong>3–12 秒零梯度单示范</strong>平均成功率达 <strong>59%</strong>；若给 <strong>5 分钟数据 + 10 步梯度更新</strong>则升至 <strong>83%</strong>。六天后的 <strong>8 月 25 日</strong>，TechCrunch 报道公司追加近 2 亿美元融资、估值升至 <strong>30 亿美元</strong>。</p>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/research-media/model/gen15-adaptation.webp" alt="GEN-1.5 图 2：零梯度单示范（59%）与 5 分钟数据 10 步微调（83%）在十项短时任务上的平均成功率对照。"><figcaption>GEN-1.5 图 2（重绘）：对比零梯度 3–12 秒物理提示（59%）与 5 分钟 10 步轻量微调（83%）两种快速适配成本。 <a href="https://generalistai.com/blog/gen-1.5" target="_blank" rel="noopener noreferrer">GEN-1.5 原文 ↗</a> · <a href="https://techcrunch.com/2026/08/25/robotics-startup-generalist-reaches-3b-valuation-sources-say/" target="_blank" rel="noopener noreferrer">30 亿美元估值报道 ↗</a></figcaption></figure>
 <div class="videoStrip">
-<figure class="filmPanel" id="film-0"><a class="playFilm" href="https://www.youtube.com/watch?v=1cllCVK-9lo" data-kind="embed" data-stream="https://www.youtube-nocookie.com/embed/1cllCVK-9lo?autoplay=1&amp;playsinline=1&amp;rel=0" aria-expanded="false" aria-controls="screen-0"><span class="playMark" aria-hidden="true">▶</span><span>GEN-1.5 技术报告官方演示</span></a><div class="screen" id="screen-0" hidden></div><figcaption><span>展示单示范零梯度上下文学习与多任务泛化实录。</span> <a href="https://generalistai.com/blog/gen-1.5" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
-<figure class="filmPanel" id="film-research-10-2"><a class="playFilm" href="https://generalistai.com/assets/pages/blog/gen-1.5/assets/videos/two_task_in_context.mp4" data-kind="video" data-stream="https://generalistai.com/assets/pages/blog/gen-1.5/assets/videos/two_task_in_context.mp4" aria-expanded="false" aria-controls="screen-research-10-2"><span class="playMark" aria-hidden="true">▶</span><span>双段物理示范串联提示 GEN-1.5</span></a><div class="screen" id="screen-research-10-2" hidden></div><figcaption><span>将两段示范拼入上下文窗口，观察机器人连续串联执行两项任务。</span> <a href="https://generalistai.com/blog/gen-1.5" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-0"><a class="playFilm" href="https://www.youtube.com/watch?v=1cllCVK-9lo" data-kind="embed" data-stream="https://www.youtube-nocookie.com/embed/1cllCVK-9lo?autoplay=1&amp;playsinline=1&amp;rel=0" aria-expanded="false" aria-controls="screen-0"><span class="playMark" aria-hidden="true">▶</span><span>2026.08 · GEN-1.5 技术报告官方演示</span></a><div class="screen" id="screen-0" hidden></div><figcaption><span>展示单示范零梯度上下文学习与多任务泛化实录。</span> <a href="https://generalistai.com/blog/gen-1.5" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-research-10-2"><a class="playFilm" href="https://generalistai.com/assets/pages/blog/gen-1.5/assets/videos/two_task_in_context.mp4" data-kind="video" data-stream="https://generalistai.com/assets/pages/blog/gen-1.5/assets/videos/two_task_in_context.mp4" aria-expanded="false" aria-controls="screen-research-10-2"><span class="playMark" aria-hidden="true">▶</span><span>2026.08 · 双段物理示范串联提示 GEN-1.5</span></a><div class="screen" id="screen-research-10-2" hidden></div><figcaption><span>将两段示范拼入上下文窗口，观察机器人连续串联执行两项任务。</span> <a href="https://generalistai.com/blog/gen-1.5" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
 </div>
 <div class="refs researchSources"><a href="https://generalistai.com/blog/gen-1.5" target="_blank" rel="noopener noreferrer">GEN-1.5 完整报告 ↗</a><a href="../discussion-icl.html#gen15">本站上下文学习专题</a></div>
+</article>
+
+<article class="techBlock" id="gen-1-6" aria-label="2026年12月8日最新补充：GEN-1.6 加速预训练与 99% 长上下文多模态记忆">
+<span class="techTag">2026.12.08 · 最新快讯 · GEN-1.6 预训练引擎跃迁</span>
+<h3>最新补充 · GEN-1.6：71× 预训练算力效率（1 天超越前代 8 个月），长上下文记忆跃至 99%</h3>
+<p><strong>2026 年 12 月 8 日</strong>（截至 11 月 30 日年鉴主线之后的最新披露），Generalist 发布 <strong>GEN-1.6（Accelerating Pretraining）</strong>，将重心转向<strong>预训练引擎本身的效率革命</strong>：仅用前代 <strong>1.4% 的算力</strong>、从头预训练 <strong>1 天</strong>（对比 GEN-1.5 的 8 个月，约 <strong>71× 算力效率提升</strong>）即可超越 GEN-1.5；在未见物理任务上平均预测误差再降 <strong>15%</strong>。同时保留单示范上下文学习能力，并将多模态记忆容量提升至 <strong>3.2×</strong>，成为 GEN 系列首个在长上下文“大海捞针”式多模态回忆任务上达到 <strong>99% 成功率</strong>的模型（前代上限约 20%）。该系列已向早期合作伙伴开放，底层架构与训练配方仍保持闭源。</p>
+<div class="refs researchSources"><a href="https://generalistai.com/blog" target="_blank" rel="noopener noreferrer">Generalist 官方博客（GEN-1.6）↗</a></div>
 </article>
 </section>
 
 <section class="dossierSection" id="evidence">
-<span class="anchorAlias" id="research-8-event"></span><span class="anchorAlias" id="research-8"></span>
-<h2>三、数据飞轮、真机实证与客观边界</h2>
+<span class="anchorAlias" id="positioning"></span><span class="anchorAlias" id="synthesis"></span>
+<h2>五、已验证实证、开放边界与全球模型阵营坐标</h2>
 <div class="evidenceSplit">
 <div class="evidenceBox verified">
 <h3>已验证的硬实力</h3>
 <ul>
 <li><strong>最扎实的机器人规模律实证</strong>：GEN-0 首次在同一盲测里固定下游预算（5.6 小时），直接证明扩大物理交互预训练能把真机成功率从 6% 拉到 57%。</li>
 <li><strong>把具身 ICL 做到了可用阈值</strong>：GEN-1.5 在冻结权重下用 3–12 秒示范拿到 59%，10 步微调即达 83%，大幅刷新了新任务适配的时间量级。</li>
-<li><strong>鲜明的数据采集壁垒</strong>：50 万+ 小时无迟滞人类交互数据 + 9,000 种工具变体，使其对硬件形态变化的鲁棒性处于行业第一梯队。</li>
+<li><strong>鲜明的数据采集壁垒</strong>：50 万+ 小时无迟滞人类穿戴数据 + 9,000 种工具变体，使其对硬件末端变化的鲁棒性处于第一梯队。</li>
 </ul>
 </div>
 <div class="evidenceBox open">
@@ -120,12 +328,7 @@
 </ul>
 </div>
 </div>
-<figure class="researchFigure"><img loading="lazy" src="../assets/founders/gen.webp" alt="Generalist 三位联合创始人 Pete Florence、Andy Zeng 与 Andrew Barry 合影。"><figcaption>三位联合创始人（左起：Pete Florence、Andy Zeng、Andrew Barry），兼顾前沿机器人学习、手持数采直觉与高可靠整机工程。 <a href="https://generalistai.com/blog/accelerating-the-next-phase-of-physical-ai" target="_blank" rel="noopener noreferrer">融资公告 ↗</a></figcaption></figure>
-</section>
 
-<section class="dossierSection" id="positioning">
-<span class="anchorAlias" id="synthesis"></span>
-<h2>四、行业坐标：Generalist 与最直接对手的分歧</h2>
 <div class="reportTable" tabindex="0" role="region" aria-label="Generalist 与直接对手对比">
 <table>
 <thead><tr><th scope="col">对比维度</th><th scope="col">Generalist（GEN）</th><th scope="col">Physical Intelligence（π）</th><th scope="col">Skild AI（S1）</th><th scope="col">自变量（HOST）</th></tr></thead>
@@ -139,21 +342,5 @@
 <div class="reportRefs"><a href="pi.html">对比档案 · Physical Intelligence</a> · <a href="sk.html">对比档案 · Skild AI</a> · <a href="xs.html">对比档案 · 自变量</a> · <a href="../discussion-icl.html">上下文学习专题</a></div>
 </section>
 
-<section class="dossierSection" id="history">
-<h2>五、精简大事记与原始出处</h2>
-<details class="milestoneDetails" open>
-<summary>展开／收起关键里程碑（2024–2026，按时间排列）</summary>
-<ol class="milestoneList">
-<li><time datetime="2024">2024</time><div><strong>公司创立</strong>：Pete Florence、Andy Zeng 与 Andrew Barry 联合创立 Generalist。<a href="https://radical.vc/portfolio/generalist/" target="_blank" rel="noopener noreferrer">Radical Ventures ↗</a></div></li>
-<li><time datetime="2025-06-17">2025-06-17</time><div><strong>发布研究预览与积木实验（09-24）</strong>：确立 100 Hz 视觉运动闭环与跨臂迁移。<a href="https://generalistai.com/blog/research-preview" target="_blank" rel="noopener noreferrer">Preview ↗</a></div></li>
-<li><time datetime="2025-11-04">2025-11-04</time><div><strong>发布 GEN-0</strong>：27 万+ 小时物理交互规模律、小模型僵化曲线与真机盲测（6% → 57%）。<a href="https://generalistai.com/blog/gen-0" target="_blank" rel="noopener noreferrer">GEN-0 ↗</a></div></li>
-<li><time datetime="2026-01-29">2026-01-29</time><div><strong>发表《物理常识》与 GTC 跨城迁移（03-24）</strong>：阐明无迟滞穿戴采集逻辑，演示按日换场地部署。<a href="https://generalistai.com/blog/physical-commonsense" target="_blank" rel="noopener noreferrer">Physical Commonsense ↗</a></div></li>
-<li><time datetime="2026-04-02">2026-04-02</time><div><strong>发布 GEN-1 与方法立场（04-07）</strong>：50 万+ 小时从头训练，1 小时适配达 99% 熟练度；提出以预算 <i>X</i> 超越标签之争。<a href="https://generalistai.com/blog/gen-1" target="_blank" rel="noopener noreferrer">GEN-1 ↗</a> · <a href="https://generalistai.com/blog/beyond-world-models" target="_blank" rel="noopener noreferrer">立场文 ↗</a></div></li>
-<li id="ch-K31"><time datetime="2026-06-04">2026-06-04</time><div><strong>完成 4 亿美元新融资（累计超 5 亿）</strong>：Radical Ventures 领投；8 月报道追加近 2 亿美元、估值 30 亿美元。<a href="https://generalistai.com/blog/accelerating-the-next-phase-of-physical-ai" target="_blank" rel="noopener noreferrer">官方公告 ↗</a> · <a href="https://techcrunch.com/2026/08/25/robotics-startup-generalist-reaches-3b-valuation-sources-say/" target="_blank" rel="noopener noreferrer">TechCrunch ↗</a></div></li>
-<li><time datetime="2026-07-23">2026-07-23</time><div><strong>发表《千手计划》</strong>：覆盖约 9,000 种末端变体，演示执行中途热更换工具。<a href="https://generalistai.com/blog/towards-machines-with-a-thousand-hands" target="_blank" rel="noopener noreferrer">Thousand Hands ↗</a></div></li>
-<li><time datetime="2026-08-19">2026-08-19</time><div><strong>发布 GEN-1.5</strong>：30 秒上下文实现 3–12 秒单示范零梯度 ICL（59%），5 分钟 10 步微调达 83%。<a href="https://generalistai.com/blog/gen-1.5" target="_blank" rel="noopener noreferrer">GEN-1.5 ↗</a></div></li>
-</ol>
-</details>
-</section>
-
-<nav class="moreLinks" aria-label="延伸阅读"><a target="_blank" rel="noopener noreferrer" href="https://generalistai.com/blog">Generalist 官方博客 ↗</a><a href="index.html">全部 73 家企业专题</a><a href="../discussion-companies.html#tech-matrix">技术栈全景矩阵</a></nav><footer class="foot">具身纪事　·　资料截至 2026 年 11 月 30 日</footer></main></body></html>
+<nav class="moreLinks" aria-label="延伸阅读"><a target="_blank" rel="noopener noreferrer" href="https://generalistai.com/blog">Generalist 官方博客 ↗</a><a href="index.html">全部 73 家企业专题</a><a href="../discussion-companies.html#tech-matrix">技术栈全景矩阵</a></nav>
+<footer class="foot">具身纪事　·　资料截至 2026 年 11 月 30 日</footer></main></body></html>

@@ -452,6 +452,7 @@ function earlyReport(){
  ];
  return `<article class="wrap story"><div class="readerTop"><button data-back class="readerClose" aria-label="关闭报告"><span aria-hidden="true">×</span> 关闭报告</button>${next?`<a href="${readURL(next.id)}">下一个节点 →</a>`:''}</div>
  <div class="articleHead"><div><div class="metaLine"><time>${eras[0].period}</time><span>学术 · 产业专题</span></div><h1>${earlyChapter.title}</h1><p>${esc(earlyChapter.lead)}</p></div>${fig(earlyChapter)}</div>
+ ${earlyChapter.brief?annalBrief(earlyChapter.brief):''}
  ${sections.map(([title,text,ids,media=''])=>`<section class="section"><h2>${title}</h2>${[text].flat().map(p=>`<p>${esc(p)}</p>`).join('')}<div class="reportRefs">${ids.split(' ').map(id=>{const e=byId.get(id);return ext(e.source,e.org+' · '+e.date)}).join(' · ')}</div>${media}</section>`).join('')}
  <section class="section"><h2>本阶段的 ${earlyEvents.length} 个原始节点</h2>${earlyEvents.map(e=>`<a class="cross" href="${readURL(e.id)}"><time>${shortDate(e)}</time> ${laneName(e)} · ${esc(e.title)} ↗</a>`).join('')}</section></article>`;
 }

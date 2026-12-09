@@ -1,168 +1,359 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"><title>Physical Intelligence · 企业专题 · 具身纪事</title><link rel="stylesheet" href="../assets/companies.css"><script defer src="../assets/companies.js"></script><link rel="stylesheet" href="../assets/language.css"><script defer src="../assets/english.js"></script><script defer src="../assets/language.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="top"><div class="navwrap"><a class="brand" href="../index.html#timeline"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="../index.html#timeline" data-nav="timeline">历史年鉴</a><a href="../index.html#index" data-nav="index">事件索引</a><a href="index.html" class="active" aria-current="page">企业专题</a><a href="../index.html#about" data-nav="about">阅读指南</a></nav>
-</div></header><main class="wrap detail" id="main"><nav class="crumbs" aria-label="当前位置"><a href="index.html">企业专题</a> <span>/</span> <a href="index.html#group-0">模型与数据</a></nav>
+</div></header><main class="wrap detail" id="main">
+<nav class="crumbs" aria-label="当前位置"><a href="index.html">企业专题</a> <span>/</span> <a href="index.html#group-0">模型与数据</a></nav>
 
 <header class="hero detailHead">
 <h1>Physical Intelligence</h1>
-<p class="deck">纯软件通用操作大脑的标杆：从 π₀ 流匹配到现场强化学习与视觉子目标</p>
-<p class="summary">如果说有一家公司定义了 2024–2026 年“通用视觉—语言—动作模型（VLA）”的技术标准，就是 Physical Intelligence（π）。它不做自研整机，而是沿一条极其清晰的工程主线连续求解了五个核心瓶颈：连续高频动作生成（π₀）、未见环境泛化（π₀.₅）、异步实时控制（RTC）、从失败与接管中自进化（π*₀.₆ / RECAP），以及复杂指令的视觉子目标引导（π₀.₇）。</p>
+<p class="deck">纯软件通用操作大脑的标杆：从 π₀ 流匹配、RECAP 到 π₀.₇ 子目标与 RL Token</p>
+<p class="summary">如果说有一家公司定义了 2024–2026 年“跨本体视觉—语言—动作模型（VLA）”的技术标准，就是 Physical Intelligence（π）。它不做自研整机，而是沿一条清晰连贯的工程主线逐个打穿六个真机瓶颈：<strong>连续高频动作（π₀ / FAST）→ 陌生住宅泛化（π₀.₅）→ 实时异步分块（RTC）→ 离线优势条件 RL 自进化（π*₀.₆ / RECAP）→ 异步视觉子目标（π₀.₇）→ 冻结 VLA 紧凑状态词元在线 RL（RL Token）</strong>，并在 2026 年 10 月以 <strong>Pi API</strong> 推向商业托管。</p>
 </header>
 
 <nav class="subnav" aria-label="专题导览">
 <a href="#snapshot">一、企业画像</a>
-<a href="#evolution">二、技术代际演进</a>
-<a href="#evidence">三、数据飞轮与实证</a>
-<a href="#positioning">四、行业坐标</a>
-<a href="#history">五、精简大事记</a>
-<a href="../discussion-rl.html#recap">强化学习专题 ↗</a>
+<a href="#charts">二、发展图谱</a>
+<a href="#platform-diff">三、跨本体与架构对比</a>
+<a href="#history">四、编年演进史</a>
+<a href="#evidence">五、实证与坐标</a>
+<a href="../discussion-rl.html#rlt">RL Token 专题 ↗</a>
 <a href="../discussion-world-models.html#pi07">世界模型专题 ↗</a>
 </nav>
 
 <section class="dossierCard" id="snapshot" aria-label="企业核心画像">
 <span class="anchorAlias" id="founders"></span><span class="anchorAlias" id="ch-K17"></span>
-<div class="coreBet"><strong>核心赌注：</strong>通用机器人不需要为每种硬件从零训练专用模型——把互联网预训练视觉语言骨干（VLM）与连续动作专家结合，在大规模跨本体数据上预训练，再叠加真机失败回流（RL）与托管微调接口，就能形成跨硬件的“通用物理操作操作系统”。</div>
+<div class="coreBet"><strong>核心赌注：</strong>通用机器人不必为每种硬件从零训练专用模型——把互联网预训练视觉语言骨干（VLM）与连续动作专家结合，在跨本体数据上预训练，再叠加离线优势条件强化学习（RECAP）与冻结基座的在线快头（RL Token），就能构建跨硬件的“通用物理操作操作系统”。</div>
 <dl class="profileGrid">
-<div class="profileCell"><dt>成立与创始基因</dt><dd>2024 年创立于旧金山。七位联合创始人横跨 Google 机器人学习（Karol Hausman、Brian Ichter、Quan Vuong，SayCan 与 Open X-Embodiment 核心作者）、斯坦福／伯克利真机学习（Chelsea Finn、Sergey Levine）及硬件与产品运营（Adnan Esmail、Lachy Groom）。</dd></div>
-<div class="profileCell"><dt>核心模型族谱</dt><dd>π₀（流匹配 VLA）→ π₀-FAST（高效动作词元化）→ π₀.₅（开放世界分层泛化）→ RTC（实时异步动作分块）→ π*₀.₆（RECAP 离线优势 RL）→ π₀.₇（异步视觉子目标）。</dd></div>
-<div class="profileCell"><dt>数据与学习飞轮</dt><dd>7+ 种单臂、双臂与移动操作本体混合预训练 + 互联网图文语义共训 + 现场自主运行失败轨迹与人工接管纠偏回流。</dd></div>
-<div class="profileCell"><dt>硬件策略与商业模式</dt><dd>不造整机，专注软件大脑；通过 <strong>Pi API</strong> 提供客户数据上传、云端托管微调与托管推理服务，适配第三方双臂、移动操作器乃至工业装载机。</dd></div>
-<div class="profileCell"><dt>资本与估值里程碑</dt><dd>2024-11 报道融资约 4 亿美元；2026-01 采访披露累计融资逾 10 亿美元、估值 56 亿美元；2026-10 报道年内估值已升至 115 亿美元（200 亿美元为洽谈报价）。</dd></div>
-<div class="profileCell"><dt>开源与生态影响力</dt><dd><strong>部分核心开源（OpenPi）</strong>：2025-02 开放 π₀、π₀-FAST 权重与训练微调代码，成为全球高校与创业公司复现 VLA 最主流的基线底座。</dd></div>
+<div class="profileCell"><dt>成立与创始基因</dt><dd>2024 年创立于旧金山。七位联合创始人横跨 Google 机器人学习（Karol Hausman、Brian Ichter、Quan Vuong，SayCan 与 Open X-Embodiment 核心）、斯坦福／伯克利真机学习（Chelsea Finn、Sergey Levine）及硬件产品运营（Adnan Esmail、Lachy Groom）。</dd></div>
+<div class="profileCell"><dt>六大核心模型栈</dt><dd><strong>π₀ / FAST</strong>（流匹配 + 频域词元）→ <strong>π₀.₅</strong>（陌生住宅泛化）→ <strong>RTC</strong>（实时分块）→ <strong>π*₀.₆</strong>（RECAP 离线优势 RL）→ <strong>π₀.₇</strong>（视觉子目标）→ <strong>RL Token</strong>（冻结 VLA 紧凑状态在线 RL）。</dd></div>
+<div class="profileCell"><dt>双轨强化学习体系</dt><dd><strong>RECAP（2025.11）</strong>用正／负优势条件指示符把失败与人工接管做进离线全量 VLA；<strong>RL Token（2026.04）</strong>则冻结 π₀.₆，把表征压成 1×2048 向量喂给轻量在线 Actor-Critic 专攻精密插接。</dd></div>
+<div class="profileCell"><dt>硬件策略与商业模式</dt><dd>不造整机，专注软件大脑；2026-10 推出 <strong>Pi API beta</strong>，支持客户上传自有硬件示范数据、云端托管微调与推理（首个具名案例含 Actor 装载机）。</dd></div>
+<div class="profileCell"><dt>资本与估值跃迁</dt><dd>2024-11 融资约 4 亿美元 → 2026-01 累计融资逾 10 亿美元、估值 56 亿美元 → 2026-10 报道年内估值升至 <strong>115 亿美元</strong>（200 亿美元为洽谈报价）。</dd></div>
+<div class="profileCell"><dt>开源与生态影响力</dt><dd><strong>部分核心开源（OpenPi）</strong>：2025-02 开放 π₀、π₀-FAST 权重与训练代码，成为全球高校与创业公司复现 VLA 最主流的事实基线。</dd></div>
 </dl>
 </section>
 
-<section class="dossierSection" id="evolution">
-<span class="anchorAlias" id="research"></span><span class="anchorAlias" id="films"></span>
-<h2>二、技术代际演进：五代模型如何逐个打穿真机瓶颈？</h2>
-<p class="sectionLead">读懂 Physical Intelligence，最省力的方式是看下面这张演进表——每一代模型都不是零散发论文，而是在精准解决上一代部署到真机时暴露出的致命短板。</p>
+<section class="dossierSection" id="charts">
+<h2>二、发展脉络图谱：三线泳道、估值跃迁与三大真机突破</h2>
+<p class="sectionLead">先通过三张量化与结构图表，看清 PI 两年间六大技术节点、OpenPi / Pi API 产品化与估值跃迁如何同步推进，以及 RECAP、π₀.₇ 与 RL Token 三项标志性真机增益。</p>
 
-<div class="reportTable" tabindex="0" role="region" aria-label="Physical Intelligence 五代模型演进对照表">
+<figure class="devChart">
+<svg viewBox="0 0 860 320" role="img" aria-label="Physical Intelligence 2024至2026年模型演进、生态产品与资本估值三线泳道图">
+  <rect x="0" y="0" width="860" height="320" fill="#fffdf8"/>
+  <text x="18" y="26" font-size="15" font-weight="700" fill="#1d2621">图 1 · Physical Intelligence 2024–2026 模型栈 × 生态产品 × 资本三线泳道</text>
+  <!-- Year Grid -->
+  <line x1="120" y1="46" x2="840" y2="46" stroke="#c8cdc0" stroke-width="1"/>
+  <g font-size="12" font-weight="700" fill="#50625a" font-family="IBM Plex Mono, monospace">
+    <text x="180" y="64" text-anchor="middle">2024</text>
+    <text x="345" y="64" text-anchor="middle">2025 H1</text>
+    <text x="515" y="64" text-anchor="middle">2025 H2</text>
+    <text x="655" y="64" text-anchor="middle">2026 H1</text>
+    <text x="785" y="64" text-anchor="middle">2026 H2</text>
+  </g>
+  <line x1="250" y1="50" x2="250" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="448" y1="50" x2="448" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="580" y1="50" x2="580" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="726" y1="50" x2="726" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <!-- Swimlane backgrounds -->
+  <rect x="16" y="76" width="826" height="66" rx="4" fill="#f8f4ee"/>
+  <rect x="16" y="152" width="826" height="66" rx="4" fill="#f3f5ee"/>
+  <rect x="16" y="228" width="826" height="66" rx="4" fill="#f2f5f6"/>
+  <!-- Lane Labels -->
+  <text x="26" y="106" font-size="13" font-weight="700" fill="#a5472c">模型演进</text>
+  <text x="26" y="124" font-size="11" fill="#7a5b50">π₀ 到 RL Token</text>
+  <text x="26" y="182" font-size="13" font-weight="700" fill="#254d3d">开源与产品</text>
+  <text x="26" y="200" font-size="11" fill="#5a6a62">OpenPi / API</text>
+  <text x="26" y="258" font-size="13" font-weight="700" fill="#28596c">资本估值</text>
+  <text x="26" y="276" font-size="11" fill="#526a73">融资与估值</text>
+  <!-- Lane 1: Models -->
+  <line x1="180" y1="109" x2="780" y2="109" stroke="#a5472c" stroke-width="2" opacity="0.35"/>
+  <rect x="134" y="92" width="96" height="34" rx="4" fill="#a5472c"/><text x="182" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">π₀ 流匹配</text>
+  <rect x="260" y="92" width="82" height="34" rx="4" fill="#a5472c"/><text x="301" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">π₀-FAST</text>
+  <rect x="350" y="92" width="88" height="34" rx="4" fill="#a5472c"/><text x="394" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">π₀.₅ + RTC</text>
+  <rect x="460" y="92" width="108" height="34" rx="4" fill="#a5472c"/><text x="514" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">π*₀.₆ RECAP</text>
+  <rect x="590" y="92" width="126" height="34" rx="4" fill="#a5472c"/><text x="653" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">π₀.₇ + RL Token</text>
+  <!-- Lane 2: Open Source & Product -->
+  <line x1="301" y1="185" x2="784" y2="185" stroke="#254d3d" stroke-width="2" opacity="0.35"/>
+  <rect x="260" y="168" width="102" height="34" rx="4" fill="#254d3d"/><text x="311" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">OpenPi 开源</text>
+  <rect x="460" y="168" width="108" height="34" rx="4" fill="#254d3d"/><text x="514" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">离线接管回流</text>
+  <rect x="590" y="168" width="126" height="34" rx="4" fill="#254d3d"/><text x="653" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">精密在线快头</text>
+  <rect x="736" y="168" width="98" height="34" rx="4" fill="#254d3d"/><text x="785" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Pi API beta</text>
+  <!-- Lane 3: Capital -->
+  <line x1="182" y1="261" x2="785" y2="261" stroke="#28596c" stroke-width="2" opacity="0.35"/>
+  <rect x="134" y="244" width="96" height="34" rx="4" fill="#28596c"/><text x="182" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">融资 ~$4亿</text>
+  <rect x="590" y="244" width="126" height="34" rx="4" fill="#28596c"/><text x="653" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">估值 $56亿</text>
+  <rect x="736" y="244" width="98" height="34" rx="4" fill="#28596c"/><text x="785" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">估值 $115亿</text>
+</svg>
+<figcaption>PI 以近乎每季度一次核心技术突破的节奏推进：先用 OpenPi 统一学术基线，再以 RECAP（离线全量 RL）、π₀.₇（视觉子目标）与 RL Token（冻结 VLA 在线精密快头）补齐真机闭环，最终推向 Pi API 托管。</figcaption>
+</figure>
+
+<div class="chartPair">
+<figure class="devChart">
+<svg viewBox="0 0 430 285" role="img" aria-label="Physical Intelligence 资本融资与估值跃迁图（2024至2026）">
+  <rect x="0" y="0" width="430" height="285" fill="#fffdf8"/>
+  <text x="14" y="24" font-size="14" font-weight="700" fill="#1d2621">图 2 · 融资额与估值跃迁（美元）</text>
+  <!-- Gridlines (scale: 120B=12B -> 160px, y=68..228) -->
+  <line x1="52" y1="228" x2="405" y2="228" stroke="#8b968e" stroke-width="1"/>
+  <line x1="52" y1="175" x2="405" y2="175" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="52" y1="121" x2="405" y2="121" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="52" y1="68" x2="405" y2="68" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <g font-size="10.5" fill="#68766e" font-family="IBM Plex Mono, monospace" text-anchor="end">
+    <text x="46" y="232">0</text>
+    <text x="46" y="179">40亿</text>
+    <text x="46" y="125">80亿</text>
+    <text x="46" y="72">120亿</text>
+  </g>
+  <!-- 2024.11 -->
+  <rect x="84" y="220" width="42" height="8" rx="2" fill="#28596c"/>
+  <text x="105" y="211" text-anchor="middle" font-size="11" font-weight="700" fill="#28596c">融资 ~$4亿</text>
+  <text x="105" y="196" text-anchor="middle" font-size="10" fill="#77827b">π₀ 发布同期</text>
+  <text x="105" y="247" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d2621">2024.11</text>
+  <text x="105" y="263" text-anchor="middle" font-size="10" fill="#68766e">Bezos / OpenAI</text>
+
+  <!-- 2026.01: $5.6B (56/120 * 160 = 75px -> y=153) -->
+  <rect x="196" y="153" width="44" height="75" rx="3" fill="#254d3d"/>
+  <text x="218" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#254d3d">估值 $56亿</text>
+  <text x="218" y="194" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">累融 &gt;$10亿</text>
+  <text x="218" y="247" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d2621">2026.01</text>
+  <text x="218" y="263" text-anchor="middle" font-size="10" fill="#68766e">RECAP 发表后</text>
+
+  <!-- 2026.10: $11.5B (115/120 * 160 = 153px -> y=75) -->
+  <rect x="312" y="75" width="46" height="153" rx="3" fill="#a5472c"/>
+  <text x="335" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#a5472c">估值 $115亿</text>
+  <text x="335" y="146" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">9个月 ×2.1</text>
+  <text x="335" y="162" text-anchor="middle" font-size="9.5" fill="#fdebe4">另传 $200亿洽谈</text>
+  <text x="335" y="247" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d2621">2026.10</text>
+  <text x="335" y="263" text-anchor="middle" font-size="10" fill="#68766e">Pi API beta</text>
+</svg>
+<figcaption>注：2024-11 路透社披露融资约 4 亿美元；2026-01 披露估值 56 亿美元；2026-10 报道已达 115 亿美元（200 亿美元仅为洽谈传闻）。</figcaption>
+</figure>
+
+<figure class="devChart">
+<svg viewBox="0 0 430 285" role="img" aria-label="Physical Intelligence 三项核心真机消融：RECAP 吞吐量、π0.7 视觉子目标与 RL Token 精密提速">
+  <rect x="0" y="0" width="430" height="285" fill="#fffdf8"/>
+  <text x="14" y="24" font-size="14" font-weight="700" fill="#1d2621">图 3 · 三大核心真机突破量化对照</text>
+
+  <!-- A: RECAP -->
+  <text x="14" y="50" font-size="11.5" font-weight="700" fill="#254d3d">A. π*₀.₆ RECAP · 纸盒装配整件吞吐（盒/小时）</text>
+  <rect x="14" y="58" width="396" height="18" rx="3" fill="#eceee4"/>
+  <rect x="14" y="58" width="52" height="18" rx="3" fill="#8b968e"/>
+  <text x="74" y="71" font-size="10.5" font-weight="600" fill="#50625a">&lt;2 盒/时 · 离线基线</text>
+  <rect x="14" y="80" width="396" height="20" rx="3" fill="#eceee4"/>
+  <rect x="14" y="80" width="356" height="20" rx="3" fill="#254d3d"/>
+  <text x="22" y="94" font-size="11" font-weight="700" fill="#fff">&gt;13 盒/时 · 两轮 RECAP 优势条件 RL（约 2×）</text>
+
+  <line x1="14" y1="112" x2="410" y2="112" stroke="#e4e6dc"/>
+
+  <!-- B: pi0.7 -->
+  <text x="14" y="132" font-size="11.5" font-weight="700" fill="#a5472c">B. π₀.₇ · 复杂空间指代指令同权重消融</text>
+  <rect x="14" y="140" width="396" height="18" rx="3" fill="#f3ede9"/>
+  <rect x="14" y="140" width="143" height="18" rx="3" fill="#9a8d86"/>
+  <text x="165" y="153" font-size="10.5" font-weight="600" fill="#5a524d">~36% · 仅语言指令</text>
+  <rect x="14" y="162" width="396" height="20" rx="3" fill="#f3ede9"/>
+  <rect x="14" y="162" width="254" height="20" rx="3" fill="#a5472c"/>
+  <text x="22" y="176" font-size="11" font-weight="700" fill="#fff">~64% · 异步视觉子目标（+28 点）</text>
+  <text x="404" y="176" text-anchor="end" font-size="10" font-weight="600" fill="#8b5d4e">普通 &gt;90%</text>
+
+  <line x1="14" y1="194" x2="410" y2="194" stroke="#e4e6dc"/>
+
+  <!-- C: RL Token -->
+  <text x="14" y="214" font-size="11.5" font-weight="700" fill="#28596c">C. RL Token · 网线插接关键接触段提速（冻结 π₀.₆）</text>
+  <rect x="14" y="222" width="396" height="18" rx="3" fill="#edf2f4"/>
+  <rect x="14" y="222" width="118" height="18" rx="3" fill="#8fa3ab"/>
+  <text x="140" y="235" font-size="10.5" font-weight="600" fill="#47606b">1.0× · 基础 π₀.₆（能插进但接触前犹豫）</text>
+  <rect x="14" y="244" width="396" height="20" rx="3" fill="#edf2f4"/>
+  <rect x="14" y="244" width="354" height="20" rx="3" fill="#28596c"/>
+  <text x="22" y="258" font-size="11" font-weight="700" fill="#fff">~3.0× · 1×2048 RL Token + 在线快头（换 ResNet-10 降 50%）</text>
+</svg>
+<figcaption>三项核心真机消融分别对应：整件长程自进化（RECAP）、复杂语义组合（π₀.₇）与最后一毫米接触提速（RL Token）。</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="dossierSection" id="platform-diff">
+<h2>三、跨本体硬件生态与核心架构演进对照（π₀ → RL Token）</h2>
+<p class="sectionLead">不同于 Figure 押注单一自研人形，PI 从第一天就用 7 种异构真机验证“统一大脑”。下面先看它的跨本体机队全景，再用四幅官方关键图拆解其控制、词元化、采集工位与子目标机制。</p>
+
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/yearbook-media/pi-zero-10-6.webp" alt="Physical Intelligence 跨本体训练的 7 种机器人平台：双臂 UR5e、双臂 Trossen、双臂 ARX、单臂 UR5e、Franka、移动 Trossen 与移动 Fibocom。"><figcaption>PI 预训练覆盖的 7 种异构真机本体（单臂、双臂与轮式移动操作器）：验证一套共享视觉—语言—动作底座可跨构型泛化。 <a href="https://arxiv.org/abs/2410.24164v1" target="_blank" rel="noopener noreferrer">π₀ 论文 ↗</a></figcaption></figure>
+
+<div class="hwCompareGrid">
+  <div class="hwCard">
+    <img loading="lazy" src="../assets/yearbook-media/pi-zero-10-13.webp" alt="π₀ 在叠衣、清桌、装盒、装鸡蛋与打包外带盒等 6 项连续接触任务上的真机执行序列。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2024.10 · π₀ 流匹配多任务</span>
+      <h4>50 Hz 连续动作块攻克柔性衣物与精细装配</h4>
+      <ul>
+        <li><strong>痛点破局</strong>：用 3 亿参数流匹配动作专家取代逐维离散分桶，一次输出连续动作块。</li>
+        <li><strong>覆盖任务</strong>：叠衣、清桌分类、折纸盒、装鸡蛋、装外带盒等高形变双手操作。</li>
+        <li><strong>生态意义</strong>：2025-02 通过 OpenPi 开源权重，确立全球 VLA 事实基线。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hwCard">
+    <img class="diagramImg" loading="lazy" src="../assets/yearbook-media/arch-fast.jpg" alt="π₀-FAST 官方架构与控制频率对照图：用 DCT 频域压缩动作词元，在 10–20 Hz 下显著优于 OpenVLA 式分桶词元。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2025.01 · π₀-FAST 频域词元</span>
+      <h4>DCT + BPE 频域压缩解决高频动作坍塌</h4>
+      <ul>
+        <li><strong>核心机制</strong>：把高频连续动作做离散余弦变换（DCT）+ BPE 编码，压缩相邻帧冗余。</li>
+        <li><strong>右图实测</strong>：控制频率升至 10–20 Hz 时 OpenVLA 风格离散化崩塌，FAST 持续攀升。</li>
+        <li><strong>协同用法</strong>：在 π₀.₅ 中用于加速大规模预训练表征学习，再衔接流匹配精细控制。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hwCard">
+    <img class="diagramImg" loading="lazy" src="../assets/yearbook-media/recap-training-14-6.webp" alt="PI 标准化双臂 ARX 工位：双 6 自由度机械臂配 1 自由度夹爪、顶部全局相机与双腕部相机共 3 路图像输入。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2025.11 · 双臂三摄与 RECAP 离线 RL</span>
+      <h4>双臂三摄工位支撑自主运行与现场人工接管</h4>
+      <ul>
+        <li><strong>标准传感</strong>：2×6 自由度机械臂 + 1 自由度夹爪，配合 1 路全局 + 2 路腕部相机。</li>
+        <li><strong>RECAP 机制</strong>：用正／负优势条件指示符把失败与人工接管统一纳入离线全量 VLA 训练。</li>
+        <li><strong>长时验证</strong>：连续 1 小时做咖啡、4 小时装盒、2.5 小时叠衣，吞吐翻倍且失败率约减半。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hwCard">
+    <img class="diagramImg" loading="lazy" src="../assets/world-models/pi07-instructions.webp" alt="π₀.₇ 图 10 真机消融：普通指令均超 90%，复杂空间指代与组合指令加入视觉子目标后由约 36% 升至约 64%。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2026.04 · π₀.₇ 视觉子目标消融</span>
+      <h4>异步目标图精准击穿复杂指令短板（36% → 64%）</h4>
+      <ul>
+        <li><strong>同权重开关</strong>：训练时 25% 样本混入子目标图，部署时同一权重可自由开关视觉引导。</li>
+        <li><strong>低开销异步</strong>：仅每 4 秒或子任务切换时刷新目标图，不拖慢底层策略控制频率。</li>
+        <li><strong>跨本体迁移</strong>：未采集 UR5e 叠衣数据，直接凭借生成的视觉子目标完成跨臂零样本叠衣。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="reportTable" tabindex="0" role="region" aria-label="Physical Intelligence 六大核心技术演进对照表">
 <table>
 <thead><tr><th scope="col">代际与时间</th><th scope="col">针对的核心痛点</th><th scope="col">关键架构与方法改动</th><th scope="col">代表真机突破</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="#research-1">π₀ / π₀-FAST</a><br><small>2024.10–2025.02</small></th><td>离散动作词元难以表达高频精细连续控制（如叠衣、装配）</td><td>SigLIP + Gemma 视觉语言骨干串联 3 亿参数流匹配动作专家，一次生成连续动作块；FAST 提升高频动作编码效率</td><td>7 种机器人跨本体预训练，完成连续叠衣、装盒、清桌；OpenPi 开源权重成为行业基准</td></tr>
-<tr><th scope="row"><a href="#research-2">π₀.₅</a><br><small>2025.04</small></th><td>实验室训练的策略换进陌生真实家庭后，找不到物体也不会拆解长任务</td><td>将多机器人动作、目标检测、视觉问答与高层语言子任务放进同一共训配方，先预测子任务再输出底层动作</td><td>零样本进入未见过的真实住宅，连续完成收拾厨房台面、整理卧室等长程移动操作</td></tr>
-<tr><th scope="row"><a href="#rtc">RTC 实时分块</a><br><small>2025.06</small></th><td>动作块推理延迟导致机械臂“走走停停”，且新旧动作块衔接抖动</td><td>在执行当前动作块的同时异步计算下一块，并在流匹配去噪时冻结已承诺前缀以平滑衔接</td><td>消除高延迟大模型下的闭环卡顿，直接提升动态操作响应速度</td></tr>
-<tr><th scope="row"><a href="#research-3">π*₀.₆（RECAP）</a><br><small>2025.11</small></th><td>纯模仿学习遇到分布外失误会越错越远，且只靠人工遥操扩展太贵</td><td>用价值网络估计优势信号并作为策略条件输入，把人类示范、自主失败轨迹与人工现场接管纠偏统一纳入离线强化学习</td><td>在装盒、住宅叠衣与制作浓缩咖啡等困难任务上，吞吐量翻倍以上、失败率约减半</td></tr>
-<tr><th scope="row"><a href="#research-4">π₀.₇</a><br><small>2026.04</small></th><td>纯语言指令面对“拿起最大盘子里的水果”等复杂指代或反向任务时泛化受限</td><td>引入轻量异步视觉子目标生成模型，每 4 秒或子任务切换时生成多视角期望画面指导底层策略</td><td>复杂指令真机成功率从约 36% 跃升至约 64%；未见本体的反向搬运与跨臂叠衣表现显著提升</td></tr>
+<tr><th scope="row"><a href="#research-1">π₀ / π₀-FAST</a><br><small>2024.10–2025.02</small></th><td>离散分桶难以表达高频精细连续控制</td><td>SigLIP + Gemma 串联 3 亿流匹配动作专家；FAST 用 DCT+BPE 压缩高频词元</td><td>7 种本体预训练，攻克叠衣／装盒；OpenPi 开源权重成为行业基准</td></tr>
+<tr><th scope="row"><a href="#research-2">π₀.₅</a><br><small>2025.04</small></th><td>策略进入陌生真实家庭后不会拆解长任务</td><td>跨机动作、VQA、目标检测与高层语言子任务异构共训，分层推理</td><td>零样本进入完全未见住宅，完成厨房收拾与卧室整理等长程移动操作</td></tr>
+<tr><th scope="row"><a href="#rtc">RTC 实时分块</a><br><small>2025.06</small></th><td>大模型推理延迟造成机械臂“走走停停”抖动</td><td>异步重叠推理与执行，用指数衰减软掩码冻结已承诺前缀平滑衔接</td><td>免重训消除百毫秒级 VLA 闭环卡顿，提升动态操作响应速度</td></tr>
+<tr><th scope="row"><a href="#research-3">π*₀.₆（RECAP）</a><br><small>2025.11</small></th><td>纯模仿学习遇分布外失误越错越远，在线 PPO 难稳定</td><td>分布式价值网估优势 → 二值化为<strong>正／负优势条件指示符</strong>做离线全量 VLA 强化学习</td><td>装盒超 13 盒/时（约 2× 初版）、咖啡 1h 连跑、困难任务失败率约减半</td></tr>
+<tr><th scope="row"><a href="#research-4">π₀.₇</a><br><small>2026.04.16</small></th><td>纯语言难以表达复杂空间指代与反向组合任务</td><td>异步多视角视觉子目标生成（每 4 秒或换子任务刷新）指导底层策略</td><td>复杂指令真机成功率 <strong>36% → 64%</strong>；未采数据双臂 UR5e 零样本叠衣</td></tr>
+<tr><th scope="row"><a href="#rlt">RL Token（RLT）</a><br><small>2026.04</small></th><td>大 VLA 做精密插接时“最后一毫米”犹豫慢吞吞，直接在线 RL 成本高且易遗忘</td><td><strong>冻结 π₀.₆ VLA</strong>，编解码重建把 <i>N</i>×2048 特征压为 <strong>1×2048 紧凑状态向量（RL Token）</strong>，外挂轻量在线 Actor-Critic</td><td>拧螺钉、穿扎带、插网线、插充电器仅用 15 分钟–5 小时有效在线数据；网线关键段<strong>提速约 3×</strong></td></tr>
 </tbody>
 </table>
 </div>
+</section>
 
-<article class="techBlock finding" id="research-1" aria-label="第一阶段：π₀ 确立流匹配 VLA 连续动作范式">
-<span class="anchorAlias" id="release-2024-11-13"></span><span class="anchorAlias" id="research-1-event"></span>
-<span class="techTag">阶段一 · 2024.10–2025.02 · 跨本体连续控制底座与动作词元化</span>
-<h3>π₀ 与 π₀-FAST：流匹配动作专家 + 频域压缩词元化</h3>
-<p>早期的 RT-2 与 OpenVLA 把连续机械臂动作逐维离散为 256 个分桶词元，在高控制频率（50 Hz）下相邻帧几乎相同，导致自回归预测只学到“复制上一帧”，在叠衣、插装等双手精细任务上精度崩塌。PI 连续给出两种互补解法：</p>
-<p><strong>1）π₀（流匹配动作专家）</strong>：在预训练视觉语言骨干（SigLIP 400M + Gemma 2.6B）后端挂载一个 3 亿参数的<strong>流匹配动作专家</strong>，通过块级双向注意力与连续流匹配去噪，一次输出未来一整段高频连续动作块，兼顾了 VLM 的语义理解与精细连续控制精度。</p>
-<p><strong>2）π₀-FAST（频域动作词元化）</strong>：用<strong>离散余弦变换（DCT）+ 字节对编码（BPE）</strong>把高频连续动作轨迹压缩到频域，使纯自回归 VLA 也能高效编码 50 Hz 灵巧动作，训练收敛速度较原始流匹配版提升可达数倍，两者在“训练速度 vs. 推理延迟”上形成互补。2025 年 2 月 PI 通过 OpenPi 开源全部权重与训练代码，确立了 2025 年全球 VLA 的事实基线。</p>
-<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/yearbook-media/pi-zero-10-4.webp" alt="π₀ 官方架构图：SigLIP + Gemma 预训练 VLM 串联 3 亿参数流匹配动作专家，统一输出单臂、双臂与移动操作连续动作块。"><figcaption>π₀ 官方架构：左侧由跨本体数据预训练 VLM 骨干处理多视角画面与语言指令，右侧由 3 亿参数流匹配动作专家结合当前本体状态生成 50 Hz 连续动作块。 <a href="https://arxiv.org/abs/2410.24164v1" target="_blank" rel="noopener noreferrer">π₀ 原文 ↗</a></figcaption></figure>
-<figure class="filmPanel" id="film-0"><a class="playFilm" href="https://www.youtube.com/watch?v=Oa19cq_MxE0" data-kind="embed" data-stream="https://www.youtube-nocookie.com/embed/Oa19cq_MxE0?autoplay=1&amp;playsinline=1&amp;rel=0" aria-expanded="false" aria-controls="screen-0"><span class="playMark" aria-hidden="true">▶</span><span>π₀ 自主折衣原片（真机连续柔性物体操作）</span></a><div class="screen" id="screen-0" hidden></div><figcaption><span>π₀ 首秀代表案例：面对不断形变的衣物布料实时闭环调整双手抓取点。</span> <a href="https://www.youtube.com/watch?v=Oa19cq_MxE0" target="_blank" rel="noopener noreferrer">原片 ↗</a> <a href="https://www.pi.website/blog/openpi" target="_blank" rel="noopener noreferrer">OpenPi 开源页 ↗</a></figcaption></figure>
-<div class="refs researchSources"><a href="https://arxiv.org/abs/2410.24164v1" target="_blank" rel="noopener noreferrer">π₀ 论文 ↗</a><a href="https://arxiv.org/abs/2501.09747v1" target="_blank" rel="noopener noreferrer">FAST 频域动作词元化论文 ↗</a><a href="https://www.pi.website/blog/openpi" target="_blank" rel="noopener noreferrer">OpenPi 开源代码与权重 ↗</a></div>
+<section class="dossierSection" id="history">
+<span class="anchorAlias" id="research"></span><span class="anchorAlias" id="films"></span>
+<h2>四、2024–2026 编年演进：六大 VLA 突破与商业托管完整脉络</h2>
+<p class="sectionLead">按 2024 年创立至 2026 年 10 月的时间顺序，还原 Physical Intelligence 的资本节点、六大核心技术细节（含 RECAP 与 RL Token 两条互补强化学习路线）、OpenPi 开源与 Pi API beta 落地。</p>
+
+<!-- ==================== ERA 1: 2024 - 2025.02 ==================== -->
+<div class="eraHead"><span class="eraYear">2024 — 2025.02</span><h3>七人创立、4 亿美元起步、π₀ / FAST 与 OpenPi 开源基线</h3></div>
+
+<article class="techBlock finding" id="research-1" aria-label="2024年至2025年2月：创立、4亿美元融资、π₀、FAST与OpenPi开源">
+<span class="anchorAlias" id="release-2024-11-13"></span><span class="anchorAlias" id="research-1-event"></span><span class="anchorAlias" id="ch-K19"></span><span class="anchorAlias" id="ch-K20"></span>
+<span class="techTag">2024.10 → 2025.02 · π₀ 流匹配、FAST 词元化、4 亿美元融资与 OpenPi 开源</span>
+<h3>从 π₀ 连续动作专家到 OpenPi 开源：确立全球 VLA 事实底座</h3>
+<p><strong>2024 年</strong>，七位横跨 Google DeepMind 与斯坦福／伯克利的学者及产品老兵在旧金山创立 Physical Intelligence。<strong>2024 年 10 月 31 日</strong>发布首个基础模型 <strong>π₀</strong>：针对早期 RT-2／OpenVLA 逐维离散分桶在 50 Hz 下精度崩塌的痛点，在 SigLIP（400M）+ Gemma（2.6B）后端挂载 <strong>3 亿参数流匹配动作专家</strong>，一次去噪生成高频连续动作块；四天后的 <strong>11 月 4 日</strong>路透社报道其完成约 <strong>4 亿美元融资</strong>（Bezos、OpenAI 等参投）。</p>
+<p><strong>2025 年 1 月</strong>团队发布 <strong>π₀-FAST</strong>（用 DCT + BPE 将高频轨迹压缩至频域，显著加快自回归训练收敛）；<strong>2 月 4 日</strong>通过 <strong>OpenPi</strong> 开源 π₀ 与 π₀-FAST 权重及训练代码，迅速成为全球高校与创业公司二次微调 VLA 的统一基线。</p>
+<figure class="researchFigure"><img loading="lazy" src="../assets/founders/pi.webp" alt="Physical Intelligence 联合创始人 Karol Hausman、Lachy Groom 与 CapitalG 合伙人合影。"><figcaption>创始团队与早期投资方合影（含 Karol Hausman、Lachy Groom）。七人班底兼顾学术顶会奠基与工程落地节奏。 <a href="https://capitalg.com/insights/physical-intelligence-bringing-general-purpose-ai-into-the-physical-world/" target="_blank" rel="noopener noreferrer">CapitalG 介绍 ↗</a> · <a href="https://www.reuters.com/technology/artificial-intelligence/robot-ai-startup-physical-intelligence-raises-400-mln-bezos-openai-2024-11-04/" target="_blank" rel="noopener noreferrer">4 亿美元融资报道 ↗</a></figcaption></figure>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/yearbook-media/pi-zero-10-4.webp" alt="π₀ 官方架构图：SigLIP + Gemma 预训练 VLM 串联 3 亿参数流匹配动作专家，统一输出单臂、双臂与移动操作连续动作块。"><figcaption>π₀ 官方架构：左侧 VLM 骨干处理多视角画面与语言指令，右侧 3 亿参数流匹配动作专家结合本体状态输出 50 Hz 连续动作块。 <a href="https://arxiv.org/abs/2410.24164v1" target="_blank" rel="noopener noreferrer">π₀ 论文 ↗</a> · <a href="https://arxiv.org/abs/2501.09747v1" target="_blank" rel="noopener noreferrer">FAST 论文 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-0"><a class="playFilm" href="https://www.youtube.com/watch?v=Oa19cq_MxE0" data-kind="embed" data-stream="https://www.youtube-nocookie.com/embed/Oa19cq_MxE0?autoplay=1&amp;playsinline=1&amp;rel=0" aria-expanded="false" aria-controls="screen-0"><span class="playMark" aria-hidden="true">▶</span><span>2024.10 · π₀ 自主折衣原片（真机连续柔性物体操作）</span></a><div class="screen" id="screen-0" hidden></div><figcaption><span>π₀ 首秀代表案例：面对不断形变的衣物实时闭环调整双手抓取点。</span> <a href="https://www.youtube.com/watch?v=Oa19cq_MxE0" target="_blank" rel="noopener noreferrer">原片 ↗</a> · <a href="https://www.pi.website/blog/openpi" target="_blank" rel="noopener noreferrer">OpenPi 开源页 ↗</a></figcaption></figure>
 </article>
 
-<article class="techBlock finding" id="research-2" aria-label="第二阶段：π₀.₅ 与 RTC 打通陌生住宅泛化与实时闭环">
+<!-- ==================== ERA 2: 2025.04 - 2025.11 ==================== -->
+<div class="eraHead"><span class="eraYear">2025.04 — 2025.11</span><h3>开放世界泛化（π₀.₅）、实时分块（RTC）与离线优势 RL（π*₀.₆ / RECAP）</h3></div>
+
+<article class="techBlock finding" id="research-2" aria-label="2025年4月至6月：π₀.₅ 陌生住宅泛化与 RTC 实时异步分块">
 <span class="anchorAlias" id="research-2-event"></span><span class="anchorAlias" id="rtc"></span>
-<span class="techTag">阶段二 · 2025.04–06 · 开放世界分层泛化与异步实时控制</span>
-<h3>π₀.₅ 与 RTC：异构语义共训 + 软掩码前缀引导的实时分块</h3>
-<p>π₀ 证明了动作精度，但走进户型、灯光与物体全然陌生的家庭后，策略极易在长任务分解中迷失。<strong>π₀.₅</strong> 把跨机器人动作数据、互联网视觉问答、目标框定位与高层语言子任务全部纳入同一共训配方：先用 FAST 离散词元做大规模预训练加速表征学习，再接流匹配动作专家；推理时先自回归输出下一步高层子任务（如“把盘子放进水槽”），再由动作专家生成底层连续控制，首次实现 100% 陌生真实住宅的开放世界移动操作。</p>
-<p>两个月后发布的 <strong>RTC（Real-Time Chunking，实时动作分块）</strong>专门解决大模型推理延迟造成的“卡顿与抽搐”：在不重训原模型的前提下，把下一动作块的去噪与当前块的执行异步重叠，并对已承诺执行的前缀部分施加<strong>指数衰减软掩码引导（类似于图像修复的轨迹拼接）</strong>，强制新旧动作块在交界处平滑连续，让百毫秒级大 VLA 也能跑出丝滑高频闭环。</p>
-<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/yearbook-media/arch-pi05.jpg" alt="π₀.₅ 官方架构图：异构多源数据协同训练，先输出高层语言子任务再由流匹配专家输出低层连续动作。"><figcaption>π₀.₅ 异构协同训练与分层推理架构：先用语言推理把整项家务拆解为当前子任务，再驱动连续动作专家在陌生住宅中移动操作。 <a href="https://arxiv.org/abs/2504.16054v1" target="_blank" rel="noopener noreferrer">π₀.₅ 原文 ↗</a></figcaption></figure>
-<figure class="filmPanel" id="film-1"><a class="playFilm" href="https://www.youtube.com/watch?v=Zn8yMaepzVk" data-kind="embed" data-stream="https://www.youtube-nocookie.com/embed/Zn8yMaepzVk?autoplay=1&amp;playsinline=1&amp;rel=0" aria-expanded="false" aria-controls="screen-1"><span class="playMark" aria-hidden="true">▶</span><span>π₀.₅ 陌生住宅移动操作（厨房收拾与卧室整理）</span></a><div class="screen" id="screen-1" hidden></div><figcaption><span>测试住宅在训练集中完全未出现，同时考验开放词汇识别、移动导航与多步骤衔接。</span> <a href="https://www.youtube.com/watch?v=Zn8yMaepzVk" target="_blank" rel="noopener noreferrer">原片 ↗</a></figcaption></figure>
-<div class="refs researchSources"><a href="https://arxiv.org/abs/2504.16054v1" target="_blank" rel="noopener noreferrer">π₀.₅ 论文 ↗</a><a href="https://arxiv.org/abs/2506.07339v1" target="_blank" rel="noopener noreferrer">RTC 实时动作分块论文 ↗</a></div>
+<span class="techTag">2025.04.22 → 2025.06.09 · π₀.₅ 异构共训 &amp; RTC 实时动作分块</span>
+<h3>π₀.₅ 走进 100% 陌生住宅；RTC 用软掩码前缀消除大模型推理卡顿</h3>
+<p><strong>2025 年 4 月 22 日</strong>发布的 <strong>π₀.₅</strong> 解决“换到陌生家庭就迷失”的泛化难题：把跨机动作、互联网 VQA、目标框定位与高层语言子任务放入同一共训配方（先用 FAST 词元加速大规模表征学习，再接流匹配动作专家）；推理时先自回归预测下一步子任务（如“把盘子放进水槽”），再由动作专家生成连续控制，首次实现完全未见真实住宅的移动家务整理。</p>
+<p><strong>6 月 9 日</strong>发布的 <strong>RTC（Real-Time Chunking）</strong>专门治理百毫秒级大 VLA 的“走走停停”：免重训异步重叠下一块的去噪与当前块的执行，并对已承诺执行的前缀施加<strong>指数衰减软掩码引导（类图像修复拼接）</strong>，保证新旧动作块平滑衔接。</p>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/yearbook-media/arch-pi05.jpg" alt="π₀.₅ 官方架构图：异构多源数据协同训练，先输出高层语言子任务再由流匹配专家输出低层连续动作。"><figcaption>π₀.₅ 异构协同训练与分层推理架构：先由高层语言规划拆解当前子任务，再驱动连续动作专家在陌生住宅移动操作。 <a href="https://arxiv.org/abs/2504.16054v1" target="_blank" rel="noopener noreferrer">π₀.₅ 论文 ↗</a> · <a href="https://arxiv.org/abs/2506.07339v1" target="_blank" rel="noopener noreferrer">RTC 论文 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-1"><a class="playFilm" href="https://www.youtube.com/watch?v=Zn8yMaepzVk" data-kind="embed" data-stream="https://www.youtube-nocookie.com/embed/Zn8yMaepzVk?autoplay=1&amp;playsinline=1&amp;rel=0" aria-expanded="false" aria-controls="screen-1"><span class="playMark" aria-hidden="true">▶</span><span>2025.04 · π₀.₅ 陌生住宅移动操作（厨房收拾与卧室整理）</span></a><div class="screen" id="screen-1" hidden></div><figcaption><span>测试住宅在训练集中完全未出现，同时考验开放词汇识别、移动导航与多步骤衔接。</span> <a href="https://www.youtube.com/watch?v=Zn8yMaepzVk" target="_blank" rel="noopener noreferrer">原片 ↗</a></figcaption></figure>
 </article>
 
-<article class="techBlock finding" id="research-3" aria-label="第三阶段：π*₀.₆ 与 RECAP：用 RL Token（优势条件词元）实现真机多轮自进化">
+<article class="techBlock finding" id="research-3" aria-label="2025年11月 π*₀.₆ 与 RECAP：用优势条件指示符实现离线真机多轮自进化">
 <span class="anchorAlias" id="research-3-event"></span>
-<span class="techTag">阶段三 · 2025.11 · RECAP 与 RL Token（优势条件离线强化学习）</span>
-<h3>π*₀.₆（RECAP）：避开在线策略梯度，用 RL Token 把失败与接管变成强化学习燃料</h3>
-<p>纯模仿学习在真机上有两大致命伤：遇到分布外卡顿会越错越远，而直接对十亿级流匹配 VLA 跑在线 PPO 又极易发散且极其耗费真机时间。PI 提出的 <strong>RECAP</strong> 用一套极其优雅的 <strong>RL Token（优势条件指示词元）</strong> 机制绕开了不稳定的策略梯度：</p>
-<p><strong>核心机制（三步飞轮）</strong>：① <strong>分布式价值函数估计</strong>：根据视觉观测、语言指令与回合结局，用分布式价值模型预测当前状态距离任务完成的剩余进度，从而算出每一步动作片段的 <i>n</i> 步优势 <i>A</i><sub>t</sub>；② <strong>优势二值化为显式 RL Token</strong>：把高优势片段标记为正向 RL Token（如“好动作指示符”），低质量/失败片段标记为负向指示符，而人类在现场介入纠偏的片段直接赋予正向标记——<strong>像普通语言提示词一样拼入 Transformer 上下文</strong>，全程用稳定的监督流匹配／交叉熵损失训练，既保留了失败轨迹作反面对比，又完全不破坏预训练底座；③ <strong>测试时条件锁定</strong>：部署时只需固定输入正向 RL Token（配合无分类器引导强化），策略就会只采样高成功率、会自主恢复卡滞的动作分布。</p>
-<p><strong>真机多轮迭代结果</strong>：在真实咖啡馆连续做意式浓缩（1 小时连跑）、纸盒装配（4 小时连跑）与家庭叠衣（2.5 小时连跑）三项高难度任务上，<strong>π*₀.₆</strong> 经过两轮真机经验回流后，叠衣先触及成功率上限再提速令吞吐提高约 <strong>50%</strong>；纸盒装配虽然第一轮吞吐一度小幅波动，第二轮跃升至初始策略的约 <strong>2 倍（超 13 盒／小时）</strong>，困难任务整体失败率约减半。论文还验证了“收紧验收标准”实验：将折衣合格线拉严后，原本算成功的粗糙折法自动转成负向 RL Token，驱动策略进一步修正叠衣整齐度。</p>
-<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/yearbook-media/recap-training-14-3.webp" alt="π*₀.₆（RECAP）三类核心真机任务：咖啡馆制作浓缩咖啡、折装纸盒与住宅叠衣。"><figcaption>π*₀.₆（RECAP）三类长程真机基准（咖啡制作、纸盒装配、家庭叠衣），结合自主探索与现场人工接管纠偏完成多轮进化。 <a href="https://arxiv.org/abs/2511.14759v1" target="_blank" rel="noopener noreferrer">π*₀.₆ 论文 ↗</a></figcaption></figure>
-<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/rl/recap.webp" alt="RECAP 图 9 纸盒组装吞吐量：对比离线预训练、i=0、i=1、i=2 两轮真机经验更新后的每小时成功组装数。"><figcaption>RECAP 图 9（纸盒组装）：横向对比离线预训练底座与两轮现场经验 + 人工接管更新后的每小时有效吞吐量（由初期不足 2 盒／时跃升至超 13 盒／时）。 <a href="https://arxiv.org/html/2511.14759v1#S6.F9" target="_blank" rel="noopener noreferrer">图 9 原文 ↗</a> · <a href="../discussion-rl.html#recap">强化学习专题详读</a></figcaption></figure>
+<span class="techTag">2025.11.18 · π*₀.₆ / RECAP · 优势条件离线强化学习</span>
+<h3>π*₀.₆（RECAP）：避开在线 PPO 发散，用正／负优势条件把失败与接管变成 RL 燃料</h3>
+<p><strong>2025 年 11 月 18 日</strong>，PI 推出 <strong>π*₀.₆</strong> 与 <strong>RECAP</strong> 框架，解决纯模仿学习“遇分布外失误越错越远”且十亿级流匹配 VLA 难以直接跑在线策略梯度的死结：</p>
+<p><strong>三步自进化飞轮</strong>：① <strong>分布式价值函数估计</strong>：据视觉观测、指令与回合结局预测剩余进度，算出每段动作的 <i>n</i> 步优势 <i>A</i><sub>t</sub>；② <strong>二值化为显式优势条件指示符</strong>：高优势片段标为正向条件、低质量/失败片段标为负向条件、现场人工接管纠偏片段直接赋予正向标记——<strong>像普通语言提示词一样拼入 Transformer 上下文</strong>，全程用稳定监督损失训练全量 VLA 而不破坏预训练底座；③ <strong>部署时条件锁定</strong>：推理期固定输入正向优势条件（配合无分类器引导），只采样高成功率且会自主恢复卡滞的动作分布。</p>
+<p><strong>真机多轮结果</strong>：在咖啡馆连续做意式浓缩（1 小时）、纸盒装配（4 小时）与家庭叠衣（2.5 小时）三项任务中，经过两轮真机经验回流后，叠衣吞吐提高约 <strong>50%</strong>、纸盒装配跃升至初期约 <strong>2 倍（超 13 盒／小时）</strong>、困难任务整体失败率约减半；收紧折衣验收标准后，粗糙折法自动转为负向条件驱动质量继续收敛。</p>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/yearbook-media/recap-training-14-3.webp" alt="π*₀.₆（RECAP）三类核心真机任务：咖啡馆制作浓缩咖啡、折装纸盒与住宅叠衣。"><figcaption>π*₀.₆（RECAP）三类长程真机基准：咖啡馆制作意式浓缩、纸盒装配与家庭叠衣。 <a href="https://arxiv.org/abs/2511.14759v1" target="_blank" rel="noopener noreferrer">π*₀.₆ 论文 ↗</a></figcaption></figure>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/rl/recap.webp" alt="RECAP 图 9 纸盒组装吞吐量：对比离线预训练、i=0、i=1、i=2 两轮真机经验更新后的每小时成功组装数。"><figcaption>RECAP 图 9（纸盒组装）：横向对比离线预训练与两轮现场经验 + 接管回流后的每小时有效吞吐（由不足 2 盒／时跃升至超 13 盒／时）。 <a href="https://arxiv.org/html/2511.14759v1#S6.F9" target="_blank" rel="noopener noreferrer">图 9 原文 ↗</a> · <a href="../discussion-rl.html#recap">强化学习专题详读</a></figcaption></figure>
 <div class="videoStrip">
-<figure class="filmPanel" id="film-2"><a class="playFilm" href="https://www.youtube.com/watch?v=iG2fHqa6ohk" data-kind="embed" data-stream="https://www.youtube-nocookie.com/embed/iG2fHqa6ohk?autoplay=1&amp;playsinline=1&amp;rel=0" aria-expanded="false" aria-controls="screen-2"><span class="playMark" aria-hidden="true">▶</span><span>π*₀.₆ 一小时连续制作浓缩咖啡实录</span></a><div class="screen" id="screen-2" hidden></div><figcaption><span>长时间无人干预连续作业实录，展示卡滞后的自主恢复与稳定节拍。</span> <a href="https://www.youtube.com/watch?v=iG2fHqa6ohk" target="_blank" rel="noopener noreferrer">原片 ↗</a></figcaption></figure>
-<figure class="filmPanel" id="film-recap-int"><a class="playFilm" href="https://website.pi-asset.com/pi06star/intervention_example.mp4" data-kind="video" data-stream="https://website.pi-asset.com/pi06star/intervention_example.mp4" aria-expanded="false" aria-controls="screen-recap-int"><span class="playMark" aria-hidden="true">▶</span><span>RECAP 现场人工接管纠偏示例</span></a><div class="screen" id="screen-recap-int" hidden></div><figcaption><span>操作员在失败边缘实时接管修正，该纠偏片段随后直接标为正向 RL Token 回流训练。</span> <a href="https://www.pi.website/blog/pistar06" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-2"><a class="playFilm" href="https://www.youtube.com/watch?v=iG2fHqa6ohk" data-kind="embed" data-stream="https://www.youtube-nocookie.com/embed/iG2fHqa6ohk?autoplay=1&amp;playsinline=1&amp;rel=0" aria-expanded="false" aria-controls="screen-2"><span class="playMark" aria-hidden="true">▶</span><span>2025.11 · π*₀.₆ 一小时连续制作浓缩咖啡实录</span></a><div class="screen" id="screen-2" hidden></div><figcaption><span>长时间无人干预连续作业，展示卡滞后的自主恢复与稳定节拍。</span> <a href="https://www.youtube.com/watch?v=iG2fHqa6ohk" target="_blank" rel="noopener noreferrer">原片 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-recap-int"><a class="playFilm" href="https://website.pi-asset.com/pi06star/intervention_example.mp4" data-kind="video" data-stream="https://website.pi-asset.com/pi06star/intervention_example.mp4" aria-expanded="false" aria-controls="screen-recap-int"><span class="playMark" aria-hidden="true">▶</span><span>2025.11 · RECAP 现场人工接管纠偏示例</span></a><div class="screen" id="screen-recap-int" hidden></div><figcaption><span>操作员在失败边缘实时接管修正，纠偏片段随后直接标为正向优势条件回流训练。</span> <a href="https://www.pi.website/blog/pistar06" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
 </div>
-<div class="refs researchSources"><a href="https://arxiv.org/abs/2511.14759v1" target="_blank" rel="noopener noreferrer">π*₀.₆ / RECAP 论文 ↗</a><a href="../discussion-rl.html#recap">本站强化学习专题 · RECAP 与 RL Token 深度拆解</a></div>
 </article>
 
-<article class="techBlock finding" id="research-4" aria-label="第四阶段：π₀.₇ 用异步视觉子目标补齐复杂指令与组合泛化">
-<span class="anchorAlias" id="research-4-event"></span>
-<span class="techTag">阶段四 · 2026.04 · 异步视觉子目标与世界模型融合</span>
-<h3>π₀.₇：异步多视角视觉子目标，让复杂指令准确率从 36% 跃升至 64%</h3>
-<p>面对“拿起最大盘子里的水果”或把训练过的“冰箱→微波炉”反向执行成“微波炉→冰箱”时，纯语言条件往往说不清空间几何细节。<strong>π₀.₇</strong> 走出了一条极为务实的“VLA + 轻量世界模型”融合路线：从带子任务标注的示范中抽取每段末帧训练多视角图像生成模型；训练动作策略时，每批约 <strong>25% 的样本</strong>同时混入真实未来帧与模型生成图作为条件输入（其余 75% 保持无图模式，使同一权重可自由开关子目标）。部署时，仅在子任务变化或距上次生成满 <strong>4 秒</strong> 时异步刷新目标图，底层策略全程高频闭环，不被图像生成拖慢。</p>
-<p>在同权重真机消融中，普通指令（如“拿起葡萄”）有无子目标图均超过 90%，而<strong>复杂空间指代与组合指令组的成功率从约 36% 跃升至约 64%</strong>；此外，团队在未采集过任何叠衣数据的双臂 UR5e 上，仅凭 ARX 示范训练出的视觉子目标引导便实现了跨本体零样本叠衣，并在空气炸锅烤红薯任务上对比了“整条指令 vs. 人工分步指导 vs. 高层策略自动产出子任务+子目标图”的完整闭环。</p>
-<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/world-models/pi07.webp" alt="π₀.₇ 图 3 架构：高层异步图像生成模块输出多视角期望子目标图，指导底层动作策略执行连续控制。"><figcaption>π₀.₇ 图 3：以双臂叠衣为例，视觉子目标明确标出衣物与夹爪的期望构型，异步刷新而不阻塞底层控制频率。 <a href="https://arxiv.org/html/2604.15483v1" target="_blank" rel="noopener noreferrer">π₀.₇ 原文 ↗</a></figcaption></figure>
-<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/world-models/pi07-instructions.webp" alt="π₀.₇ 图 10 真机消融：普通指令均超 90%，复杂指令加入视觉子目标后由约 36% 升至约 64%。"><figcaption>π₀.₇ 图 10：同模型有图／无图对照，视觉子目标的边际增益高度集中在长尾复杂指令与少见组合上。 <a href="https://arxiv.org/html/2604.15483v1#S8.F10" target="_blank" rel="noopener noreferrer">图 10 原文 ↗</a></figcaption></figure>
+<!-- ==================== ERA 3: 2026.01 - 2026.10 ==================== -->
+<div class="eraHead"><span class="eraYear">2026.01 — 2026.10</span><h3>π₀.₇ 视觉子目标、RL Token 在线精密快头与百亿估值商业托管</h3></div>
+
+<article class="techBlock finding" id="research-4" aria-label="2026年1月至4月：56亿美元估值与π₀.₇异步视觉子目标">
+<span class="anchorAlias" id="ch-K21"></span><span class="anchorAlias" id="research-4-event"></span>
+<span class="techTag">2026.01 → 2026.04.16 · 56 亿美元估值 &amp; π₀.₇ 异步视觉子目标</span>
+<h3>累融逾 10 亿美元后推出 π₀.₇：异步多视角目标图让复杂指令从 36% 升至 64%</h3>
+<p><strong>2026 年 1 月 30 日</strong>，TechCrunch 披露 PI 累计融资已超 <strong>10 亿美元</strong>、估值达 <strong>56 亿美元</strong>。两个多月后的 <strong>4 月 16 日</strong>，团队发布 <strong>π₀.₇</strong>，给出极务实的“VLA + 轻量世界模型”融合方案：从子任务末帧训练多视角目标图生成器，策略训练时仅 <strong>25% 样本</strong>混入子目标图（其余 75% 保持无图模式），部署时每 <strong>4 秒</strong>或子任务切换时异步刷新目标图，令复杂空间指代与组合指令成功率从约 <strong>36% 跃升至约 64%</strong>，并在未采叠衣数据的双臂 UR5e 上实现跨本体零样本叠衣。</p>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/world-models/pi07.webp" alt="π₀.₇ 图 3 架构：高层异步图像生成模块输出多视角期望子目标图，指导底层动作策略执行连续控制。"><figcaption>π₀.₇ 图 3：以双臂叠衣为例，异步视觉子目标标出衣物与夹爪的期望构型，指导底层连续控制而不拖慢频率。 <a href="https://arxiv.org/abs/2604.15483v1" target="_blank" rel="noopener noreferrer">π₀.₇ 论文 ↗</a> · <a href="../discussion-world-models.html#pi07">世界模型专题对比</a></figcaption></figure>
 <div class="videoStrip">
-<figure class="filmPanel" id="film-pi07-ur5-fold"><a class="playFilm" href="https://website.pi-asset.com/pi07/ur5_shirt_folding_with_goal_overlay_labeled_compressed.mp4" data-kind="video" data-stream="https://website.pi-asset.com/pi07/ur5_shirt_folding_with_goal_overlay_labeled_compressed.mp4" aria-expanded="false" aria-controls="screen-pi07-ur5-fold"><span class="playMark" aria-hidden="true">▶</span><span>π₀.₇ 跨本体零样本叠衣（UR5e + 子目标叠加）</span></a><div class="screen" id="screen-pi07-ur5-fold" hidden></div><figcaption><span>未采集 UR5e 叠衣数据，直接依据生成的视觉子目标完成抓取与折叠。</span> <a href="https://www.pi.website/blog/pi07" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
-<figure class="filmPanel" id="film-pi07-air-auto"><a class="playFilm" href="https://website.pi-asset.com/pi07/vis_HL_policy_GG_air_fryer.mp4" data-kind="video" data-stream="https://website.pi-asset.com/pi07/vis_HL_policy_GG_air_fryer.mp4" aria-expanded="false" aria-controls="screen-pi07-air-auto"><span class="playMark" aria-hidden="true">▶</span><span>π₀.₇ 空气炸锅烤红薯（高层规划 + 子目标 + 执行）</span></a><div class="screen" id="screen-pi07-air-auto" hidden></div><figcaption><span>同步展示自动拆解的语言子任务、生成的目标图与真机操作闭环。</span> <a href="https://www.pi.website/blog/pi07" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-pi07-ur5-fold"><a class="playFilm" href="https://website.pi-asset.com/pi07/ur5_shirt_folding_with_goal_overlay_labeled_compressed.mp4" data-kind="video" data-stream="https://website.pi-asset.com/pi07/ur5_shirt_folding_with_goal_overlay_labeled_compressed.mp4" aria-expanded="false" aria-controls="screen-pi07-ur5-fold"><span class="playMark" aria-hidden="true">▶</span><span>2026.04 · π₀.₇ 跨本体零样本叠衣（UR5e + 子目标叠加）</span></a><div class="screen" id="screen-pi07-ur5-fold" hidden></div><figcaption><span>未采集 UR5e 叠衣数据，直接依据生成的视觉子目标完成抓取与折叠。</span> <a href="https://www.pi.website/blog/pi07" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-pi07-air-auto"><a class="playFilm" href="https://website.pi-asset.com/pi07/vis_HL_policy_GG_air_fryer.mp4" data-kind="video" data-stream="https://website.pi-asset.com/pi07/vis_HL_policy_GG_air_fryer.mp4" aria-expanded="false" aria-controls="screen-pi07-air-auto"><span class="playMark" aria-hidden="true">▶</span><span>2026.04 · π₀.₇ 空气炸锅烤红薯（高层规划 + 子目标 + 执行）</span></a><div class="screen" id="screen-pi07-air-auto" hidden></div><figcaption><span>同步展示自动拆解的语言子任务、生成的目标图与真机操作闭环。</span> <a href="https://www.pi.website/blog/pi07" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure>
 </div>
-<div class="refs researchSources"><a href="https://arxiv.org/abs/2604.15483v1" target="_blank" rel="noopener noreferrer">π₀.₇ 论文 ↗</a><a href="../discussion-world-models.html#pi07">本站世界模型专题 · π₀.₇ 对比</a></div>
+</article>
+
+<article class="techBlock finding" id="rlt" aria-label="2026年4月 RL Token 与 2026年10月 Pi API beta 商业托管">
+<span class="anchorAlias" id="ch-K22"></span>
+<span class="techTag">2026.04 → 2026.10 · RL Token（RLT）精密在线 RL &amp; Pi API beta 商业化</span>
+<h3>RL Token（RLT）：冻结 π₀.₆ 压出 1×2048 紧凑状态词元，在线快头把精密插接提速约 3 倍</h3>
+<p><strong>2026 年 4 月底</strong>，Physical Intelligence（Xu 等人，arXiv:2604.23073）发布 <strong>RL Token（RLT）</strong>，精准补齐 RECAP 之外的另一块拼图——<strong>“最后一毫米”精密接触提速</strong>。插网线、拧螺钉这类任务，通用 VLA 本就能做成功，却常在接触前反复犹豫；而直接对十亿级 VLA 跑在线 RL 又太慢且易遗忘。区别于 RECAP 的“优势条件指示符（指定动作质量）”，<strong>RL Token 是一个随视觉观测实时变化的紧凑状态向量</strong>：</p>
+<p><strong>核心机制</strong>：先用目标任务示范适配 <strong>π₀.₆ VLA（SigLIP 400M + Gemma 4B + 860M 动作专家）</strong>，在其视觉语言嵌入（<i>N</i>×2048）之上训练一对编解码 Transformer，通过表征重建把高维场景压成单个 <strong>1×2048 紧凑向量（RL Token）</strong>；在线 RL 期间<strong>完全冻结 π₀.₆ 权重</strong>，只训练一个轻量级 Actor-Critic，读取 RL Token、本体状态与 VLA 参考动作块，输出实际执行动作并约束在基座附近探索，部署时保留该局部快头负责关键接触阶段。</p>
+<p><strong>真机实测与商业落地</strong>：在<strong>拧螺钉、穿扎带、插网线、插充电器</strong>四项高精密任务上，扣除复位后仅用 <strong>15 分钟至 5 小时有效在线机器人数据</strong>（例如插网线关键阶段累计 5 分钟有效数据、对应约 40 分钟实操），即可把关键阶段速度提升至约 <strong>3 倍</strong>（若改用 ResNet-10 替代 RL Token，吞吐下降约 50%）。半年后的 <strong>2026 年 10 月 13 日</strong>，PI 推出 <strong>Pi API beta</strong> 迈向商业托管（首批具名案例含 Actor 装载机），同期媒体报道年内估值升至 <strong>115 亿美元</strong>（另有 200 亿美元洽谈报道）。</p>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/rl/rlt.webp" alt="RL Token（RLT）图 2 官方架构：冻结 π₀.₆ VLA（SigLIP 400M + Gemma 4B + 860M 动作专家），用编解码器把 N×2048 视觉嵌入压成单个 1×2048 RL Token 供轻量在线 Actor-Critic 读取。"><figcaption>RL Token 图 2（arXiv:2604.23073）：编码器通过表征重建把 π₀.₆ 的 <i>N</i>×2048 图像特征压成 1×2048 紧凑状态词元（RL Token）；在线期间冻结 VLA，只更新轻量 Actor 与 Critic。 <a href="https://arxiv.org/abs/2604.23073v1" target="_blank" rel="noopener noreferrer">RL Token 论文 ↗</a> · <a href="https://www.pi.website/research/rlt" target="_blank" rel="noopener noreferrer">官方研究页 ↗</a> · <a href="../discussion-rl.html#rlt">强化学习专题详读</a></figcaption></figure>
+<figure class="filmPanel" id="film-rlt-eth"><a class="playFilm" href="https://website.pi-asset.com/rlt/eth_comparison_compressed.mp4" data-kind="video" data-stream="https://website.pi-asset.com/rlt/eth_comparison_compressed.mp4" aria-expanded="false" aria-controls="screen-rlt-eth"><span class="playMark" aria-hidden="true">▶</span><span>2026.04 · RL Token 网线插接对照实录（关键接触阶段提速约 3 倍）</span></a><div class="screen" id="screen-rlt-eth" hidden></div><figcaption><span>基础 π₀.₆ 策略已能插入网线但接触前反复停顿，外挂 RL Token 轻量在线快头后关键段速度提升至约 3 倍。</span> <a href="https://www.pi.website/research/rlt" target="_blank" rel="noopener noreferrer">研究页 ↗</a> · <a href="https://www.pi.website/blog/api-beta" target="_blank" rel="noopener noreferrer">Pi API beta ↗</a> · <a href="https://www.humanoidsdaily.com/news/physical-intelligence-funding-talks-20-billion-valuation" target="_blank" rel="noopener noreferrer">10 月估值报道 ↗</a></figcaption></figure>
+<div class="refs researchSources"><a href="../discussion-rl.html#recap">强化学习专题 · RECAP 离线优势 RL</a><a href="../discussion-rl.html#rlt">强化学习专题 · RL Token 在线快头</a><a href="../discussion-world-models.html#pi07">世界模型专题 · π₀.₇ 视觉子目标</a></div>
 </article>
 </section>
 
 <section class="dossierSection" id="evidence">
-<h2>三、数据飞轮、商业化进展与客观边界</h2>
-<p class="sectionLead">PI 的商业化策略在 2026 年 10 月随着 <strong>Pi API beta</strong> 浮出水面：让客户无需自建百亿参数基座，直接上传自有硬件的少量示范数据，由 PI 托管微调并下发推理（首个具名公开案例包含与工程机械企业 Actor 的装载机合作）。</p>
+<span class="anchorAlias" id="positioning"></span><span class="anchorAlias" id="synthesis"></span>
+<h2>五、已验证实证、开放边界与全球通用大脑坐标</h2>
 <div class="evidenceSplit">
 <div class="evidenceBox verified">
 <h3>已验证的硬实力</h3>
 <ul>
-<li><strong>行业最完整的 VLA 方法栈</strong>：流匹配动作专家（π₀）、高频词元化（FAST）、实时异步分块（RTC）、优势条件 RL（RECAP）与异步子目标（π₀.₇）全部有开源实现或详尽真机消融支撑。</li>
-<li><strong>跨本体与陌生环境泛化</strong>：在未见真实住宅（π₀.₅）和未采叠衣数据的 UR5e 双臂（π₀.₇）上给出了清晰的真机成功率曲线。</li>
-<li><strong>生态号召力</strong>：OpenPi 是学术界与工业界引用、二次微调最多的开源 VLA 代码库之一。</li>
+<li><strong>行业最完整的 VLA + RL 方法栈</strong>：流匹配动作专家（π₀）、频域词元（FAST）、异步实时分块（RTC）、离线优势条件 RL（RECAP）、异步子目标（π₀.₇）与冻结 VLA 紧凑状态在线快头（RL Token）均有开源实现或详尽真机消融支撑。</li>
+<li><strong>跨本体与精密接触双达标</strong>：既跑通 7 种异构真机、未见住宅（π₀.₅）与零数据 UR5e 叠衣（π₀.₇），又以 RL Token 把插网线等精密阶段提速约 3 倍。</li>
+<li><strong>生态号召力</strong>：OpenPi 是全球学术界与工业界引用、二次微调最多的开源 VLA 代码库之一。</li>
 </ul>
 </div>
 <div class="evidenceBox open">
 <h3>尚未公开 / 待验证边界</h3>
 <ul>
-<li><strong>商业留存与单价未明</strong>：Pi API beta 刚进入早期试用，客户付费规模、持续留存率、云端推理往返延迟及断网回退机制尚无公开数据。</li>
-<li><strong>RECAP 的人工成本账</strong>：π*₀.₆ 吞吐量翻倍依赖现场人工接管纠偏与复位，单位任务的“每小时人工投入 vs. 机器产出”尚未完整公开。</li>
-<li><strong>无自有硬件的协同摩擦</strong>：纯大脑路线必须面对海量异构第三方硬件的标定、传感差异与售后责任边界。</li>
+<li><strong>商业留存与单价未明</strong>：Pi API beta 刚进入早期试用，客户付费规模、留存率、云端推理往返延迟及断网回退机制尚无公开数据。</li>
+<li><strong>RECAP 与 RL Token 的人工与复位成本</strong>：RECAP 依赖现场人工接管纠偏；RL Token 网线任务 5 分钟有效数据对应约 40 分钟实操与人工终局打分／阶段切换，全自动无人值守闭环仍待打通。</li>
+<li><strong>无自有硬件的协同摩擦</strong>：纯大脑路线必须面对海量异构第三方硬件的标定、传感差异与现场售后责任边界。</li>
 </ul>
 </div>
 </div>
-<figure class="researchFigure"><img loading="lazy" src="../assets/founders/pi.webp" alt="Physical Intelligence 联合创始人 Karol Hausman、Lachy Groom 与 CapitalG 合伙人合影。"><figcaption>创始团队与早期投资方合影（左起含 Karol Hausman、Lachy Groom）。七人班底兼具学术顶会奠基者与产品工程背景，使 PI 保持了极高的论文与系统迭代节奏。 <a href="https://capitalg.com/insights/physical-intelligence-bringing-general-purpose-ai-into-the-physical-world/" target="_blank" rel="noopener noreferrer">CapitalG 介绍 ↗</a></figcaption></figure>
-</section>
 
-<section class="dossierSection" id="positioning">
-<span class="anchorAlias" id="synthesis"></span>
-<h2>四、行业坐标：PI 与最直接对手的路线分歧</h2>
-<p class="sectionLead">在全球具身智能格局里，Physical Intelligence 最值得拿来直接对标的是另外两家同样主打“跨本体通用操作大脑”的顶级团队——<strong>Generalist</strong> 与 <strong>Skild AI</strong>，以及走“垂直整合整机”的 <strong>Figure</strong>：</p>
 <div class="reportTable" tabindex="0" role="region" aria-label="Physical Intelligence 与直接竞争对手路线对照">
 <table>
 <thead><tr><th scope="col">对比维度</th><th scope="col">Physical Intelligence（π）</th><th scope="col">Generalist（GEN）</th><th scope="col">Skild AI（Skild Brain）</th><th scope="col">Figure（Helix）</th></tr></thead>
 <tbody>
-<tr><th scope="row">架构起点</th><td>预训练 VLM + 流匹配动作专家 + 异步视觉子目标</td><td>约 99% 参数从头训练原生交互基模，拒绝 VLM/WM 二分</td><td>跨形态统一大脑 + 视频上下文指定长任务</td><td>自研快慢双系统（VLM 慢系统 + 200 Hz 快控制 + System 0 全身运控）</td></tr>
-<tr><th scope="row">主力数据来源</th><td>多本体真机遥操 + 现场失败/人工接管 RL 回流</td><td>逾 50 万小时可穿戴人类物理交互数据（强调整体反应时序）</td><td>超高吞吐刚体仿真（STEEL）+ 自我对弈 + 跨本体真机</td><td>自有 Figure 机队遥操 + 工厂实景与 Index 人类预训练</td></tr>
-<tr><th scope="row">新任务适配策略</th><td>微调 + RECAP 现场迭代 + π₀.₇ 子目标提示</td><td>主打极限压缩目标机预算 X：GEN-1.5 仅凭 3–12 秒示范零梯度上手</td><td>单段视频上下文提示（S1）分步拆解长任务</td><td>针对自有统一硬件深度优化整套任务与产线工序</td></tr>
-<tr><th scope="row">硬件与商业模式</th><td>纯软件大脑 + Pi API 托管微调/推理</td><td>纯软件大脑 + 物理数据/现场合作</td><td>跨四足/双臂/人形通用大脑授权</td><td>全栈自研人形整机（F.01–04）+ 工厂/家庭直接交付</td></tr>
+<tr><th scope="row">架构起点</th><td>预训练 VLM + 流匹配专家 + RECAP / RL Token + 视觉子目标</td><td>约 99% 参数从头训练原生交互基模，拒绝 VLM/WM 二分</td><td>跨形态统一大脑 + 视频上下文指定长任务</td><td>自研快慢双系统（VLM 慢系统 + 200 Hz 快控 + System 0 全身）</td></tr>
+<tr><th scope="row">主力数据来源</th><td>多本体真机遥操 + 失败／接管离线 RL（RECAP）+ 精密在线 RL（RL Token）</td><td>逾 50 万小时无迟滞可穿戴人类物理交互数据</td><td>高吞吐刚体仿真（STEEL）+ 自我对弈 + 跨本体真机</td><td>自有 Figure 机队遥操 + 工厂实景与 Index 人类预训练</td></tr>
+<tr><th scope="row">新任务适配策略</th><td>微调 + RECAP 现场迭代 + π₀.₇ 子目标 + RL Token 精密提速</td><td>极限压缩预算 <i>X</i>：GEN-1.5 凭 3–12 秒示范零梯度上手</td><td>单段视频上下文提示（S1）分步拆解长任务</td><td>针对自有统一硬件深度优化整套任务与产线工序</td></tr>
+<tr><th scope="row">硬件与商业模式</th><td>纯软件大脑 + Pi API 托管微调／推理</td><td>纯软件大脑 + 物理数据／现场合作</td><td>跨四足／双臂／人形通用大脑授权</td><td>全栈自研人形整机（F.01–04）+ 工厂／家庭直接交付</td></tr>
 </tbody>
 </table>
 </div>
 <div class="reportRefs"><a href="gen.html">对比档案 · Generalist</a> · <a href="sk.html">对比档案 · Skild AI</a> · <a href="fig.html">对比档案 · Figure</a> · <a href="../discussion-companies.html#tech-matrix">20 家企业技术栈全景矩阵</a></div>
 </section>
 
-<section class="dossierSection" id="history">
-<h2>五、精简大事记与原始出处</h2>
-<details class="milestoneDetails" open>
-<summary>展开／收起关键里程碑（2024–2026，按时间排列）</summary>
-<ol class="milestoneList">
-<li><time datetime="2024">2024</time><div><strong>公司创立</strong>：Karol Hausman、Chelsea Finn、Sergey Levine、Brian Ichter、Quan Vuong、Adnan Esmail、Lachy Groom 共同创立 Physical Intelligence，专注跨本体通用操作基础模型。<a href="https://www.wired.com/story/physical-intelligence-ai-robotics-startup/" target="_blank" rel="noopener noreferrer">WIRED ↗</a></div></li>
-<li><time datetime="2024-10-31">2024-10-31</time><div><strong>发布首个模型 π₀</strong>：提出 VLM + 流匹配动作专家架构，在 7 种机器人构型上完成预训练与连续叠衣、装盒测试。<a href="https://arxiv.org/abs/2410.24164v1" target="_blank" rel="noopener noreferrer">arXiv ↗</a></div></li>
-<li id="ch-K19"><time datetime="2024-11-04">2024-11-04</time><div><strong>融资约 4 亿美元</strong>：路透社报道完成约 4 亿美元融资，投资方含 Bezos、OpenAI 等。<a href="https://www.reuters.com/technology/artificial-intelligence/robot-ai-startup-physical-intelligence-raises-400-mln-bezos-openai-2024-11-04/" target="_blank" rel="noopener noreferrer">Reuters ↗</a></div></li>
-<li id="ch-K20"><time datetime="2025-02-04">2025-02-04</time><div><strong>开源 OpenPi</strong>：开放 π₀、π₀-FAST 模型权重与训练微调代码库。<a href="https://www.pi.website/blog/openpi" target="_blank" rel="noopener noreferrer">OpenPi ↗</a></div></li>
-<li><time datetime="2025-04-22">2025-04-22</time><div><strong>发布 π₀.₅</strong>：引入异构语义与子任务协同训练，首次实现陌生真实住宅中的开放世界移动操作。<a href="https://arxiv.org/abs/2504.16054v1" target="_blank" rel="noopener noreferrer">arXiv ↗</a></div></li>
-<li><time datetime="2025-06-09">2025-06-09</time><div><strong>发布 RTC（实时动作分块执行）</strong>：异步重叠推理与动作执行，消除大模型闭环卡顿。<a href="https://arxiv.org/abs/2506.07339v1" target="_blank" rel="noopener noreferrer">arXiv ↗</a></div></li>
-<li><time datetime="2025-11-18">2025-11-18</time><div><strong>发布 π*₀.₆ 与 RECAP</strong>：离线优势条件强化学习，将失败经验与人工纠偏转化为吞吐量翻倍。<a href="https://arxiv.org/abs/2511.14759v1" target="_blank" rel="noopener noreferrer">arXiv ↗</a></div></li>
-<li id="ch-K21"><time datetime="2026-01-30">2026-01-30</time><div><strong>累计融资逾 10 亿美元</strong>：TechCrunch 报道累计融资超 10 亿美元、估值 56 亿美元；10 月报道年内已达 115 亿美元估值。<a href="https://techcrunch.com/2026/01/30/physical-intelligence-stripe-veteran-lachy-grooms-latest-bet-is-building-silicon-valleys-buzziest-robot-brains/" target="_blank" rel="noopener noreferrer">TechCrunch ↗</a> · <a href="https://www.humanoidsdaily.com/news/physical-intelligence-funding-talks-20-billion-valuation" target="_blank" rel="noopener noreferrer">10 月报道 ↗</a></div></li>
-<li><time datetime="2026-04-16">2026-04-16</time><div><strong>发布 π₀.₇</strong>：引入异步视觉子目标生成，复杂指令成功率提升至约 64%。<a href="https://arxiv.org/abs/2604.15483v1" target="_blank" rel="noopener noreferrer">arXiv ↗</a></div></li>
-<li id="ch-K22"><time datetime="2026-10-13">2026-10-13</time><div><strong>推出 Pi API beta</strong>：支持外部客户上传示范数据、云端微调与托管推理，公布装载机等外部合作案例。<a href="https://www.pi.website/blog/api-beta" target="_blank" rel="noopener noreferrer">Pi API ↗</a></div></li>
-</ol>
-</details>
-</section>
-
-<nav class="moreLinks" aria-label="延伸阅读"><a target="_blank" rel="noopener noreferrer" href="https://www.pi.website/">Physical Intelligence 官网 ↗</a><a href="index.html">全部 73 家企业专题</a><a href="../discussion-companies.html#tech-matrix">技术栈全景矩阵</a></nav><footer class="foot">具身纪事　·　资料截至 2026 年 11 月 30 日</footer></main></body></html>
+<nav class="moreLinks" aria-label="延伸阅读"><a target="_blank" rel="noopener noreferrer" href="https://www.pi.website/">Physical Intelligence 官网 ↗</a><a href="index.html">全部 73 家企业专题</a><a href="../discussion-companies.html#tech-matrix">技术栈全景矩阵</a></nav>
+<footer class="foot">具身纪事　·　资料截至 2026 年 11 月 30 日</footer></main></body></html>

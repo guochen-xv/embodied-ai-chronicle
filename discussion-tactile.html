@@ -19,6 +19,8 @@
 .reportStandalone .portraitDemo video { width: auto; max-width: 100%; max-height: 76vh; }
 .priorWork { border-top: 1px solid var(--report-rule); margin-top: 2em; padding-top: .8em; }
 .priorWork > summary { font-weight: 600; }
+.priorWork article > h3 { font: 600 22px/1.4 Georgia, "Songti SC", serif; margin: 1.4em 0 .45em; color: var(--report-ink); }
+.priorWork .reportPart > h4 { font: 600 18px/1.5 Georgia, "Songti SC", serif; margin: 1.2em 0 .4em; color: var(--report-ink); }
 .filmComparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .reportStandalone .filmComparison figure { margin: .75em 0; }
 .tactileMatrixWrap { overflow-x: auto; margin: 1.4em 0 .6em; border: 1px solid var(--report-rule); border-radius: 3px; background: #fcfbf8; }
@@ -41,12 +43,12 @@
 <header><div class="topicMeta"><small>专题讨论 · 资料截至 2026 年 11 月 30 日</small><div class="topicLinks"><a href="discussion-world-models.html">世界模型专题</a><a href="discussion-agents.html">具身 Agent 专题</a></div></div>
 <h1>触觉何时改变机器人的动作？</h1>
 <p>把指尖触觉直接拼接到慢速视觉策略里，真机得分反而经常下降（如 RDP 削皮由 0.19 降至 0.15，T-Rex 拼接六维力进 π₀.₅ 由 17 降至 6）。围绕“触觉究竟该如何进入闭环”，2025–2026 年的研究分化出四条正交路线：<strong>动作段内的高频异步纠偏</strong>、<strong>预测未来接触的触觉世界模型</strong>、<strong>跨传感器表征与低成本硬件</strong>，以及<strong>同步记录接触的示范采集</strong>。</p>
-<nav class="reportToc" aria-label="章节目录"><a href="#overview">机制总览表</a><a href="#policies">一、段内高频纠偏</a><a href="#prediction">二、未来触觉与世界模型</a><a href="#interfaces">三、跨传感器与硬件</a><a href="#data">四、触觉示范采集</a><a href="#prior-work">早期奠基研究</a></nav>
+<nav class="reportToc" aria-label="章节目录"><a href="#overview">问题界定与分类</a><a href="#policies">一、段内高频纠偏</a><a href="#prediction">二、未来触觉与世界模型</a><a href="#interfaces">三、跨传感器与硬件</a><a href="#data">四、触觉示范采集</a><a href="#tactile-conclusions">五、结论与检验协议</a><a href="#prior-work">早期奠基研究</a></nav>
 <nav class="reportToc pairedFilms" aria-label="核心架构与录像"><strong>精选架构与实机</strong><a href="#rdp">RDP 削皮扰动</a><a href="#tactile-trex">T-Rex 翻页</a><a href="#tacpac">TacPAC 缓存纠偏</a><a href="#foretac">ForeTac-VLA 拧盖</a><a href="#tacdyn">TacDyn-WAM</a><a href="#tactile-tipdex">TipDex 暗光夹持</a></nav>
 </header>
 
 <article id="overview">
-<h2>总览：2025–2026 触觉策略的四类机制对照</h2>
+<h2>问题界定：触觉介入操作控制的四类机制与传感瓶颈</h2>
 <p>阅读逐篇消融前，先按<strong>触觉介入控制回路的方式</strong>把近期代表工作对齐到同一张表里，便于横向比较更新频率、架构差异与可归因增益。</p>
 <div class="tactileMatrixWrap">
 <table class="tactileMatrix">
@@ -230,10 +232,10 @@
 <summary>早期奠基研究（2009–2024）：传感物理、在手操作与早期示范接入</summary>
 <nav class="reportToc" aria-label="早期研究目录"><a href="#signals">接触测量</a><a href="#feedback">闭环控制</a><a href="#inhand">在手旋转</a><a href="#learned-feedback">早期示范接入</a></nav>
 <article id="signals">
-<h2>接触几何与初始滑移</h2>
+<h3>接触几何与初始滑移</h3>
 <p>物体在指间开始滑动时，夹爪开度可能几乎没有变化。GelSight 通过成像重建接触面的局部形貌，PapillArray 则利用接触面不同位置的相对运动，估计滑移开始的时刻。</p>
 <section class="reportPart" id="gelsight">
-<h3>2009 · GelSight 用弹性表面复制物体的局部几何</h3>
+<h4>2009 · GelSight 用弹性表面复制物体的局部几何</h4>
 <p>Johnson 与 Adelson 在透明弹性体表面覆以反射膜。物体压入后，膜随表面起伏而变形，相机透过弹性体拍摄膜的背面。金属和玻璃的反光特性相差很大，但两次成像所观察的都是同一种涂层。研究者据不同方向照明产生的明暗差异估计表面法向，进而重建局部形貌。</p>
 <p>这一方法测量接触几何。若要从形变进一步估计夹持力，还需要标定弹性体在已知载荷下的响应。</p>
 <figure><img src="assets/research-media/touch/gorig-5.webp" alt="GelSight 原理图，物体压入弹性体，背面成像并重建局部表面"><figcaption>GelSight 的测量过程。左至右依次为物体接触弹性体、反射膜成像和局部表面重建。图源为 MIT 项目页。</figcaption></figure>
@@ -242,7 +244,7 @@
 <div class="reportRefs"><a href="https://doi.org/10.1109/CVPR.2009.5206534">CVPR 2009 原论文</a> · <a href="https://people.csail.mit.edu/kimo/gelsight/">MIT 项目页与历代原型</a> · <a href="https://www.youtube.com/watch?v=S7gXih4XS7A" target="_blank" rel="noopener">GelSight 作者原片（YouTube）</a> · <a href="companies/touchgel.html#research-1">GelSight 企业专题</a></div>
 </section>
 <section class="reportPart" id="papillarray">
-<h3>2022 · PapillArray 在物体整体滑走之前检测局部滑动</h3>
+<h4>2022 · PapillArray 在物体整体滑走之前检测局部滑动</h4>
 <p>PapillArray 的接触面由多根柔性柱组成。物体相对阵列横向移动时，部分柱体仍贴附于物体并随之弯曲，另一些已开始滑动。都柏林大学研究团队用各柱的受力和位移检测初始滑移，以外部相机记录的滑动时刻作为参照。</p>
 <p>在直线运动实验中，以算法报出的滑移事件为分母，83% 经相机记录确认。以相机记录的实际滑移事件为分母，算法检出其中的 82%。前者为精确率，后者为灵敏度。</p>
 <p>2023 年的后续实验将旋转滑移纳入评测，新算法的精确率为 85%，召回率为 90%。两项研究均评估事件检测。若要估计预警对抓取稳定性的贡献，还需要记录检测后夹持力的响应延迟，并比较启用反馈前后的物体掉落率。</p>
@@ -252,10 +254,10 @@
 </article>
 
 <article id="feedback">
-<h2>在手操作与装配中的触觉反馈</h2>
+<h3>在手操作与装配中的触觉反馈</h3>
 <p>手指关节角确定了手的构型。对于能在指间滚动或倾斜的工件，同一构型仍可能对应不同的物体位姿。DIGIT 根据玻璃珠在指腹上的位置调整手指动作，TacSL 则根据插销在夹爪中的偏移修正机械臂末端位姿。</p>
 <section class="reportPart" id="digit">
-<h3>2020 · DIGIT 用指尖观测控制手中玻璃珠的移动</h3>
+<h4>2020 · DIGIT 用指尖观测控制手中玻璃珠的移动</h4>
 <p>Lambeta 等将光源、弹性层和相机集成到多指机械手的指尖。玻璃珠沿指腹滚动时，接触区域在触觉图像中随之移动。关节编码器记录了手指如何运动，指尖图像进一步给出玻璃珠相对指腹的位置。</p>
 <p>作者用采集到的交互数据学习动力学模型，再根据当前的触觉观测选择手指动作，使玻璃珠移向目标位置。这里需要控制的是珠子沿指腹运动的方向和距离，持续夹紧反而会妨碍任务执行。</p>
 <figure><img src="assets/tactile-media/digit-output.webp" loading="lazy" alt="DIGIT 作者给出的多种物体接触指腹后的实际传感图像"><figcaption>DIGIT 项目组公布的指尖图像。接触位置和接触区域的轮廓随物体表面而变。</figcaption></figure>
@@ -263,7 +265,7 @@
 <div class="reportRefs"><a href="https://arxiv.org/abs/2005.14679v1">DIGIT 首版论文</a> · <a href="https://digit.ml/digit.html">作者项目、设计与接口</a> · <a href="https://www.youtube.com/watch?v=F73kkqiHGwE" target="_blank" rel="noopener">DIGIT 作者原片（YouTube）</a></div>
 </section>
 <section class="reportPart" id="tacsl">
-<h3>2024 · TacSL 用接触观测修正插销的末端位姿</h3>
+<h4>2024 · TacSL 用接触观测修正插销的末端位姿</h4>
 <p>TacSL 在仿真中生成指尖触觉图像，用这些图像训练插销装配策略。转到真机后，策略结合触觉图像、机械臂状态和插座位姿估计，输出末端的平移与转动增量，由任务空间阻抗控制器执行。每轴单次目标增量上限分别为 1 厘米和 0.05 弧度。</p>
 <p>实验改变插座位置、机械臂初始位姿以及插销在夹爪中的位置和转角。经颜色增强训练的策略直接部署到真机，在 81 次插入中成功 67 次（82.7%）。这一结果衡量整套策略从仿真迁移到真机的表现。要单独估计触觉的贡献，还需在相同初始条件下与移除触觉输入的策略比较。</p>
 <figure><video controls playsinline preload="metadata" aria-label="TacSL 真机插销实验，改变插座位置与抓取姿态"><source src="https://iakinola23.github.io/tacsl/static/videos/insertion_montage.mp4" type="video/mp4"></video><figcaption>TacSL 真机插入实验选段，插座位置和插销的抓取姿态随试次变化。</figcaption></figure>
@@ -272,10 +274,10 @@
 </article>
 
 <article id="inhand">
-<h2>在手旋转中的物体状态与指尖信息</h2>
+<h3>在手旋转中的物体状态与指尖信息</h3>
 <p>让物体绕竖直轴持续转动、在重力方向改变后维持旋转、估计物体此刻的六维位姿，是三种不同的实验。它们都可以拍出手在转动物体的画面，所要解释的误差却各不相同。</p>
 <section class="reportPart" id="rotateit">
-<h3>2022–2023 · 从 HORA 到 RotateIt，旋转轴改变了任务难度</h3>
+<h4>2022–2023 · 从 HORA 到 RotateIt，旋转轴改变了任务难度</h4>
 <p>HORA 仅根据手指关节状态的历史调整控制策略。在仿真中用圆柱体训练后，真实机械手可以让多种物体沿竖直轴连续旋转。这个结果给后续研究留下了一个很强的基线。仅凭一段手指交替推动物体的视频，很难判断触觉是否必要。</p>
 <div class="filmComparison">
 <figure><video poster="assets/tactile-media/rotateit-1.webp" controls playsinline preload="none" aria-label="HORA 真实机械手旋转物体"><source src="https://haozhi.io/hora/results/teaser.mp4" type="video/mp4"></video><figcaption>HORA 的真机演示。策略依据本体感觉历史适应物体，主要评测竖直轴旋转。</figcaption></figure>
@@ -287,7 +289,7 @@
 </section>
 
 <section class="reportPart" id="neuralfeels">
-<h3>2023 年 · NeuralFeels 在遮挡下追踪手中物体</h3>
+<h4>2023 年 · NeuralFeels 在遮挡下追踪手中物体</h4>
 <p>物体在手中转动时，相机常常只看得到一面。NeuralFeels 将外部 RGB-D 观测与指尖接触处的局部深度放入同一坐标系，交替更新物体的三维表面和位姿。相机约束可见的轮廓，触觉补充被手指挡住的表面。手的旋转动作由使用本体感觉的策略产生，作者可以在同一运动记录上更换位姿估计器。</p>
 <figure><video poster="assets/tactile-media/neuralfeels-1.webp" controls playsinline preload="none" aria-label="NeuralFeels 甜椒在手旋转与重建"><source src="https://suddhu.github.io/neural-feels/video/results/real/bell_pepper.mp4" type="video/mp4"></video><figcaption>甜椒形物体的真机序列。同步画面显示外部视角、指尖接触和随时间更新的重建。</figcaption></figure>
 <p>评测含 30 段真机和 40 段仿真记录，每段 30 秒。图 3 中，相比仅用视觉，加入触觉后的位姿漂移在真机记录上降低 26.6%。论文报告的 4.7 mm 是仿真与真机合并后的平均漂移。若事先提供 CAD 模型，算法可固定物体形状，只估计位姿，平均漂移降至 2.3 mm。四指仍按原策略转动物体，因此这组数据能回答追踪精度，无法给出换用该估计器后物体掉落率的变化。</p>
@@ -295,7 +297,7 @@
 </section>
 
 <section class="reportPart" id="anyrotate">
-<h3>2024 · AnyRotate 在不同掌向下比较二值触觉与连续接触量</h3>
+<h4>2024 · AnyRotate 在不同掌向下比较二值触觉与连续接触量</h4>
 <p>掌心朝下时，换一根手指支撑物体也会改变它受重力滑脱的方向。AnyRotate 让 Allegro 手的指尖传感器在已知载荷下采集接触图像，训练观测模型估计连续的接触位置和力，再用这些量衔接仿真训练与真机执行。二值触觉基线只给出各指是否接触。</p>
 <figure><video poster="assets/tactile-media/anyrotate-1.webp" controls playsinline preload="none" aria-label="AnyRotate 指定旋转轴的真机试次"><source src="https://maxyang27896.github.io/anyrotate/static/videos/rand_axis_cropped.mp4" type="video/mp4"></video><figcaption>作者的多轴旋转原片。目标轴的变化要求机械手重新安排支撑指与推动指。</figcaption></figure>
 <p>表 III 固定掌心向下，各物体重复 3 次，每次最多 30 秒。绕 y 轴时，仅本体感觉、二值触觉和连续触觉的平均旋转圈数分别为 0.17、0.25 和 0.79，平均终止时间分别为 8.33、15.9 和 27.8 秒。终止条件包括卡住、掉落或实际旋转轴偏离目标超过 90°。这一指标同时约束持续时间和动作方向。绕 z 轴时，二值触觉反而低于仅用本体感觉（0.89 对 1.05 圈），连续触觉达到 1.33 圈。</p>
@@ -304,10 +306,10 @@
 </article>
 
 <article id="learned-feedback">
-<h2>早期示范学习中的触觉接入（2023–2024）</h2>
+<h3>早期示范学习中的触觉接入（2023–2024）</h3>
 <p>在快慢异步与触觉世界模型之前，研究者先验证了两类基础接入方式：用触觉在线修正单条示范的回放偏差（See to Touch），或把压力阵列投影到三维点云坐标系中与视觉融合（3D-ViTac）。</p>
 <section class="reportPart" id="tavi">
-<h3>2023 · See to Touch 用视觉评价动作，用触觉修正示范回放</h3>
+<h4>2023 · See to Touch 用视觉评价动作，用触觉修正示范回放</h4>
 <p>在 TAVI 中，基础策略按顺序重放一条专家示范。工件初始位置一变，原来的指尖动作就可能落空。作者允许真实 Allegro 手在线学习一组相对于回放动作的修正量。策略读取视觉和触觉，奖励只根据相机中机器人与示范的操作进度计算。指尖局部受力可指导下一步如何动，外部相机更容易判断物体是否达到目标状态。</p>
 <figure><video poster="assets/tactile-media/tavi-1.webp" controls playsinline preload="none" aria-label="TAVI 灵巧手插销真机演示"><source src="https://see-to-touch.github.io/mfiles/tasks/peg_compressed_small.mp4" type="video/mp4"></video><figcaption>TAVI 的插销试次。论文在不同工件初始位置与姿态下比较各方法，使用相同的十组起点。</figcaption></figure>
 <p>每项任务从一条专家示范开始，在线交互至收敛或最长 30 分钟。论文表 I 中，完整策略六项任务平均成功率为 73%，仅用触觉同时作为策略输入和奖励依据时为 38%。若仍使用视觉与触觉输入，但将两者同时用于奖励，平均为 35%。逐项看，只用触觉也能完成 8/10 次海绵翻转，与完整策略相同；分离叠碗则是 5/10 对 9/10。更换测试用碗或插销时，作者为每种新物体重新训练了修正策略。</p>
@@ -315,7 +317,7 @@
 </section>
 
 <section class="reportPart" id="vitac">
-<h3>2024 · 3D-ViTac 将触觉阵列与视觉点云放在同一坐标系</h3>
+<h4>2024 · 3D-ViTac 将触觉阵列与视觉点云放在同一坐标系</h4>
 <p>收纳六角扳手要经过右手抓取、左手接手、双手调姿和插入收纳孔。即使两只夹爪的位置都正确，扳手在指间的偏转也会让最后一步失败。3D-ViTac 用 16 × 16 压力阵列记录各指面的接触分布，将阵列位置变换到三维空间，把带压力值的触觉点和多视角视觉点云一起送入策略。</p>
 <div class="filmComparison">
 <figure><video poster="assets/tactile-media/vitac-1.webp" controls playsinline preload="none" aria-label="3D-ViTac 六角扳手操作，使用触觉"><source src="https://binghao-huang.github.io/3D-ViTac/video/hex%20ours%20compare.mp4" type="video/mp4"></video><figcaption>融合三维触觉点的策略。观察两手交接后扳手长边相对指面的方向。</figcaption></figure>
@@ -327,7 +329,7 @@
 </article>
 </details>
 
-<article id="tactile-conclusions"><h2>截至 2026 年底的可核查结论与待补检验协议</h2><section class="reportPart">
+<article id="tactile-conclusions"><h2>五、截至 2026 年底的可核查结论与待补检验协议</h2><section class="reportPart">
 <p>横向对照上述触觉表征、多模态融合与触觉驱动采样工作的真机消融结果，截至 2026 年底可归纳四条可核查结论：</p>
 <ol>
 <li><strong>在视觉遮挡、透明/柔性物体与精密力控场景下，触觉输入带来不可替代的净增益：</strong>当视觉无法分辨软管硬币位置或插孔微小偏心时，加入视触觉与三维几何对齐（如 3D-ViTac 六角扳手插孔 13/20 → 18/20）显著降低了手内滑动与卡死率；但在全局空间定位上，纯触觉策略仍远逊于视触融合（3/20 vs. 18/20）。</li>

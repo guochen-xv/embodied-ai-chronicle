@@ -1,19 +1,333 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"><title>千寻智能 Spirit AI · 企业专题 · 具身纪事</title><link rel="stylesheet" href="../assets/companies.css"><script defer src="../assets/companies.js"></script><link rel="stylesheet" href="../assets/language.css"><script defer src="../assets/english.js"></script><script defer src="../assets/language.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="top"><div class="navwrap"><a class="brand" href="../index.html#timeline"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="../index.html#timeline" data-nav="timeline">历史年鉴</a><a href="../index.html#index" data-nav="index">事件索引</a><a href="index.html" class="active" aria-current="page">企业专题</a><a href="../index.html#about" data-nav="about">阅读指南</a></nav>
-</div></header><main class="wrap detail" id="main"><nav class="crumbs" aria-label="当前位置"><a href="index.html">企业专题</a> <span>/</span> <a href="index.html#group-0">模型与数据</a></nav>
-<header class="hero detailHead"><h1>千寻智能 Spirit AI</h1><p class="deck">Spirit 系列、小墨</p><p class="summary">把通用操作策略部署到双臂平台，重点看实物操作及任务适配。</p></header>
-<nav class="subnav" aria-label="专题导览"><a href="#evolution">一、核心研究与路线</a><a href="#demos">二、产品与实机影像</a><a href="#synthesis">三、路线小结</a><a href="#history">精简大事记</a></nav>
-<section class="dossierCard" id="snapshot" aria-label="企业核心定位"><div class="coreBet"><strong>核心路线：</strong>千寻的 v1.5 给出了可下载的模型和统一真机基准适配，v1.6 则展示机器人在长任务遇到干扰后如何重规划。两次公开使用不同评测形式，适合分别判断可复现性与行为范围。</div></section>
-<section class="dossierSection" id="evolution"><span class="anchorAlias" id="research"></span><h2>一、核心研究与技术路线</h2><span class="anchorAlias" id="research-1-event"></span><article class="techBlock finding" id="research-1" aria-label="Spirit-v1.5 发布检查点和 RoboChallenge 运行封装"><span class="techTag">2026-01 · 开放模型与真机基准</span><h3>Spirit-v1.5 发布检查点和 RoboChallenge 运行封装</h3><p class="researchConclusion"><strong>结论</strong>　相较单个任务视频，统一基准与可下载的运行封装更适合做独立比较。名次只对应相应日期、任务集及权重版本。</p><p>千寻发布 Spirit-v1.5 基础权重、微调权重、推理代码和接入 RoboChallenge 的运行封装。30 项桌面任务在统一基准上评估，正好暴露坐标映射、任务指令和硬件配置会怎样影响端到端模型。官方记录其在 1 月 11 日的 Table30 榜单排第一。</p><p>4 月仓库再加入微调代码。重现实验应写清用基础还是微调检查点，采用哪套数据转换和任务配置，以及榜单快照日期。相同权重放到另一台机器人时，操作空间可达性、相机与夹爪仍可能改变结果，不能直接沿用原排名。</p><figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/research-media/model/spirit-rc.webp" alt="Spirit-v1.5 仓库保存的 RoboChallenge Table30 结果截图，对应作者于 2026 年 1 月披露的榜单快照。"><figcaption>Spirit-v1.5 仓库保存的 RoboChallenge Table30 结果截图，对应作者于 2026 年 1 月披露的榜单快照。 <a href="https://github.com/Spirit-AI-Team/spirit-v1.5" target="_blank" rel="noopener noreferrer">图像出处 ↗</a></figcaption></figure><div class="refs researchSources"><a href="https://github.com/Spirit-AI-Team/spirit-v1.5" target="_blank" rel="noopener noreferrer">Spirit-v1.5 官方实现与更新记录 ↗</a></div></article>
-<span class="anchorAlias" id="research-2-event"></span><article class="techBlock finding" id="research-2" aria-label="Spirit v1.6 在 Moz1 上按实际场景进度重排动作"><span class="techTag">2026-06-12 · 公司技术演示</span><h3>Spirit v1.6 在 Moz1 上按实际场景进度重排动作</h3><p class="researchConclusion"><strong>结论</strong>　v1.6 比 v1.5 多公开了一类关于执行过程的证据。以干扰后是否回到正确子任务作指标，比从展台演示直接推算日常可靠性更具体。</p><p>6 月 12 至 13 日的智源大会上，千寻把感知、未来状态预测与动作生成连接起来，具体测试是给 Moz1 一个整理目标，然后主动改变现场状态。当已收好的水果被取出，机器人再次收回；当抽屉被人提前关上，系统跳过重复的关抽屉操作。</p><p>这两个干扰很有区分度：前者要求返回先前步骤，后者要求删除尚未执行的一步。公司文字和录像能支持系统在所示情景中对进度作出反应。要量化世界模型带来的收益，还需重复干扰的分母、失败情况和移除预测模块的对照。</p><div class="refs researchSources"><a href="https://www.spirit-ai.com/news/36" target="_blank" rel="noopener noreferrer">千寻智源大会技术回顾 ↗</a></div></article></section>
-<section class="dossierSection" id="demos"><span class="anchorAlias" id="films"></span><h2>二、代表产品与实机影像</h2><div><figure class="filmPanel" id="film-0"><a class="playFilm" href="https://www.spirit-ai.com/templates/dist/images/tl001.mp4" data-kind="video" data-stream="https://www.spirit-ai.com/templates/dist/images/tl001.mp4" aria-expanded="false" aria-controls="screen-0"><span class="playMark" aria-hidden="true">▶</span><span>产品页演示（型号未标）</span></a><div class="screen" id="screen-0" hidden></div><figcaption><span>公司页面</span> <a href="https://www.spirit-ai.com/templates/dist/images/tl001.mp4" target="_blank" rel="noopener noreferrer">原片 ↗</a> <a href="https://www.spirit-ai.com/product" target="_blank" rel="noopener noreferrer">发布页 ↗</a></figcaption></figure></div></section>
-<section class="dossierSection" id="synthesis"><h2>三、路线小结</h2><section class="reportPart"><h4>在电池 PACK 产线作业，哪一项算作完成？</h4><p>报道把 Moz1 放进宁德时代电池 PACK 产线，给出了场地与本体两个锚点。相比展会亮相，站点有固定工艺约束，也对工件质量和交接提出要求。要比较它与 Figure 在产线上的表现，最缺的是同类工序的来料数、合格件数以及操作员接管时间。</p><div class="reportRefs"><a target="_blank" rel="noopener noreferrer" href="https://kw.beijing.gov.cn/ztzl/rdzt/kjrmt/202608/t20260812_4819478.html">千寻智能 Spirit AI · 公开报道 Moz1 在宁德时代电池 PACK 产线作业</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.figure.ai/news/production-at-bmw">Figure × BMW</a></div></section></section>
-<section class="dossierSection" id="history"><h2>精简大事记与原始出处</h2><details class="milestoneDetails" open><summary>展开／收起关键里程碑（按时间排列）</summary><ol class="milestoneList"><li><span class="anchorAlias" id="event-0"></span><span class="anchorAlias" id="ch-M-spirit-start"></span><time datetime="2024-01">2024-01</time><div><strong>千寻智能成立</strong>：公司介绍给出月份，独立于千觉机器人。 <a href="https://www.spirit-ai.com/cn/about" target="_blank" rel="noopener noreferrer">事件出处 ↗</a></div></li>
-<li><span class="anchorAlias" id="event-1"></span><span class="anchorAlias" id="ch-M-spirit-angel"></span><time datetime="2024-08">2024-08</time><div><strong>公司回顾种子与天使轮合计近 2 亿元人民币</strong>：两轮合计数，弘晖基金领投。 <a href="https://www.spirit-ai.com/news/8" target="_blank" rel="noopener noreferrer">事件出处 ↗</a></div></li>
-<li><time datetime="2026-01">2026-01</time><div><strong><a href="#research-1">Spirit-v1.5 发布检查点和 RoboChallenge 运行封装</a></strong>（开放模型与真机基准）</div></li>
-<li><time datetime="2026-06-12">2026-06-12</time><div><strong><a href="#research-2">Spirit v1.6 在 Moz1 上按实际场景进度重排动作</a></strong>（公司技术演示）</div></li>
-<li><span class="anchorAlias" id="event-2"></span><time datetime="2026-07-17">2026-07-17</time><div><strong>WAIC · Moz1 在展区收拾物品，报道具名 Spirit v1.6</strong>：现场报道。遇见独角兽｜千寻智能在 WAIC 展示 Moz1 与 Spirit v1.6 <a href="https://kw.beijing.gov.cn/ztzl/rdzt/kjrmt/202608/t20260812_4819478.html" target="_blank" rel="noopener noreferrer">展会记录 ↗</a></div></li>
-<li><span class="anchorAlias" id="event-3"></span><span class="anchorAlias" id="ch-M-spirit-catl"></span><time datetime="2026-08-12">2026-08-12</time><div><strong>公开报道 Moz1 在宁德时代电池 PACK 产线作业</strong>：报道具名高压测试与插接工序。仍缺客户独立披露的班次、停机及接管分母。 <a href="https://kw.beijing.gov.cn/ztzl/rdzt/kjrmt/202608/t20260812_4819478.html" target="_blank" rel="noopener noreferrer">事件出处 ↗</a></div></li>
-<li><span class="anchorAlias" id="pending-films"></span><time datetime=""></time><div><strong>发布日期待核的演示</strong></div></li></ol></details></section>
-<nav class="moreLinks" aria-label="延伸阅读"><a target="_blank" rel="noopener noreferrer" href="https://www.spirit-ai.com/product">企业或项目资料 ↗</a><a href="index.html">全部企业专题</a><a href="../atlas.html#company-spirit">产品资料</a></nav>
+</div></header><main class="wrap detail" id="main">
+<nav class="crumbs" aria-label="当前位置"><a href="index.html">企业专题</a> <span>/</span> <a href="index.html#group-0">模型与数据</a></nav>
+
+<header class="hero detailHead">
+<h1>千寻智能 Spirit AI</h1>
+<p class="deck">破解“数据虚胖”与全身力控双修的中国百亿独角兽：Spirit v1.5/1.6/1.8 开源演进与 Moz1/Moz2 落地</p>
+<p class="summary">成立于 2024 年 1 月的千寻智能（Spirit AI），由工业机器人量产老兵<strong>韩峰涛</strong>（前珞石联合创始人兼 CTO）与清华交叉信息研究院具身学者<strong>高阳</strong>（师从 Pieter Abbeel）等联合创立。公司走“自研全身力控本体（Moz1 / Moz2）+ 同构可穿戴数采（uDAS 1.0 / 2.0）+ 开源通用 VLA 底座（Spirit 系列）”三环路线：2026 年接连交出 <strong>Spirit v1.5 登顶 RoboChallenge</strong>、<strong>v1.6 夺得北美 RoboArena 双盲榜首</strong>、<strong>Moz1 进驻宁德时代与京东物流现场</strong>，并于 <strong>2026 年 12 月 2 日全球开源 5B 参数 Spirit v1.8</strong>，将 Scaling 斜率提升约 25%，实现 <strong>500 小时预训练胜过前代 5,000 小时</strong>，在 970 次真实家庭零样本盲测中取得 <strong>40.4%</strong>。</p>
+</header>
+
+<nav class="subnav" aria-label="专题导览">
+<a href="#snapshot">一、企业画像</a>
+<a href="#charts">二、发展图谱</a>
+<a href="#hardware-diff">三、本体与 uDAS 对比</a>
+<a href="#history">四、编年演进史</a>
+<a href="#evidence">五、实证与坐标</a>
+<a href="../discussion-scaling.html#spirit-v18">训练规模专题 ↗</a>
+</nav>
+
+<section class="dossierCard" id="snapshot" aria-label="企业核心画像">
+<span class="anchorAlias" id="founders"></span>
+<div class="coreBet"><strong>核心赌注：</strong>在盲目堆小时数之前，先通过<strong>高精度无本体数采（uDAS 1 mm 定位）+ 自动化质检（95% 人工通过率）+ 代理模型梯度方向配比优化</strong>拉陡 Scaling 曲线斜率本身，再用自研全身力控本体（Moz1 / Moz2）打通工业、仓储与家庭场景闭环。</div>
+<dl class="profileGrid">
+<div class="profileCell"><dt>创始“铁三角”基因</dt><dd>2024 年 1 月成立（独立于千觉机器人）。CEO <strong>韩峰涛</strong>（前珞石联合创始人，超 2 万台工业机量产经验）、首席科学家 <strong>高阳</strong>（清华叉院助理教授、Pieter Abbeel 门生）、COO <strong>郑灵茵</strong>（工业机器人出海操盘）。</dd></div>
+<div class="profileCell"><dt>Spirit 三代开源模型</dt><dd><strong>Spirit v1.5</strong>（2026.01 开源，RoboChallenge Table30 榜首）→ <strong>Spirit v1.6</strong>（2026.06 北美 RoboArena 双盲第一 + 干扰重规划）→ <strong>Spirit v1.8</strong>（2026.12 开源 5B VLA：Qwen3-VL-4B + MoT 流匹配，斜率 +25%）。</dd></div>
+<div class="profileCell"><dt>硬件与数采矩阵</dt><dd>全身力控 <strong>Moz1 Pro</strong>（Thor 算力、7 组相机）与 <strong>Moz2</strong>（32 自由度、0.05 mm 重复精度）；无本体穿戴数采 <strong>uDAS 1.0 / 2.0</strong>（2.0 为三指同构 4 自由度，采数效率 +150%）。</dd></div>
+<div class="profileCell"><dt>真实数据与质检飞轮</dt><dd>官网披露采集点超 73 万、累计采集逾 25 万小时、uDAS 含 10 万+ 示范与 14,431 个动作标签；自动化运动学+VLM 质检保留数据人工复核通过率达 <strong>95%</strong>。</dd></div>
+<div class="profileCell"><dt>资本与百亿估值</dt><dd>2024-08 近 2 亿 → 2025-03 Pre-A 5.28 亿 → 2025-07 京东领投近 6 亿 → 2026-02 两轮近 20 亿<strong>估值破百亿</strong> → 2026-06 再获 <strong>15 亿元 A+ 轮</strong>。</dd></div>
+<div class="profileCell"><dt>商业现场落地</dt><dd>官网公开 <strong>宁德时代</strong>电池产线线束插接与检测、<strong>京东物流</strong>仓储订单拣选及零售叠衣现场实录，并合作博世、舍弗勒等产业伙伴。</dd></div>
+</dl>
+</section>
+
+<section class="dossierSection" id="charts">
+<h2>二、发展脉络图谱：三线泳道、百亿融资与 Spirit v1.8 核心量化</h2>
+<p class="sectionLead">先通过三幅量化与结构图表，看清千寻智能两年内如何跻身百亿独角兽，以及 Spirit v1.8 如何在 Scaling 曲线与真实家庭盲测中同时拉开代差。</p>
+
+<figure class="devChart">
+<svg viewBox="0 0 860 320" role="img" aria-label="千寻智能 2024至2026年模型演进、本体产线与资本估值三线泳道图">
+  <rect x="0" y="0" width="860" height="320" fill="#fffdf8"/>
+  <text x="18" y="26" font-size="15" font-weight="700" fill="#1d2621">图 1 · 千寻智能 2024–2026 Spirit 模型 × Moz/uDAS 硬件现场 × 资本三线泳道</text>
+  <!-- Year Grid -->
+  <line x1="120" y1="46" x2="840" y2="46" stroke="#c8cdc0" stroke-width="1"/>
+  <g font-size="12" font-weight="700" fill="#50625a" font-family="IBM Plex Mono, monospace">
+    <text x="180" y="64" text-anchor="middle">2024</text>
+    <text x="330" y="64" text-anchor="middle">2025</text>
+    <text x="485" y="64" text-anchor="middle">2026 H1</text>
+    <text x="640" y="64" text-anchor="middle">2026 Q3</text>
+    <text x="780" y="64" text-anchor="middle">2026.12</text>
+  </g>
+  <line x1="250" y1="50" x2="250" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="410" y1="50" x2="410" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="565" y1="50" x2="565" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="715" y1="50" x2="715" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <!-- Swimlane backgrounds -->
+  <rect x="16" y="76" width="826" height="66" rx="4" fill="#f8f4ee"/>
+  <rect x="16" y="152" width="826" height="66" rx="4" fill="#f3f5ee"/>
+  <rect x="16" y="228" width="826" height="66" rx="4" fill="#f2f5f6"/>
+  <!-- Lane Labels -->
+  <text x="26" y="106" font-size="13" font-weight="700" fill="#a5472c">模型开源</text>
+  <text x="26" y="124" font-size="11" fill="#7a5b50">Spirit 系列</text>
+  <text x="26" y="182" font-size="13" font-weight="700" fill="#254d3d">硬件与现场</text>
+  <text x="26" y="200" font-size="11" fill="#5a6a62">Moz / uDAS</text>
+  <text x="26" y="258" font-size="13" font-weight="700" fill="#28596c">资本里程碑</text>
+  <text x="26" y="276" font-size="11" fill="#526a73">人民币融资</text>
+  <!-- Lane 1: Models -->
+  <line x1="450" y1="109" x2="785" y2="109" stroke="#a5472c" stroke-width="2" opacity="0.35"/>
+  <rect x="420" y="92" width="136" height="34" rx="4" fill="#a5472c"/><text x="488" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">v1.5登顶+v1.6榜首</text>
+  <rect x="722" y="92" width="114" height="34" rx="4" fill="#a5472c"/><text x="779" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">v1.8 开源斜率+25%</text>
+  <!-- Lane 2: Hardware & Field -->
+  <line x1="330" y1="185" x2="785" y2="185" stroke="#254d3d" stroke-width="2" opacity="0.35"/>
+  <rect x="274" y="168" width="112" height="34" rx="4" fill="#254d3d"/><text x="330" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Moz1 + uDAS 1.0</text>
+  <rect x="420" y="168" width="136" height="34" rx="4" fill="#254d3d"/><text x="488" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">智源大会现场抗扰</text>
+  <rect x="576" y="168" width="128" height="34" rx="4" fill="#254d3d"/><text x="640" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">宁德时代+京东仓储</text>
+  <rect x="722" y="168" width="114" height="34" rx="4" fill="#254d3d"/><text x="779" y="189" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Moz2 + uDAS 2.0</text>
+  <!-- Lane 3: Capital -->
+  <line x1="180" y1="261" x2="500" y2="261" stroke="#28596c" stroke-width="2" opacity="0.35"/>
+  <rect x="134" y="244" width="96" height="34" rx="4" fill="#28596c"/><text x="182" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">创立+近2亿</text>
+  <rect x="268" y="244" width="126" height="34" rx="4" fill="#28596c"/><text x="331" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">5.28亿+京东近6亿</text>
+  <rect x="420" y="244" width="136" height="34" rx="4" fill="#28596c"/><text x="488" y="265" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">破百亿+15亿A+轮</text>
+</svg>
+<figcaption>两年内完成从“百亿融资 + 双榜登顶（RoboChallenge / RoboArena）”到“工业仓储落地 + Spirit v1.8 开源斜率突破”的完整闭环。</figcaption>
+</figure>
+
+<div class="chartPair">
+<figure class="devChart">
+<svg viewBox="0 0 430 270" role="img" aria-label="千寻智能 2024至2026年人民币融资轮次跃迁图">
+  <rect x="0" y="0" width="430" height="270" fill="#fffdf8"/>
+  <text x="14" y="24" font-size="14" font-weight="700" fill="#1d2621">图 2 · 公开融资轮次跃迁（亿元人民币）</text>
+  <line x1="48" y1="215" x2="405" y2="215" stroke="#8b968e" stroke-width="1"/>
+  <line x1="48" y1="165" x2="405" y2="165" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="48" y1="115" x2="405" y2="115" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="48" y1="65" x2="405" y2="65" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <g font-size="10.5" fill="#68766e" font-family="IBM Plex Mono, monospace" text-anchor="end">
+    <text x="42" y="219">0</text>
+    <text x="42" y="169">7亿</text>
+    <text x="42" y="119">14亿</text>
+    <text x="42" y="69">20亿</text>
+  </g>
+  <!-- 2024.08 ~2亿 -->
+  <rect x="64" y="200" width="36" height="15" rx="2" fill="#28596c"/>
+  <text x="82" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#28596c">~2亿</text>
+  <text x="82" y="234" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d2621">24.08</text>
+  <text x="82" y="250" text-anchor="middle" font-size="9" fill="#68766e">种子/天使</text>
+  <!-- 2025.03 5.28亿 -->
+  <rect x="132" y="175" width="36" height="40" rx="2" fill="#254d3d"/>
+  <text x="150" y="167" text-anchor="middle" font-size="10" font-weight="700" fill="#254d3d">5.28亿</text>
+  <text x="150" y="234" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d2621">25.03</text>
+  <text x="150" y="250" text-anchor="middle" font-size="9" fill="#68766e">Pre-A</text>
+  <!-- 2025.07 ~6亿 -->
+  <rect x="200" y="170" width="36" height="45" rx="2" fill="#254d3d"/>
+  <text x="218" y="162" text-anchor="middle" font-size="10" font-weight="700" fill="#254d3d">~6亿</text>
+  <text x="218" y="234" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d2621">25.07</text>
+  <text x="218" y="250" text-anchor="middle" font-size="9" fill="#68766e">京东领投</text>
+  <!-- 2026.02 ~20亿 -->
+  <rect x="268" y="65" width="42" height="150" rx="3" fill="#a5472c"/>
+  <text x="289" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a5472c">近20亿</text>
+  <text x="289" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">破百亿</text>
+  <text x="289" y="234" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d2621">26.02</text>
+  <text x="289" y="250" text-anchor="middle" font-size="9" fill="#68766e">两轮连续</text>
+  <!-- 2026.06 15亿 A+ -->
+  <rect x="340" y="102" width="42" height="113" rx="3" fill="#b36a2e"/>
+  <text x="361" y="93" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b36a2e">15亿</text>
+  <text x="361" y="160" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">A+轮</text>
+  <text x="361" y="234" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d2621">26.06</text>
+  <text x="361" y="250" text-anchor="middle" font-size="9" fill="#68766e">RoboArena后</text>
+</svg>
+<figcaption>依据千寻智能官网新闻与公开报道绘制；2026 年上半年三个月内连续四轮累融近 50 亿元。</figcaption>
+</figure>
+
+<figure class="devChart">
+<svg viewBox="0 0 430 270" role="img" aria-label="Spirit v1.8 真实家庭零样本、少样本与 Franka 跨本体实测对比图">
+  <rect x="0" y="0" width="430" height="270" fill="#fffdf8"/>
+  <text x="14" y="24" font-size="14" font-weight="700" fill="#1d2621">图 3 · Spirit v1.8 真机盲测与跨本体成绩</text>
+
+  <!-- A: Zero-shot 970 trials -->
+  <text x="14" y="52" font-size="11.5" font-weight="700" fill="#a5472c">A. 真实家庭零样本（66 未见场景 · 970 次/模型）</text>
+  <rect x="14" y="60" width="396" height="18" rx="3" fill="#f3ede9"/>
+  <rect x="14" y="60" width="160" height="18" rx="3" fill="#a5472c"/>
+  <text x="180" y="73" font-size="10.5" font-weight="700" fill="#a5472c">Spirit v1.8 · 40.4%</text>
+  <rect x="14" y="82" width="396" height="16" rx="3" fill="#f3ede9"/>
+  <rect x="14" y="82" width="63" height="16" rx="3" fill="#9a8d86"/>
+  <text x="84" y="94" font-size="10" fill="#5a524d">小米 Robotics-1 16.0% · π₀.₅ 12.0%</text>
+
+  <line x1="14" y1="108" x2="410" y2="108" stroke="#e4e6dc"/>
+
+  <!-- B: Few-shot -->
+  <text x="14" y="128" font-size="11.5" font-weight="700" fill="#254d3d">B. 真实家庭少样本（每类 20 示范 · 94 项测试）</text>
+  <rect x="14" y="136" width="396" height="18" rx="3" fill="#eceee4"/>
+  <rect x="14" y="136" width="246" height="18" rx="3" fill="#254d3d"/>
+  <text x="22" y="149" font-size="10.5" font-weight="700" fill="#fff">Spirit v1.8 · 62.2%</text>
+  <rect x="14" y="158" width="396" height="16" rx="3" fill="#eceee4"/>
+  <rect x="14" y="158" width="155" height="16" rx="3" fill="#8b968e"/>
+  <text x="176" y="170" font-size="10" fill="#50625a">小米 39.2% · π₀.₅ 27.5%</text>
+
+  <line x1="14" y1="184" x2="410" y2="184" stroke="#e4e6dc"/>
+
+  <!-- C: Cross-embodiment Franka -->
+  <text x="14" y="204" font-size="11.5" font-weight="700" fill="#28596c">C. 跨本体 Franka（预训练中 Franka 数据 &lt;1%）</text>
+  <rect x="14" y="212" width="396" height="20" rx="3" fill="#edf2f4"/>
+  <rect x="14" y="212" width="262" height="20" rx="3" fill="#28596c"/>
+  <text x="22" y="226" font-size="10.5" font-weight="700" fill="#fff">24 项均值 66.2%（分布内 71.8% / OOD 52.9%）</text>
+  <text x="14" y="250" font-size="10" fill="#68766e">领先次优基线 +15.2 个百分点，验证跨域表征向陌生机械臂的正迁移</text>
+</svg>
+<figcaption>数据全部源自千寻智能 Spirit v1.8 官方研究报告（2026-12-02），Moz1 覆盖 6 类家庭环境、近 300 种原子技能—物体组合。</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="dossierSection" id="hardware-diff">
+<h2>三、两代全身力控本体与两代 uDAS 数采套件直观对比</h2>
+<p class="sectionLead">千寻智能同步迭代机器人本体（Moz1 → Moz2）与无本体穿戴数采设备（uDAS 1.0 → 2.0），核心逻辑与 Sunday / Generalist 异曲同工：把末端夹爪做成“人手采集端与机器人执行端完全同构”，实现毫米级免映射直接回放。</p>
+
+<div class="hwCompareGrid">
+  <div class="hwCard">
+    <img class="diagramImg" loading="lazy" src="https://www.spirit-ai.com/assets/shared/moz1-cutout.webp" alt="Moz1 Pro 全身参数示意图：搭载 Thor 算力架构、7 组相机与自研两指夹爪。">
+    <div class="hwCardBody">
+      <span class="hwBadge">Moz1 Pro · 主力验证平台</span>
+      <h4>Moz1 Pro：26 自由度全身力控与产线主力</h4>
+      <ul>
+        <li><strong>感知与算力</strong>：搭载 Thor 算力架构、7 组相机、8 路超声波 + 4 麦声源定位。</li>
+        <li><strong>作业与续航</strong>：30 cm 低位可达、1.0 m/s 全向移动、约 1 小时自动回充（10%–90%）。</li>
+        <li><strong>实战角色</strong>：承担 Spirit v1.6 抗扰、Spirit v1.8 970 次家庭盲测及宁德时代／京东现场。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hwCard">
+    <img class="diagramImg" loading="lazy" src="https://www.spirit-ai.com/assets/products/product-moz2-print-source.webp" alt="Moz2 全身渲染图：1.71 米身高、32 自由度、7 自由度仿生双臂配 4 自由度三指夹爪。">
+    <div class="hwCardBody">
+      <span class="hwBadge">Moz2 · 新一代商用形态</span>
+      <h4>Moz2：32 自由度三指手与 0.05 mm 重复精度</h4>
+      <ul>
+        <li><strong>构型升级</strong>：身高 1.71 m 覆盖 0–2 m 作业空间，配备 7-DoF 仿生双臂与 4-DoF 三指夹爪。</li>
+        <li><strong>力学精度</strong>：0.05 mm 重复定位精度，单臂全姿态负载 ≥2 kg（峰值 3 kg）。</li>
+        <li><strong>连续作业</strong>：全向移速 1.5 m/s，单次续航 ≥4 小时并支持自动回充。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hwCard">
+    <img class="diagramImg" loading="lazy" src="https://www.spirit-ai.com/assets/products/udas-v1-cutout.webp" alt="uDAS 1.0 头显、黑色采集主机与双手二指夹爪采集器。">
+    <div class="hwCardBody">
+      <span class="hwBadge">uDAS 1.0 · 第一代穿戴采集</span>
+      <h4>uDAS 1.0：毫米级无本体二指穿戴数采</h4>
+      <ul>
+        <li><strong>高精度同步</strong>：二指采集架构，定位精度 &lt;3 mm，时间同步偏移 &lt;48 ns。</li>
+        <li><strong>便携续航</strong>：支持 180 分钟连续户外／家庭场景脱机采集，已沉淀 10 万+ 示范。</li>
+        <li><strong>核心价值</strong>：摆脱机器人硬件数量束缚，快速覆盖 12+ 场景大类与 50+ 技能。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hwCard">
+    <img class="diagramImg" loading="lazy" src="https://www.spirit-ai.com/assets/products/udas-v2-kit.webp" alt="uDAS 2.0 白色头戴设备与双手三指同构 4 自由度采集器。">
+    <div class="hwCardBody">
+      <span class="hwBadge">uDAS 2.0 · 三指同构免映射</span>
+      <h4>uDAS 2.0：三指 4-DoF 同构，效率暴涨 +150%</h4>
+      <ul>
+        <li><strong>硬件同构</strong>：直接对齐 Moz2 的 4 自由度三指夹爪，数据<strong>无需重定向映射转换</strong>。</li>
+        <li><strong>精度跃升</strong>：1 mm 级定位、0.1° 手势精度、6 路相机微秒级同步与多模态毫秒级对齐。</li>
+        <li><strong>产能翻倍</strong>：相比 uDAS 1.0 采集效率提升 <strong>+150%</strong>，成为 Spirit v1.8 核心数据引擎。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="dossierSection" id="history">
+<span class="anchorAlias" id="research"></span><span class="anchorAlias" id="films"></span><span class="anchorAlias" id="demos"></span>
+<h2>四、2024–2026 编年演进：双榜登顶、真实产线与 Spirit v1.8 开源实录</h2>
+<p class="sectionLead">按 2024 年 1 月创立至 2026 年 12 月的时间顺序，嵌入官方实机原片与核心实验图表，完整还原千寻智能从创立到开源 Spirit v1.8 的演进脉络。</p>
+
+<!-- ==================== ERA 1: 2024 - 2025 ==================== -->
+<div class="eraHead"><span class="eraYear">2024.01 — 2025.07</span><h3>铁三角创立、Moz1 本体研发与三轮融资奠基</h3></div>
+
+<article class="techBlock" id="era-2024" aria-label="2024年至2025年：千寻智能创立与早期融资">
+<span class="anchorAlias" id="event-0"></span><span class="anchorAlias" id="ch-M-spirit-start"></span><span class="anchorAlias" id="event-1"></span><span class="anchorAlias" id="ch-M-spirit-angel"></span>
+<span class="techTag">2024.01 → 2025.07 · 团队奠基与连续融资</span>
+<h3>工业量产老兵携手清华具身学者，18 个月连完三轮重磅融资</h3>
+<p><strong>2024 年 1 月</strong>，韩峰涛、高阳与郑灵茵创立千寻智能（独立于千觉机器人）。<strong>2024 年 8 月</strong>完成弘晖基金领投的种子与天使轮合计近 <strong>2 亿元</strong>；<strong>2025 年 3 月</strong>完成 <strong>5.28 亿元 Pre-A 轮</strong>；<strong>2025 年 7 月</strong>再获京东领投近 <strong>6 亿元 Pre-A+ 轮</strong>，同步推出自研全身力控人形机器人 <strong>Moz1（小墨）</strong>与无本体穿戴数采套件 <strong>uDAS</strong>。</p>
+<figure class="filmPanel" id="film-0"><a class="playFilm" href="https://www.spirit-ai.com/assets/brain/Multi-Tasking%20%C2%B7%20Office%20Service.mp4" data-kind="video" data-stream="https://www.spirit-ai.com/assets/brain/Multi-Tasking%20%C2%B7%20Office%20Service.mp4" aria-expanded="false" aria-controls="screen-0"><span class="playMark" aria-hidden="true">▶</span><span>Moz1 9 分钟全自主办公服务长程演示（50+ 步骤连续执行）</span></a><div class="screen" id="screen-0" hidden></div><figcaption><span>官方 Brain 展厅代表实录：连续完成会议室布置、文件打印递送与碎纸等逾 50 步操作。</span> <a href="https://www.spirit-ai.com/brain" target="_blank" rel="noopener noreferrer">Spirit Brain 展厅 ↗</a></figcaption></figure>
+</article>
+
+<!-- ==================== ERA 2: 2026.01 - 2026.08 ==================== -->
+<div class="eraHead"><span class="eraYear">2026.01 — 2026.08</span><h3>Spirit v1.5/v1.6 双榜登顶、百亿估值与宁德时代／京东现场实录</h3></div>
+
+<article class="techBlock finding" id="research-1" aria-label="2026年1月 Spirit v1.5 开源登顶与2月估值破百亿">
+<span class="anchorAlias" id="research-1-event"></span>
+<span class="techTag">2026.01 → 2026.02 · Spirit v1.5 开源登顶 &amp; 估值破百亿</span>
+<h3>Spirit v1.5 开源登顶 RoboChallenge Table30；次月连融近 20 亿估值破百亿</h3>
+<p><strong>2026 年 1 月 11 日</strong>，千寻智能开源 <strong>Spirit v1.5</strong> 基础权重、微调权重、推理代码及接入 RoboChallenge 的完整运行封装（4 月补充微调代码），在 30 项桌面任务统一基准 Table30 榜单中位列第一。紧随技术开源，<strong>2026 年 2 月</strong>公司宣布连续完成两轮近 <strong>20 亿元</strong>融资，<strong>估值突破 100 亿元人民币</strong>。</p>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/research-media/model/spirit-rc.webp" alt="Spirit-v1.5 仓库保存的 RoboChallenge Table30 结果截图，对应作者于 2026 年 1 月披露的榜单快照。"><figcaption>Spirit v1.5 官方仓库保存的 RoboChallenge Table30 榜单快照（2026-01-11）。 <a href="https://github.com/Spirit-AI-Team/spirit-v1.5" target="_blank" rel="noopener noreferrer">Spirit v1.5 GitHub ↗</a></figcaption></figure>
+</article>
+
+<article class="techBlock finding" id="research-2" aria-label="2026年6月至8月：Spirit v1.6 北美 RoboArena 夺冠、干扰重规划与工业仓储落地">
+<span class="anchorAlias" id="research-2-event"></span><span class="anchorAlias" id="event-2"></span><span class="anchorAlias" id="event-3"></span><span class="anchorAlias" id="ch-M-spirit-catl"></span><span class="anchorAlias" id="pending-films"></span>
+<span class="techTag">2026.06 → 2026.08 · RoboArena 全球第一、15 亿 A+ 轮 &amp; 宁德时代／京东现场</span>
+<h3>Spirit v1.6 夺得北美 RoboArena 双盲榜首与动态抗扰；Moz1 落地宁德时代与京东物流</h3>
+<p><strong>2026 年 6 月 3 日</strong>，千寻智能宣布 <strong>Spirit v1.6</strong> 登顶由 UC Berkeley、斯坦福与 NVIDIA 发起的 <strong>RoboArena 全球真机双盲 Elo 排行榜</strong>（超越 NVIDIA Cosmos3 与 PI π₀.₅，成为首个登顶该榜的中国具身模型），并同步官宣完成 <strong>15 亿元 A+ 轮融资</strong>。随后的 <strong>6 月 12 日智源大会</strong>上，Moz1 现场展示抗干扰重规划：已收好的水果被人为取出后主动回退补收，抽屉被提前关上则直接跳过冗余步骤；<strong>7–8 月</strong> WAIC 亮相并公开 <strong>宁德时代电池产线线束插接</strong>与<strong>京东物流仓储拣选</strong>实录。</p>
+<div class="videoStrip">
+<figure class="filmPanel" id="film-replan"><a class="playFilm" href="https://www.spirit-ai.com/assets/brain/Real-Time%20Replanning%20%C2%B7%20Interrupted%20Storage.mp4" data-kind="video" data-stream="https://www.spirit-ai.com/assets/brain/Real-Time%20Replanning%20%C2%B7%20Interrupted%20Storage.mp4" aria-expanded="false" aria-controls="screen-replan"><span class="playMark" aria-hidden="true">▶</span><span>2026.06 · Spirit v1.6 实时干扰重规划实录（回退补做 + 跳步省做）</span></a><div class="screen" id="screen-replan" hidden></div><figcaption><span>现场人为打乱收纳进度，策略动态判断当前状态并重排子任务。</span> <a href="https://www.spirit-ai.com/brain" target="_blank" rel="noopener noreferrer">官方 Brain 页 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-catl"><a class="playFilm" href="https://www.spirit-ai.com/assets/solutions/scene-industry-catl.mp4" data-kind="video" data-stream="https://www.spirit-ai.com/assets/solutions/scene-industry-catl.mp4" aria-expanded="false" aria-controls="screen-catl"><span class="playMark" aria-hidden="true">▶</span><span>2026.08 · Moz1 工业电池产线：自主线束插接与检测实录（宁德时代场景）</span></a><div class="screen" id="screen-catl" hidden></div><figcaption><span>官方工业方案页面公开的电池 PACK 线束自主插拔与检测视频（仍待客户独立披露班次与接管分母）。</span> <a href="https://www.spirit-ai.com/solutions" target="_blank" rel="noopener noreferrer">官方方案页 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-jd"><a class="playFilm" href="https://www.spirit-ai.com/assets/solutions/scene-warehouse-jd-logistics.mp4" data-kind="video" data-stream="https://www.spirit-ai.com/assets/solutions/scene-warehouse-jd-logistics.mp4" aria-expanded="false" aria-controls="screen-jd"><span class="playMark" aria-hidden="true">▶</span><span>2026.08 · Moz1 仓储拣选现场：按订单从货架拣取装入周转箱（京东物流场景）</span></a><div class="screen" id="screen-jd" hidden></div><figcaption><span>展示移动底盘与双臂协同在真实货架环境中完成订单拣选与入箱。</span> <a href="https://www.spirit-ai.com/solutions" target="_blank" rel="noopener noreferrer">官方方案页 ↗</a></figcaption></figure>
+</div>
+<div class="refs researchSources"><a href="https://robo-arena.github.io/leaderboard" target="_blank" rel="noopener noreferrer">RoboArena 排行榜 ↗</a><a href="https://kw.beijing.gov.cn/ztzl/rdzt/kjrmt/202608/t20260812_4819478.html" target="_blank" rel="noopener noreferrer">宁德时代产线报道 ↗</a></div>
+</article>
+
+<!-- ==================== ERA 3: 2026.12 ==================== -->
+<div class="eraHead"><span class="eraYear">2026.12.02（最新开源）</span><h3>Spirit v1.8：先拉陡 Scaling 曲线，再扩大数据规模</h3></div>
+
+<article class="techBlock finding" id="research-3" aria-label="2026年12月2日 Spirit v1.8 全球开源：5B VLA、Scaling 斜率+25% 与 970 次真实家庭盲测">
+<span class="techTag">2026.12.02 · 全球开源 · Spirit v1.8（Qwen3-VL-4B + MoT 流匹配 · 5B）</span>
+<h3>Spirit v1.8：500h 胜前代 5,000h，10 万小时不饱和，970 次真实家庭零样本达 40.4%</h3>
+<p><strong>2026 年 12 月 2 日</strong>，千寻智能全球开源 5B 参数 VLA 模型 <strong>Spirit v1.8</strong>（基于 Qwen3-VL-4B 骨干 + Mixture-of-Transformers 流匹配动作专家，同步开放 <code>Spirit-v1.8-Moz1</code> 与 <code>Spirit-v1.8-Franka</code> 权重），技术报告题为 <em>“Improve the Curve Before Scaling the Data”</em>，系统拆解了如何破解具身“数据虚胖”：</p>
+<ul>
+<li><strong>Scaling 斜率提升约 25%，直至 10 万小时仍未饱和</strong>：幂律指数绝对值由 v1.5 的 <strong>0.0278</strong> 跃升至 <strong>0.0347</strong>；同等误差降幅所需数据扩增倍数由 <strong>18× 降至 10×</strong>；相近模型规模下 <strong>500 小时 v1.8</strong> 预测误差优于 <strong>5,000 小时 v1.5</strong>（按拟合曲线外推，v1.5 需约 <strong>220 万小时</strong>才能追平 v1.8 在 5,000 小时的误差）；</li>
+<li><strong>uDAS + 四维对齐 + 梯度方向配比优化</strong>：uDAS 定位误差仅 <strong>1 mm</strong>（Moz1 回放误差 &lt;2 mm），沿坐标系、臂构型、本体状态、视觉四维跨本体对齐；自动化运动学+VLM 质检保留数据人工通过率 <strong>95%</strong>，并用代理模型梯度方向比较动态优化多模态推理、uDAS 与遥操数据配比；</li>
+<li><strong>真实家庭大规模盲测（6 类家庭环境、近 300 组合）</strong>：零样本（66 未见场景 × 194 指令 × 5 轮 = <strong>970 次/模型</strong>）达 <strong>40.4%</strong>（小米 Robotics-1 为 16.0%、π₀.₅ 为 12.0%）；少样本（20 示范/类）达 <strong>62.2%</strong>（小米 39.2%、π₀.₅ 27.5%）；每任务联合微调 100 示范即可用单一权重完成 6 项真实家庭长程家务；</li>
+<li><strong>&lt;1% 数据的 Franka 跨本体泛化</strong>：预训练语料中 Franka 开源数据占比不足 1%，在 24 项 Franka 测试中总成功率达 <strong>66.2%</strong>（分布内 71.8%、分布外 <strong>52.9%</strong>，领先次优基线 +15.2 个百分点）。</li>
+</ul>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="https://www.spirit-ai.com/assets/research/spirit-v18/01-scaling.webp" alt="Spirit v1.8 官方图 1：Spirit v1.5（斜率 0.0278）与 Spirit v1.8（斜率 0.0347）直至 10 万小时的动作预测误差 Scaling 曲线对照。"><figcaption>Spirit v1.8 官方图 1：Scaling 曲线直达 10 万小时无明显饱和，斜率由 0.0278 提至 0.0347，500h v1.8 误差已低于 5,000h v1.5。 <a href="https://www.spirit-ai.com/research/spirit-v1-8" target="_blank" rel="noopener noreferrer">Spirit v1.8 技术报告 ↗</a></figcaption></figure>
+<div class="hwCompareGrid">
+  <div class="hwCard"><img class="diagramImg" loading="lazy" src="https://www.spirit-ai.com/assets/research/spirit-v18/03-zero-shot.webp" alt="Spirit v1.8 真实家庭零样本成功率对比：40.4% vs 小米 16.0% vs π0.5 12.0%。"><div class="hwCardBody"><span class="hwBadge">970 次真实家庭零样本</span><h4>40.4% vs. 小米 16.0% / π₀.₅ 12.0%</h4></div></div>
+  <div class="hwCard"><img class="diagramImg" loading="lazy" src="https://www.spirit-ai.com/assets/research/spirit-v18/04-performance.webp" alt="Spirit v1.8 在 Franka 24 项任务上的跨本体测试结果：总均值 66.2%，分布内 71.8%，分布外 52.9%。"><div class="hwCardBody"><span class="hwBadge">&lt;1% Franka 数据跨本体</span><h4>24 项均值 66.2%（OOD 52.9%）</h4></div></div>
+</div>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="https://www.spirit-ai.com/assets/research/spirit-v18/06-uDAS.webp" alt="Spirit v1.8 uDAS 数据集全景：超 12 类场景、10 万+ 示范、50+ 技能、9,158 子任务与 14,431 个动作标签分布。"><figcaption>Spirit v1.8 uDAS 语料构成：覆盖 12+ 场景大类、10 万+ 示范、9,158 个子任务与 14,431 个动作标签。 <a href="https://www.spirit-ai.com/research/spirit-v1-8" target="_blank" rel="noopener noreferrer">原图出处 ↗</a></figcaption></figure>
+<div class="videoStrip">
+<figure class="filmPanel" id="film-v18-laptop"><a class="playFilm" href="https://www.spirit-ai.com/research/spirit-v1-8" data-kind="video" data-stream="https://www.spirit-ai.com/assets/research/spirit-v18/laptop-charging.mp4" aria-expanded="false" aria-controls="screen-v18-laptop"><span class="playMark" aria-hidden="true">▶</span><span>2026.12 · Spirit v1.8 真实家庭：给笔记本电脑插充电线（毫米级精密对孔）</span></a><div class="screen" id="screen-v18-laptop" hidden></div><figcaption><span>展示 5B 流匹配模型在细小接口对准与插拔中的毫米级接触控制。</span> <a href="https://www.spirit-ai.com/research/spirit-v1-8" target="_blank" rel="noopener noreferrer">研究页 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-v18-salad"><a class="playFilm" href="https://www.spirit-ai.com/research/spirit-v1-8" data-kind="video" data-stream="https://www.spirit-ai.com/assets/research/spirit-v18/salad.mp4" aria-expanded="false" aria-controls="screen-v18-salad"><span class="playMark" aria-hidden="true">▶</span><span>2026.12 · Spirit v1.8 真实家庭：制作沙拉长程多步操作</span></a><div class="screen" id="screen-v18-salad" hidden></div><figcaption><span>单一权重微调完成长程备菜、取放与调味顺序操作。</span> <a href="https://www.spirit-ai.com/research/spirit-v1-8" target="_blank" rel="noopener noreferrer">研究页 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-v18-sofa"><a class="playFilm" href="https://www.spirit-ai.com/research/spirit-v1-8" data-kind="video" data-stream="https://www.spirit-ai.com/assets/research/spirit-v18/lint-roller.mp4" aria-expanded="false" aria-controls="screen-v18-sofa"><span class="playMark" aria-hidden="true">▶</span><span>2026.12 · Spirit v1.8 真实家庭：粘毛滚筒清理沙发与抚平毛毯（全身移动操作）</span></a><div class="screen" id="screen-v18-sofa" hidden></div><figcaption><span>全身底盘移动与柔性布料接触力控协同作业。</span> <a href="https://www.spirit-ai.com/research/spirit-v1-8" target="_blank" rel="noopener noreferrer">研究页 ↗</a></figcaption></figure>
+</div>
+<div class="refs researchSources"><a href="https://www.spirit-ai.com/research/spirit-v1-8" target="_blank" rel="noopener noreferrer">Spirit v1.8 技术报告 ↗</a><a href="https://github.com/Spirit-AI-Tech/spirit-v1.8" target="_blank" rel="noopener noreferrer">GitHub 开源仓库 ↗</a><a href="https://huggingface.co/Spirit-AI-robotics/Spirit-v1.8-Moz1" target="_blank" rel="noopener noreferrer">Hugging Face 权重 ↗</a><a href="../discussion-scaling.html#spirit-v18">本站训练规模专题</a></div>
+</article>
+</section>
+
+<section class="dossierSection" id="evidence">
+<span class="anchorAlias" id="synthesis"></span><span class="anchorAlias" id="positioning"></span>
+<h2>五、已验证实证、开放边界与行业坐标</h2>
+<div class="evidenceSplit">
+<div class="evidenceBox verified">
+<h3>已验证的硬实力</h3>
+<ul>
+<li><strong>国际双榜登顶 + 持续开源</strong>：Spirit v1.5 登顶 RoboChallenge 并开源、v1.6 夺得北美 RoboArena 双盲 Elo 第一、v1.8 继续全球开源 5B 权重与 Franka/Moz1 检查点。</li>
+<li><strong>把 Scaling 斜率优化做出量化实证</strong>：v1.8 同时给出 10 万小时不饱和曲线、斜率 +25%（500h 胜 5,000h）、970 次真实家庭零样本（40.4%）与 Franka 跨本体（66.2%）四重证据。</li>
+<li><strong>端到端软硬件协同闭环</strong>：uDAS 2.0 直接同构 Moz2 三指手免映射采数，已公开宁德时代与京东物流现场实录。</li>
+</ul>
+</div>
+<div class="evidenceBox open">
+<h3>尚未公开 / 待验证边界</h3>
+<ul>
+<li><strong>工业产线客户独立统计分母尚缺</strong>：官网已公开宁德时代插接与京东拣选现场视频，但仍缺客户方独立确认的累计班次、有效件数、停机与人工接管工时（对比 BMW 对 Figure 02 的独立复核）。</li>
+<li><strong>跨团队评测基线适配差异</strong>：v1.8 真实家庭零样本／少样本对比小米 Robotics-1 与 π₀.₅ 是在自建 Moz1 家庭基准上完成，第三方实验室在开源权重上的独立复测仍待积累。</li>
+<li><strong>uDAS 原始语料未全量开源</strong>：模型权重与推理接口已开源，但 25 万小时级别的底层 uDAS 原始数据集与自动质检流水线代码尚未完全公开。</li>
+</ul>
+</div>
+</div>
+
+<div class="reportTable" tabindex="0" role="region" aria-label="千寻智能与国内外头部具身企业路线对照">
+<table>
+<thead><tr><th scope="col">对比维度</th><th scope="col">千寻智能 Spirit AI</th><th scope="col">Generalist（GEN）</th><th scope="col">智元 AGIBOT</th><th scope="col">自变量 X Square</th></tr></thead>
+<tbody>
+<tr><th scope="row">Scaling 切入点</th><td>优化 Scaling 斜率（0.0278 → 0.0347），500h 胜 5,000h、10 万 h 不饱和</td><td>50 万+ 小时穿戴采集 + GEN-1.6 71× 预训练算力效率（1 天胜 8 月）</td><td>AgiBot World 百万级数据 + GE-Act 2.0 300–30,000h 四档缩放</td><td>同构三指手 TwinDEX + 单视频上下文 HOST 压低适配摩擦</td></tr>
+<tr><th scope="row">本体与数采</th><td>自研 Moz1/Moz2 + uDAS 2.0 三指同构（1 mm 精度、免映射）</td><td>纯软件大脑 + 同构黄色网格穿戴夹爪与 9,000 工具变体</td><td>多型号整机 + 24 小时便利店商业试点</td><td>自研双臂／三指手 + 开源 WALL-OSS</td></tr>
+<tr><th scope="row">公开硬实证</th><td>RoboChallenge / RoboArena 双第一 + 970 次真实家庭零样本 40.4%</td><td>GEN-0/1/1.5 盲测与 3–12s 零梯度 ICL（59% / 10 步 83%）</td><td>GE-Act 2.0 千次真机缩放表 + 便利店 1,730 项任务</td><td>HOST 50 项新操作单视频均值 62%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="reportRefs"><a href="gen.html">对比档案 · Generalist</a> · <a href="agi.html">对比档案 · 智元</a> · <a href="xs.html">对比档案 · 自变量</a> · <a href="../discussion-scaling.html#spirit-v18">训练规模专题</a></div>
+</section>
+
+<nav class="moreLinks" aria-label="延伸阅读"><a target="_blank" rel="noopener noreferrer" href="https://www.spirit-ai.com/products">千寻智能产品页 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.spirit-ai.com/research/spirit-v1-8">Spirit v1.8 报告 ↗</a><a href="index.html">全部 74 家企业专题</a></nav>
 <footer class="foot">具身纪事　·　资料截至 2026 年 11 月 30 日</footer></main></body></html>

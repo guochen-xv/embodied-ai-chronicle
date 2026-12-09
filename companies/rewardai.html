@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"><title>Reward AI · 企业专题 · 具身纪事</title><link rel="stylesheet" href="../assets/companies.css"><script defer src="../assets/companies.js"></script><link rel="stylesheet" href="../assets/language.css"><script defer src="../assets/english.js"></script><script defer src="../assets/language.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="top"><div class="navwrap"><a class="brand" href="../index.html#timeline"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
+<nav aria-label="主导航"><a href="../index.html#timeline" data-nav="timeline">历史年鉴</a><a href="../index.html#index" data-nav="index">事件索引</a><a href="index.html" class="active" aria-current="page">企业专题</a><a href="../index.html#about" data-nav="about">阅读指南</a></nav>
+</div></header><main class="wrap detail" id="main">
+<nav class="crumbs" aria-label="当前位置"><a href="index.html">企业专题</a> <span>/</span> <a href="index.html#group-0">模型与数据</a></nav>
+
+<header class="hero detailHead">
+<h1>Reward AI</h1>
+<p class="deck">零遥操跨本体“人类直教”新锐：7 自由度 Omnibody 手套 + OM-1 通用操作模型</p>
+<p class="summary">2026 年 9 月走出隐身模式的 Reward AI，由斯坦福机器人学者 Chen Wang（DexCap）与 Zipeng Fu（Mobile ALOHA / HumanPlus）等联合创立。公司提出 <strong>“One Model, One Data Interface, Any Body”</strong> 的 Omnibody 全栈路线：完全绕开昂贵且迟滞的机器人遥操作，直接用 7 自由度多传感可穿戴手套（Omnibody Hand）采集自然人类操作数据训练 <strong>OM-1</strong>，再零样本部署到桌面臂、工业臂、移动操作器与人形机器人上，以极具流畅度的精密插拔与高速双臂演示引起广泛关注。</p>
+</header>
+
+<nav class="subnav" aria-label="专题导览">
+<a href="#snapshot">一、企业画像</a>
+<a href="#stack">二、Omnibody 架构与演示</a>
+<a href="#evidence">三、实证与开放边界</a>
+<a href="#positioning">四、行业坐标</a>
+</nav>
+
+<section class="dossierCard" id="snapshot" aria-label="企业核心画像">
+<span class="anchorAlias" id="founders"></span>
+<div class="coreBet"><strong>核心赌注：</strong>通用操作真正的瓶颈在于“一机一数、一机一模”的本体绑定。只要把人手采集接口（运动轨迹 + 触觉压力 + 近距感知 + 视觉）标准化，就能在<strong>零机器人遥操、零机器人真机训练数据</strong>的前提下训练统一基础模型 OM-1，把人类本能灵巧度直接迁移到任意机器人本体。</div>
+<dl class="profileGrid">
+<div class="profileCell"><dt>创立与学术基因</dt><dd>2026 年 9 月公开亮相；联合创始人包括 <strong>Chen Wang</strong>（斯坦福 DexCap 核心作者）与 <strong>Zipeng Fu</strong>（斯坦福 Mobile ALOHA / HumanPlus 核心作者），兼具灵巧穿戴数采与全身移动操作背景。</dd></div>
+<div class="profileCell"><dt>核心技术栈</dt><dd><strong>Omnibody Stack</strong>：<strong>OM-1</strong> 通用物理操作基础模型 + <strong>Omnibody Hand</strong>（7 自由度可穿戴多传感采集手套）。</dd></div>
+<div class="profileCell"><dt>数据采集范式</dt><dd>纯自然人类示范（No Teleop / No Robot Data），融合手部运动追踪、触觉压力反馈、指距／近距传感与多视角视觉流，保留人类真实操作节拍。</dd></div>
+<div class="profileCell"><dt>跨本体部署能力</dt><dd>同一套 OM-1 策略覆盖桌面机械臂、工业协作臂、轮式移动操作器与双足人形机器人（“Fluid Embodiment”）。</dd></div>
+<div class="profileCell"><dt>代表公开演示</dt><dd>按压卡扣插拔网线、双臂同步手机／产品包装、叠衣与开关冰箱、拖地调酒，以及人形机器人抱箱上楼等高流畅度演示。</dd></div>
+<div class="profileCell"><dt>开放程度与阶段</dt><dd>2026 年 9 月刚走出隐身模式；官网公开概念与演示视频，模型权重、硬件细节与大规模定量盲测报告尚未公开发布。</dd></div>
+</dl>
+</section>
+
+<section class="dossierSection" id="stack">
+<span class="anchorAlias" id="research"></span><span class="anchorAlias" id="films"></span>
+<h2>二、Omnibody 技术架构与代表实机演示</h2>
+<p class="sectionLead">Reward AI 的演示之所以格外惊艳，核心在于它把“自然人类节拍 + 接触压力感知 + 零遥操跨本体迁移”压缩进了一条极短的数据—执行闭环。</p>
+
+<figure class="devChart">
+<svg viewBox="0 0 860 220" role="img" aria-label="Reward AI Omnibody 全栈架构图：Omnibody Hand 多传感采集到 OM-1 再到多本体执行">
+  <rect x="0" y="0" width="860" height="220" fill="#fffdf8"/>
+  <text x="18" y="26" font-size="15" font-weight="700" fill="#1d2621">图 1 · Reward AI Omnibody 架构（One Model, One Data Interface, Any Body）</text>
+
+  <!-- Box 1: Omnibody Hand -->
+  <rect x="20" y="54" width="230" height="134" rx="6" fill="#f3f5ee" stroke="#254d3d" stroke-width="1.5"/>
+  <text x="135" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#254d3d">1. Omnibody Hand（7-DoF）</text>
+  <text x="135" y="104" text-anchor="middle" font-size="11.5" fill="#35403a">自然人类穿戴 · 零遥操延迟</text>
+  <text x="135" y="126" text-anchor="middle" font-size="11" fill="#50625a">• 手部轨迹 + 指距近距传感</text>
+  <text x="135" y="146" text-anchor="middle" font-size="11" fill="#50625a">• 指尖触觉压力 + 多路视觉</text>
+  <text x="135" y="166" text-anchor="middle" font-size="11" fill="#50625a">• 保留人类原生接触节拍</text>
+
+  <!-- Arrow 1 -->
+  <line x1="250" y1="121" x2="306" y2="121" stroke="#254d3d" stroke-width="2"/>
+  <polygon points="306,116 316,121 306,126" fill="#254d3d"/>
+
+  <!-- Box 2: OM-1 -->
+  <rect x="318" y="54" width="224" height="134" rx="6" fill="#f8f4ee" stroke="#a5472c" stroke-width="1.5"/>
+  <text x="430" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#a5472c">2. OM-1 通用操作模型</text>
+  <text x="430" y="104" text-anchor="middle" font-size="11.5" fill="#4a3832">纯人类数据训练 · 跨本体统一表征</text>
+  <text x="430" y="126" text-anchor="middle" font-size="11" fill="#6b5249">• 高频低层接触力与灵巧控制</text>
+  <text x="430" y="146" text-anchor="middle" font-size="11" fill="#6b5249">• 不绑定特定机械臂运动学</text>
+  <text x="430" y="166" text-anchor="middle" font-size="11" fill="#6b5249">• 支持 30 秒内多步长程连续作业</text>
+
+  <!-- Arrow 2 -->
+  <line x1="542" y1="121" x2="598" y2="121" stroke="#a5472c" stroke-width="2"/>
+  <polygon points="598,116 608,121 598,126" fill="#a5472c"/>
+
+  <!-- Box 3: Any Body -->
+  <rect x="610" y="54" width="230" height="134" rx="6" fill="#f2f5f6" stroke="#28596c" stroke-width="1.5"/>
+  <text x="725" y="80" text-anchor="middle" font-size="13.5" font-weight="700" fill="#28596c">3. 任意机器人本体（Any Body）</text>
+  <text x="725" y="104" text-anchor="middle" font-size="11.5" fill="#2d444d">零样本跨形态直接部署</text>
+  <text x="725" y="126" text-anchor="middle" font-size="11" fill="#46606b">• 桌面臂 / 工业双臂（包装、插拔）</text>
+  <text x="725" y="146" text-anchor="middle" font-size="11" fill="#46606b">• 轮式移动操作器（厨房、家务）</text>
+  <text x="725" y="166" text-anchor="middle" font-size="11" fill="#46606b">• 双足人形（抱箱上楼与全身协同）</text>
+</svg>
+<figcaption>Omnibody 试图以统一的人类穿戴数据接口解耦“数据采集”与“目标机器人硬件”，在策略层面实现跨本体零样本部署。</figcaption>
+</figure>
+
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="https://www.rewardai.com/blog/OM-1/images/om1.png" alt="OM-1 官方架构图：人手佩戴 Omnibody Hand 采集图像、触觉、近距信号与手部姿态输入 OM-1，直接输出人形与机械臂动作。"><figcaption>OM-1 官方架构图：直接消费 Omnibody Hand 采集的多模态人类传感流（图像 + 触觉 + 近距 + 手部姿态），输出跨本体的类人速度动作。 <a href="https://www.rewardai.com/blog/OM-1/" target="_blank" rel="noopener noreferrer">OM-1 博客原文 ↗</a></figcaption></figure>
+
+<div class="hwCompareGrid">
+  <div class="hwCard">
+    <img loading="lazy" src="https://www.rewardai.com/blog/OM-1/videos/omnibody-hands.jpg" alt="人手穿戴与机械臂装配同款 Omnibody Hand 在桌面作业实拍。">
+    <div class="hwCardBody">
+      <span class="hwBadge">Omnibody Hand · 人机同构</span>
+      <h4>同一双 7 自由度多传感手：人戴采数，机戴执行</h4>
+      <ul>
+        <li><strong>零遥操延迟</strong>：人手直接穿戴采集自然操作节拍，无需遥操手柄。</li>
+        <li><strong>多模态融合</strong>：同步记录手部姿态、指尖触觉压力、近距与视觉流。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hwCard">
+    <img loading="lazy" src="https://www.rewardai.com/blog/OM-1/videos/cross-embodiment.jpg" alt="人形机器人与双工业臂同戴 Omnibody Hand 在同一套 OM-1 策略下分拣传送带物品。">
+    <div class="hwCardBody">
+      <span class="hwBadge">Any Body · 同策略跨本体</span>
+      <h4>一套 OM-1 权重同时驱动人形与双工业臂分拣</h4>
+      <ul>
+        <li><strong>Fluid Embodiment</strong>：不绑定特定机械臂运动学，跨形态零样本部署。</li>
+        <li><strong>实时传送带</strong>：动态拾取移动传送带物品并精准投入料箱。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hwCard">
+    <img loading="lazy" src="https://www.rewardai.com/blog/OM-1/videos/ethernet-unplug.jpg" alt="双臂佩戴 Omnibody Hand 精准按压卡扣并拔出网线接头。">
+    <div class="hwCardBody">
+      <span class="hwBadge">高频接触 · 精密插拔</span>
+      <h4>按压卡扣插拔网线与高速旋拧软管接头</h4>
+      <ul>
+        <li><strong>精细力控</strong>：需要一手稳住接头、另一手精准按压弹片卡扣。</li>
+        <li><strong>工业装箱</strong>：同步验证传送带拾取手机并装入紧配合零售包装盒。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hwCard">
+    <img loading="lazy" src="https://www.rewardai.com/blog/OM-1/videos/delivery-long.jpg" alt="人形机器人从卡车货厢搬下纸箱并稳步行走。">
+    <div class="hwCardBody">
+      <span class="hwBadge">全身人形 · 物流与家庭</span>
+      <h4>卡车货厢搬箱、开冰箱取饮料与洗衣房叠衣</h4>
+      <ul>
+        <li><strong>全身协同</strong>：在真实户外货厢与家庭厨房中协调下肢行走与双手作业。</li>
+        <li><strong>原速自主</strong>：所有官方片段均标注为 1× 原速全自主运行。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<article class="techBlock finding" id="research-1" aria-label="2026年9月：Reward AI 走出隐身并发布 OM-1 与 Omnibody 演示">
+<span class="techTag">2026.09 · 隐身出关 · OM-1 &amp; Omnibody Hand 官方实录</span>
+<h3>七段 1× 原速官方演示：人机同构手、跨本体分拣、精密插拔与全身人形</h3>
+<p>在 2026 年 9 月的 <strong>OM-1</strong> 博客中，Reward AI 一次性放出了十段 1× 原速全自主 H.264 实录，以下精选七段最具代表性的官方原片直接内嵌播放：</p>
+<div class="videoStrip">
+<figure class="filmPanel" id="film-0"><a class="playFilm" href="https://www.rewardai.com/blog/OM-1/" data-kind="video" data-stream="https://www.rewardai.com/blog/OM-1/videos/omnibody-hands-720-h264-labeled.mp4" aria-expanded="false" aria-controls="screen-0"><span class="playMark" aria-hidden="true">▶</span><span>2026.09 · Omnibody Hand 人手穿戴与机械臂同构实录</span></a><div class="screen" id="screen-0" hidden></div><figcaption><span>人手穿戴采集与机械臂执行使用同一双 7 自由度 Omnibody Hand。</span> <a href="https://www.rewardai.com/blog/OM-1/" target="_blank" rel="noopener noreferrer">博客原文 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-1"><a class="playFilm" href="https://youtu.be/IJvyS2aPsnA" data-kind="video" data-stream="https://www.rewardai.com/blog/OM-1/videos/cross-embodiment-720-h264-labeled.mp4" aria-expanded="false" aria-controls="screen-1"><span class="playMark" aria-hidden="true">▶</span><span>2026.09 · 同策略跨本体：人形 + 双工业臂传送带分拣</span></a><div class="screen" id="screen-1" hidden></div><figcaption><span>人形机器人与双工业臂运行同一套 OM-1 策略，从移动传送带分拣物品入箱。</span> <a href="https://youtu.be/IJvyS2aPsnA" target="_blank" rel="noopener noreferrer">YouTube 原片 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-2"><a class="playFilm" href="https://youtu.be/IJvyS2aPsnA?t=45" data-kind="video" data-stream="https://www.rewardai.com/blog/OM-1/videos/unscrew-720-h264-labeled.mp4" aria-expanded="false" aria-controls="screen-2"><span class="playMark" aria-hidden="true">▶</span><span>2026.09 · 精密旋拧：双臂配合拧开编织软管接头</span></a><div class="screen" id="screen-2" hidden></div><figcaption><span>一手稳住管路组件，另一只 Omnibody Hand 连续旋拧松开金属螺纹接头。</span> <a href="https://youtu.be/IJvyS2aPsnA?t=45" target="_blank" rel="noopener noreferrer">YouTube 原片 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-3"><a class="playFilm" href="https://youtu.be/IJvyS2aPsnA?t=70" data-kind="video" data-stream="https://www.rewardai.com/blog/OM-1/videos/iphone-long-720-h264-labeled.mp4" aria-expanded="false" aria-controls="screen-3"><span class="playMark" aria-hidden="true">▶</span><span>2026.09 · 产线手机装箱：传送带拾取并装入紧配合零售盒</span></a><div class="screen" id="screen-3" hidden></div><figcaption><span>双臂在运动传送带上拾取手机并精准压入零售包装内衬。</span> <a href="https://youtu.be/IJvyS2aPsnA?t=70" target="_blank" rel="noopener noreferrer">YouTube 原片 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-4"><a class="playFilm" href="https://youtu.be/IJvyS2aPsnA?t=62" data-kind="video" data-stream="https://www.rewardai.com/blog/OM-1/videos/ethernet-unplug-720-h264-labeled.mp4" aria-expanded="false" aria-controls="screen-4"><span class="playMark" aria-hidden="true">▶</span><span>2026.09 · 精密插拔：双臂按压卡扣拔出网线接头</span></a><div class="screen" id="screen-4" hidden></div><figcaption><span>两只 Omnibody Hand 协同按压塑料弹片并顺畅拔开紧配合线缆接头。</span> <a href="https://youtu.be/IJvyS2aPsnA?t=62" target="_blank" rel="noopener noreferrer">YouTube 原片 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-5"><a class="playFilm" href="https://youtu.be/63wq-Qu-K8o" data-kind="video" data-stream="https://www.rewardai.com/blog/OM-1/videos/delivery-long-720-h264-labeled.mp4" aria-expanded="false" aria-controls="screen-5"><span class="playMark" aria-hidden="true">▶</span><span>2026.09 · 全身人形：卡车货厢搬箱下行</span></a><div class="screen" id="screen-5" hidden></div><figcaption><span>人形机器人从高位货厢抱起纸箱并稳定下搬。</span> <a href="https://youtu.be/63wq-Qu-K8o" target="_blank" rel="noopener noreferrer">YouTube 原片 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-6"><a class="playFilm" href="https://youtu.be/63wq-Qu-K8o?t=66" data-kind="video" data-stream="https://www.rewardai.com/blog/OM-1/videos/fridge-720-h264-labeled.mp4" aria-expanded="false" aria-controls="screen-6"><span class="playMark" aria-hidden="true">▶</span><span>2026.09 · 全身人形：拉开家庭冰箱门并伸手取饮料</span></a><div class="screen" id="screen-6" hidden></div><figcaption><span>在真实家庭厨房中拉开闭合的不锈钢冰箱门并取出瓶装饮料。</span> <a href="https://youtu.be/63wq-Qu-K8o?t=66" target="_blank" rel="noopener noreferrer">YouTube 原片 ↗</a></figcaption></figure>
+</div>
+<div class="refs researchSources"><a href="https://www.rewardai.com/blog/OM-1/" target="_blank" rel="noopener noreferrer">OM-1 官方博客（全部 10 段视频）↗</a><a href="https://www.youtube.com/@reward-ai" target="_blank" rel="noopener noreferrer">Reward AI YouTube 频道 ↗</a></div>
+</article>
+</section>
+
+<section class="dossierSection" id="evidence">
+<h2>三、已验证亮点与待核实边界</h2>
+<div class="evidenceSplit">
+<div class="evidenceBox verified">
+<h3>核心亮点与差异化优势</h3>
+<ul>
+<li><strong>极强的学术与工程班底</strong>：DexCap + Mobile ALOHA / HumanPlus 班底天然擅长“人类穿戴采集 → 跨本体灵巧操作”链路。</li>
+<li><strong>直击遥操瓶颈</strong>：Omnibody Hand 整合 7 自由度、触觉压力与近距传感，比纯视觉手持采集保留了更丰富的接触物理信号。</li>
+<li><strong>演示完成度高</strong>：网线按压卡扣插拔、双臂手机包装与人形抱箱上楼等跨形态演示流畅度突出。</li>
+</ul>
+</div>
+<div class="evidenceBox open">
+<h3>尚未公开 / 待验证边界</h3>
+<ul>
+<li><strong>缺独立论文与大规模盲测分母</strong>：截至 2026 年底尚未公开发表 OM-1 技术论文，官方演示视频的成功率分母、未见场景泛化曲线与失败率尚未披露。</li>
+<li><strong>“零机器人数据”的工程边界</strong>：从 7 自由度人手穿戴手套跨形态映射到不同减速比、不同夹爪／灵巧手的机器人时，底层标定、力控映射与长尾纠错机制仍待公开验证。</li>
+<li><strong>融资与客户部署进度未披露</strong>：刚走出隐身阶段，具体融资规模与工业／家庭付费客户案例尚待后续追踪。</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="dossierSection" id="positioning">
+<span class="anchorAlias" id="synthesis"></span>
+<h2>四、行业坐标：三条“绕开遥操”人类数据路线对照</h2>
+<div class="reportTable" tabindex="0" role="region" aria-label="Reward AI 与 Generalist、Sunday Robotics、Physical Intelligence 对比">
+<table>
+<thead><tr><th scope="col">对比维度</th><th scope="col">Reward AI（OM-1）</th><th scope="col">Generalist（GEN）</th><th scope="col">Sunday Robotics（ACT）</th><th scope="col">Physical Intelligence（π）</th></tr></thead>
+<tbody>
+<tr><th scope="row">采集接口</th><td>7 自由度 Omnibody 手套（轨迹 + 触觉压力 + 近距 + 视觉）</td><td>无迟滞同构黄色网格穿戴夹爪（50 万+ 小时）</td><td>与 Memo 手爪几何同构的可穿戴采集手套</td><td>7+ 种异构真机遥操 + 现场失败与人工接管回流</td></tr>
+<tr><th scope="row">本体策略</th><td>纯软件大脑，主打零样本跨桌面臂／工业臂／人形</td><td>纯软件大脑，跨协作臂 + 9,000 种末端工具变体</td><td>自研轮式双臂家用本体 Memo，专注家庭刚需家务</td><td>纯软件大脑 + OpenPi 开源 + Pi API 托管</td></tr>
+<tr><th scope="row">已公开实证</th><td>精密网线插拔、双臂包装、家务与人形抱箱高流畅演示（待发论文）</td><td>GEN-0/1/1.5/1.6 完整规模律、99% 熟练度与零梯度 ICL 曲线</td><td>778/785 陌生家庭叠衣与详尽失误解剖数据</td><td>五代公开论文、RECAP 吞吐翻倍、π₀.₇ 与 RL Token 3× 提速</td></tr>
+</tbody>
+</table>
+</div>
+<div class="reportRefs"><a href="gen.html">对比档案 · Generalist</a> · <a href="sun.html">对比档案 · Sunday Robotics</a> · <a href="pi.html">对比档案 · Physical Intelligence</a> · <a href="../discussion-companies.html#tech-matrix">技术栈全景矩阵</a></div>
+</section>
+
+<nav class="moreLinks" aria-label="延伸阅读"><a target="_blank" rel="noopener noreferrer" href="https://www.rewardai.com">Reward AI 官网 ↗</a><a href="index.html">全部 74 家企业专题</a><a href="../discussion-companies.html#tech-matrix">技术栈全景矩阵</a></nav>
+<footer class="foot">具身纪事　·　资料截至 2026 年 11 月 30 日</footer></main></body></html>

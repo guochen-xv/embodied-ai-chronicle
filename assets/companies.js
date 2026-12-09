@@ -43,18 +43,7 @@
     window.addEventListener('pageshow', filter);
     filter();
   }
-  // Local files cannot supply the HTTP referrer required by YouTube.
-  if (!['http:', 'https:'].includes(location.protocol)) {
-    for (const link of document.querySelectorAll('.playFilm[data-kind="embed"]')) {
-      if (!new URL(link.dataset.stream).hostname.endsWith('youtube-nocookie.com')) continue;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.removeAttribute('aria-expanded');
-      link.removeAttribute('aria-controls');
-      link.append(' · YouTube ↗');
-    }
-  }
-  let active;
+  const isHttp = ['http:', 'https:'].includes(location.protocol);
   let hlsLibrary;
   function loadHls() {
     if (!hlsLibrary) {
@@ -68,86 +57,106 @@
     }
     return hlsLibrary;
   }
-  function close() {
-    if (!active) return;
-    const {link, box, engine, media} = active;
-    active = null;
-    if (engine) engine.destroy();
-    if (media instanceof HTMLVideoElement) {
-      media.pause();
-      media.removeAttribute('src');
-      media.load();
-    }
-    box.replaceChildren();
-    box.hidden = true;
-    link.setAttribute('aria-expanded', 'false');
+  function stripAutoplay(url) {
+    try {
+      const u = new URL(url);
+      u.searchParams.delete('autoplay');
+      return u.toString();
+    } catch { return url; }
   }
-  async function open(link) {
-    const box = document.getElementById(link.getAttribute('aria-controls'));
-    const state = active = {box, link};
-    box.hidden = false;
-    link.setAttribute('aria-expanded', 'true');
-    const name = link.textContent.trim();
+  function extractYoutubeId(url) {
+    try {
+      const u = new URL(url);
+      if (u.hostname.includes('youtube')) {
+        if (u.pathname.startsWith('/embed/')) return u.pathname.split('/')[2];
+        return u.searchParams.get('v');
+      }
+      if (u.hostname === 'youtu.be') return u.pathname.slice(1);
+    } catch {}
+    return null;
+  }
+  async function mountInline(link) {
+    const controlsId = link.getAttribute('aria-controls');
+    const box = controlsId ? document.getElementById(controlsId) : link.parentElement.querySelector('.screen');
+    if (!box) return;
+    const name = link.textContent.replace(/^[▶▾]\s*/, '').trim();
     const url = link.dataset.stream;
     const kind = link.dataset.kind;
+    box.hidden = false;
+    link.classList.add('inlineTitle');
+    link.removeAttribute('aria-expanded');
+    link.removeAttribute('aria-controls');
+    const mark = link.querySelector('.playMark');
+    if (mark) mark.hidden = true;
+    link.addEventListener('click', e => {
+      if (!link.target) e.preventDefault();
+    });
+
     function failed() {
-      if (active !== state || box.querySelector('.playerError')) return;
+      if (box.querySelector('.playerError')) return;
       const note = document.createElement('p');
       note.className = 'playerError';
       note.setAttribute('role', 'status');
       note.textContent = '片源暂时无法载入，可从下方「原片」打开。';
       box.append(note);
     }
+
     if (kind === 'embed') {
+      const ytId = extractYoutubeId(url) || extractYoutubeId(link.href);
+      if (!isHttp && ytId) {
+        // Local file:// cannot supply HTTP referrer required by YouTube embeds; render a 16:9 poster card.
+        const card = document.createElement('a');
+        card.className = 'ytPosterCard';
+        card.href = link.href;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.setAttribute('aria-label', name + ' (YouTube)');
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.src = 'https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg';
+        img.alt = name;
+        const badge = document.createElement('span');
+        badge.className = 'ytPlayBadge';
+        badge.textContent = '▶ YouTube ↗';
+        card.append(img, badge);
+        box.append(card);
+        return;
+      }
       const frame = document.createElement('iframe');
       frame.title = name;
-      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      frame.loading = 'lazy';
+      frame.allow = 'encrypted-media; fullscreen; picture-in-picture';
       frame.allowFullscreen = true;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.src = url;
+      frame.src = stripAutoplay(url);
       box.append(frame);
       return;
     }
-    const video = state.media = document.createElement('video');
+
+    const video = document.createElement('video');
     video.controls = true;
     video.playsInline = true;
-    video.autoplay = true;
+    video.preload = 'metadata';
     video.setAttribute('aria-label', name);
     video.addEventListener('error', failed);
     box.append(video);
+
     if (kind === 'hls' && !video.canPlayType('application/vnd.apple.mpegurl')) {
       try {
         const Hls = await loadHls();
-        if (state !== active) return;
         if (!Hls.isSupported()) { failed(); return; }
-        const engine = state.engine = new Hls();
+        const engine = new Hls({ autoStartLoad: false });
         engine.on(Hls.Events.ERROR, (event, details) => { if (details.fatal) failed(); });
         engine.loadSource(url);
         engine.attachMedia(video);
+        video.addEventListener('play', () => engine.startLoad(), { once: true });
       } catch { failed(); }
     } else {
       video.src = url;
-      video.play().catch(err => {
-        if (err.name !== 'NotAllowedError' && err.name !== 'AbortError') failed();
-      });
     }
   }
-  document.addEventListener('click', event => {
-    const link = event.target.closest('.playFilm');
-    if (!link || link.target === '_blank' || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    const same = active?.link === link;
-    close();
-    if (!same) {
-      open(link);
-      try { history.replaceState(null, '', '#' + link.closest('figure').id); } catch {}
-    }
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && active) {
-      active.link.focus();
-      close();
-    }
-  });
-  window.addEventListener('pagehide', close);
+
+  for (const link of document.querySelectorAll('.playFilm')) {
+    mountInline(link);
+  }
 })();

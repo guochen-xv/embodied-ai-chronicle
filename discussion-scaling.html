@@ -1,68 +1,114 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scaling · 扩大训练规模，何时能提高真机成功率？ · 具身纪事</title><link rel="stylesheet" href="assets/report.css"><style>
-.reportStandalone main{max-width:960px}figure{margin:1.1rem 0}figure img,figure video{display:block;width:100%;height:auto;max-height:575px;object-fit:contain}figcaption,caption{font-size:.88rem;line-height:1.6;color:#48574d}figcaption{margin-top:.4rem}caption{text-align:left;font-weight:600;margin:.45rem 0}.paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.paired figure{margin:.65rem 0}.paired img{aspect-ratio:1.75;object-fit:contain;background:#000}.reportTable{max-width:100%}.reportTable table{min-width:550px}.reportRefs a,.reportToc a{display:inline-block}details summary{cursor:pointer;color:#28596c}.reportPart h3{margin-top:1.4em}:focus-visible{outline:2px solid #346473;outline-offset:2px}@media(max-width:700px){.paired{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head><body class="reportStandalone">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scaling · 扩大训练规模，何时能提高真机成功率？ · 具身纪事</title><link rel="stylesheet" href="assets/report.css"><style>
+.reportStandalone main{max-width:960px}h1,h2,h3,h4{font-variant-numeric:lining-nums tabular-nums}figure{margin:1.1rem 0}figure img,figure video{display:block;width:100%;height:auto;max-height:575px;object-fit:contain}figcaption,caption{font-size:.88rem;line-height:1.6;color:#48574d}figcaption{margin-top:.4rem}caption{text-align:left;font-weight:600;margin:.45rem 0}.paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.paired figure{margin:.65rem 0}.paired img{aspect-ratio:1.75;object-fit:contain;background:#000}.reportTable{max-width:100%}.reportTable table{min-width:550px}.reportRefs a,.reportToc a{display:inline-block}details summary{cursor:pointer;color:#28596c}.reportPart h3{margin-top:1.5em}:focus-visible{outline:2px solid #346473;outline-offset:2px}@media(max-width:700px){.paired{grid-template-columns:1fr}}
+.pillarLead{padding:10px 14px;border-left:3px solid #a5472c;background:#faf8f2;font-size:14px;line-height:1.75;margin:.8em 0 1.4em}.reportTable a{color:#28596c;font-weight:600;text-decoration:underline;text-underline-offset:3px}</style><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head><body class="reportStandalone">
 <header class="top"><div class="navwrap"><a class="brand" href="index.html#timeline" data-home><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
 </div></header>
 <main>
-<header><div class="topicMeta"><small>专题讨论 · 训练规模 · 文献更新至 2026 年 11 月 30 日</small><div class="topicLinks"><a href="discussion-data.html">数据采集专题</a><a href="discussion-arms.html">跨机械臂专题</a><a href="companies/gen.html#research-3">Generalist 企业专题</a></div></div>
+<header><div class="topicMeta"><small>专题讨论 · 训练规模 · 文献更新至 2026 年 12 月</small><div class="topicLinks"><a href="discussion-data.html">数据采集专题</a><a href="discussion-arms.html">跨机械臂专题</a><a href="companies/gen.html#research-3">Generalist 专题</a><a href="companies/spirit.html#research-3">千寻智能专题</a></div></div>
 <h1>扩大训练规模，何时能提高真机成功率？</h1>
-<p>在语言与视觉大模型中，增加参数与语料通常会带来平滑可预测的损失下降；但在具身操作中，<strong>“验证集动作预测误差下降”并不自动等价于“真机闭环成功率提升”</strong>——环境与物体覆盖度、下游微调示范预算、人类与跨本体数据配比以及部分完成计分口径都会显著改变规模曲线的斜率。本文按数据多样性拆分、大模型真机盲测（GEN-0、GE-Act 2.0）、人类第一视角规模化（EgoScale）以及跨家庭零样本外推（Figure Index）四条主线，核查截至 2026 年底的规模化实验边界。</p>
-<div class="paired">
-<figure><a href="assets/research/generalist-ossification.webp"><img src="assets/research/generalist-ossification.webp" loading="lazy" alt="GEN-0 图 1。横轴是归一化预训练算力，纵轴是留出任务上的下一动作预测误差，越低越好。"></a><figcaption>GEN-0 图 1。横轴是归一化预训练算力，纵轴是留出任务上的下一动作预测误差，越低越好。　<a href="https://generalistai.com/blog/gen-0">作者原图与图注</a></figcaption></figure>
-<figure><a href="assets/research/generalist-real_robot_success_rate_scaling.webp"><img src="assets/research/generalist-real_robot_success_rate_scaling.webp" loading="lazy" alt="GEN-0 图 3。横轴是预训练数据占比，纵轴是真机平均任务成功率。左组固定任务数据，最右一柱另用了全量任务数据。"></a><figcaption>GEN-0 图 3。横轴是预训练数据占比，纵轴是真机平均任务成功率。左组固定任务数据，最右一柱另用了全量任务数据。　<a href="https://generalistai.com/blog/gen-0">作者原图与图注</a></figcaption></figure>
-</div>
-<nav class="reportToc" aria-label="专题目录"><a href="#scaling-taxonomy">四维规模变量分类</a><a href="#diversity">一、样本与覆盖</a><a href="#gen0">二、GEN-0</a><a href="#ge-act">三、智元 GE-Act</a><a href="#human">四、人类数据</a><a href="#homes">五、陌生住宅与结论</a></nav></header>
+<p>在具身操作中，<strong>“离线动作预测误差下降”并不自动等价于“真机闭环成功率提升”</strong>。2026 年几乎所有头部团队（GEN、千寻 uDAS、EgoScale、Figure Index）都已将人类穿戴／手持数据纳入大规模预训练，因此按“有没有用人手数据”切分已失去区分度。本文按四个彼此正交的核心科学问题重组全部实证：<strong>一、横轴怎么扩才有效</strong>（多样性天花板与拉陡斜率：Lin 等、GO-1、Spirit v1.8）；<strong>二、离线损失能否传到真机闭环</strong>（微调盲测与 100× 联合缩放：GEN-0、GE-Act 2.0）；<strong>三、纯人手动作的受控缩放与人机对齐怎么算</strong>（EgoScale）；<strong>四、离线幂律能否外推到陌生住宅整项验收</strong>（Figure Index 30 户盲测与全专题结论）。</p>
+<nav class="reportToc" aria-label="专题目录"><a href="#scaling-taxonomy">四问全景表</a><a href="#diversity">一、多样性与斜率优化</a><a href="#gen0">二、真机闭环与联合缩放</a><a href="#human">三、受控人手缩放与对齐</a><a href="#homes">四、陌生住宅外推与结论</a></nav></header>
 
-<article id="scaling-taxonomy"><h2>问题界定：决定具身规模曲线的四个独立变量</h2><section class="reportPart">
-<p class="pillarLead">比较不同团队发布的“Scaling Law”曲线时，必须先拆清曲线横轴究竟在放大哪一种资源，以及纵轴测量的是离线动作误差、分步得分还是整回合真机独立完成率：</p>
-<div class="reportTable" tabindex="0" role="region" aria-label="具身规模化实验四维变量对照表"><table><thead><tr><th scope="col">规模化维度</th><th scope="col">代表实验</th><th scope="col">控制变量与放大对象</th><th scope="col">关键边际规律与评测陷阱</th></tr></thead><tbody>
-<tr><th scope="row"><a href="#diversity">一、环境/物体覆盖 vs. 重复轨迹</a></th><td>Lin 等（2024）、GO-1（2025）</td><td>固定总轨迹数，对比增加物体实例/任务数与重复同一场景采集</td><td>单组环境重复约 50 条后收益趋平（400/800/1,600 条平台）；等量下跨任务抽样比单任务集中高约 0.10 步进分</td></tr>
-<tr><th scope="row"><a href="#gen0">二、算力与预训练语料规模</a></th><td>GEN-0（27 万小时）、GE-Act 2.0（3 万小时）</td><td>固定下游微调预算（GEN-0 5.6 小时）或直接零样本评测（GE-Act 2.0）</td><td>GEN-0 真机平均成功率从 6% 升至 57%（全任务微调达 79%）；GE-Act 2.0 扩 100 倍提升 17.7–27.0 个百分点，但高难度项仍为 0/10</td></tr>
-<tr><th scope="row"><a href="#human">三、人类与手持数据预训练</a></th><td>EgoScale（20,854 小时）、小米/Sunday</td><td>按 1k–20k 小时放大第一视角人手动作，后训练仅给 1 条真机示范</td><td>验证损失对数线性下降（^2=0.9983$），真机分步得分由 0.30 升至 0.71（非整回合完成率；手持 UMI 细节见<a href="discussion-arms.html#industry-umi">跨机械臂专题</a>）</td></tr>
-<tr><th scope="row"><a href="#homes">四、离线损失外推与未见住宅泛化</a></th><td>Figure Index（4 档嵌套集 + 30 户住宅盲测）</td><td>用小规模运行预测大规模动作预测损失，并在 30 户陌生住宅测整项完成率</td><td>Index 预训练将平均整项成功率从 9% 提至 56%；但跨中间规模的住宅整项成功率外推公式尚缺中间档位实测</td></tr>
+<article id="scaling-taxonomy"><h2>全景坐标：评估具身 Scaling Law 必须拆清的四个核心问题</h2><section class="reportPart">
+<p class="pillarLead">读任何一条具身“Scaling 曲线”前，先核对四个维度：横轴扩的是重复量还是信息密度？纵轴测的是离线误差、分步得分还是全有/全无整项完成？换了新住宅或新机械臂还成立吗？</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="具身规模化实验四问对照表"><table><thead><tr><th scope="col">核心问题</th><th scope="col">代表实验</th><th scope="col">受控变量</th><th scope="col">可核查实证与边界</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#diversity">一、横轴怎么扩才不“虚胖”？</a></th><td>Lin 等（2024）、GO-1（2025）、千寻 Spirit v1.8（2026.12）</td><td>重复采集 vs. 场景多样性；数据质检与梯度配比改斜率</td><td>单场景重复 ~50 条趋平；Spirit v1.8 斜率 0.0278 → 0.0347（+25%），500h 胜前代 5,000h</td></tr>
+<tr><th scope="row"><a href="#gen0">二、预训练扩量真机涨多少？</a></th><td>GEN-0（27 万 h）、智元 GE-Act 2.0（300→3 万 h）</td><td>固定微调预算（5.6h）vs. 零微调 100× 跨本体联合缩放</td><td>GEN-0 真机盲测 6% → 57%（1B 会僵化）；GE-Act 2.0 涨 17.7–27.0 点，但高难项仍 0/10</td></tr>
+<tr><th scope="row"><a href="#human">三、纯人手动作的缩放与对齐？</a></th><td>NVIDIA EgoScale（1k→20k 小时人手）</td><td>严格五档放大第一视角人手动作；中期人机对齐消融</td><td>人手验证损失对数线性下降（R² = 0.9983），真机分步得分 0.30 → 0.71（非整回合完成率）</td></tr>
+<tr><th scope="row"><a href="#homes">四、离线幂律能外推到陌生家吗？</a></th><td>Figure Index（4 档嵌套 + 30 户陌生住宅）</td><td>小规模预测大规模损失；30 户未见住宅全有/全无盲测</td><td>Index 预训练把整项成功率从 9% 拉到 56%，但跨中间规模的真机整项外推尚缺实测</td></tr>
 </tbody></table></div>
 </section></article>
-<article id="diversity"><h2>一、数据构成消融：重复采集同一任务，还是增加物体与场景覆盖？</h2><section class="reportPart"><p>Lin 等人在 2024 年公开的实验中，将倒水、摆放鼠标这两项操作拆成三个可以独立改变的采集量：物体实例数、环境数，以及每一组物体和环境下的示范数。一只新杯子会改变抓取和倾倒条件，一张新桌面会改变背景；继续在原桌面用原杯子重复操作，主要增加同一条件下的轨迹变化。</p>
-<p>图 7 中，固定 8、16、32 组环境与物体时，归一化任务得分分别在约 400、800、1,600 条示范附近趋平。在各自测过的范围内，每组约 50 条之后，继续重复采集的边际收益已经很小。换一批物体或环境，曲线仍可能上升。论文共收集四万余条示范、进行了超过一万五千次真机执行，这两个数覆盖整项研究。</p>
-<figure><a href="assets/scaling/lin7.svg"><img src="assets/scaling/lin7.svg" loading="lazy" alt="Lin 等，图 7。比较右侧各条曲线变平的位置。纵轴按任务步骤给分；表 1 另报四项任务在八个陌生环境中的完整成功率。"></a><figcaption>Lin 等，图 7。比较右侧各条曲线变平的位置。纵轴按任务步骤给分；表 1 另报四项任务在八个陌生环境中的完整成功率。　<a href="https://arxiv.org/html/2410.18647v1#S4.F7">作者原图与图注</a></figcaption></figure>
-<p>离线指标也会受测试条件影响。附录图 17 中，只换测试物体时，动作均方误差与真机得分的相关性较弱；同时更换环境和物体时，两者的相关性明显增强。同一研究已经给出了两种不同的误差—表现关系。</p>
-<p class="reportRefs"><a href="https://arxiv.org/html/2410.18647v1#S4.F5">图 5 · 覆盖范围的幂律拟合</a> · <a href="https://arxiv.org/html/2410.18647v1#A5.F17">图 17 · 误差与真机评分</a></p>
-<h3>等量数据，覆盖不同任务</h3>
-<p>2025 年 7 月的 GO-1 实验从同一语料取两个等量子集。一组集中在与下游相关的 10% 任务，另一组从每项任务抽 10% 回合。用四项真机操作测试，后者的平均归一化得分高约 0.10。每项任务都测原场景、换物体和环境、加入视觉干扰三种条件，每种试十次。按操作步骤给 0、0.5 或 1 分，因此这里的差值包含部分完成。</p>
-<figure><a href="assets/scaling/go1.webp"><img src="assets/scaling/go1.webp" loading="lazy" alt="GO-1 图 4。四项任务为擦桌、叠短裤、倒水和做三明治。比较 10% Task 与 10% Episode 可以单独观察采样方式。"></a><figcaption>GO-1 图 4。四项任务为擦桌、叠短裤、倒水和做三明治。比较 10% Task 与 10% Episode 可以单独观察采样方式。　<a href="https://arxiv.org/html/2507.06219v1#S3.F4">作者原图与图注</a></figcaption></figure>
-<p class="reportRefs"><a href="https://arxiv.org/html/2507.06219v1#S3.F5">GO-1 图 5 · 保留任务多样性后的数据规模实验</a></p></section></article>
-<article id="gen0"><h2>二、算力与预训练规模：GEN-0 的误差曲线与真机盲测</h2><section class="reportPart"><p>GEN-0 的公开语料超过 27 万小时真实操作。团队在图 1 把 7B 配置的预训练算力记为 1，在完全留出的一项长程操作上测下一动作误差。1B 配置较早进入平台，6B 与 7B 在相应区间仍有改善。作者将其称为模型容量的阈值。该实验只覆盖所测模型和训练配方，阈值能否移到其他架构上须另测。</p>
-<h3>十六组任务上的离线结果</h3>
-<p>图 2 从不同预训练数据子集得到的检查点出发，在十六组语言条件任务上做联合微调。上图画验证损失，下方每格画一组任务的动作预测误差，包含搭积木和快餐装袋。图 4 进一步以预训练动作轨迹数为横轴，拟合微调后趋于稳定的下一动作误差。横轴在这里已从图 1 的算力换成轨迹数。</p>
-<figure><a href="assets/scaling/gen2.webp"><img src="assets/scaling/gen2.webp" loading="lazy" alt="GEN-0 图 2。颜色区分预训练数据预算。十六个小图各自追踪后训练期间的动作预测误差。"></a><figcaption>GEN-0 图 2。颜色区分预训练数据预算。十六个小图各自追踪后训练期间的动作预测误差。　<a href="https://generalistai.com/blog/gen-0">作者原图与图注</a></figcaption></figure>
-<details><summary>查看图 4 的幂律拟合</summary><figure><a href="assets/scaling/gen4.webp"><img src="assets/scaling/gen4.webp" loading="lazy" alt="GEN-0 图 4。拟合目标为下游动作预测误差；将此曲线外推为真机成功率，还缺少两个指标之间经验证的映射。"></a><figcaption>GEN-0 图 4。拟合目标为下游动作预测误差；将此曲线外推为真机成功率，还缺少两个指标之间经验证的映射。　<a href="https://generalistai.com/blog/gen-0">作者原图与图注</a></figcaption></figure></details>
-<h3>固定下游示范预算后，机器人多完成了多少？</h3>
-<p>开篇图 3 左侧把目标任务示范固定为 5.6 小时。在 17%、33%、50%、67%、83%、100% 六档预训练数据上，真机平均成功率依次为 6%、18%、15%、28%、45%、57%。整体随数据增加而上升，相邻两档也出现了回落。误差线为标准误；首发图注未列各柱逐任务的尝试次数。</p>
-<p>图右侧的 79% 另用了全部 550 多小时目标任务数据。若关心扩大预训练的收益，应沿左组横向读；若关心全量预训练之后继续补任务示范的收益，则比较 57% 与 79%。报告所说的最高 99% 出现在个别任务，图中的 79% 是平均数。</p>
-<figure><video controls playsinline preload="none" aria-label="GEN-0 装相机套件，俯视原片。脱袋、入盒、合盖和插入盒舌发生在同一回合；平均完成率见图 3。"><source src="https://generalistai.com/assets/pages/blog/gen-0/assets/camera_pack_top.mp4" type="video/mp4"></video><figcaption>GEN-0 装相机套件，俯视原片。脱袋、入盒、合盖和插入盒舌发生在同一回合；平均完成率见图 3。　<a href="https://generalistai.com/blog/gen-0">作者发布页</a></figcaption></figure>
-<p>数据来源也改变下游表现。表 1 比较八种预训练配置，分别考察灵巧任务、行业流程和泛化任务。操作方式更自由的数据可能容纳多种合理动作，对单条示范的均方误差和对动作分布的评估会给出不同排序。采购记录即使都有一千小时，仍须说明采了哪些行为、用什么指标验收。</p>
-<p class="reportRefs"><a href="https://generalistai.com/blog/gen-0">Generalist 首发报告 · 图 1–4、表 1</a> · <a href="companies/gen.html#research-3">Generalist 企业时间线</a></p></section></article>
-<article id="ge-act"><h2>三、跨本体数据缩放：智元 GE-Act 2.0 的四档联合训练对照</h2><section class="reportPart"><p>智元 GE-Act 2.0 把联合训练数据分为四档。每次取对应训练运行的最后一个检查点，不为某项测试另选权重。统一在 100 项操作上评估，覆盖 20 组技能，并留出场景、物体配置或光照等测试条件。每项任务、每种本体、每个数据规模试十次，因此表中每个平均值对应 1,000 次真机执行。</p>
-<div class="reportTable" role="region" tabindex="0" aria-label="GE-Act 2.0 · 100 项任务平均成功率"><table><caption>GE-Act 2.0 · 100 项任务平均成功率</caption><thead><tr><th scope="col">测试本体</th><th scope="col">300 小时</th><th scope="col">1,200 小时</th><th scope="col">5,000 小时</th><th scope="col">30,000 小时</th></tr></thead><tbody><tr><th scope="row">G1-OP</th><td>17.1%</td><td>22.6%</td><td>27.3%</td><td>44.1%</td></tr><tr><th scope="row">G2-90D</th><td>13.4%</td><td>21.0%</td><td>23.5%</td><td>31.1%</td></tr></tbody></table></div>
-<figure><a href="assets/research-media/agibot/ge2-fig.webp"><img src="assets/research-media/agibot/ge2-fig.webp" loading="lazy" alt="GE-Act 2.0 图 8。上方方格保留 G1-OP 的逐任务结果，下方按技能分组；每个任务只有十次试验，单项成功率以十个百分点为一档。"></a><figcaption>GE-Act 2.0 图 8。上方方格保留 G1-OP 的逐任务结果，下方按技能分组；每个任务只有十次试验，单项成功率以十个百分点为一档。　<a href="https://arxiv.org/html/2609.05588v1#S5.F8">作者原图与图注</a></figcaption></figure>
-<p>G1-OP 占联合训练数据的一半以上，G2-90D 少于 2%，两者都在训练语料中出现。数据扩为一百倍，平均成功率分别提高 27.0 和 17.7 个百分点。分项并不齐步上升：用勺子搅水在 G1-OP 四档均为 0/10。GEN-0 的图 3 是固定任务微调预算后的评估，智元这里直接评联合训练权重。两组实验都观察到了真机收益，各自的曲线斜率依赖本体、任务和适配协议。</p>
-<p class="reportRefs"><a href="https://arxiv.org/html/2609.05588v1#A3.T8">表 8 · 逐任务与试验协议</a> · <a href="companies/agi.html#ge-act-2">智元企业时间线</a></p></section></article>
-<article id="human"><h2>四、非本体数据规模化：人类第一视角动作与手持采集</h2><section class="reportPart"><p>人类视频的一小时可以只含像素，也可以同时记录腕部位姿和手指动作。NVIDIA 的 EgoScale 属于后者。团队收集了 20,854 小时带动作的人类第一视角数据，按 1,000、2,000、4,000、10,000 和约 20,000 小时分别预训练。图 5 的规模实验跳过人机对齐的中期训练，将各个检查点直接用于下游后训练。</p>
-<figure><a href="assets/scaling/ego5.svg"><img src="assets/scaling/ego5.svg" loading="lazy" alt="EgoScale 图 5。左、中两图测人手动作验证损失；右图测后训练后的真机任务完成得分。在所测范围内，平均得分由 0.30 升至 0.71。"></a><figcaption>EgoScale 图 5。左、中两图测人手动作验证损失；右图测后训练后的真机任务完成得分。在所测范围内，平均得分由 0.30 升至 0.71。　<a href="https://arxiv.org/html/2602.16710v1#S3.F5">作者原图与图注</a></figcaption></figure>
-<p>图 5 中间的对数线性拟合报告 R² = 0.9983，拟合对象是验证损失。右图允许分步计分，例如完成抓取但未完成最终放置仍可得分。作者使用两个训练随机种子，真机试验设置见附录的各任务协议。不能把右图的 0.71 读成 71% 的回合独立完成。</p>
-<p>图 6 换了实验。作者加入人机对齐的中期训练，后训练时每项新任务只给一条机器人示范，同时每种物体还配 100 条对齐的人类轨迹。“一条”描述省下来的目标机器人示范，这 100 条仍是该设置使用的监督。</p>
-<figure><a href="assets/scaling/ego6.webp"><img src="assets/scaling/ego6.webp" loading="lazy" alt="EgoScale 图 6。比较对齐训练与目标任务适配条件。图 5 的五档小时数和图 6 的单示范属于不同实验。"></a><figcaption>EgoScale 图 6。比较对齐训练与目标任务适配条件。图 5 的五档小时数和图 6 的单示范属于不同实验。　<a href="https://arxiv.org/html/2602.16710v1#S3.F6">作者原图与图注</a></figcaption></figure>
-<figure><video controls playsinline preload="none" aria-label="EgoScale 真机卷衣，作者发布的 8 倍速画面。灵巧手需要依次拾起、卷动和放下衣物。"><source src="https://research.nvidia.com/labs/gear/egoscale/videos/shirt_8x.mp4" type="video/mp4"></video><figcaption>EgoScale 真机卷衣，作者发布的 8 倍速画面。灵巧手需要依次拾起、卷动和放下衣物。　<a href="https://research.nvidia.com/labs/gear/egoscale/">作者发布页</a></figcaption></figure>
-<h3>跨装置规模配比：海量手持与同构手套能否替代目标机采数？</h3>
-<p>在从大规模手持采集向目标机迁移时，规模收益高度依赖“无本体预训练 + 少量目标机后训练”的配比（关于手持夹爪硬件原理与腾讯 Hy-UMI 对照详见<a href="discussion-data.html#portable">数据采集专题</a>与<a href="discussion-arms.html#industry-umi">跨机械臂专题</a>）。小米 Robotics-1 在 1,700 多个场景累积逾 10 万小时 UMI 示范后，仍在后训练混入超过 7,200 小时自采真机数据；在手机装盒、打印机补纸等四项新任务上，平均每项仅用不到 10 小时目标机示范即取得 75% 平均成功率（同微调预算下的 π₀.₅ 为 40%，该 35 个百分点反映整套数据与底座差异）。</p>
-<p>Sunday 则通过硬件同构（Skill Capture Glove 与 Memo 机械手保持一致的接触几何与传感器布局）省去目标机器人遥操作轨迹，以“Zero Robot Data”在跨家庭场景训练 ACT-1。但现有公开材料均未在固定总采数成本下交换手套、UMI 与真机轨迹的比例，尚无法给出三者之间的等效换算系数。</p>
-<p class="reportRefs"><a href="https://robotics.xiaomi.com/xiaomi-robotics-1.html">小米 · 数据与目标任务实验</a> · <a href="https://www.sunday.ai/blog/no-robot-data">Sunday · 手套与数据转换</a> · <a href="companies/nv.html#egoscale">NVIDIA 企业时间线</a></p></section></article>
-<article id="homes"><h2>五、外推边界与结论：从离线预测损失到陌生住宅整项成功率</h2><section class="reportPart"><p>在陌生住宅整理客厅，清走四件玩具而留下第五件，这一轮按失败计。Figure 在湾区 30 户未见住宅评估整理玩具、叠毛巾和铺床，屋内使用住户自己的物品。三项任务分别在其他地点采集任务数据并适配，每项使用固定检查点。住宅与物品是新条件，家务类型此前已经学过。</p>
-<figure><a href="assets/research-media/hardware/fig-2-0.webp"><img src="assets/research-media/hardware/fig-2-0.webp" loading="lazy" alt="Figure 图 1。固定架构、下游任务数据和评测协议，从头训练的策略平均整项成功率为 9%，Index 预训练后为 56%。"></a><figcaption>Figure 图 1。固定架构、下游任务数据和评测协议，从头训练的策略平均整项成功率为 9%，Index 预训练后为 56%。　<a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization">作者原图与图注</a></figcaption></figure>
-<p>公司还以四个嵌套的 Index 子集做了另一组实验：预训练数据量跨越八倍，固定模型大小、下游训练数据和留出集，用较小运行预测最大运行的动作预测损失。这提供了一次可核查的跨规模预测。住宅实验则只比较两种初始化；30 是住宅数，图 1 未逐柱列出每项任务的试验分母。这两项实验合起来仍不足以推算下一次数据翻倍后会有多少户能独立做完。</p>
-<figure><video controls playsinline preload="none" aria-label="Figure 公布的现场复位片段。物体的位置和朝向随回合改变，两种策略遵循相同的复位协议。"><source src="https://videos.ctfassets.net/qx5k8y1u9drj/2QJpTc21jVGwJDgR7izDlQ/68a7d5871785f87a8edb28fc8cd83ad6/Chaotic_Reset_x3_91726B.mp4" type="video/mp4"></video><figcaption>Figure 公布的现场复位片段。物体的位置和朝向随回合改变，两种策略遵循相同的复位协议。　<a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization">作者发布页</a></figcaption></figure>
-<p class="reportRefs"><a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization">Figure · 住宅盲评及 Index 数据规模实验</a> · <a href="companies/fig.html#research-3">Figure 企业时间线</a></p>
-<h3>各实验可以支持的结论</h3>
-<div class="reportTable" role="region" tabindex="0" aria-label="截至 2026 年 11 月的实验对照"><table><caption>截至 2026 年 11 月的实验对照</caption><thead><tr><th scope="col">问题</th><th scope="col">直接证据</th><th scope="col">仍需测量</th></tr></thead><tbody><tr><th scope="row">多采哪些变化？</th><td><a href="https://arxiv.org/html/2410.18647v1#S4.F7">Lin 等</a>固定组合后重复收益趋平；<a href="https://arxiv.org/html/2507.06219v1#S3.F4">GO-1</a>等量采样下，跨任务覆盖提高步骤得分。</td><td>改变技能、对象或示范质量之后，收益平台的位置。</td></tr><tr><th scope="row">扩大训练是否改善真机操作？</th><td><a href="https://generalistai.com/blog/gen-0">GEN-0</a>的固定微调预算对照与<a href="https://arxiv.org/html/2609.05588v1#A3.T8">GE-Act 2.0</a>的四档数据都显示平均完成率上升。</td><td>在统一的任务、本体和训练算力下比较单位数据的收益。</td></tr><tr><th scope="row">人类数据能省下什么？</th><td><a href="https://arxiv.org/html/2602.16710v1#S3.F5">EgoScale</a>的五档人手数据提高了真机步骤得分；小米的少量目标任务适配有独立预算。</td><td>在同一目标机器人上固定总成本，交换人类、手持和真机数据的比例。</td></tr><tr><th scope="row">能否从小规模预测部署效果？</th><td><a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization">Figure</a>检验了预训练损失外推，也在新住宅测了整项成功率。</td><td>对多个中间数据规模做同协议住宅盲评，并在训练前给出成功率预测。</td></tr></tbody></table></div></section></article>
+
+<!-- ==================== CHAPTER 1 ==================== -->
+<article id="diversity"><h2>一、横轴怎么扩才有效？多样性天花板与拉陡 Scaling 斜率</h2><section class="reportPart">
+<p class="pillarLead"><strong>第一问：</strong>在把数据堆到十万小时之前，必须先回答“什么样的增量才算有效规模”。早期受控消融（Lin 等、GO-1）证明重复采集很快见顶，而 2026 年底的千寻智能 <strong>Spirit v1.8</strong> 进一步证明：通过数据工程直接改写 Scaling 曲线斜率本身，可以用十分之一的数据击败上一代。</p>
+
+<h3>1.1 重复采集的天花板：环境／物体覆盖 vs. 重复轨迹（Lin 等 2024 · GO-1 2025）</h3>
+<p>Lin 等（2024，共 4 万余条示范、1.5 万+ 次真机执行）将倒水、摆鼠标拆成物体数、环境数与单组重复数三个独立变量：图 7 显示，固定 8 / 16 / 32 组环境与物体时，归一化得分分别在约 400 / 800 / 1,600 条处趋平——即<strong>每组重复约 50 条后边际收益接近归零</strong>，唯有更换新物体或新环境曲线才继续抬升。同时，仅换物体时离线 MSE 与真机得分相关性弱，同时换环境与物体时相关性才明显增强。</p>
+<figure><a href="assets/scaling/lin7.svg"><img src="assets/scaling/lin7.svg" loading="lazy" alt="Lin 等，图 7。比较右侧各条曲线变平的位置。纵轴按任务步骤给分；表 1 另报四项任务在八个陌生环境中的完整成功率。"></a><figcaption>Lin 等，图 7：固定物体与环境组合后，单组约 50 条即触及收益平台。　<a href="https://arxiv.org/html/2410.18647v1#S4.F7">作者原图与图注</a></figcaption></figure>
+<p>2025 年 7 月的 <strong>GO-1</strong> 进一步在等量预算下验证：从全部任务各抽 10% 回合，比把同量数据集中在下游相关 10% 任务上，四项真机任务的平均分步得分高出约 <strong>0.10</strong>（含原场景、换物体/环境与视觉干扰三种条件）。</p>
+<figure><a href="assets/scaling/go1.webp"><img src="assets/scaling/go1.webp" loading="lazy" alt="GO-1 图 4。四项任务为擦桌、叠短裤、倒水和做三明治。比较 10% Task 与 10% Episode 可以单独观察采样方式。"></a><figcaption>GO-1 图 4：等量数据下，跨任务分散采样（10% Episode）稳定优于单任务集中采集（10% Task）。　<a href="https://arxiv.org/html/2507.06219v1#S3.F4">作者原图与图注</a></figcaption></figure>
+
+<h3 id="spirit-v18">1.2 直接拉陡 Scaling 斜率：千寻智能 Spirit v1.8（2026 年 12 月开源）</h3>
+<p>知道“要扩多样性”之后，2026 年 12 月 2 日全球开源的 5B VLA 模型 <strong>Spirit v1.8</strong>（Qwen3-VL-4B + MoT 流匹配，报告题为 <em>“Improve the Curve Before Scaling the Data”</em>）直击行业“数据虚胖”——用四步串联数据工程直接拉陡 Scaling 斜率：</p>
+<div class="reportTable" role="region" tabindex="0" aria-label="Spirit v1.8 四步数据工程管线"><table><thead><tr><th scope="col">环节</th><th scope="col">具体做法</th><th scope="col">量化指标</th></tr></thead><tbody>
+<tr><th scope="row">1. 高精度无本体采数</th><td>自研 uDAS 穿戴采集，覆盖 12+ 场景大类、50+ 技能</td><td>定位误差 <strong>1 mm</strong>；Moz1 回放误差 <strong>&lt;2 mm</strong>；10 万+ 示范、14,431 动作标签</td></tr>
+<tr><th scope="row">2. 跨本体四维对齐</th><td>统一对齐坐标系、臂构型、本体状态与视觉观测</td><td>使开源占比 <strong>&lt;1%</strong> 的 Franka 也能吃到跨域预训练正迁移</td></tr>
+<tr><th scope="row">3. 自动化双层质检</th><td>运动学规则过滤 + VLM 语义质检清洗低质轨迹</td><td>保留数据的人工复核通过率达到 <strong>95%</strong></td></tr>
+<tr><th scope="row">4. 梯度方向动态配比</th><td>用代理模型比较不同数据源梯度方向，动态调节训练权重</td><td>平衡多模态推理、uDAS 与遥操数据，避免单一来源主导</td></tr>
+</tbody></table></div>
+<p><strong>斜率跃迁与真机验证：</strong>幂律指数绝对值由 v1.5 的 <strong>0.0278</strong> 提至 <strong>0.0347（+25%）</strong>，直至 <strong>10 万小时</strong>仍未饱和——同等误差降幅所需扩增倍数由约 <strong>18× 降至 10×</strong>，<strong>500 小时 v1.8</strong> 预测误差已低于 <strong>5,000 小时 v1.5</strong>（外推 v1.5 需约 220 万小时才能追平 v1.8 在 5,000h 的误差）。真机端同步给出三组结果：</p>
+<figure><a href="https://www.spirit-ai.com/assets/research/spirit-v18/01-scaling.webp"><img src="https://www.spirit-ai.com/assets/research/spirit-v18/01-scaling.webp" loading="lazy" alt="Spirit v1.8 官方图 1：Spirit v1.5（0.0278）与 Spirit v1.8（0.0347）直至 10 万小时的预训练 Scaling 曲线。"></a><figcaption>Spirit v1.8 图 1：横轴覆盖至 10 万小时，Spirit v1.8（蓝线）以更陡斜率持续下降，500h 误差已低于 v1.5（灰线）的 5,000h。　<a href="https://www.spirit-ai.com/research/spirit-v1-8">官方研究报告</a></figcaption></figure>
+<div class="reportTable" role="region" tabindex="0" aria-label="Spirit v1.8 三组真机实测结果"><table><thead><tr><th scope="col">评测维度</th><th scope="col">评测口径</th><th scope="col">Spirit v1.8</th><th scope="col">同期基线对照</th></tr></thead><tbody>
+<tr><th scope="row">真实家庭 · 零样本</th><td>6 类家庭、66 未见场景、194 指令 × 5 轮（<strong>970 次/模型</strong>）</td><td><strong>40.4%</strong></td><td>小米 Robotics-1 16.0% · π₀.₅ 12.0%</td></tr>
+<tr><th scope="row">真实家庭 · 少样本</th><td>每类仅给 20 条示范（31 场景、94 项测试）</td><td><strong>62.2%</strong></td><td>小米 Robotics-1 39.2% · π₀.₅ 27.5%</td></tr>
+<tr><th scope="row">跨本体 · Franka</th><td>预训练 Franka 占比 <strong>&lt;1%</strong>，测 24 项任务（17 ID + 7 OOD）</td><td><strong>66.2%</strong>（OOD 52.9%）</td><td>领先次优基线 +15.2 个百分点</td></tr>
+</tbody></table></div>
+<figure><a href="https://www.spirit-ai.com/assets/research/spirit-v18/03-zero-shot.webp"><img src="https://www.spirit-ai.com/assets/research/spirit-v18/03-zero-shot.webp" loading="lazy" alt="Spirit v1.8 图 3：66 个未见家庭场景 970 次零样本盲测成功率对比（40.4% vs 小米 16.0% vs π0.5 12.0%）。"></a><figcaption>Spirit v1.8 图 3：970 次/模型真实家庭零样本盲测对照（注：在千寻自建 Moz1 家庭基准完成，第三方开源复测尚待积累）。　<a href="https://www.spirit-ai.com/research/spirit-v1-8">原图与评测细节</a></figcaption></figure>
+<details><summary>展开查看 · uDAS 语料全景图（图 6）与笔记本毫米级插电实拍</summary>
+<figure><a href="https://www.spirit-ai.com/assets/research/spirit-v18/06-uDAS.webp"><img src="https://www.spirit-ai.com/assets/research/spirit-v18/06-uDAS.webp" loading="lazy" alt="Spirit v1.8 图 6：uDAS 数据集概览，覆盖 12+ 场景大类、10 万+ 示范、9,158 子任务与 14,431 个动作标签。"></a><figcaption>Spirit v1.8 图 6：uDAS 无本体语料覆盖与 14,431 个动作标签分布。　<a href="https://www.spirit-ai.com/research/spirit-v1-8">原图出处</a></figcaption></figure>
+<figure><video controls playsinline preload="metadata" poster="https://www.spirit-ai.com/assets/research/spirit-v18/laptop-charging.jpg" src="https://www.spirit-ai.com/assets/research/spirit-v18/laptop-charging.mp4" aria-label="Spirit v1.8 在真实家庭环境中给笔记本电脑插充电线的毫米级精密操作实录。"></video><figcaption>Spirit v1.8 真实家庭实录：笔记本充电线毫米级插拔。　<a href="https://www.spirit-ai.com/research/spirit-v1-8">研究报告</a></figcaption></figure>
+</details>
+<p class="reportRefs"><a href="https://www.spirit-ai.com/research/spirit-v1-8">Spirit v1.8 官方报告</a> · <a href="https://github.com/Spirit-AI-Tech/spirit-v1.8">GitHub 开源权重</a> · <a href="companies/spirit.html#research-3">千寻智能企业专题 ↗</a></p>
+</section></article>
+
+<!-- ==================== CHAPTER 2 ==================== -->
+<article id="gen0"><h2>二、离线损失下降，能传到真机闭环成功率吗？（GEN-0 与 GE-Act 2.0）</h2><section class="reportPart">
+<p class="pillarLead"><strong>第二问：</strong>验证集动作预测误差下降后，真机到底能多完成多少任务？<strong>GEN-0</strong>（固定 5.6 小时微调预算）与 <strong>智元 GE-Act 2.0</strong>（零单任务微调、直接扩 100× 联合训练）分别在“微调适配”和“联合直出”两种口径下给出了迄今最硬的真机缩放曲线。</p>
+
+<h3>2.1 固定下游预算盲测与“小模型僵化”：Generalist GEN-0（27 万+ 小时）</h3>
+<p>GEN-0 在超过 27 万小时真实操作语料上给出三组互为印证的曲线：第一，<strong>模型容量阈值（图 1）</strong>——1B 小模型在大算力下较早遇到“僵化”平台期，而 6B/7B 持续改善；第二，<strong>多任务离线误差下降（图 2）</strong>——在 16 组语言条件任务（含搭积木、快餐装袋等）上联合微调，预训练数据占比越高，各组后训练动作预测误差越低；第三，<strong>预训练规模直达真机（图 3）</strong>——固定下游示范为 <strong>5.6 小时</strong>，预训练占比从 17% 提到 100% 时，真机平均成功率依次为 <strong>6%、18%、15%、28%、45%、57%</strong>（使用 550+ 小时全量任务数据达 <strong>79%</strong>，个别任务达 99%）。</p>
+<div class="paired">
+<figure><a href="assets/research/generalist-ossification.webp"><img src="assets/research/generalist-ossification.webp" loading="lazy" alt="GEN-0 图 1。横轴是归一化预训练算力，纵轴是留出任务上的下一动作预测误差，越低越好。"></a><figcaption>GEN-0 图 1：1B 小模型较早遇平台，6B/7B 随算力持续改善。　<a href="https://generalistai.com/blog/gen-0">作者原图与图注</a></figcaption></figure>
+<figure><a href="assets/research/generalist-real_robot_success_rate_scaling.webp"><img src="assets/research/generalist-real_robot_success_rate_scaling.webp" loading="lazy" alt="GEN-0 图 3。横轴是预训练数据占比，纵轴是真机平均任务成功率。左组固定任务数据，最右一柱另用了全量任务数据。"></a><figcaption>GEN-0 图 3：固定 5.6 小时下游预算，真机平均成功率由 6% 升至 57%（满配 79%）。　<a href="https://generalistai.com/blog/gen-0">作者原图与图注</a></figcaption></figure>
+</div>
+<figure><a href="assets/scaling/gen2.webp"><img src="assets/scaling/gen2.webp" loading="lazy" alt="GEN-0 图 2。颜色区分预训练数据预算。十六个小图各自追踪后训练期间的动作预测误差。"></a><figcaption>GEN-0 图 2：十六组语言条件任务在六档预训练预算下的动作预测误差下降曲线。　<a href="https://generalistai.com/blog/gen-0">作者原图与图注</a></figcaption></figure>
+<details><summary>展开查看 · GEN-0 图 4 幂律拟合与真机装盒原速实录</summary>
+<figure><a href="assets/scaling/gen4.webp"><img src="assets/scaling/gen4.webp" loading="lazy" alt="GEN-0 图 4。拟合目标为下游动作预测误差；将此曲线外推为真机成功率，还缺少两个指标之间经验证的映射。"></a><figcaption>GEN-0 图 4：以预训练轨迹数为横轴的幂律拟合（注意拟合目标仍为离线误差）。　<a href="https://generalistai.com/blog/gen-0">作者原图与图注</a></figcaption></figure>
+<figure><video controls playsinline preload="none" aria-label="GEN-0 装相机套件，俯视原片。脱袋、入盒、合盖和插入盒舌发生在同一回合；平均完成率见图 3。"><source src="https://generalistai.com/assets/pages/blog/gen-0/assets/camera_pack_top.mp4" type="video/mp4"></video><figcaption>GEN-0 装相机套件俯视原片。　<a href="https://generalistai.com/blog/gen-0">作者发布页</a></figcaption></figure>
+</details>
+<p class="reportRefs"><a href="https://generalistai.com/blog/gen-0">Generalist GEN-0 报告</a> · <a href="companies/gen.html#research-3">Generalist 企业专题 ↗</a></p>
+
+<h3 id="ge-act">2.2 零单任务微调的 100× 跨本体联合缩放：智元 GE-Act 2.0（300 → 30,000 小时）</h3>
+<p>与 GEN-0 测固定微调不同，智元 <strong>GE-Act 2.0</strong> 直接评测联合训练的最后一个检查点：把联合数据分为四档（扩增 100 倍），统一在 100 项操作、每项 10 次（每档 1,000 次真机执行）上测试两款本体。G1-OP（占语料超半）与 G2-90D（占语料 &lt;2%）平均成功率分别涨了 <strong>+27.0</strong> 与 <strong>+17.7 个百分点</strong>；但分项并非齐步上升——高难度任务如“用勺子搅水”在四档均为 <strong>0/10</strong>，说明单纯扩量无法自动补齐缺乏物理机理覆盖的难项。</p>
+<div class="reportTable" role="region" tabindex="0" aria-label="GE-Act 2.0 · 100 项任务平均成功率"><table><caption>GE-Act 2.0 · 100 项任务平均成功率（每格 = 1,000 次真机执行）</caption><thead><tr><th scope="col">测试本体</th><th scope="col">300 小时</th><th scope="col">1,200 小时</th><th scope="col">5,000 小时</th><th scope="col">30,000 小时</th></tr></thead><tbody><tr><th scope="row">G1-OP</th><td>17.1%</td><td>22.6%</td><td>27.3%</td><td>44.1%</td></tr><tr><th scope="row">G2-90D</th><td>13.4%</td><td>21.0%</td><td>23.5%</td><td>31.1%</td></tr></tbody></table></div>
+<figure><a href="assets/research-media/agibot/ge2-fig.webp"><img src="assets/research-media/agibot/ge2-fig.webp" loading="lazy" alt="GE-Act 2.0 图 8。上方方格保留 G1-OP 的逐任务结果，下方按技能分组；每个任务只有十次试验，单项成功率以十个百分点为一档。"></a><figcaption>GE-Act 2.0 图 8：G1-OP 100 项任务逐项表现，清晰暴露“均值上涨但部分难项持续 0/10”的分化。　<a href="https://arxiv.org/html/2609.05588v1#S5.F8">作者原图与图注</a></figcaption></figure>
+<p class="reportRefs"><a href="https://arxiv.org/html/2609.05588v1#A3.T8">表 8 · 逐任务与试验协议</a> · <a href="companies/agi.html#ge-act-2">智元企业专题 ↗</a></p>
+</section></article>
+
+<!-- ==================== CHAPTER 3 ==================== -->
+<article id="human"><h2>三、纯人手动作的受控缩放与人机对齐配比：NVIDIA EgoScale</h2><section class="reportPart">
+<p class="pillarLead"><strong>第三问：</strong>GEN、千寻 uDAS、小米 UMI 与 Sunday 都已在用穿戴／手持人类数据（具体硬件接口对比见<a href="discussion-arms.html#rdt2">跨机械臂专题</a>与<a href="discussion-data.html#portable">数据采集专题</a>）。在 Scaling 视角下，真正需要单独核查的受控问题是：<strong>把“纯第一视角人手动作”单独按档放大 20 倍，离线损失与真机收益呈什么函数关系？加入人机对齐后，还能省下多少真机示范？</strong></p>
+
+<p>NVIDIA 的 <strong>EgoScale</strong> 提供了目前最清晰的受控五档实验：采集 <strong>20,854 小时</strong>带腕部位姿与手指动作的人类第一视角数据，按 <strong>1k / 2k / 4k / 10k / ~20k 小时</strong>分别预训练。图 5 跳过中期对齐直接做下游后训练，离线人手动作验证损失呈现极干净的对数线性下降（<strong>R² = 0.9983</strong>），真机平均分步得分由 <strong>0.30 升至 0.71</strong>（需警惕：此为允许部分完成的分步计分，不能直接等同于 71% 整回合独立完成率）。</p>
+<figure><a href="assets/scaling/ego5.svg"><img src="assets/scaling/ego5.svg" loading="lazy" alt="EgoScale 图 5。左、中两图测人手动作验证损失；右图测后训练后的真机任务完成得分。在所测范围内，平均得分由 0.30 升至 0.71。"></a><figcaption>EgoScale 图 5：纯人手动作五档受控缩放（中图验证损失 R² = 0.9983，右图真机分步得分 0.30 → 0.71）。　<a href="https://arxiv.org/html/2602.16710v1#S3.F5">作者原图与图注</a></figcaption></figure>
+<p>图 6 进一步检验了<strong>人机对齐中期训练</strong>的杠杆效应：加入中期对齐后，后训练每项新任务仅需 <strong>1 条目标机器人示范</strong>，但同时仍配了每种物体 <strong>100 条对齐人手轨迹</strong>——这清楚标出了“省掉的是昂贵的机器人遥操，而不是全部任务监督”。</p>
+<details><summary>展开查看 · EgoScale 图 6 对齐消融与真机卷衣演示</summary>
+<figure><a href="assets/scaling/ego6.webp"><img src="assets/scaling/ego6.webp" loading="lazy" alt="EgoScale 图 6。比较对齐训练与目标任务适配条件。图 5 的五档小时数和图 6 的单示范属于不同实验。"></a><figcaption>EgoScale 图 6：中期人机对齐 + 1 条机器人示范配 100 条人手轨迹。　<a href="https://arxiv.org/html/2602.16710v1#S3.F6">作者原图与图注</a></figcaption></figure>
+<figure><video controls playsinline preload="none" aria-label="EgoScale 真机卷衣，作者发布的 8 倍速画面。灵巧手需要依次拾起、卷动和放下衣物。"><source src="https://research.nvidia.com/labs/gear/egoscale/videos/shirt_8x.mp4" type="video/mp4"></video><figcaption>EgoScale 真机卷衣（8× 加速）。　<a href="https://research.nvidia.com/labs/gear/egoscale/">作者发布页</a></figcaption></figure>
+</details>
+<p class="reportRefs"><a href="https://arxiv.org/html/2602.16710v1">EgoScale 论文</a> · <a href="companies/nv.html#egoscale">NVIDIA 企业专题 ↗</a> · <a href="discussion-arms.html#rdt2">手持/穿戴接口对照（跨机械臂专题）</a></p>
+</section></article>
+
+<!-- ==================== CHAPTER 4 ==================== -->
+<article id="homes"><h2>四、终极检验：离线幂律能否外推到陌生住宅整项验收？（Figure Index 与全专题结论）</h2><section class="reportPart">
+<p class="pillarLead"><strong>第四问：</strong>离线验证损失画得再直，也不等于真机能在陌生家里独立干完活。Figure 在湾区 <strong>30 户完全未见住宅</strong>进行的严格“全有/全无”盲测（留下一件玩具即算失败），正面检验了预训练规模收益在真实开放环境中的硬边界。</p>
+<p>Figure 在 30 户真实住户家里评估收拾玩具、叠毛巾、铺床三项家务，使用住户自有物品且零权重微调。固定架构、下游数据与评测协议后，加入大规模 <strong>Index 人类交互预训练</strong>令平均整项成功率从从头训练的 <strong>9% 跃升至 56%（+47 点）</strong>。同时，团队用 4 档跨越 8 倍的嵌套 Index 子集验证了“小规模运行可预测大规模离线动作损失”——但住宅盲测只对比了“有/无预训练”两档，尚不足以在训练前外推出“数据再翻倍能突破多少户”。</p>
+<figure><a href="assets/research-media/hardware/fig-2-0.webp"><img src="assets/research-media/hardware/fig-2-0.webp" loading="lazy" alt="Figure 图 1。固定架构、下游任务数据和评测协议，从头训练的策略平均整项成功率为 9%，Index 预训练后为 56%。"></a><figcaption>Figure 图 1：30 户未见住宅严格全有/全无整项盲评（9% → 56%）。　<a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization">作者原图与图注</a></figcaption></figure>
+<details><summary>展开查看 · 30 户住宅两轮测试间的随机打乱复位协议录像</summary>
+<figure><video controls playsinline preload="none" aria-label="Figure 公布的现场复位片段。物体的位置和朝向随回合改变，两种策略遵循相同的复位协议。"><source src="https://videos.ctfassets.net/qx5k8y1u9drj/2QJpTc21jVGwJDgR7izDlQ/68a7d5871785f87a8edb28fc8cd83ad6/Chaotic_Reset_x3_91726B.mp4" type="video/mp4"></video><figcaption>两轮测试间严格随机重置物体位置与朝向。　<a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization">作者发布页</a></figcaption></figure>
+</details>
+<p class="reportRefs"><a href="https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization">Figure · 30 户盲评报告</a> · <a href="companies/fig.html#research-3">Figure 企业专题 ↗</a></p>
+
+<h3>全专题四条可核查结论与待补检验协议</h3>
+<div class="reportTable" role="region" tabindex="0" aria-label="截至 2026 年 12 月的 Scaling 实验结论对照"><table><thead><tr><th scope="col">核心问题</th><th scope="col">已验证的直接证据</th><th scope="col">尚缺的独立检验</th></tr></thead><tbody>
+<tr><th scope="row">1. 横轴怎么扩才有效？</th><td>Lin 等证单组 ~50 条趋平；GO-1 证跨任务分散采样更优；Spirit v1.8 用 uDAS + 自动质检 + 梯度配比将斜率提至 0.0347（+25%，500h 胜 5,000h）。</td><td>不同数据配比方案在统一第三方开源基准上的跨平台独立复测。</td></tr>
+<tr><th scope="row">2. 扩量能否拉升真机？</th><td>GEN-0（6% → 57%）与 GE-Act 2.0（+17.7–27.0 点）均证实真机均值显著上升，但小模型会僵化、部分难项仍为 0/10。</td><td>固定总算力与硬件成本下，对比不同架构的单位数据边际收益。</td></tr>
+<tr><th scope="row">3. 人手数据怎么算账？</th><td>EgoScale 五档受控实验证离线 R² = 0.9983 与真机分步得分 0.30 → 0.71；中期对齐可把目标机示范压至 1 条（配 100 条人手轨迹）。</td><td>在同一机器人与等总预算下，测出真机遥操、手持 UMI 与第一视角人手的等效换算系数。</td></tr>
+<tr><th scope="row">4. 能否提前外推部署效果？</th><td>Figure 验证了离线损失跨 8 倍外推，并在 30 户陌生住宅测出 9% → 56% 整项硬增益。</td><td>对多个嵌套中间规模同步做同协议住宅盲评，并在训练前提交真机整项成功率预测区间。</td></tr>
+</tbody></table></div>
+<p class="reportRefs"><a href="#scaling-taxonomy">四问全景表</a> · <a href="discussion-data.html">数据采集专题</a> · <a href="discussion-arms.html">跨机械臂专题</a> · <a href="discussion-simulation.html#sim-conclusions">仿真评测专题</a></p>
+</section></article>
 <nav><a href="index.html#timeline">← 双线时间轴</a>　<a href="reports/paper-G00.html#ch-G00">GEN-0 时间节点</a></nav></main></body></html>

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>机器人如何从一段示范中学习？ · 具身纪事</title><link rel="stylesheet" href="assets/report.css"><link rel="stylesheet" href="assets/icl-study/study.css"><script defer src="assets/icl-study/generalist-figure2.js"></script><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head><body class="reportStandalone">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>机器人如何从一段示范中学习？ · 具身纪事</title><link rel="stylesheet" href="assets/report.css"><link rel="stylesheet" href="assets/icl-study/study.css"><style>.pillarLead{padding:10px 14px;border-left:3px solid #a5472c;background:#faf8f2;font-size:14px;line-height:1.75;margin:.8em 0 1.4em}.reportTable a{color:#28596c;font-weight:600;text-decoration:underline;text-underline-offset:3px}.reportStandalone article{scroll-margin-top:16px}</style><script defer src="assets/icl-study/generalist-figure2.js"></script><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head><body class="reportStandalone">
 <header class="top"><div class="navwrap"><a class="brand" href="index.html#timeline" data-home><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
 </div></header>
@@ -7,10 +7,20 @@
 <h1>机器人如何从一段示范中学习？</h1>
 <p>同一块黄色积木，桌上有黑碗和灰碗。机器人已经会抓积木，但眼前的场景没有告诉它该放进哪只碗。操作者先做一遍，再把桌面重新摆好——在不重新训练模型权重的前提下，机器人究竟能从刚才那段示范里读出什么？</p>
 <p>这就是机器人上下文学习（In-Context Learning，ICL）的核心问题。2024 至 2026 年，这条路线沿四级阶梯迅速演进：示范门槛从机器人遥操一路降到普通人类视频；检验标准从“选对目标”深入到“复现指定路径”；机制上分化出“完全冻结权重”与“测试时快速权重更新（TTT）”；最终直面产线拷问——只给一段示范，到底够不够上线？</p>
-<nav class="reportToc" aria-label="专题目录"><a href="#trajectory">一、示范门槛：从遥操到人类视频</a><a href="#entangle">二、看懂目标，还是学会做法？</a><a href="#tests">三、冻结权重 vs 测试时更新，以及反例</a><a href="#field">四、够不够上线？长任务与全篇总结</a></nav></header>
+<nav class="reportToc" aria-label="专题目录"><a href="#icl-taxonomy">问题界定与分类</a><a href="#trajectory">一、示范门槛：从遥操到人类视频</a><a href="#entangle">二、看懂目标，还是学会做法？</a><a href="#tests">三、冻结权重 vs 测试时更新，以及反例</a><a href="#field">四、长任务现实与协议对照</a><a href="#icl-conclusions">五、结论与检验协议</a></nav></header>
+
+<article id="icl-taxonomy"><h2>问题界定：单示范学习的四类变量与机制分叉</h2><section class="reportPart">
+<p class="pillarLead">评估“机器人能否从一段示范学会新任务”，不能笼统比较最终分数，必须先固定四项实验变量：示范由谁录制（机械臂遥操、手持夹爪还是普通人类视频）、评测只看终点还是扣检具体路径、测试期是否允许快权重更新（TTT），以及统计的是零干预整回合通过率还是允许人工恢复的累计步骤分。</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="单示范学习四类变量对照表"><table><thead><tr><th scope="col">核心维度</th><th scope="col">代表工作</th><th scope="col">技术机制与输入形态</th><th scope="col">收益与关键约束</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#trajectory">示范输入门槛</a></th><td>ICRT、GEN-1.5、HOST</td><td>从带动作的机器人遥操，降至手持夹爪（3–12 秒），再到普通人类视频（29 秒）</td><td>极大压缩新技能冷启动时间；人类视频无关节读数，高度依赖进度对齐</td></tr>
+<tr><th scope="row"><a href="#entangle">目标消歧 vs 路径复现</a></th><td>Entangle、Zero-WAM、WATCH、JEDI</td><td>任务名级粗配对 vs 轨迹级同步重演与同任务负样本对比</td><td>粗配对只能教终点；遵循特定手法与避障通道必须依赖轨迹级配对</td></tr>
+<tr><th scope="row"><a href="#tests">零梯度 ICL vs 快权重 TTT</a></th><td>JEPA-ICL、RoboDojo、RoboTTT、WAM-TTT</td><td>完全冻结权重前向注意 vs 离线元训练后的 30 Hz 流式或 1 步快权重更新</td><td>异布局静态提示可能负迁移；快权重可突破窗口容量，但依赖昂贵元训练与同族数据</td></tr>
+<tr><th scope="row"><a href="#field">长程任务与上线现实</a></th><td>Skild S1、GEN-1.5</td><td>4–8 分钟多步骤示范的阶段进度对齐，或 30 秒 ICL 衔接 5 分钟轻量微调</td><td>单示范可省下约 380 条微调示范，但零梯度仍多在 59%–66%，需衔接微调或 RL</td></tr>
+</tbody></table></div>
+</section></article>
 
 <article id="trajectory"><h2>一、一段示范的门槛：从机器人遥操到普通人类视频</h2><section class="reportPart">
-<p>上下文学习最先解决的是“如何把一次操作示范喂进策略”。短短两年间，示范输入经历了三步降门槛：先用带完整动作标签的机器人遥操轨迹（ICRT），再换成人手可携的手持夹爪（GEN-1.5），最终放宽到没有任何关节读数的普通人类视频（HOST）。</p>
+<p class="pillarLead"><strong>演进起点：</strong>传统微调换一道新工序动辄需要数小时采数与重训，上下文学习试图把“换型成本”压到单段示范。短短两年间，示范输入经历了三步降门槛：先用带完整动作标签的机器人遥操轨迹（ICRT），再换成人手可携的手持夹爪（GEN-1.5），最终放宽到没有任何关节读数的普通人类视频（HOST，29 秒学会新技能）。</p>
 
 <h3>ICRT（2024）：用机器人遥操轨迹消除目标歧义</h3>
 <p>ICRT 在 Franka 机械臂上验证了开头的两只碗场景。研究者为每项任务录制三条包含相机观测、本体状态与动作的遥操作轨迹，测试时随机抽一条作为上下文提示，同时打乱桌面上黑碗和灰碗的位置。机器人必须从示范中认出目标容器，再结合当前观测完成抓取和放置。</p>
@@ -37,7 +47,7 @@
 </section></article>
 
 <article id="entangle"><h2>二、目标相同，机器人真学会示范里的“做法”了吗？</h2><section class="reportPart">
-<p>笔袋最后拉开了、杯子最后拿到了，并不代表机器人遵循了示范中的动作路径。很多桌面任务单看场景布局就自带强烈目标线索，策略很容易忽略示范里的手法细节，直接按预训练习惯抄近路。2026 年 11 月清华大学、GensPI Technology 与 Motubrain 团队公开的 Entangle 正面拆解了这一盲区。</p>
+<p class="pillarLead"><strong>为何追问“做法”：</strong>当人类视频也能秒级触发新技能后，一个隐蔽盲区浮出水面——很多桌面任务单看布局就自带终点线索，策略很容易忽略示范里的具体手法、按旧习惯抄近路。Entangle 与同期研究（Zero-WAM、WATCH、JEDI）直面这一问题，检验不同粒度的人机配对能否真正教出“指定路径”。</p>
 
 <h3>Entangle（2026 年 11 月）：走错通道扣 30 分，逼出轨迹级配对的真相</h3>
 <p>在取杯任务中，人类示范故意从左侧开口绕过障碍接近杯子；如果机器人从右侧取到同一只杯子，虽然终态正确，仍因违背指定路径扣 30 分，每碰到一个障碍再扣 20 分。Entangle 在 MotuBrain 骨干上读取人类视频、多视角观测与本体状态，联合预测未来观测与动作。</p>
@@ -61,7 +71,7 @@
 </section></article>
 
 <article id="tests"><h2>三、冻结权重还是测试时更新？示范何时反而帮倒忙？</h2><section class="reportPart">
-<p>把一段示范放进上下文窗口，是不是总比不给示范更好？2026 年下半年的对照实验给出了冷静答案：示范只有在贴合现场分布时才带来正收益，几何失配时反而会干扰模型原有先验；而且当单靠冻结权重记不住精细步骤时，行业正在转向“测试时轻量权重更新（Test-Time Training，TTT）”。</p>
+<p class="pillarLead"><strong>为何分叉出测试时更新（TTT）：</strong>纯冻结权重的上下文窗口很快暴露出两大硬伤——一是几何布局不匹配时静态示范反而触发负迁移（RoboDojo），二是面对电路装配等繁杂步骤时前向窗口容量见顶。行业由此在 2026 年下半年分叉出“离线元训练 + 测试时快权重更新”（RoboTTT / WAM-TTT），用昂贵的一次性元训练换取现场秒级或流式适配。</p>
 
 <h3>正反两面：现场示范提分（JEPA-ICL） vs 异布局示范掉分（RoboDojo）</h3>
 <p>2026 年 11 月的 JEPA-ICL 在两套不同桌面、背景与照明的 Piper 双臂装置上做齿轮啮合（已训练技能，测试时保持权重固定，每组 20 次）：不给示范成功 12/20，给一条来自训练环境的示范为 13/20，换成一条来自测试现场的示范升至 16/20。这说明即使技能早已学过，现场示范仍能把当下光照与接触布局的信息有效传进策略。</p>
@@ -76,8 +86,8 @@
 <p class="reportRefs"><a href="https://arxiv.org/html/2607.15275v1">RoboTTT · arXiv:2607.15275</a> · <a href="https://arxiv.org/html/2607.06988v1#S4.T1">WAM-TTT 表 1（九任务主表）与表 2</a> · <a href="https://arxiv.org/html/2609.38173v1#S3.F2">SimpleICL · 分布外视觉条件消融</a></p>
 </section></article>
 
-<article id="field"><h2>四、一段示范够不够上线？长任务现实与全篇总结</h2><section class="reportPart">
-<p>前面的笔袋、取杯和齿轮啮合大多在几十秒内结束。一旦走进真实家庭或产线，工序动辄持续数分钟，任何一步失手都会让整件任务功亏一篑——这时“一条示范”究竟能顶多大用？</p>
+<article id="field"><h2>四、一段示范够不够上线？长任务现实与协议对照</h2><section class="reportPart">
+<p class="pillarLead"><strong>走向产线拷问：</strong>短桌面操作跑通之后，真正决定工程定位的问题浮现出来——面对动辄 4–8 分钟、任何一步失手即功亏一篑的长程工序（Skild S1），单段示范究竟能省下多少后训练数据，距离无人值守上线还差哪一截？</p>
 
 <h3>Skild S1（2026 年 8 月）：4–8 分钟长任务，一条示范能省下约 380 条后训练数据</h3>
 <div class="mediaPair">
@@ -86,13 +96,6 @@
 </div>
 <p>在十万小时预训练配置下，Skild S1 测试了 4–8 分钟的未见长任务（例如完整摊饼流程）：只给语言指令的累计步骤成功率为 9%，换成一段上下文示范后飙升至 66%。团队进一步测试目标任务后训练曲线并插值估算，传统微调大约需要采集 380 条长示范才能追平单段上下文的 66%。读这组数字必须守住一条关键口径：S1 为继续评估后续步骤，在某一步失败时允许人工恢复（作者说明主要用于语言基线），因此 66% 是“累计步骤分”，而非零干预下的整项一次通过率。</p>
 <p class="reportRefs"><a href="https://www.skild.ai/blogs/s1#fig-scaling">Skild S1 · 图 4 与后训练示范换算</a></p>
-
-<h3>全篇总结：机器人上下文学习走到了哪一步？</h3>
-<p>把 2024 至 2026 年的代表性真机实验放在同一张账本上，可以得出四条清晰的判断：</p>
-<p>第一，单段示范已经打通“极速指定新任务与新步骤”的门槛。无论是在桌面消除目标歧义（ICRT）、29 秒内从普通人类视频触发新技能（HOST），还是在 4–8 分钟长程工序里把语言基线的 9% 拉到 66%（Skild S1），上下文示范都比纯自然语言高效得多。</p>
-<p>第二，“看懂终点”与“复现做法”是两件完全不同的事。如果训练数据只做到任务名级粗配对，机器人很容易按旧习惯抄近路；只有引入轨迹级人机对齐与同任务负样本（Entangle），策略才能真正遵从示范里的指定路线与手法。</p>
-<p>第三，示范不是免费午餐，几何失配时会适得其反。现场示范能传递光照和布局信息（JEPA-ICL 12/20 升至 16/20），但拿另一布局的示范硬塞给模型，反而会拉低原本能做成的任务（RoboDojo 22.9% 降至 17.9%）。</p>
-<p>第四，在工程落地上，单段 ICL 的真实定位是“极速换型的第一公里”，而非产线终点。零梯度上下文目前大多落在 59%–66% 的可用区间，还不足以直接无人值守上线；最具实用价值的组合，是用 30 秒示范快速冷启动，再衔接五分钟轻量微调（GEN-1.5 升至 83%）、测试时快速权重更新（RoboTTT）或部署后强化学习（见强化学习专题），去啃下最后一段产线可靠性。</p>
 
 <h3>主要实验协议与评价口径对照</h3>
 <div class="reportTable" tabindex="0" role="region" aria-label="机器人上下文学习核心实验协议对照"><table><caption>代表性研究的示范形式、更新机制与评价口径（2024–2026）</caption><thead><tr><th scope="col">研究</th><th scope="col">示范输入形式</th><th scope="col">测试期机制</th><th scope="col">核心实测结果与评价口径</th></tr></thead><tbody>
