@@ -240,7 +240,9 @@
 </tbody></table></div>
 
 <h3 id="wm-two-stage">1.1 先画后推：UniPi 与 1XWM</h3>
-<p><strong>UniPi（2023 年 2 月）</strong>是最早将序贯决策表述为“文本条件视频生成”的代表工作之一：先由视频扩散模型根据指令和当前图像生成未来视觉规划，再用独立训练的逆动力学模型把相邻画面转换为机械臂动作。这条两阶段管线验证了互联网视频先验可以迁移到操作规划，但也暴露出两个长期痛点——生成的画面未必满足机械臂运动学约束，且两阶段串联误差会层层放大。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2302.00111v1">UniPi · 2023 首版</a></div>
+<p><strong>UniPi（2023 年 2 月）</strong>是最早将序贯决策表述为“文本条件视频生成”的代表工作之一：先由视频扩散模型根据指令和当前图像生成未来视觉规划，再用独立训练的逆动力学模型把相邻画面转换为机械臂动作。这条两阶段管线验证了互联网视频先验可以迁移到操作规划，但也暴露出两个长期痛点——生成的画面未必满足机械臂运动学约束，且两阶段串联误差会层层放大。</p>
+<figure><video class="paperVideo" controls loop muted playsinline preload="metadata" aria-label="UniPi 真机图像条件下的语言引导未来视频生成演示：模型根据语言指令合成机械臂操作视觉规划。"><source src="https://universal-policy.github.io/unipi/materials/website_figure_3.mp4" type="video/mp4"></video><figcaption><strong>UniPi · 真机图像条件下的未来视频规划演示</strong>　给定初始真机画面与自然语言指令，视频扩散模型先生成后续操作视觉规划，再交由逆动力学模型提取动作。　<a href="https://universal-policy.github.io/unipi/">UniPi · 项目主页</a></figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/abs/2302.00111v1">UniPi · 2023 首版</a> · <a href="https://universal-policy.github.io/unipi/">UniPi · 项目主页与演示</a></div>
 <h4>2026 年 1 月 · 1XWM：从预测视频反推 NEO 动作与误差传递实录</h4>
 <p>1 月 12 日，1X 发布 1XWM。它根据当前画面和语言指令预测后续视频，再用逆动力学模型从视频推断 NEO 的动作。技术报告对单项任务重复测试 30 次。在另行报告的抽纸实验中，采样一次时的成功率为 30%，从八段候选视频中择优时为 45%。作者允许人工筛选候选视频。这 15 个百分点包含增加采样和筛选的共同影响。</p><div class="reportRefs"><a href="https://www.1x.tech/discover/world-model-self-learning">1X · 1XWM 方法与逐任务结果</a></div>
 <figure id="neo-tissue"><div class="paperMux"><img src="assets/world-models/neo-wm.webp" loading="lazy" alt="NEO 面前的纸巾盒，左边是模型预测，右边是真机画面"><button type="button" id="play-neo">播放抽纸对照</button><video hidden controls playsinline preload="none" aria-label="1XWM 抽纸的预测与真机对照"></video><span role="status"></span></div><figcaption>1XWM 抽纸实验。左侧为模型预测，右侧为 NEO 执行相应动作的相机记录。纸巾与纸盒在抓取后的相对运动反映了两者接触状态的变化。　<a href="https://www.1x.tech/discover/world-model-self-learning">1X · 1XWM 方法与逐任务结果</a></figcaption></figure>
