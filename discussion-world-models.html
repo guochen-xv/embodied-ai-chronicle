@@ -67,6 +67,9 @@
 .wmLaneTrack .arr{color:#9aa39d;font-size:12px}
 @media(max-width:740px){.wmLane{grid-template-columns:1fr}}
 .wmSec{white-space:nowrap}
+.wmPoints{margin:12px 0 18px;padding:0;list-style:none;display:grid;gap:8px}
+.wmPoints li{padding:9px 13px 9px 16px;background:#fffdf7;border:1px solid #d5d4c8;border-left:3px solid #28596c;border-radius:3px;font-size:14px;line-height:1.72;color:#1f2722}
+.wmPoints li strong{color:#1e4656}
 </style><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head><body class="reportStandalone">
 <header class="top"><div class="navwrap"><a class="brand" href="index.html#timeline" data-home><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
@@ -252,7 +255,7 @@
 <p><strong>GR-1 与 GR-2（2023–2024）</strong>改走端到端联合学习：GR-1 先在视频上预训练，再利用带有动作标签的机器人示范，学习根据语言、视觉观测和本体状态预测动作与未来图像。GR-2 将预训练规模扩展到 3,800 万段视频。通用视频提供了物体运动和交互的观测，机器人示范则建立了这些变化与可执行动作之间的对应关系。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2312.13139v1">GR-1 · 2023 首版</a> · <a href="https://arxiv.org/abs/2410.06158v1">GR-2 · 2024 首版</a></div>
 <figure><video class="paperVideo" controls playsinline preload="none" poster="assets/world-models/gr1-poster.webp" aria-label="GR-1 真机开抽屉。手先接近把手，建立接触后再向外拉；作者把这段和 CALVIN 的仿真片分开发布。"><source src="https://gr1-manipulation.github.io/static/videos/real_exp/open_the_drawer.mp4" type="video/mp4"></video><figcaption>GR-1 真机开抽屉。手先接近把手，建立接触后再向外拉；作者把这段和 CALVIN 的仿真片分开发布。　<a href="https://gr1-manipulation.github.io/">GR-1 · 真机视频</a></figcaption></figure>
 <figure><a href="assets/world-models/gr2.webp"><img loading="lazy" src="assets/world-models/gr2.webp" alt="GR-2 图 8，真机料箱拣选。每行记录一次连续抓取，测试物包括透明、可变形和反光物体。"></a><figcaption>GR-2 图 8，真机料箱拣选。每行记录一次连续抓取，测试物包括透明、可变形和反光物体。　<a href="https://arxiv.org/html/2410.06158v1#S3.F8">GR-2 · 图 8</a></figcaption></figure>
-<p>2025 年下半年，整机厂商把同一思路做成开源底座，并给它加上第二个接口：同一个视频模型既能接动作解码器充当策略，也能在给定动作后预测画面，充当模拟器。本节只讨论前一种用法，后一种属于第四章的考场。</p>
+<p>2025 年下半年，整机厂商把同一思路做成开源底座，并加上第二个接口：同一个视频模型既能接动作解码器当策略，也能给定动作预测画面当模拟器。智元的 Genie Envisioner 与宇树的 UnifoLM-WMA-0 架构思路高度接近，差异主要在多视角数据生态与开源部署栈。本节先看两者的策略用法，仿真考场留在第四章。</p>
 <h4 id="genie-envisioner">Genie Envisioner：同一视频底座分出执行器（GE-Act）与神经网络模拟器（GE-Sim）</h4>
 <p>智元、新加坡国立大学与北航于 2025 年 8 月公开 <strong>Genie Envisioner</strong>（项目主页：<a href="https://genie-envisioner.github.io/">genie-envisioner.github.io</a>）。共同底座 GE-Base 基于 AgiBot-World-Beta 等机器人交互视频预训练，从指令与多视角观测学习未来交互视频表征：接上流匹配动作专家即成为策略模型 <strong>GE-Act</strong>；给定外部动作预测下一段画面则成为动作条件模拟器 <strong>GE-Sim</strong>，并配套发布世界模型评测基准 EWMBench。在未见过的新本体 AgileX Cobot Magic 包装实验中，作者仅补充一小时遥操作数据，便完成了折盒、放入指定物体、盖盖与盖章的长程任务——盖住物体后机器人仍需依靠历史视觉上下文记住应选哪枚印章。</p>
 <figure><a href="assets/research-media/agibot/ge-banner.jpg"><img loading="lazy" src="assets/research-media/agibot/ge-banner.jpg" alt="Genie Envisioner 平台总览图（图 1）：统一视频底座派生 GE-Act 策略与 GE-Sim 仿真器。"></a><figcaption>Genie Envisioner 图 1 · 平台架构总览：单一视频世界底座统一支撑动作策略执行（GE-Act）与动作条件仿真评估（GE-Sim）。　<a href="https://genie-envisioner.github.io/">项目主页</a> · <a href="https://arxiv.org/html/2508.05635v1">论文原文</a></figcaption></figure>
@@ -270,33 +273,67 @@
 <div class="reportRefs"><a href="https://unigen-x.github.io/unifolm-world-model-action.github.io/">UnifoLM-WMA-0 · 项目页</a> · <a href="companies/unit.html#research-2">宇树企业时间线</a></div>
 
 <h3 id="uwm">1.3 一模多用：UWM 与 Motus</h3>
-<p>2025 年，研究者不再把视频生成器和策略网络拼成两段流水线，而是探索用<strong>统一架构同时建模视觉演化与动作分布</strong>，代表性的两条路线分别是单一扩散解耦（UWM）与三专家混合变换器（Motus）。</p>
-<h4>UWM：用独立扩散时间步同时吃进有动作与无动作视频</h4>
+<p>2025 年，研究者不再把视频生成器和策略网络拼成外接两段，而是探索在同一架构内按需切换多种功能，代表路线是双时间步扩散解耦（UWM）与三专家混合变换器（Motus）。本节末尾附四款代表模型的直接对照表。</p>
+<h4>UWM：用两个独立加噪旋钮，一模切出四种用法</h4>
 <figure class="archFig"><a href="assets/world-models/arch-uwm.png"><img loading="lazy" src="assets/world-models/arch-uwm.png" alt="UWM 论文图 2 架构：单一扩散变换器为动作与下一观测分配独立扩散时间步，训练期可混合无动作视频，推理期可切换策略、前向动力学或逆动力学模式。"></a><figcaption>UWM 论文图 2 架构：在同一个扩散变换器中为动作与下一帧观测分配各自独立的扩散时间步；输入无动作视频时只需将动作噪声步置为完全加噪，即可自然吸收大规模人类与纯视频数据。　<a href="https://arxiv.org/abs/2504.02792v1">UWM · arXiv:2504.02792</a></figcaption></figure>
-<p><strong>UWM（Unified World Models，2025 年 4 月）</strong>提出了一个简洁而影响深远的数学设计：在同一个扩散变换器里同时去噪动作块与未来图像潜表示，但为两种模态分配<strong>相互独立的扩散时间步</strong>。当遇到没有动作标签的纯视频数据时，只需在训练中将动作模态保持在纯噪声状态，模型仍能照常学习视频演化；而在推理阶段，通过控制两个时间步的遮蔽组合，同一组权重可以自由切换为策略模型、前向动力学模型、逆动力学模型或纯视频生成器。</p>
+<p>UWM（Unified World Models，2025 年 4 月）的核心非常直白：扩散模型本就是靠往数据里加不同程度的随机噪点（时间步从 0 到 T，0 代表完全清晰，T 代表纯噪声）再学着把噪点洗掉。UWM 不再让“未来动作”和“未来画面”共用同一根加噪进度条，而是给它们各配了一个独立旋钮。</p>
+<ul class="wmPoints">
+<li><strong>两个独立时间步（t_a 与 t_o′）：</strong>当前相机画面 o 始终保持干净当作已知条件；未来动作块 a 的加噪程度由 t_a 控制，未来画面 o′ 的加噪程度由 t_o′ 控制。</li>
+<li><strong>无动作视频怎么喂进去：</strong>有动作的机器人数据每次随机各抽一个 t_a 和 t_o′ 共同去噪；遇到没有动作标签的纯视频，直接把动作旋钮焊死在满噪（t_a = T）并填入随机噪声，只算未来画面的去噪误差，让无动作视频自然参与训练。</li>
+<li><strong>训练不需要遍历所有组合：</strong>表面上 t_a × t_o′ 组合庞大，但训练每一步仍只随机抽 1 对时间步算梯度，单步算力和普通扩散完全一样；网络在连续光滑的二维时间步曲面上插值学习，并可重点采样推理常用的边界线（如 t_a = T、t_o′ = T、t_a = 0）。它真正的代价不是算力爆炸，而是同一组参数要同时分摊“画视频”和“控动作”的容量。</li>
+</ul>
+<div class="reportTable" tabindex="0" role="region" aria-label="UWM 双时间步推理模式速查表"><table><thead><tr><th scope="col">推理模式</th><th scope="col">未来画面旋钮 t_o′</th><th scope="col">动作块旋钮 t_a</th><th scope="col">直白效果</th></tr></thead><tbody>
+<tr><th scope="row">控真机策略（Policy）</th><td>固定满噪（t_o′ = T）</td><td>从 T 逐步去噪到 0</td><td>忽略未来画面，直接算出可执行动作块</td></tr>
+<tr><th scope="row">前向世界模型（Forward）</th><td>从 T 逐步去噪到 0</td><td>输入已知动作（t_a = 0）</td><td>给定动作，推演接下来画面怎么变</td></tr>
+<tr><th scope="row">逆动力学模型（IDM）</th><td>输入目标画面（t_o′ = 0）</td><td>从 T 逐步去噪到 0</td><td>看前后两帧画面，反推中间该怎么动</td></tr>
+<tr><th scope="row">联合生成（Joint）</th><td>同步从 T 去噪到 0</td><td>同步从 T 去噪到 0</td><td>一边脑补未来画面，一边同步输出动作</td></tr>
+</tbody></table></div>
 <figure><iframe loading="lazy" title="UWM 官方演示视频：同一扩散变换器在不同模态时间步下切换策略、前向预测与逆动力学" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/WwPRxBbZ4kw?start=12&amp;rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption>UWM 官方演示视频（自 0:12 起）：单一扩散变换器通过独立时间步同时吸收无动作视频并支持多模式推理。　<a href="https://www.youtube.com/watch?v=WwPRxBbZ4kw&amp;t=12s" target="_blank" rel="noopener noreferrer">YouTube 原片 ↗</a> · <a href="https://weirdlabuw.github.io/uwm/">UWM · 项目主页</a></figcaption></figure>
 <div class="reportRefs"><a href="https://arxiv.org/abs/2504.02792v1">UWM · 首版全文</a> · <a href="https://weirdlabuw.github.io/uwm/">UWM · 项目主页</a> · <a href="https://www.youtube.com/watch?v=WwPRxBbZ4kw&amp;t=12s" target="_blank" rel="noopener noreferrer">YouTube 演示原片（0:12 起）↗</a></div>
 
-<h4 id="motus">Motus（2025 年 12 月）：三专家混合变换器（MoT）与光流隐动作统一五类范式</h4>
+<h4 id="motus">Motus（2025 年 12 月）：三专家 MoT 与光流隐动作统一五类范式</h4>
 <figure class="archFig"><a href="https://motus-robotics.github.io/assets/motus/png/block.png"><img loading="lazy" src="https://motus-robotics.github.io/assets/motus/png/block.png" alt="Motus 架构总览：Mixture-of-Transformers 耦合理解、视频生成与动作专家，统一五类具身范式。"></a><figcaption>Motus 架构总览：通过 Mixture-of-Transformers 与三模态联合注意力耦合理解、视频与动作三专家，在单一模型内统一五类具身范式。　<a href="https://motus-robotics.github.io/motus">Motus · 项目主页</a></figcaption></figure>
-<p><strong>Motus（Unified Latent Action World Model，arXiv:2512.13030）</strong>进一步打破了“理解、视频生成、动作控制各自为战”的割裂格局：它采用 <strong>Mixture-of-Transformers（MoT）</strong> 架构与三模态联合注意力，将预训练理解专家（Qwen3-VL-2B）、视频生成专家（Wan2.2-5B）与动作专家深度耦合，并借助 UniDiffuser 风格的多模态噪声调度器，在单一框架内无缝切换 <strong>VLA、世界模型（WM）、逆动力学（IDM）、视频生成（VGM）与视频—动作联合预测</strong>五种范式。为了吃进海量无动作标注的互联网与人类第一视角视频，Motus 通过光流提取像素级“隐动作（Latent Actions）”打通跨本体预训练金字塔，后续并衍生出面向部署提速的 Motubrain 与面向自进化灵巧操作的 Motus2。</p>
+<p>Motus（arXiv:2512.13030）与 UWM 目标相近，但在两个核心设计上走了不同路线：不再把所有任务挤进同一套共享权重，也不靠把缺失动作置满噪来绕过无动作视频。</p>
+<ul class="wmPoints">
+<li><strong>三专家分担容量（MoT）：</strong>用 Mixture-of-Transformers 与三模态联合注意力把三个专业分支耦在一起——理解专家（Qwen3-VL-2B）管看图听指令、视频专家（Wan2.2-5B）管预测画面演化、动作专家管输出控制，缓解单一权重互相挤占容量的问题。</li>
+<li><strong>光流隐动作（Latent Action）搭桥：</strong>遇到没有动作标签的互联网与人类第一视角视频，Motus 用相邻帧光流提取像素级运动增量作为通用隐动作，先给纯视频造出统一运动标签，再与跨本体真机动作对齐。</li>
+<li><strong>五种模式切换与后续演进：</strong>借助 UniDiffuser 风格多模态噪声调度，在同一框架内切换 VLA、世界模型（WM）、逆动力学（IDM）、视频生成（VGM）与视频—动作联合预测五种范式；后续并衍生出面向部署提速的 Motubrain 与面向自进化灵巧操作的 Motus2。</li>
+</ul>
 <div class="wmPair">
 <figure><video controls playsinline preload="none" aria-label="Motus 真机双臂叠黑色 T 恤演示。"><source src="https://motus-robotics.github.io/assets/motus/videos/fold_t_shirt/fold_black_t_shirt_neatly_using_both_hands.mp4" type="video/mp4"></video><figcaption>Motus 真机演示 · 双臂叠黑色 T 恤。　<a href="https://motus-robotics.github.io/motus">作者项目页</a></figcaption></figure>
 <figure><video controls playsinline preload="none" aria-label="Motus 真机双臂滴滤咖啡机冲泡演示。"><source src="https://motus-robotics.github.io/assets/motus/videos/brew_coffee_using_drip_coffee_machine_using_both_hands/ac_one/observations_4.mp4" type="video/mp4"></video><figcaption>Motus 真机演示 · 双臂滴滤咖啡机冲泡。　<a href="https://motus-robotics.github.io/motus">作者项目页</a></figcaption></figure>
 </div>
 <div class="reportRefs"><a href="https://arxiv.org/abs/2512.13030">Motus · arXiv:2512.13030</a> · <a href="https://motus-robotics.github.io/motus">Motus · 项目主页</a> · <a href="https://github.com/thu-ml/Motus">开源仓库</a></div>
 
-<h3 id="wm-realtime">1.4 实时化：LingBot-VA、DreamZero 与 Rhoda DVA</h3>
-<p>1.1 的抽纸实验已经说明，预测错误会传到执行端；而联合生成每一步都要先去噪出一段视频，延迟以百毫秒计。2026 年的三项工作用不同办法把视频预测压进真机闭环：用最新相机帧刷新缓存、流式采样，或让下一段预测与当前执行重叠。</p>
-<h4 id="lingbot-va">2026 年 1 月 · LingBot-VA：混合变换器自回归扩散与异步真机闭环</h4>
+<h4 id="wm-four-compare">这四款模型架构到底差在哪？横向对照</h4>
+<p>从底层积木看，Genie Envisioner、UnifoLM-WMA-0、UWM 与 Motus 确实高度重合（都是视频扩散底座配动作生成），其中前两者架构路线尤为接近。它们真正的差异集中在三处：如何消化无动作视频、如何切换推理模式，以及是否把不同模态拆给独立专家权重。</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="四款世界动作模型架构横向对照表"><table><thead><tr><th scope="col">代表模型</th><th scope="col">架构与权重组织</th><th scope="col">怎么吃无动作视频</th><th scope="col">怎么切换模式</th><th scope="col">一句话差异</th></tr></thead><tbody>
+<tr><th scope="row">Genie Envisioner</th><td>共享视频底座 GE-Base，外挂动作专家（GE-Act）或仿真接口（GE-Sim）</td><td>以大规模多视角机器人交互视频预训练底座</td><td>按外接分支切策略执行与闭环神经仿真</td><td>一套多视角视频底座同时打通真机策略与仿真考场</td></tr>
+<tr><th scope="row">UnifoLM-WMA-0</th><td>架构思路与 GE 接近：共享视频底座分出决策动作头与仿真分支</td><td>先用 Open X-Embodiment 适配视频底座，再以自有真机数据微调</td><td>在决策模式（出动作）与仿真模式（给动作画未来）间切换</td><td>开源全链路双模式框架，侧重跨本体真机部署复现</td></tr>
+<tr><th scope="row">UWM</th><td>单一扩散 Transformer 共享权重处理动作与未来图像潜表示</td><td>把缺失动作的时间步焊死在满噪（t_a = T），直接混训纯视频</td><td>拨动两个独立扩散时间步（t_a、t_o′）切四种模式</td><td>用双加噪旋钮在单一权重内极简统一策略与正逆动力学</td></tr>
+<tr><th scope="row">Motus</th><td>三专家 MoT（理解 + 视频 + 动作独立权重）+ 联合注意力</td><td>用光流从无动作视频提取像素级“隐动作”作跨本体桥梁</td><td>多模态噪声调度器无缝切换五类具身范式</td><td>三专家防容量互挤，靠光流隐动作吃进海量人类视频</td></tr>
+</tbody></table></div>
+
+<h3 id="wm-realtime">1.4 实时化：把百毫秒级视频预测压进真机闭环</h3>
+<p>一旦让机器人“边预测未来画面边动”，工程上立刻会撞上两堵硬墙：<strong>第一堵墙是延迟卡顿</strong>——普通策略直接算关节动作只需几十毫秒，而视频扩散模型每次“先画未来几帧再出动作”往往耗时数百毫秒乃至数秒，若串行等待算图，机械臂每动一小步就得在半空停顿；<strong>第二堵墙是闭环幻觉累积</strong>——如果一次生成长视频让机械臂闭着眼照做，只要中途物体被碰偏 1 厘米，后面的预测画面就全是脱离现实的“纯想象”；但如果每走一步都把过去十几秒的历史视频从头重算一遍，显存与算力又直接爆炸。</p>
+<p>2026 年初的三项工作分别从<strong>“真帧覆盖缓存”“流式增量续写”</strong>与<strong>“跨步重叠窗口”</strong>三条路径，把大参数视频预测模型真正压进了真机实时闭环：</p>
+<div class="reportTable" tabindex="0" role="region" aria-label="2026 年三项实时化世界动作模型工程解法对照表"><table><thead><tr><th scope="col">代表工作</th><th scope="col">所属路线</th><th scope="col">核心工程解法（不重算历史 &amp; 隐藏算图延迟）</th><th scope="col">关键闭环证据</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#lingbot-va">LingBot-VA</a><br>（2026 年 1 月）</th><td>联合生成（MoT 混合变换器）</td><td><strong>真帧覆盖缓存 + 异步双缓冲：</strong>每执行完一小段动作，用真实相机帧替换缓存（KV Cache）里的想象帧打断误差累积；同时后台异步算下一段。</td><td>打断长程操作中的想象漂移，实现连续多步真机闭环</td></tr>
+<tr><th scope="row"><a href="#dreamzero">DreamZero</a><br>（2026 年 2 月）</th><td>14B 联合生成（流式采样）</td><td><strong>流式 KV Cache 增量续写：</strong>已算过的历史帧特征驻留显存不重算，每步仅把最新观测帧追加接在序列末尾做增量流采样。</td><td>140 亿参数视频模型在真机跑出 <strong>7 Hz 闭环</strong></td></tr>
+<tr><th scope="row"><a href="#rhoda-dva">Rhoda DVA</a><br>（2026 年 3 月）</th><td>先画后推（视频预测 + 逆动力学）</td><td><strong>跨步重叠窗口（Leapfrog）：</strong>每次故意多画一段比下一轮推理耗时更长的未来视频，让当前动作执行与下一轮视频+逆动力学计算完全重叠。</td><td>工业拆垛与退货分拣实现小时级连续无停顿运行</td></tr>
+</tbody></table></div>
+
+<h4 id="lingbot-va">2026 年 1 月 · LingBot-VA：用真实相机帧覆盖缓存，并异步重叠推理与执行</h4>
 <figure class="archFig"><a href="assets/world-models/arch-lingbot-va.png"><img loading="lazy" src="assets/world-models/arch-lingbot-va.png" alt="LingBot-VA 论文图 2 架构：混合变换器在共享隐空间中交替执行自回归视频与动作扩散，通过实时真机观测更新键值缓存并异步并行推理与执行。"></a><figcaption>LingBot-VA 论文图 2 架构：采用混合变换器（MoT）在同一序列里交替生成视频帧潜表示与动作块，每步将真实相机观测回填进键值缓存，防止开环想象漂移，并让模型推理与机械臂执行异步重叠。　<a href="https://arxiv.org/abs/2601.21998v1">LingBot-VA · arXiv:2601.21998</a></figcaption></figure>
-<p><strong>LingBot-VA（2026 年 1 月）</strong>把自回归视频建模和连续动作扩散融进一套混合变换器架构（MoT）。它在真机执行时每隔很短时间就用真实相机帧刷新键值缓存，打断“纯想象视频”常见的误差累积；同时把下一段预测的计算与当前机械臂运动异步重叠，让大型视频底座也能跑进多步长程操作闭环。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2601.21998v1">LingBot-VA · 首版全文</a></div>
-<h4 id="dreamzero">2026 年 2 月 · DreamZero：键值缓存流式采样与跨本体迁移</h4>
+<p><strong>LingBot-VA（2026 年 1 月）</strong>把自回归视频建模和连续动作扩散融进一套混合变换器架构（MoT），针对“越画越歪”和“等待卡顿”做了双重工程设计：一方面，真机每执行完一小段动作，系统立刻用<strong>真实相机拍到的最新画面覆盖键值缓存（KV Cache）里刚才模型自己“想象”出来的画面</strong>，每隔零点几秒强制校准一次现实状态，打断误差滚雪球；另一方面，把下一段视频与动作的推理计算和当前机械臂的物理运动<strong>异步错开</strong>，让大型视频底座也能顺滑跑进多步长程操作闭环。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2601.21998v1">LingBot-VA · 首版全文</a></div>
+
+<h4 id="dreamzero">2026 年 2 月 · DreamZero：流式 KV Cache 增量续写把 14B 模型推至 7 Hz</h4>
 <figure class="archFig"><a href="assets/yearbook-media/arch-dreamzero.jpg"><img loading="lazy" src="assets/yearbook-media/arch-dreamzero.jpg" alt="DreamZero 论文图 4 架构：联合视频动作扩散变换器与闭环键值缓存执行"></a><figcaption>DreamZero 论文图 4 架构：训练期用联合视频动作扩散变换器同步流匹配视频与动作；推理期借助键值缓存自回归流采样实现闭环异步真机执行。　<a href="https://arxiv.org/html/2602.15922v1">DreamZero · 图 4</a></figcaption></figure>
-<p>DreamZero 的着眼点是把联合生成做成流式闭环：训练期同步流匹配视频与动作，推理期借助键值缓存自回归采样，不必每次从头处理历史，并在每段动作执行后读入新的真机观测。它的跨本体迁移结果属于“监督来源”问题，见 <a href="#wm-human">2.2</a>。</p>
-<h4 id="rhoda-dva">2026 年 3 月 · Rhoda DVA：重叠预测窗口与工业节拍尝试</h4>
+<p><strong>DreamZero（2026 年 2 月）</strong>的难点在于模型规模高达 <strong>140 亿参数</strong>——如果每次闭环重头编码历史视频，单步推理延迟根本无法接受。其解法是把联合流匹配生成改造成<strong>流式增量续写</strong>：已经处理过的历史视频帧特征直接留在键值缓存（KV Cache）中复用，每当机械臂执行完一小段动作，只需把<strong>最新拍到的观测帧追加接在序列末尾</strong>，即可增量采样出下一段未来画面与动作块，最终在真机上跑出 <strong>7 Hz</strong> 的实时闭环控制频率（其跨本体迁移收益详见 <a href="#wm-human">2.2</a>）。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2602.15922v1">DreamZero · 首版全文</a> · <a href="companies/nv.html#dreamzero">NVIDIA 企业专题</a></div>
+
+<h4 id="rhoda-dva">2026 年 3 月 · Rhoda DVA：跨步重叠预测窗口（Leapfrog）隐藏两阶段延迟</h4>
 <figure class="archFig"><a href="assets/world-models/arch-rhoda-dva.svg"><img loading="lazy" src="assets/world-models/arch-rhoda-dva.svg" alt="Rhoda DVA 图 1 架构：因果视频模型基于历史视频上下文自回归预测未来视频，经逆动力学模型即时转换为机器人动作并与下一轮预测在时间上重叠。"></a><figcaption>Rhoda DVA 图 1 · 动态闭环架构：历史视频帧送入因果视频模型生成未来画面（紫），逆动力学模型即时转化为动作（金）并通过 action rollout 闭环更新下一轮视频上下文（蓝）。　<a href="https://www.rhoda.ai/research/direct-video-action">Rhoda · 直接视频动作技术报告</a></figcaption></figure>
-<p>3 月 10 日，Rhoda AI 同步公布 4.5 亿美元 A 轮融资与直接视频动作模型（DVA）。其核心思路同样是压缩视频预测进入闭环的等待时间：在机器人执行当前动作段的同时，后台已基于最新相机观测与当前执行动作条件重叠计算下一段短视频，再经非因果逆动力学模型转为连续控制量。</p>
+<p><strong>Rhoda DVA（2026 年 3 月）</strong>坚持“先画视频、再经非因果逆动力学模型反推动作”的两阶段路线，并用<strong>跨步重叠窗口（Leapfrog Inference）</strong>把两阶段串联延迟彻底藏在后台：每次推理故意往未来多预测一段短视频，确保翻译出的动作执行时长<strong>长于下一轮算图的耗时</strong>；于是机械臂执行当前动作段的同时，后台已经基于最新相机观测与当前正在执行的动作条件（防止相邻两轮预测跳变抖动）算好了下一段控制指令，从而支撑起小时级无停顿工业拆垛。</p>
 <div class="wmPair">
 <figure><iframe loading="lazy" title="Rhoda DVA 官方演示：实时视觉观测、自回归想象未来视频与真机执行同步对照" referrerpolicy="strict-origin-when-cross-origin" src="https://player.vimeo.com/video/1172144555?h=8abb4c7322&amp;title=0&amp;byline=0&amp;portrait=0&amp;vimeo_logo=0&amp;dnt=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption><strong>DVA 想象视频 vs. 真机执行（Video 5）</strong>　左上为实时相机观测，左下为自回归生成的未来视频预测，右侧为双臂真机同步执行。</figcaption></figure>
 <figure><iframe loading="lazy" title="Rhoda DVA 工业料箱拆垛连续自主运行演示（1× 与 20× 速）" referrerpolicy="strict-origin-when-cross-origin" src="https://player.vimeo.com/video/1172139591?h=ded850978c&amp;title=0&amp;byline=0&amp;portrait=0&amp;vimeo_logo=0&amp;dnt=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><figcaption><strong>DVA 工业料箱拆垛与异常恢复（Video 3）</strong>　1× 与 20× 速展示连续拆垛及绑带断裂、料箱偏移后的自主纠偏。　<a href="https://www.youtube.com/watch?v=slBAftzWiDc" target="_blank" rel="noopener noreferrer">1.5 小时无剪辑原片 ↗</a></figcaption></figure>
