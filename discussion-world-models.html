@@ -332,16 +332,9 @@
 
 <h4 id="lingbot-va">2026 年 1 月 · LingBot-VA：双流 MoT 架构与“真帧回填缓存 + 异步闭环”</h4>
 <figure class="archFig"><a href="assets/world-models/arch-lingbot-va.png"><img loading="lazy" src="assets/world-models/arch-lingbot-va.png" alt="LingBot-VA 论文图 2 架构：混合变换器在共享隐空间中交替执行自回归视频与动作扩散，通过实时真机观测更新键值缓存并异步并行推理与执行。"></a><figcaption>LingBot-VA 论文图 2 架构：采用混合变换器（MoT）在同一序列里交替生成视频帧潜表示与动作块，每步将真实相机观测回填进键值缓存，防止开环想象漂移，并让模型推理与机械臂执行异步重叠。　<a href="https://arxiv.org/abs/2601.21998v1">LingBot-VA · arXiv:2601.21998</a></figcaption></figure>
-<p><strong>LingBot-VA（2026 年 1 月）</strong>把自回归视频建模和连续动作扩散融进一套<strong>双流混合变换器（MoT）</strong>架构：它包含两条并行 Transformer 分支——一条是由预训练视频生成模型 Wan2.2-5B 初始化的<strong>视频流</strong>（隐层维度较大），另一条是同深度但宽度更小的<strong>动作流</strong>（因为动作分布相对紧凑，无需与视觉流等宽即可建模，同时避免动作与视频互相挤占参数容量）。在序列组织上，论文将视频帧按时间步稀疏下采样（因子 τ = 4），把每个视频潜帧与随后 τ 个连续动作交错排成 <code>[z_t, a_{t,1}, …, a_{t,τ}, z_{t+1}, …]</code>，从而用预测 K 帧视频对应生成 τ·K 步高频动作。</p>
-<p>在真机闭环时，这套自回归交错结构天然支持<strong>键值缓存（KV Cache）</strong>：历史 token 的键值对缓存在显存中复用，每步只需计算新到的观测帧与动作 token。为防止纯想象视频越画越歪，系统在每段动作执行后用<strong>真实相机观测帧回填更新 KV Cache</strong>，打断长程误差累积；同时让下一段预测的计算与当前机械臂运动<strong>异步重叠</strong>，把算图等待藏进物理执行时间里。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2601.21998v1">LingBot-VA · 首版全文</a></div>
-<h4 id="wm-vam-summary">小结：双流视觉—动作闭环的编解码与流向分工</h4>
-<p>把刚才拆开的架构细节收拢为一条最直观的闭环逻辑：<strong>视觉画面走共享的冻结 Wan2.2 VAE 进出潜空间，动作走独立的 MLP 编解码器</strong>；视频流与动作流各司其职又在上下文中闭环衔接：</p>
-<ul class="wmPoints">
-<li><strong>共享 VAE vs. 独立动作编解码：</strong>真实相机画面与预测未来帧共用同一套冻结的 Wan2.2 VAE 完成像素与视频潜变量转换，动作则不进 VAE，而是由专门的 MLP 投影层编码与解码。</li>
-<li><strong>视频流（前瞻推演器）：</strong>吃进历史视觉潜帧、任务指令与历史 KV Cache（以及异步校准时的最新真实观测与当前执行动作），向前推演“未来视觉潜帧会怎么变”。</li>
-<li><strong>动作流（动作去噪器）：</strong>看着预测出的未来视觉潜帧，结合历史画面、历史动作上下文与任务指令去噪生成未来动作块；已执行动作则作为历史上下文与闭环回填参与后续滚动。</li>
-<li><strong>与 UWM / Motus 的关系：</strong>两者同属视频—动作统一建模血缘，但 UWM / Motus 侧重同一套权重按需切换多模式与吸收无动作视频，而本节三项工作聚焦真机实时化——靠真帧覆盖缓存、14B 流式增量续写与 Leapfrog 时间重叠压低延迟、抑制漂移。</li>
-</ul>
+<p><strong>LingBot-VA（2026 年 1 月）</strong>把自回归视频建模和连续动作扩散融进一套<strong>双流混合变换器（MoT）</strong>架构：由预训练视频生成模型 Wan2.2-5B 初始化的<strong>视频流</strong>（维度较大）与同深度但宽度更小的<strong>动作流</strong>并行协作，将视频帧按时间稀疏因子 τ = 4 下采样后，与随后 τ 个动作交错排成 <code>[z_t, a_{t,1}, …, a_{t,τ}, z_{t+1}, …]</code>，用预测 K 帧视频对应生成 τ·K 步高频动作。</p>
+<p>两者在编解码与输入输出上各有分工：真实相机画面与预测未来帧共用同一套冻结的 Wan2.2 VAE 进出视频潜空间，动作则不走 VAE，而是经独立 MLP 编解码器进出动作流。<strong>视频流</strong>吃进历史视觉潜帧、任务指令与历史 KV Cache（以及异步校准时的最新真实观测与当前执行动作），向前推演<strong>未来视觉潜帧</strong>；<strong>动作流</strong>则看着预测出的未来视觉潜帧，结合历史画面、历史动作上下文与任务指令去噪输出<strong>未来动作块</strong>，已执行动作再回到历史上下文与闭环回填中参与后续滚动。</p>
+<p>真机闭环时，这套自回归交错结构天然支持 <strong>KV Cache</strong> 复用历史特征；系统在每段动作执行后用<strong>真实相机观测帧回填更新 KV Cache</strong> 打断长程误差累积，并让下一段推理与当前机械臂运动<strong>异步重叠</strong>，把算图等待藏进物理执行时间里。</p><div class="reportRefs"><a href="https://arxiv.org/abs/2601.21998v1">LingBot-VA · 首版全文</a></div>
 
 <h4 id="dreamzero">2026 年 2 月 · DreamZero：14B 联合流匹配 DiT 与流式 KV Cache（7 Hz 闭环）</h4>
 <figure class="archFig"><a href="assets/yearbook-media/arch-dreamzero.jpg"><img loading="lazy" src="assets/yearbook-media/arch-dreamzero.jpg" alt="DreamZero 论文图 4 架构：联合视频动作扩散变换器与闭环键值缓存执行"></a><figcaption>DreamZero 论文图 4 架构：训练期用联合视频动作扩散变换器同步流匹配视频与动作；推理期借助键值缓存自回归流采样实现闭环异步真机执行。　<a href="https://arxiv.org/html/2602.15922v1">DreamZero · 图 4</a></figcaption></figure>
