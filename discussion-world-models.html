@@ -72,6 +72,26 @@
 .wmPoints li strong{color:#1e4656}
 .reportStandalone h5{font-size:16px;line-height:1.5;margin:30px 0 8px;padding-top:14px;border-top:1px solid #d5d4c8;color:#1e4656}
 .wmFormula{font:17px/2 "STIX Two Math","Cambria Math","Times New Roman",Georgia,serif;font-style:italic;color:#173a48;background:#fff;border:1px solid #d5d4c8;border-left:3px solid #28596c;border-radius:3px;padding:10px 16px;margin:12px 0 14px;overflow-x:auto;white-space:nowrap}.wmFormula sub,.wmFormula sup{font-size:.68em}
+.wmMotArch{margin:16px 0 22px;padding:16px;background:#fffdf7;border:1.5px solid #d5d4c8;border-radius:8px;display:grid;gap:12px}
+.wmMotTitle{font:700 13.5px/1.4 Georgia,"Songti SC",serif;color:#2b3630;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #e4e4da}
+.wmMotTitle small{font:500 12px/1.4 -apple-system,sans-serif;color:#50625a}
+.wmMotGrid{display:grid;grid-template-columns:1fr 164px 1fr;gap:12px;align-items:stretch}
+.wmMotCol{border-radius:7px;padding:11px 12px;display:grid;gap:7px;align-content:start}
+.wmMotCol.v{background:#f4f8fa;border:1.5px solid #9ab6c2}
+.wmMotCol.a{background:#fcf6f4;border:1.5px solid #d8a99a}
+.wmMotColHead{font:700 13px/1.35 Georgia,"Songti SC",serif;display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.wmMotCol.v .wmMotColHead{color:#1e4656}.wmMotCol.a .wmMotColHead{color:#8f3820}
+.wmMotStep{background:#fff;border:1px solid #d5d4c8;border-radius:5px;padding:6px 9px;font-size:12.5px;line-height:1.5;color:#2b3630}
+.wmMotStep strong{display:block;font-size:12px;margin-bottom:1px}
+.wmMotCol.v .wmMotStep strong{color:#1e4656}.wmMotCol.a .wmMotStep strong{color:#8f3820}
+.wmMotMid{background:#edf4f0;border:1.5px solid #2b5b49;border-radius:7px;padding:11px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:7px}
+.wmMotMid strong{font:700 13px/1.35 Georgia,"Songti SC",serif;color:#21483a}
+.wmMotMid p{margin:0;font-size:12px;line-height:1.5;color:#2f473c}
+.wmMotBadge{display:inline-block;padding:2px 7px;border-radius:999px;background:#2b5b49;color:#fff;font-size:11px;font-weight:600}
+.wmMotFoot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:8px;border-top:1px dashed #cfd3c9;font-size:12.5px;line-height:1.55;color:#3d4a43}
+.wmMotFoot div{background:#f7f6ef;border:1px solid #e0dfd4;border-radius:5px;padding:7px 10px}
+.wmMotFoot strong{color:#1f2722}
+@media(max-width:780px){.wmMotGrid,.wmMotFoot{grid-template-columns:1fr}}
 </style><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head><body class="reportStandalone">
 <header class="top"><div class="navwrap"><a class="brand" href="index.html#timeline" data-home><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
@@ -356,18 +376,72 @@
 
 <h3 id="openwam">1.5 开源模块化受控对照：两篇同名 OpenWAM（2026.09 &amp; 2026.10）</h3>
 <p>上述各类 WAM 往往同时更换了视频底座、视觉表征、交互结构与训练语料，导致外界难以归因“究竟哪一项设计在起作用”。2026 年秋季，研究界先后发布了<strong>两项同名但视角互补的开源模块化框架 OpenWAM</strong>（相差仅一个月，阅读文献时需注意区分），把 WAM 架构研究从“黑箱整体比拼”推进到“固定变量的受控消融”。</p>
-<div class="reportTable" tabindex="0" role="region" aria-label="两篇同名 OpenWAM 开源框架对照"><table><thead><tr><th scope="col">工作与发布</th><th scope="col">开源底座与数据规模</th><th scope="col">受控解耦重点</th><th scope="col">代表定量结论</th></tr></thead><tbody>
-<tr><th scope="row"><a href="#openwam-alpha">OpenWAM-Official / OpenWAM-α</a><br>（2026 年 9 月 · arXiv:2609.07398）</th><td>OpenWAM-Infra；约 6,400 小时（5.185 亿帧）人类第一视角与机器人混合预训练</td><td>模块化拆解底座、潜空间表征、信息流与人机共训配方（OpenWAM-Study）</td><td>覆盖 8 个仿真基准、5 种本体（LIBERO 最高 ~99.3%、RoboTwin 2.0-Full ~93.6%）及双臂/灵巧手真机</td></tr>
-<tr><th scope="row"><a href="#openwam-stanford">Stanford OpenWAM</a><br>（2026 年 10 月 · arXiv:2610.07922）</th><td>Wan2.2-5B + 逾 10,000 小时因果机器人视频预训练 + ~2B MoT 动作专家</td><td>固定底座下横向切换 Joint / VTA / ATV / Decoupled 四种交互，重点检验反事实监督</td><td>LIBERO-Long VTA 68.4% → 97.8%；反事实局部 IDM 冻结迁移 84.0%（仅成功示范 21.5%）；FDM 16 结局辨别率 21.1% → 71.3%</td></tr>
+<div class="reportTable" tabindex="0" role="region" aria-label="两篇同名 OpenWAM 开源框架对照"><table><thead><tr><th scope="col">维度</th><th scope="col"><a href="#openwam-alpha">OpenWAM-Official / OpenWAM-α</a><br>（2026 年 9 月 · arXiv:2609.07398）</th><th scope="col"><a href="#openwam-stanford">Stanford OpenWAM</a><br>（2026 年 10 月 · arXiv:2610.07922）</th></tr></thead><tbody>
+<tr><th scope="row">视频扩散底座</th><td>Wan2.2-TI2V-5B（30 层 DiT、宽度 3,072、24 头 × 128 维）+ Wan VAE 紧凑时空潜空间</td><td>Wan2.2-5B 改造为<strong>块因果（Chunk-Causal）</strong>视频基座，并经逾 10,000 小时机器人视频因果预训练</td></tr>
+<tr><th scope="row">动作专家与耦合</th><td>1B ActionDiT（30 层、宽度 1,024，投影对齐至 24 × 128 维）+ 统一 80 维固定槽位跨本体动作接口</td><td>约 2B Action Expert，通过共享 MoT 联合注意力与因果视频底座耦合</td></tr>
+<tr><th scope="row">核心交互与训练机制</th><td>受控消融确立“专用动作容量 + 显式 World → Action 通路 + 同步联合去噪”与单阶段人机共训（约 6,400 小时 / 5.185 亿帧）</td><td>同底座靠注意力掩码与去噪调度切换 Joint / VTA / ATV / Decoupled 四种交互程序，并解耦局部上下文 IDM 与反事实 FDM</td></tr>
+<tr><th scope="row">代表定量结论</th><td>覆盖 8 个仿真基准、5 种本体（LIBERO 最高 ~99.3%、RoboTwin 2.0-Full ~93.6%）及双臂/灵巧手真机</td><td>LIBERO-Long VTA 68.4% → 97.8%；反事实局部 IDM 冻结迁移 84.0%（全上下文 47.0%、仅成功示范 21.5%）；FDM 16 结局辨别率 21.1% → 71.3%</td></tr>
 </tbody></table></div>
 
-<h4 id="openwam-alpha">2026 年 9 月 · OpenWAM-Official 与 OpenWAM-α：拆解 WAM 预训练的三条设计原则</h4>
-<p>多机构联合发布的 <strong>OpenWAM（arXiv:2609.07398）</strong> 构建了模块化实验栈 <strong>OpenWAM-Infra</strong>，在固定流程下系统消融了 WAM 预训练的三个核心问题，并提炼出三条清晰原则：① 上游视频先验只在“足够强的生成底座 + 紧凑富含信息的潜空间”下才有效迁移；② 世界建模与动作生成的协同需要<strong>专用动作容量、显式世界→动作信息流与同步联合去噪</strong>；③ 具身预训练的核心收益体现在<strong>域外泛化（OOD）</strong>，人类第一视角视频与机器人数据的单阶段共训可兼顾广覆盖与动作接地。按这三条原则训练的开源模型 <strong>OpenWAM-α</strong>（约 6,400 小时、5.185 亿帧）在 8 个仿真基准与 5 种本体（单臂、双臂与灵巧手）及多台真机上取得了领先表现。</p>
+<h4 id="openwam-mot">共性架构基础：双流 Mixture-of-Transformers（MoT）与掩码可控流匹配</h4>
+<p>两项工作在底层神经网络拓扑上高度收敛，均放弃了“单一共享参数 Transformer 硬塞双模态”与“视频底座外挂浅层 MLP 动作头”两种极端方案，转而采用<strong>基于 Wan2.2-5B 与专用动作专家的双流混合变换器（Mixture-of-Transformers, MoT）</strong>。其背后的建模动机在于处理两种结构性张力：其一，预训练视频扩散模型的高维时空潜变量与低维连续关节动作在统计分布上差异悬殊，若共用归一化层与前馈网络（FFN），动作监督梯度易导致视频物理先验退化；其二，若仅附加轻量动作头，则缺乏足够表征容量以拟合复杂多自由度操作分布。</p>
+<div class="wmMotArch" role="region" aria-label="两篇 OpenWAM 共用的双流 Mixture-of-Transformers 架构示意">
+<div class="wmMotTitle"><span>双流 Mixture-of-Transformers（MoT）单层核心计算流</span><small>模态参数隔离 · 同维多头联合自注意力汇合</small></div>
+<div class="wmMotGrid">
+<div class="wmMotCol v">
+<div class="wmMotColHead"><span>世界 / 视频专家（World Expert）</span><span class="wmMath">Wan2.2-5B</span></div>
+<div class="wmMotStep"><strong>输入编码与加噪</strong><span>多视角观测帧经冻结 Wan VAE 压缩为时空潜变量，与文本条件拼接并注入视频流时间步</span> <span class="wmMath">t<sub>v</sub></span></div>
+<div class="wmMotStep"><strong>独立模态参数</strong><span>专属 LayerNorm / AdaLN、独立投影矩阵</span> <span class="wmMath">Q<sub>v</sub>, K<sub>v</sub>, V<sub>v</sub></span><span> 与独立宽幅 FFN，完整保护视频先验</span></div>
+<div class="wmMotStep"><strong>输出目标</strong><span>预测未来视频潜变量的速度场或去噪残差</span></div>
+</div>
+<div class="wmMotMid">
+<span class="wmMotBadge">唯一跨模态通道</span>
+<strong>Joint Self-Attention</strong>
+<p>两路经各自投影对齐至相同多头维度后拼接计算注意力，再拆回各自残差通路</p>
+<span class="wmMath">Attention Mask M</span>
+<p>由掩码与独立时间步 <span class="wmMath">(t<sub>v</sub>, t<sub>a</sub>)</span> 统一规定信息流向与去噪次序</p>
+</div>
+<div class="wmMotCol a">
+<div class="wmMotColHead"><span>动作专家（Action Expert）</span><span class="wmMath">1B / ~2B</span></div>
+<div class="wmMotStep"><strong>输入编码与加噪</strong><span>本体状态（Proprioception）与未来动作块经线性投影编码为动作词元，注入独立时间步</span> <span class="wmMath">t<sub>a</sub></span></div>
+<div class="wmMotStep"><strong>独立模态参数</strong><span>专属 LayerNorm / AdaLN、独立投影矩阵</span> <span class="wmMath">Q<sub>a</sub>, K<sub>a</sub>, V<sub>a</sub></span><span> 与窄幅高效 FFN，提供专用控制容量</span></div>
+<div class="wmMotStep"><strong>输出目标</strong><span>预测未来连续动作块的速度场或去噪残差</span></div>
+</div>
+</div>
+<div class="wmMotFoot">
+<div><strong>OpenWAM-α（2609.07398）侧重：</strong>固定同步联合去噪与显式 World → Action 通路，以 30 层对齐的 5B + 1B ActionDiT 与 80 维统一槽位承接单阶段人机混训。</div>
+<div><strong>Stanford OpenWAM（2610.07922）侧重：</strong>先将视频流改造成 Chunk-Causal 块因果结构以支持滚动闭环与 KV 缓存，再借掩码切换四种交互并解耦局部 IDM / FDM。</div>
+</div>
+</div>
+
+<h4 id="openwam-alpha">2026 年 9 月 · OpenWAM-Official 与 OpenWAM-α：模块化受控消融与单阶段人机共训</h4>
+<p>多机构联合发布的 <strong>OpenWAM（arXiv:2609.07398）</strong> 构建了模块化研究栈 <strong>OpenWAM-Infra</strong>，将视觉编码器、视频底座、专家流结构、注意力可见性掩码与数据接口逐一解耦，使不同架构设计可在统一训练与评测管线下严格对照（<strong>OpenWAM-Study</strong>）。基于受控消融结论组装出的旗舰开源模型 <strong>OpenWAM-α</strong> 在架构与训练接口上呈现三项关键设计：</p>
+<ul class="wmPoints">
+<li><strong>逐层对齐的 5B + 1B 双流 DiT 拓扑与 80 维跨本体接口：</strong>世界专家采用 30 层、隐藏宽度 3,072（24 头 × 128 维）的 <strong>Wan2.2-TI2V-5B</strong> 与 Wan VAE；动作专家采用同为 30 层、隐藏宽度 1,024 的 <strong>1B ActionDiT</strong>，每层通过独立 QKV 投影对齐至 24 × 128 维后与视频流执行联合自注意力。面向单臂、双臂与灵巧手等异构机器人，动作被映射至统一的 <strong>80 维固定槽位（fixed-slot）</strong>连续动作空间并对未启用自由度置掩码。</li>
+<li><strong>受控消融确立的三条耦合原则：</strong>实验系统剥离了各组件贡献——（1）上游视频先验仅在“足够强的视频生成底座 + 紧凑且富含时空几何信息的潜空间（如 Wan VAE）”组合下才能稳定迁移至控制；（2）世界建模与动作策略的协同必须同时满足<strong>独立动作专家容量、显式世界→动作（World → Action）注意力通路与同步联合去噪（Synchronized Joint Denoising）</strong>，缺一则性能显著退化；（3）大规模具身预训练的核心收益集中在<strong>域外泛化（OOD）</strong>而非仅提升分布内拟合。</li>
+<li><strong>单阶段人机混合共训机制：</strong>在同一双流网络中直接混合两类语料——无动作标签的第一人称人类操作视频仅激活视频专家计算去噪损失（屏蔽动作流梯度），带动作标签的机器人轨迹则同步反传视频与动作双流损失。OpenWAM-α 以此单阶段吞入约 <strong>6,400 小时（5.185 亿帧）</strong>混合数据，在 8 个仿真基准（LIBERO 最高约 99.3%、RoboTwin 2.0-Full 约 93.6%）与 5 种本体及多台真机上取得了领先表现。</li>
+</ul>
 <figure><video class="paperVideo" controls playsinline preload="none" aria-label="OpenWAM-Official 与 OpenWAM-α 官方总览演示录像。"><source src="https://huggingface.co/datasets/OpenWAM/assets/resolve/main/video/openwam-overview.mp4" type="video/mp4"></video><figcaption>OpenWAM-Official 官方总览演示：OpenWAM-Infra 模块化框架与 OpenWAM-α 多本体实机表现。　<a href="https://openwam-official.github.io/">OpenWAM-Official 项目页</a></figcaption></figure>
 <div class="reportRefs"><a href="https://arxiv.org/abs/2609.07398">OpenWAM-Official · arXiv:2609.07398</a> · <a href="https://openwam-official.github.io/">项目主页</a> · <a href="https://github.com/OpenWAM-Official/OpenWAM">开源仓库</a></div>
 
-<h4 id="openwam-stanford">2026 年 10 月 · Stanford OpenWAM：同底座切换四种交互与反事实监督的定量证伪</h4>
-<p>斯坦福团队发布的 <strong>OpenWAM（arXiv:2610.07922）</strong> 从 Wan2.2-5B 出发，先在逾 10,000 小时机器人视频上做块因果视频预训练，再通过共享 MoT 接入约 2B 动作专家，在不换底座的前提下可配置地切换 <strong>Joint（联合去噪）、VTA（先视频后动作）、ATV（先动作后视频）与 Decoupled（解耦）</strong> 四种模式。实验给出了三组极具鉴别力的对照：在 LIBERO-Long 上，因果机器人视频预训练将 VTA 成功率从裸 Wan2.2-5B 的 <strong>68.4% 跃升至 97.8%</strong>；将逆动力学剥离任务语言与长历史并混入反事实数据训练为<strong>局部上下文 IDM</strong> 后，面对 4 项留出 LIBERO-90 任务只需微调视频预测器、<strong>冻结 IDM</strong> 即可达到 <strong>84.0%</strong>（远高于全上下文 IDM 的 47.0% 与仅用成功示范训练的 21.5%）；而在前向动力学（FDM）中引入反事实探索轨迹后，RGB 预测误差下降 <strong>34.5%</strong>，同一状态 16 种结局的辨别率由 <strong>21.1% 升至 71.3%</strong>。</p>
+<h4 id="openwam-stanford">2026 年 10 月 · Stanford OpenWAM：块因果视频底座、可组合交互程序与反事实局部动力学</h4>
+<p>斯坦福团队（SAIL / SVL / Stanford Robotics Center）发布的 <strong>OpenWAM（arXiv:2610.07922）</strong> 同样立足 Wan2.2-5B 与约 2B 动作专家的 MoT 骨架，但将架构焦点推进到<strong>长程闭环的时序因果性</strong>与<strong>预测器/动力学模块的可组合复用（Composability）</strong>，分为三层递进机制：</p>
+<ul class="wmPoints">
+<li><strong>块因果（Chunk-Causal）注意力改造与万小时因果预训练：</strong>原生 Wan2.2-5B 为全局双向视频扩散模型，所有帧在时空上双向可见，适合离线整段生成，却违背真机滚动闭环“不可前视未来帧”的物理因果约束且无法复用历史缓存。Stanford OpenWAM 将视频序列切分为定长时间块，施加<strong>块内双向去噪（维持局部运动连贯）、块间严格因果（第 k 块仅可关注 0…k−1 历史块与当前块）</strong>的注意力掩码，并在逾 <strong>10,000 小时</strong>机器人视频上完成因果预训练。仅此一项底座改造便使 LIBERO-Long 的 VTA 成功率由裸 Wan2.2-5B 的 <strong>68.4% 跃升至 97.8%</strong>。</li>
+<li><strong>单骨架可配置四种交互程序（Interaction Programs）：</strong>在不更换底座与 MoT 权重的前提下，仅通过切换跨模态注意力掩码与视频/动作去噪顺序，即可在同一框架下横向对照四类范式（见下表），消除了以往论文间因底座不同导致的不可比偏差。</li>
+</ul>
+<div class="reportTable" tabindex="0" role="region" aria-label="Stanford OpenWAM 同一 MoT 骨架支持的四种可配置交互程序"><table><thead><tr><th scope="col">交互程序</th><th scope="col">注意力掩码与去噪调度机制</th><th scope="col">对应建模角色</th></tr></thead><tbody>
+<tr><th scope="row">Joint（联合去噪）</th><td>当前视频块与动作块同步加噪、跨模态双向互看并同步去噪</td><td>端到端视频—动作联合生成策略</td></tr>
+<tr><th scope="row">VTA（先视频后动作）</th><td>先将未来视频块去噪至干净潜变量，再令动作流单向关注该预测视频去噪动作</td><td>显式视觉前瞻驱动的策略执行</td></tr>
+<tr><th scope="row">ATV（先动作后视频）</th><td>先生成候选动作块，再令视频流条件于该动作预测对应未来视觉演化</td><td>策略联动的前向后果推演</td></tr>
+<tr><th scope="row">Decoupled（解耦组合）</th><td>将负责任务规划的视频预测器与负责局部物理映射的动力学模块拆为独立可替换组件</td><td>任务规划与物理执行的模块化分工</td></tr>
+</tbody></table></div>
+<p><strong>解耦架构的关键洞察：剥离上下文捷径的局部动力学接口与反事实监督。</strong>以往两阶段“视频预测 + 逆动力学（IDM）”路线在迁移至未见任务时常大幅退化，Stanford OpenWAM 指出其结构根源在于<strong>上下文捷径学习（Shortcut Learning）</strong>——当 IDM 同时接收任务语言指令与长回合历史时，网络倾向于绕过预测视频、直接记忆上下文到动作的策略映射；而仅用成功示范训练的动力学模型一旦遭遇分布外动作或失误状态便会失真。为此，论文将逆动力学与前向动力学严格限定在<strong>局部过渡接口（Local-Context Interface）</strong>上，刻意剥离任务语言与长回合历史，仅以当前观测及本体状态 O⁰ 与下一时间块的局部变化作为条件：</p>
+<div class="wmFormula" role="math" aria-label="局部上下文逆动力学 p(A^+ | O^+, O^0) 与反事实前向动力学 p(O^+ | A^+, O^0)">Local-Context IDM: p(A<sup>+</sup> | O<sup>+</sup>, O<sup>0</sup>)　　·　　Counterfactual FDM: p(O<sup>+</sup> | A<sup>+</sup>, O<sup>0</sup>)</div>
+<ul class="wmPoints">
+<li><strong>可冻结复用的局部逆动力学（Local-Context IDM）：</strong>仅输入当前观测与本体状态 O⁰ 及目标未来视频块 O⁺，强迫模型学习纯粹且任务无关的“局部视觉演化 → 关节控制动作”物理逆映射，并在训练中混入<strong>反事实（失败/偏离策略）轨迹与成功示范</strong>。在 4 项留出 LIBERO-90 未见任务上，<strong>完全冻结 IDM、仅微调上层视频预测器</strong>即可达到 <strong>84.0%</strong> 成功率，显著高于保留全上下文（含语言与历史）IDM 的 <strong>47.0%</strong>，以及仅用成功示范训练的局部 IDM（<strong>21.5%</strong>）。</li>
+<li><strong>具备因果辨别力的反事实前向动力学（Counterfactual FDM）：</strong>在相同局部接口下给定 O⁰ 与候选动作块 A⁺ 预测视觉结果 O⁺；引入仿真器反事实探索过渡数据后，有效抑制了“无论输入何种动作皆幻觉出任务成功”的偏差，RGB 预测误差下降 <strong>34.5%</strong>，从同一起始状态分辨 16 种不同动作结局的辨别率由 <strong>21.1% 升至 71.3%</strong>。</li>
+</ul>
 <figure><video class="paperVideo" controls playsinline preload="none" poster="https://openwam.stanford.edu/assets/openwam-robot-teaser-poster.jpg" aria-label="Stanford OpenWAM 官方真机与组合式世界动作模型演示录像。"><source src="https://openwam.stanford.edu/assets/openwam-robot-teaser.mp4" type="video/mp4"></video><figcaption>Stanford OpenWAM 官方演示：同一因果视频底座支持 Joint / VTA / ATV / Decoupled 组合式切换与反事实动力学建模。　<a href="https://openwam.stanford.edu/">Stanford OpenWAM 项目页</a></figcaption></figure>
 <div class="reportRefs"><a href="https://arxiv.org/abs/2610.07922">Stanford OpenWAM · arXiv:2610.07922</a> · <a href="https://openwam.stanford.edu/">项目主页</a> · <a href="https://github.com/OpenWAM/OpenWAM">开源仓库</a></div>
 
