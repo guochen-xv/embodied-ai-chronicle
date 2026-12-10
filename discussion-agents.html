@@ -20,6 +20,14 @@
 .pillarLead{padding:10px 14px;border-left:3px solid #a5472c;background:#faf8f2;font-size:14px;line-height:1.75;margin:.8em 0 1.4em}
 .reportTable a{color:#28596c;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .reportStandalone article{scroll-margin-top:16px}
+.reportStandalone figure.archFig img{background:#fff;border:1px solid #d5d4c8;border-radius:4px;padding:6px}
+.demoPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0}
+.demoPair figure{margin:0;min-width:0}
+.demoPair video{aspect-ratio:16/9;object-fit:contain;background:#111}
+.agentPoints{margin:12px 0 16px;padding:0;list-style:none;display:grid;gap:8px}
+.agentPoints li{padding:9px 13px 9px 15px;background:#fffdf7;border:1px solid #d5d4c8;border-left:3px solid #28596c;border-radius:3px;font-size:14px;line-height:1.72;color:#1f2722}
+.agentPoints li strong{color:#1e4656}
+@media(max-width:680px){.demoPair{grid-template-columns:1fr}}
 </style><link rel="stylesheet" href="assets/language.css"><script defer src="assets/english.js"></script><script defer src="assets/language.js"></script><link rel="stylesheet" href="assets/topic-header.css"></head><body class="reportStandalone">
 <header class="top"><div class="navwrap"><a class="brand" href="index.html#timeline" data-home><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="index.html#timeline" data-nav="timeline">历史年鉴</a><a href="index.html#index?mode=all" data-nav="index">事件索引</a><a href="companies/index.html">企业专题</a><a href="index.html#about" data-nav="about">阅读指南</a></nav>
@@ -250,10 +258,29 @@
 <figure><video controls playsinline preload="metadata" aria-label="作者计时对照中的 ZAP 真机回合。项目页另提供同一接口下 Astra 的同步对照。"><source src="https://zero-real.github.io/media/race_ours.mp4" type="video/mp4"></source></video><figcaption>作者计时对照中的 ZAP 真机回合。项目页另提供同一接口下 Astra 的同步对照。</figcaption></figure>
 <div class="reportRefs"><a href="https://arxiv.org/html/2610.35817v1">ZAP 首版 · 仿真训练、真机耗时与附录 D</a> · <a href="https://zero-real.github.io/">作者演示</a></div>
 </section>
-<section class="reportPart" id="fast-rua"><h4>12 月 3 日 · Fast-RUA：把 3D 定位外包给工具，训出低于 1 秒的本地开源 Agent</h4>
-<p>为替代慢速且闭源的前沿大模型（如 GPT-6 Astra），Fast-RUA 致力于将开源 Qwen 训练为可本地部署的实时 Robot-Use Agent。它靠两招压缩延迟：其一，不再让模型看图“硬算”相机内外参与三维几何，而是直接调用专用 3D 感知工具获取空间坐标再下发运动指令；其二，先用精简推理链的教师轨迹做监督微调（砍掉冗长思维链），再在仿真中做强化学习。LIBERO 仿真经约 10 小时 RL 更新达 88.76%（超 Astra 的 80.6%）；Franka Research 3 五项真机测试（每项 10 次）上，同工具接口的 Qwen3.8-27B 仅 18%，Fast-RUA 达 70%，从收到观测到发出一次工具调用低于 1 秒。</p>
-<figure><video controls playsinline preload="none" poster="https://roboterax.github.io/Fast-RUA/assets/demos/colored-drawers.jpg" aria-label="Franka 真机彩色抽屉任务。作者表 2 记录 Fast-RUA 成功 5/10 次。"><source src="https://roboterax.github.io/Fast-RUA/assets/demos/colored-drawers.mp4" type="video/mp4"></source></video><figcaption>Franka 真机彩色抽屉任务。作者表 2 记录 Fast-RUA 成功 5/10 次。</figcaption></figure>
-<div class="reportRefs"><a href="https://arxiv.org/html/2612.06021v1#S4.T2">论文表 2 · 同工具和控制接口下的五项真机任务</a> · <a href="https://roboterax.github.io/Fast-RUA/">作者项目与任务录像</a></div>
+<section class="reportPart" id="fast-rua"><h4>12 月 3 日 · Fast-RUA：3D 感知工具底座 + 非思考模式 SFT／GRPO 后训练，实现低于 1 秒的本地零样本真机 Agent</h4>
+<p>为替代慢速且闭源的前沿大模型（如 GPT-6 Astra），<strong>Fast-RUA（arXiv:2612.06021，基于 Qwen3.8-27B）</strong> 将开源多模态大模型后训练为可本地实时部署的 Robot-Use Agent。其核心突破在于同时消除前沿 Agent 的两大延迟源：不再让语言模型看图“心算”相机内外参与三维坐标，而是把几何定位卸载给专用 3D 工具底座；同时通过“非思考模式精简推理 SFT + 仿真在线 GRPO 强化学习”砍掉冗长思维链。最终模型在<strong>零条真机示范</strong>条件下直接零样本迁移至 Franka Research 3 真机，从提交观测到返回完整工具调用的端到端延迟压至<strong>低于 1 秒</strong>。</p>
+<figure class="archFig"><a href="https://roboterax.github.io/Fast-RUA/assets/paper/agent-loop.webp"><img loading="lazy" src="https://roboterax.github.io/Fast-RUA/assets/paper/agent-loop.webp" alt="Fast-RUA 论文图 2：基于持久化 Python 会话的闭环执行架构，模型按轮生成含 3D 感知与运动控制调用的 Python 代码并接收视觉与文本执行反馈。"></a><figcaption>Fast-RUA 论文图 2 · 持久 Python 会话闭环架构：每回合保留变量与已测位姿，模型通过 <code>robot.find</code>、<code>robot.measure</code>、<code>goto</code> 与 <code>look</code> 完成感知—规划—执行闭环。　<a href="https://roboterax.github.io/Fast-RUA/">Fast-RUA 项目主页</a></figcaption></figure>
+<figure class="archFig"><a href="https://roboterax.github.io/Fast-RUA/assets/paper/training-pipeline.webp"><img loading="lazy" src="https://roboterax.github.io/Fast-RUA/assets/paper/training-pipeline.webp" alt="Fast-RUA 论文图 3：两阶段后训练与零样本真机部署流水线——先用多仿真器 GPT-6 Astra 轨迹与通用 VQA 联合非思考 SFT，再在 LIBERO 中执行 GRPO 在线强化学习，最终通过同一工具底座零样本部署至真机。"></a><figcaption>Fast-RUA 论文图 3 · 两阶段后训练与部署流水线：四仿真器教师轨迹 + 通用 VQA 联合 SFT（非思考模式）→ LIBERO 在线 GRPO 强化学习 → 同工具底座零样本真机部署。　<a href="https://arxiv.org/html/2612.06021v1">arXiv:2612.06021</a></figcaption></figure>
+<ul class="agentPoints">
+<li><strong>持久化 Python 会话与 3D 感知工具底座（Harness）：</strong>沿用 CodeAct 范式，每回合开启持久化 Python 会话以跨轮复用已测物体位姿变量；其中 <code>robot.find</code> 根据语义或像素位置输出候选掩码，<code>robot.measure</code> 结合深度点云、双目三角测量或单目射线—平面求交直接返回三维中心与尺寸。仅接入这套工具底座，未经微调的基座模型在留出基准 RoboLab-120 上的成功率即由 <strong>5.4% 提至 20.0%</strong>，LIBERO 初始步由 <strong>1.6% 提至约 20%</strong>。</li>
+<li><strong>非思考模式 SFT 与通用 VQA 等权共训：</strong>使用 GPT-6 Astra 在 4 个公开仿真器（RoboDojo、LIBERO-PRO、RoboTwin 2.0、RoboCasa，覆盖 306 项任务设定）采集 <strong>2,793 条成功轨迹（33,932 个决策步）</strong>，在清空思考块的非思考模式下监督“精简推理 + 可执行 Python”；同时以 1:1 比例混入 FineVision 与 LLaVA-OneVision-1.5 通用 VQA（保留思考链并按来源归一化损失），使通用多模态基准退化低于 3%（MMMU <strong>80.78%</strong> 对基座 80.70%）。仅经 SFT，RoboDojo General Pickup 即达 <strong>90.0%</strong>（45/50，高于 PEAR 经 RL 后的 71.2%）。</li>
+<li><strong>仿真在线 GRPO 强化学习与 30 倍算力提速：</strong>在 LIBERO 四大套件上以非思考模式每状态采样 8 条轨迹、仅凭二值终局奖励执行 GRPO（剔除全成或全败组）。仅需 <strong>30 次更新（约 650 GPU-小时，较 PEAR 节省约 30 倍算力）</strong>即收敛至 <strong>88.76%</strong>（超越最大推理强度 GPT-6 Astra 的 <strong>80.6%</strong> 与 PEAR 的 <strong>74.4%</strong>）；在从未出现在 SFT 与 RL 中的留出基准 <strong>RoboLab-120</strong> 上，零样本成功率随参数规模稳步攀升：<strong>18.3%（4B）→ 30.8%（9B）→ 42.1%（27B SFT）→ 50.8%（27B SFT+RL）</strong>，超过 π₀.₅（28.0%）及无 SFT 直接 RL（45.0%）。</li>
+</ul>
+<div class="reportTable" tabindex="0" role="region" aria-label="Fast-RUA 论文表 2：Franka Research 3 五项未见真机任务零样本对照（每项 10 次试验）"><table><thead><tr><th scope="col">Franka Research 3 真机任务（零真机示范，各 10 次）</th><th scope="col">Qwen3.8-27B + 同底座</th><th scope="col">Fast-RUA（Ours）</th></tr></thead><tbody>
+<tr><th scope="row">彩色抽屉按色归类并合拢（Color-matched drawers）</th><td>0%</td><td><strong>50%</strong></td></tr>
+<tr><th scope="row">按盖色分拣试管（Sorting tubes）</th><td>30%</td><td><strong>80%</strong></td></tr>
+<tr><th scope="row">记号笔竖直插入笔筒（Marker in cup）</th><td>20%</td><td><strong>70%</strong></td></tr>
+<tr><th scope="row">扶正并递交迷你圣诞树（Tree handover）</th><td>30%</td><td><strong>70%</strong></td></tr>
+<tr><th scope="row">数字与运算符方块补全等式（Tile equation）</th><td>10%</td><td><strong>80%</strong></td></tr>
+<tr><th scope="row">五项合计（50 次真机试验，单轮推理 &lt;1 秒）</th><td>18%（9/50）</td><td><strong>70%（35/50）</strong></td></tr>
+</tbody></table></div>
+<div class="demoPair">
+<figure><video controls playsinline preload="none" poster="https://roboterax.github.io/Fast-RUA/assets/demos/square-root-writing.jpg" aria-label="Fast-RUA 真机零样本演示：识别白板手写方程 √x + 1 = 3，心算得出 4 并执笔在等号旁写下答案。"><source src="https://roboterax.github.io/Fast-RUA/assets/demos/square-root-writing.mp4" type="video/mp4"></source></video><figcaption><strong>零样本跨技能泛化 · 手写方程求解与白板书写：</strong>读取 √x + 1 = 3 并解得 x = 4，通过 Python 相对等号建立局部坐标系并生成连续执笔轨迹写下“4”（仿真训练从未包含书写技能）。</figcaption></figure>
+<figure><video controls playsinline preload="none" poster="https://roboterax.github.io/Fast-RUA/assets/demos/tower-of-hanoi.jpg" aria-label="Fast-RUA 真机零样本演示：关闭思考模式下用精确七步递归转移完成三盘汉诺塔，耗时约 3.5 分钟。"><source src="https://roboterax.github.io/Fast-RUA/assets/demos/tower-of-hanoi.mp4" type="video/mp4"></source></video><figcaption><strong>长程递归状态追踪 · 三盘汉诺塔：</strong>在关闭思考模式下执行精确 7 步递归方案，跨越约 3.5 分钟长程闭环完成窄柱顺序插放。</figcaption></figure>
+</div>
+<figure><video controls playsinline preload="none" poster="https://roboterax.github.io/Fast-RUA/assets/demos/colored-drawers.jpg" aria-label="Franka 真机彩色抽屉任务。作者表 2 记录 Fast-RUA 成功 5/10 次。"><source src="https://roboterax.github.io/Fast-RUA/assets/demos/colored-drawers.mp4" type="video/mp4"></source></video><figcaption>定量评测样例 · Franka 真机彩色抽屉按色归类与合拢：作者表 2 记录 Fast-RUA 零样本成功 5/10 次（同底座基线 Qwen3.8-27B 为 0/10）。</figcaption></figure>
+<div class="reportRefs"><a href="https://arxiv.org/html/2612.06021v1">Fast-RUA 论文全文（arXiv:2612.06021）</a> · <a href="https://arxiv.org/html/2612.06021v1#S4.T2">表 2 · 五项真机任务对照</a> · <a href="https://roboterax.github.io/Fast-RUA/">项目主页与全套任务录像</a> · <a href="https://github.com/roboterax/Fast-RUA">开源仓库与权重</a></div>
 </section>
 <section class="reportPart" id="neso"><h4>12 月 1 日 · Neso：无专家示范，用树状课程与进度奖励在仿真中训出开源 27B/4B Agent</h4>
 <p>不同于依赖教师轨迹蒸馏的路线，MolinX 的 Neso 尝试用纯仿真强化学习（约 1,000 H100 卡时、无需专家示范）直接激发开源大模型的闭环操控能力。针对稀疏终局奖励下模型难以从零摸索出完整操作的问题，Neso 将任务拆成可验收的阶段进度奖励，并用树状课程先解锁抓取、放置等子技能再组合整项任务。在 LIBERO-Spatial 上，Neso-27B 将基座成功率从 0.2% 提至 70.6%（蒸馏版 Neso-4B 达 71.6%）；零样本迁移至未见 OpenArm 真机（不做真机微调），四项任务成功 12/40，同报告 Qwen3.8-27B 基线为 0/20（两组试验分母不同）。</p>
