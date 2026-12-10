@@ -6562,8 +6562,10 @@ window.YEARBOOK = {
       "members": [],
       "lead": "2026 年是具身智能一级市场巨额融资与商业交付同时破冰的一年：Skild AI（14 亿美元 C 轮、估值逾 140 亿）、AMI Labs（10.3 亿美元）、World Labs（10 亿美元）、Generalist（4 亿美元）及中国头部团队接连刷新融资纪录；下半年，Physical Intelligence 开放 Pi API beta、Dyna 复盘十个月商业现场、Agility Robotics 以 AGLT 挂牌上市，行业开始用云调用、搬运箱数与中期财报验收技术路线。",
       "cover": {
+        "type": "img",
         "src": "assets/figure-lineup.webp",
-        "caption": "2026 年具身企业从原型演示全面迈向多代硬件量产、云 API 交付与公开市场检验。"
+        "caption": "2026 年具身企业从原型演示全面迈向多代硬件量产、云 API 交付与公开市场检验。",
+        "source": "https://x.com/adcock_brett/status/2113291696725516506"
       },
       "sections": [
         [
@@ -6686,8 +6688,10 @@ window.YEARBOOK = {
       "members": [],
       "lead": "大模型自动生成的 3D 场景视觉上越来越逼真，但机械臂一碰就穿模、拉不开门。2026 年 11 月，四项工作集中攻克“物理可执行性”：Real2Worlds2Real 与 EnRealWorld 用 Agent 校准摩擦齿形并施加破坏性干预体检；Demo2Skill 经接触校准固化技能库；李飞飞、吴佳俊团队的 STRING 则在耦合多物理场中提炼可跨任务迁移的物理图式，凭单段人类视频在 10 项可变形真机任务上取得 50.0% 成功率。",
       "cover": {
+        "type": "img",
         "src": "assets/simulation-media/real2sim/string-tshirt-real.jpg",
-        "caption": "STRING 在双臂 YAM 与 Sharpa 灵巧手上零遥操执行叠 T 恤（60% 真机成功率）。"
+        "caption": "STRING 在双臂 YAM 与 Sharpa 灵巧手上零遥操执行叠 T 恤（60% 真机成功率）。",
+        "source": "https://arxiv.org/abs/2611.39251"
       },
       "sections": [
         [
@@ -6811,8 +6815,10 @@ window.YEARBOOK = {
       "members": [],
       "lead": "纯靠真机遥操扩到数万小时成本高昂。2026 年三项标志性实证分别从“带动作人类第一视角视频”、“百倍跨本体联合训练”与“零目标任务遥操迁移”回答了数据缩放的真实斜率：NVIDIA EgoScale 采集 20,854 小时人类动作将真机得分从 0.30 拉至 0.71；智元 GE-Act 2.0 在 300 至 30,000 小时四档规模上给出千次真机对照；GR00T 2 在漏斗滤纸任务上凭人手手套示范取得 65% 真机成功率。",
       "cover": {
+        "type": "img",
         "src": "assets/scaling/ego5.svg",
-        "caption": "NVIDIA EgoScale 图 5：20,854 小时人类第一视角动作预训练下，人手验证损失对数线性下降，真机平均分由 0.30 升至 0.71。"
+        "caption": "NVIDIA EgoScale 图 5：20,854 小时人类第一视角动作预训练下，人手验证损失对数线性下降，真机平均分由 0.30 升至 0.71。",
+        "source": "https://arxiv.org/html/2602.16710v1#S3.F5"
       },
       "sections": [
         [
@@ -6928,8 +6934,10 @@ window.YEARBOOK = {
       "members": [],
       "lead": "RECAP 证明了 VLA 真机后训练可行，但单机收敛太慢、大模型延迟扛不住高动态任务、无人运行还离不开人复位。2026 年三项代表工作逐一拆解了这三道工程墙：SOP 用 4 机并联将收敛墙钟从 173.6 分钟压至 71.7 分钟；Real-Time EXPO-FT 以慢 VLA 配高频实时编辑，10 分钟无接管将高动态真机任务均值从 42% 提至 97%；FIND 则在 6 小时 456 回合连续自治中首次量化了 6.6% 的物理异常恢复成本账。",
       "cover": {
+        "type": "img",
         "src": "assets/rl/expoft-tasks.jpg",
-        "caption": "Real-Time EXPO-FT 四项高动态真机任务：转盘动态抓取、托盘平衡球、双臂传物与桌上足球踢球。"
+        "caption": "Real-Time EXPO-FT 四项高动态真机任务：转盘动态抓取、托盘平衡球、双臂传物与桌上足球踢球。",
+        "source": "https://arxiv.org/html/2609.18207v1"
       },
       "sections": [
         [

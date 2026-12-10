@@ -1,121 +1,381 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../assets/style.css"><title>Skild AI · 企业专题 · 具身纪事</title><link rel="stylesheet" href="../assets/companies.css"><script defer src="../assets/companies.js"></script><link rel="stylesheet" href="../assets/language.css"><script defer src="../assets/english.js"></script><script defer src="../assets/language.js"></script></head><body><a class="skip" href="#main">跳到正文</a><header class="top"><div class="navwrap"><a class="brand" href="../index.html#timeline"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>具身纪事</span></a>
 <nav aria-label="主导航"><a href="../index.html#timeline" data-nav="timeline">历史年鉴</a><a href="../index.html#index" data-nav="index">事件索引</a><a href="index.html" class="active" aria-current="page">企业专题</a><a href="../index.html#about" data-nav="about">阅读指南</a></nav>
-</div></header><main class="wrap detail" id="main"><nav class="crumbs" aria-label="当前位置"><a href="index.html">企业专题</a> <span>/</span> <a href="index.html#group-0">模型与数据</a></nav>
+</div></header><main class="wrap detail" id="main">
+<nav class="crumbs" aria-label="当前位置"><a href="index.html">企业专题</a> <span>/</span> <a href="index.html#group-0">模型与数据</a></nav>
 
 <header class="hero detailHead">
 <h1>Skild AI</h1>
-<p class="deck">140 亿美元估值的全形态通用大脑：海量仿真自我对弈 + 单段视频指定长程操作（S1）</p>
-<p class="summary">由 CMU 机器人学权威 Deepak Pathak 与 Abhinav Gupta 创立的 Skild AI，是全球融资额最高的纯具身软件大脑公司之一（2026-01 完成 <strong>14 亿美元 C 轮</strong>，估值超 140 亿美元）。与重仓人类穿戴采集的 Generalist 不同，Skild 独创性地把<strong>超高吞吐 GPU 刚体仿真（STEEL）+ 仿真自我对弈（Physical Self-Play）+ 跨本体真机数据</strong>结合，并在 <strong>S1</strong> 中展示了仅凭一段跨视角人类/机器人视频指定 4–8 分钟长程新任务的上下文学习能力。</p>
+<p class="deck">140 亿美元估值与 1 亿美元 ARR 的全形态通用大脑：S1 视频长程 ICL、自我对弈、STEEL 求解器与 FlowDPG 真机 RL</p>
+<p class="summary">由 CMU 机器人研究所教授 <strong>Deepak Pathak</strong>（CEO）与 <strong>Abhinav Gupta</strong>（President）于 2023 年在匹兹堡创立的 <strong>Skild AI</strong>，是全球估值最高、商业化增速最快的纯软件全形态大脑公司。2026 年 1 月完成软银领投的 <strong>14 亿美元 C 轮（估值超 140 亿美元）</strong>；4 月收购 <strong>Zebra Technologies 机器人部门（原 Fetch Robotics）</strong>打通仓储机队；9 月宣布商业部署仅 10 个月即跨越 <strong>1 亿美元 ARR</strong>（服务 60+ 付费企业客户，含 <strong>NVIDIA 与富士康 Blackwell 产线</strong>）。技术上独辟蹊径，在 2026 年下半年连发 <strong>S1 视频长程上下文学习</strong>、<strong>140 年 Physical Self-Play</strong>、联合 NVIDIA 的 <strong>STEEL 求解器（最高 13×）</strong>、<strong>OpenShell 智能体安全沙箱</strong>，并于 <strong>12 月 9 日发布 FlowDPG</strong>，攻克流匹配真机 RL 的 BPTT 瓶颈（AirPods 8 阶段装配 <strong>92%</strong>）。</p>
 </header>
 
 <nav class="subnav" aria-label="专题导览">
 <a href="#snapshot">一、企业画像</a>
-<a href="#evolution">二、三大核心技术支柱</a>
-<a href="#evidence">三、已验证能力与边界</a>
-<a href="#positioning">四、行业坐标</a>
-<a href="#history">五、精简大事记</a>
+<a href="#charts">二、发展图谱</a>
+<a href="#showcase">三、五大支柱与实拍</a>
+<a href="#evolution">四、编年演进史</a>
+<a href="#evidence">五、实证与三强坐标</a>
+<a href="#history">六、大事记</a>
 <a href="../discussion-icl.html">上下文学习专题 ↗</a>
 </nav>
 
 <section class="dossierCard" id="snapshot" aria-label="企业核心画像">
 <span class="anchorAlias" id="ch-K23"></span><span class="anchorAlias" id="ch-K24"></span><span class="anchorAlias" id="ch-K25"></span><span class="anchorAlias" id="ch-K27"></span><span class="anchorAlias" id="ch-K28"></span>
-<div class="coreBet"><strong>核心赌注：</strong>单纯靠人类遥操永远填不满通用物理智能的规模胃口——必须同时打通“超高吞吐 GPU 物理仿真（STEEL）+ 自动提升难度的自我对弈（Self-Play）+ 跨本体真机视频上下文学习（S1）”，用同一个 Skild Brain 驱动四足、双臂与任意人形。</div>
+<div class="coreBet"><strong>核心赌注：</strong>单纯靠人类遥操永远填不满通用物理智能的规模胃口——必须同时打通“超高吞吐 GPU 物理仿真（STEEL）+ 10 万形态自我对弈（Self-Play）+ 跨本体视频上下文学习（S1）+ 真机流匹配强化学习（FlowDPG）+ 零信任编码沙箱（OpenShell）”，用同一个 Omni-Bodied Skild Brain 驱动四足、双臂与任意人形。</div>
 <dl class="profileGrid">
-<div class="profileCell"><dt>成立与创始基因</dt><dd>2023 年创立于匹兹堡。联合创始人 Deepak Pathak 与 Abhinav Gupta 均为 CMU 机器人研究所教授，深耕大规模仿真到真机（Sim2Real）、足式运控与自监督视觉学习。</dd></div>
-<div class="profileCell"><dt>三大核心技术</dt><dd><strong>S1</strong>（单段视频上下文指定 4–8 分钟长任务）、<strong>Physical Self-Play</strong>（140 年仿真经验自我对弈迁移真机）、<strong>STEEL</strong>（联合 NVIDIA 开发的 3.8× 吞吐 GPU 刚体求解器）。</dd></div>
-<div class="profileCell"><dt>数据与仿真飞轮</dt><dd>大规模异构仿真并行经验（接入开源 Newton / Isaac Lab）+ 10 万小时量级跨形态真机操作预训练。</dd></div>
-<div class="profileCell"><dt>硬件与商业定位</dt><dd>纯通用软件大脑（Skild Brain），不绑死单一硬件形态，横跨四足、轮式双臂与多品牌人形整机。</dd></div>
-<div class="profileCell"><dt>资本与估值里程碑</dt><dd>2024-07 完成 3 亿美元 A 轮；2026-01 宣布完成 <strong>14 亿美元 C 轮</strong>，估值突破 <strong>140 亿美元</strong>，领跑全球纯软件具身公司融资规模。</dd></div>
-<div class="profileCell"><dt>开放程度</dt><dd>Skild Brain 与 S1 模型闭源；与 NVIDIA 合作的物理引擎求解器 STEEL 面向开源 Newton 生态推进。</dd></div>
+<div class="profileCell"><dt>创立与 CMU 学术基因</dt><dd>2023 年创立于匹兹堡。联合创始人 <strong>Deepak Pathak</strong> 与 <strong>Abhinav Gupta</strong> 均为 CMU 机器人研究所教授、前 Meta FAIR 研究员，深耕大规模 Sim2Real、足式运控与自监督学习。</dd></div>
+<div class="profileCell"><dt>五大核心技术栈</dt><dd><strong>S1</strong>（10 万小时视频 ICL）、<strong>Physical Self-Play</strong>（140 年仿真对弈）、<strong>STEEL</strong>（联合 NVIDIA 3.8×/13× 求解器）、<strong>OpenShell</strong>（Agent 机器人安全沙箱）、<strong>FlowDPG</strong>（流匹配真机 RL）。</dd></div>
+<div class="profileCell"><dt>资本与 140 亿估值</dt><dd>2024-07 完成 <strong>3 亿美元 A 轮</strong>（估值 15 亿）→ 2026-01 完成 <strong>14 亿美元 C 轮</strong>（软银领投，NVIDIA NVentures、Bezos Expeditions 等跟投，估值突破 <strong>140 亿美元</strong>）。</dd></div>
+<div class="profileCell"><dt>1 亿美元 ARR 与并购</dt><dd>2026-04 收购 <strong>Zebra 机器人部门（原 Fetch）</strong>；2026-09 宣布商业化 10 个月突破 <strong>1 亿美元 ARR</strong>，覆盖 <strong>60+ 企业客户</strong>与数百台在役机器人（含 NVIDIA &amp; 富士康 Blackwell 产线）。</dd></div>
+<div class="profileCell"><dt>代表硬量化指标</dt><dd>S1 未见长程任务 <strong>66%</strong> vs. 语言 VLA 9%；STEEL 异构批量提速 <strong>13.0×</strong>；FlowDPG 双臂 AirPods 8 阶段装配 <strong>92%</strong>、14 阶段炒蛋 <strong>86%</strong>。</dd></div>
+<div class="profileCell"><dt>开放程度与生态</dt><dd>Skild Brain 与 S1 闭源；底层物理求解器 <strong>STEEL</strong> 接入开源 Newton / Isaac Lab，安全沙箱 <strong>OpenShell</strong> 依托 NVIDIA / CNCF 开源生态推进。</dd></div>
 </dl>
 </section>
 
-<section class="dossierSection" id="evolution">
-<span class="anchorAlias" id="research"></span><span class="anchorAlias" id="films"></span>
-<h2>二、三大核心技术支柱：视频长程 ICL、自我对弈与底层仿真引擎</h2>
-<p class="sectionLead">Skild AI 公开的技术报告不多，但每一篇都直指规模化通用大脑的一个核心底座：</p>
+<section class="dossierSection" id="charts">
+<h2>二、发展脉络图谱：三线泳道、$14B 估值与五大硬指标</h2>
+<p class="sectionLead">先通过三幅量化与结构图表，看清 Skild AI 如何在三年内把估值拉至 140 亿美元、商业化 10 个月跨越 1 亿美元 ARR，并在 2026 年下半年连续交付五项核心技术突破。</p>
 
-<div class="reportTable" tabindex="0" role="region" aria-label="Skild AI 三大技术支柱对照表">
+<figure class="devChart">
+<svg viewBox="0 0 860 320" role="img" aria-label="Skild AI 2023至2026年算法模型、仿真安全基建与商业资本三线泳道图">
+  <rect x="0" y="0" width="860" height="320" fill="#fffdf8"/>
+  <text x="18" y="26" font-size="15" font-weight="700" fill="#1d2621">图 1 · Skild AI 2023–2026 核心算法 × 仿真安全基建 × 资本商业三线泳道</text>
+  <line x1="120" y1="46" x2="840" y2="46" stroke="#c8cdc0" stroke-width="1"/>
+  <g font-size="11.5" font-weight="700" fill="#50625a" font-family="IBM Plex Mono, monospace">
+    <text x="178" y="64" text-anchor="middle">2023–24</text>
+    <text x="322" y="64" text-anchor="middle">2026.01–04</text>
+    <text x="480" y="64" text-anchor="middle">2026.08–09</text>
+    <text x="638" y="64" text-anchor="middle">2026.11</text>
+    <text x="778" y="64" text-anchor="middle">2026.12</text>
+  </g>
+  <line x1="246" y1="50" x2="246" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="400" y1="50" x2="400" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="560" y1="50" x2="560" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="712" y1="50" x2="712" y2="302" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+
+  <rect x="16" y="76" width="826" height="66" rx="4" fill="#f8f4ee"/>
+  <rect x="16" y="152" width="826" height="66" rx="4" fill="#f3f5ee"/>
+  <rect x="16" y="228" width="826" height="66" rx="4" fill="#f2f5f6"/>
+
+  <text x="26" y="106" font-size="13" font-weight="700" fill="#a5472c">大脑与算法</text>
+  <text x="26" y="124" font-size="11" fill="#7a5b50">S1 / RL</text>
+  <text x="26" y="182" font-size="13" font-weight="700" fill="#254d3d">基建与安全</text>
+  <text x="26" y="200" font-size="11" fill="#5a6a62">Sim / Agent</text>
+  <text x="26" y="258" font-size="13" font-weight="700" fill="#28596c">资本与商业</text>
+  <text x="26" y="276" font-size="11" fill="#526a73">融资 / ARR</text>
+
+  <!-- Lane 1 -->
+  <line x1="178" y1="109" x2="785" y2="109" stroke="#a5472c" stroke-width="2" opacity="0.35"/>
+  <rect x="130" y="92" width="100" height="34" rx="4" fill="#a5472c"/><text x="180" y="113" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">10万形态仿真</text>
+  <rect x="260" y="92" width="124" height="34" rx="4" fill="#a5472c"/><text x="322" y="113" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">观摩人类视频学习</text>
+  <rect x="412" y="92" width="136" height="34" rx="4" fill="#a5472c"/><text x="480" y="113" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">S1 ICL + 140年对弈</text>
+  <rect x="720" y="92" width="114" height="34" rx="4" fill="#a5472c"/><text x="777" y="113" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">FlowDPG 真机RL</text>
+
+  <!-- Lane 2 -->
+  <line x1="638" y1="185" x2="785" y2="185" stroke="#254d3d" stroke-width="2" opacity="0.35"/>
+  <rect x="574" y="168" width="126" height="34" rx="4" fill="#254d3d"/><text x="637" y="189" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">STEEL 3.8×/13×求解</text>
+  <rect x="720" y="168" width="114" height="34" rx="4" fill="#254d3d"/><text x="777" y="189" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">OpenShell 沙箱</text>
+
+  <!-- Lane 3 -->
+  <line x1="178" y1="261" x2="500" y2="261" stroke="#28596c" stroke-width="2" opacity="0.35"/>
+  <rect x="130" y="244" width="100" height="34" rx="4" fill="#28596c"/><text x="180" y="265" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">$300M A轮($1.5B)</text>
+  <rect x="256" y="244" width="132" height="34" rx="4" fill="#28596c"/><text x="322" y="265" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">$14B C轮+收Zebra</text>
+  <rect x="412" y="244" width="136" height="34" rx="4" fill="#28596c"/><text x="480" y="265" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">破$100M ARR(60+客)</text>
+</svg>
+<figcaption>从“10 万形态仿真 + $300M A 轮”起步，2026 年同步打通 $14B C 轮、并购 Zebra、$100M ARR 与 S1/Self-Play/STEEL/OpenShell/FlowDPG 五大技术闭环。</figcaption>
+</figure>
+
+<div class="chartPair">
+<figure class="devChart">
+<svg viewBox="0 0 430 270" role="img" aria-label="Skild AI 估值跃迁与商业 ARR 里程碑图">
+  <rect x="0" y="0" width="430" height="270" fill="#fffdf8"/>
+  <text x="14" y="24" font-size="14" font-weight="700" fill="#1d2621">图 2 · 估值 18 个月翻 9 倍与 $100M ARR</text>
+  <line x1="48" y1="210" x2="404" y2="210" stroke="#8b968e" stroke-width="1"/>
+  <line x1="48" y1="160" x2="404" y2="160" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="48" y1="110" x2="404" y2="110" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <line x1="48" y1="60" x2="404" y2="60" stroke="#e4e6dc" stroke-dasharray="3 3"/>
+  <g font-size="10.5" fill="#68766e" font-family="IBM Plex Mono, monospace" text-anchor="end">
+    <text x="42" y="214">$0</text>
+    <text x="42" y="164">$5B</text>
+    <text x="42" y="114">$10B</text>
+    <text x="42" y="64">$15B</text>
+  </g>
+  <!-- Series A $1.5B -->
+  <rect x="78" y="195" width="60" height="15" rx="3" fill="#28596c"/>
+  <text x="108" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#28596c">$1.5B</text>
+  <text x="108" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#1d2621">2024.07 A 轮</text>
+  <text x="108" y="246" text-anchor="middle" font-size="9.5" fill="#68766e">融资 $300M</text>
+  <!-- Series C $14B+ -->
+  <rect x="192" y="70" width="66" height="140" rx="3" fill="#a5472c"/>
+  <text x="225" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a5472c">$14B+</text>
+  <text x="225" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">$1.4B 融资</text>
+  <text x="225" y="230" text-anchor="middle" font-size="11" font-weight="600" fill="#1d2621">2026.01 C 轮</text>
+  <text x="225" y="246" text-anchor="middle" font-size="9.5" fill="#68766e">SoftBank 领投</text>
+  <!-- Commercial Callout Box -->
+  <rect x="284" y="88" width="122" height="108" rx="6" fill="#eef4f0" stroke="#254d3d" stroke-width="1.2"/>
+  <text x="345" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#254d3d">2026.09 商业里程碑</text>
+  <text x="345" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="#a5472c">$100M ARR</text>
+  <text x="345" y="158" text-anchor="middle" font-size="9.5" fill="#1d2621">首发部署后仅 10 个月</text>
+  <text x="345" y="174" text-anchor="middle" font-size="9.5" fill="#50625a">60+ 客户 · 数百台在役</text>
+  <text x="345" y="188" text-anchor="middle" font-size="9" fill="#50625a">含 NVIDIA/富士康产线</text>
+</svg>
+<figcaption>估值 18 个月由 15 亿跃升至超 140 亿美元，并购 Zebra 机器人部门后商业化 10 个月突破 1 亿美元 ARR。</figcaption>
+</figure>
+
+<figure class="devChart">
+<svg viewBox="0 0 430 270" role="img" aria-label="Skild AI S1、STEEL 与 FlowDPG 核心量化指标图">
+  <rect x="0" y="0" width="430" height="270" fill="#fffdf8"/>
+  <text x="14" y="24" font-size="14" font-weight="700" fill="#1d2621">图 3 · S1 / STEEL / FlowDPG 核心硬指标</text>
+
+  <text x="14" y="52" font-size="11.5" font-weight="700" fill="#a5472c">A. S1 未见 4–8 分钟长程任务（10 万小时规模）</text>
+  <rect x="14" y="60" width="396" height="17" rx="3" fill="#f3ede9"/>
+  <rect x="14" y="60" width="261" height="17" rx="3" fill="#a5472c"/>
+  <text x="22" y="72" font-size="10.5" font-weight="700" fill="#fff">S1 视频提示 ICL · 66%</text>
+  <rect x="14" y="81" width="396" height="15" rx="3" fill="#f3ede9"/>
+  <rect x="14" y="81" width="36" height="15" rx="3" fill="#9a8d86"/>
+  <text x="58" y="92" font-size="10" fill="#5a524d">同条件语言 VLA 基线 · 9%</text>
+
+  <line x1="14" y1="106" x2="410" y2="106" stroke="#e4e6dc"/>
+
+  <text x="14" y="126" font-size="11.5" font-weight="700" fill="#254d3d">B. FlowDPG 物理世界流匹配真机 RL（2026.12）</text>
+  <rect x="14" y="134" width="396" height="17" rx="3" fill="#eceee4"/>
+  <rect x="14" y="134" width="364" height="17" rx="3" fill="#254d3d"/>
+  <text x="22" y="146" font-size="10.5" font-weight="700" fill="#fff">双 Franka AirPods 8 阶段精密装配 · 92%</text>
+  <rect x="14" y="155" width="396" height="17" rx="3" fill="#eceee4"/>
+  <rect x="14" y="155" width="340" height="17" rx="3" fill="#3b735c"/>
+  <text x="22" y="167" font-size="10.5" font-weight="700" fill="#fff">YAM 双臂 14 阶段炒蛋任务评分 · 86%</text>
+
+  <line x1="14" y1="182" x2="410" y2="182" stroke="#e4e6dc"/>
+
+  <text x="14" y="202" font-size="11.5" font-weight="700" fill="#28596c">C. STEEL × Newton GPU 物理仿真加速（对比 PhysX）</text>
+  <rect x="14" y="210" width="396" height="17" rx="3" fill="#edf2f4"/>
+  <rect x="14" y="210" width="116" height="17" rx="3" fill="#5e7f8c"/>
+  <text x="138" y="222" font-size="10" font-weight="600" fill="#28596c">20 基准几何平均 3.8×（19/20 胜出）</text>
+  <rect x="14" y="231" width="396" height="18" rx="3" fill="#edf2f4"/>
+  <rect x="14" y="231" width="376" height="18" rx="3" fill="#28596c"/>
+  <text x="22" y="244" font-size="10.5" font-weight="700" fill="#fff">多机异构批量并发最高加速 · 13.0×</text>
+</svg>
+<figcaption>汇总自 Skild AI 官方博客（S1 2026-08、STEEL 2026-11、FlowDPG 2026-12）。</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="dossierSection" id="showcase">
+<h2>三、五大核心技术支柱全景与实战图鉴</h2>
+<p class="sectionLead">Skild AI 的技术拼图非常清晰：用 <strong>STEEL</strong> 撑起百倍仿真吞吐，用 <strong>Physical Self-Play</strong> 在仿真里炼出百年级对抗直觉，用 <strong>S1</strong> 让真机看一段视频就会做 4–8 分钟长任务，用 <strong>FlowDPG</strong> 在真机上继续做无 BPTT 强化学习，再用 <strong>OpenShell</strong> 给自主写代码的机器人套上零信任安全笼。</p>
+
+<div class="reportTable" tabindex="0" role="region" aria-label="Skild AI 五大技术支柱对照表">
 <table>
-<thead><tr><th scope="col">技术模块</th><th scope="col">解决的核心瓶颈</th><th scope="col">关键机制</th><th scope="col">代表公开指标</th></tr></thead>
+<thead><tr><th scope="col">技术模块与时间</th><th scope="col">解决的核心瓶颈</th><th scope="col">关键机制</th><th scope="col">代表公开指标</th></tr></thead>
 <tbody>
-<tr><th scope="row"><a href="#research-1">S1 视频上下文策略</a></th><td>纯语言指令说不清复杂多步操作细节，新任务微调慢</td><td>在预训练阶段用“另一段跨场景/跨本体示范视频”作为提示词指定任务目标与步骤</td><td>10 万小时规模下，未见长任务（4–8 分钟）视频提示累计步骤成功率 <strong>66%</strong>（同条件语言 VLA 仅 <strong>9%</strong>）</td></tr>
-<tr><th scope="row"><a href="#research-2">Physical Self-Play</a></th><td>静态数据集无法提供随策略变强而动态升级的对抗性训练分布</td><td>在基座策略上以自身近期检查点为对手，在 Isaac Sim 中开展大规模多智能体对抗强化学习</td><td>累计模拟相当于 <strong>140 年</strong> 足球对抗经验，直接迁移至实体人形机器人现场比赛（带球、护球、抗冲撞）</td></tr>
-<tr><th scope="row"><a href="#research-3">STEEL 仿真求解器</a></th><td>大批量异构本体/接触约束并行仿真时，传统 PhysX 吞吐遇到瓶颈</td><td>联合 NVIDIA 打造面向开源 Newton / Isaac Lab 的 GPU 刚体求解器，优化异构接触并行调度</td><td>单张 RTX PRO 6000 Blackwell 上 20 项任务中有 19 项快于 PhysX，最佳批量几何平均提速 <strong>3.8 倍</strong></td></tr>
+<tr><th scope="row"><a href="#research-1">S1 视频 ICL</a><br><small>2026.08</small></th><td>纯语言说不清复杂多步操作细节，新任务微调慢</td><td>预训练即用跨场景/跨本体视频作提示词，免微调执行新任务</td><td>10 万小时下未见长程任务步骤累计成功率 <strong>66%</strong>（语言 VLA 仅 <strong>9%</strong>）</td></tr>
+<tr><th scope="row"><a href="#research-2">Physical Self-Play</a><br><small>2026.09</small></th><td>静态数据集无法提供随策略变强而升级的动态对抗分布</td><td>在 S1 基座上与自身最新检查点在 Isaac Sim 中大规模对抗 RL</td><td>累计 <strong>140 年</strong>仿真足球经验，零微调迁移人形真机带球护球与起身</td></tr>
+<tr><th scope="row"><a href="#research-3">STEEL 求解器</a><br><small>2026.11</small></th><td>多机异构本体与刚柔接触并发仿真时 PhysX 遇到瓶颈</td><td>联合 NVIDIA 接入开源 Newton / Isaac Lab，优化异构接触 GPU 调度</td><td>RTX PRO 6000 Blackwell 19/20 胜 PhysX，均提速 <strong>3.8×</strong>、异构批量达 <strong>13.0×</strong></td></tr>
+<tr><th scope="row"><a href="#openshell">OpenShell 沙箱</a><br><small>2026.12</small></th><td>编码智能体在真机上动态写代码存在安全与越权毁机风险</td><td>依托 NVIDIA / CNCF 零信任沙箱隔离 Python 解释器，外部独立服务锁死力矩上限</td><td>Dexmate + Jetson AGX Orin 自主写脚本开冰箱、取罐并动态重试失败抓取</td></tr>
+<tr><th scope="row"><a href="#flowdpg">FlowDPG 真机 RL</a><br><small>2026.12</small></th><td>流匹配策略用传统 BPTT 穿过 ODE 多步反传显存炸、数值不稳</td><td>在单步干净动作估计处求 Critic 梯度并蒸馏入速度场，推理步数不变</td><td>双 Franka AirPods 8 阶段精密装配 <strong>92%</strong>；YAM 14 阶段炒蛋 <strong>86%</strong></td></tr>
 </tbody>
 </table>
 </div>
 
+<div class="hwCompareGrid">
+  <div class="hwCard">
+    <img class="diagramImg" loading="lazy" src="../assets/research-media/skild/arr-cover.jpg" alt="Skild AI 宣布商业部署 10 个月突破 1 亿美元 ARR 的官方机队拼图海报。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2026.09 · 商业里程碑</span>
+      <h4>10 个月跨越 $100M ARR，落地 60+ 客户</h4>
+      <ul>
+        <li><strong>规模与伙伴</strong>：收购 Zebra 机器人部门后迅速扩至数百台在役机器人，含 NVIDIA &amp; 富士康 Blackwell 产线双臂装配。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hwCard">
+    <img class="diagramImg" loading="lazy" src="../assets/research-media/skild/selfplay-soccer.jpg" alt="身穿球衣的实体人形机器人以 1× 原速自主执行 140 年仿真自我对弈学出的足球策略。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2026.09 · Physical Self-Play</span>
+      <h4>140 年仿真自我对弈零微调迁移人形真机</h4>
+      <ul>
+        <li><strong>高动态涌现</strong>：在 S1 基座上与自身历史检查点对抗，自动学会带球、卡位、抗冲撞与倒地起身恢复。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hwCard">
+    <img class="diagramImg" loading="lazy" src="../assets/research-media/skild/openshell-demo.jpg" alt="Dexmate 移动机器人在 OpenShell 沙箱保护下自主打开冰箱门准备抓取饮料罐。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2026.12 · OpenShell 沙箱</span>
+      <h4>零信任沙箱护航 Agent 真机动态写代码</h4>
+      <ul>
+        <li><strong>物理边界隔离</strong>：Agent 仅在沙箱内跑 Python 组合技能，外部独立 <code>robot-service</code> 硬编码校验力矩与急停上限。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hwCard">
+    <img class="diagramImg" loading="lazy" src="../assets/research-media/skild/flowdpg-airpods.jpg" alt="双 Franka 机械臂在 FlowDPG 真机强化学习后完成 AirPods 八阶段精密装配，配有左右腕相机视角。">
+    <div class="hwCardBody">
+      <span class="hwBadge">2026.12 · FlowDPG 真机 RL</span>
+      <h4>无 BPTT 流匹配 RL：AirPods 8 阶段装配 92%</h4>
+      <ul>
+        <li><strong>毫米级接触</strong>：绕开多步 ODE 反传，把 Critic 动作梯度蒸馏回速度场；双臂 AirPods 端到端 92%、炒蛋 86%。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="dossierSection" id="evolution">
+<span class="anchorAlias" id="research"></span><span class="anchorAlias" id="films"></span>
+<h2>四、2023–2026 编年演进史：从 140 亿估值、并购 Zebra 到五大技术发布</h2>
+<p class="sectionLead">按 2023 年创立至 2026 年 12 月 9 日的严格时间顺序，完整嵌入官方 10 段真机与仿真高清 MP4 原片。</p>
+
+<!-- ==================== ERA 1 ==================== -->
+<div class="eraHead"><span class="eraYear">2023 — 2026.04</span><h3>CMU 创立、10 万形态仿真底座、$14B C 轮与并购 Zebra 机器人部门</h3></div>
+
+<article class="techBlock" id="era-foundation" aria-label="2023年至2026年4月：创立、140亿C轮与收购Zebra机器人部门">
+<span class="techTag">2023 → 2026.04 · 资本跃迁与仓储并购</span>
+<h3>从 10 万种仿真机器人起步，18 个月估值翻 9 倍并收购 Zebra Robotics（原 Fetch）</h3>
+<p>2023 年 Deepak Pathak 与 Abhinav Gupta 在匹兹堡创立 Skild AI，早期先在仿真宇宙里构造 <strong>100,000 种不同形态机器人</strong>、累计千年仿真时长训练跨形态底座（<em>The Case for an Omni-Bodied Robot Brain</em>）。<strong>2024 年 7 月</strong>完成 <strong>3 亿美元 A 轮</strong>（估值 15 亿）；<strong>2026 年 1 月 12–14 日</strong>发布“观摩人类视频学习”路线并宣布软银领投的 <strong>14 亿美元 C 轮（估值超 140 亿美元）</strong>；<strong>2026 年 4 月 15 日</strong>宣布收购 <strong>Zebra Technologies 机器人部门（原 Fetch Robotics）</strong>，直接获得成熟的仓储移动机器人客户网络与数据回流入口。</p>
+<div class="refs researchSources"><a href="https://www.skild.ai/blogs/omni-bodied" target="_blank" rel="noopener noreferrer">Omni-Bodied 报告 ↗</a><a href="https://www.skild.ai/blogs/series-c" target="_blank" rel="noopener noreferrer">$1.4B C 轮公告 ↗</a><a href="https://www.skild.ai/blogs/skild-zebra" target="_blank" rel="noopener noreferrer">收购 Zebra 公告 ↗</a></div>
+</article>
+
+<!-- ==================== ERA 2 ==================== -->
+<div class="eraHead"><span class="eraYear">2026.08 — 2026.09</span><h3>S1 视频长程 ICL、商业化 10 个月破 $100M ARR 与 140 年 Physical Self-Play</h3></div>
+
 <article class="techBlock finding" id="research-1" aria-label="S1：用单段跨本体视频指定 4–8 分钟长程操作任务">
 <span class="anchorAlias" id="research-1-event"></span>
-<span class="techTag">支柱一 · 具身视频上下文学习（Video-Prompted ICL）</span>
-<h3>S1：10 万小时预训练涌现的“看一段视频做 4–8 分钟长任务”</h3>
-<p><strong>S1</strong> 在预训练阶段把“另一段来自不同场景、视角甚至不同机器人的示范视频”作为上下文提示，迫使模型学会抽离跨场景的共同子目标与步骤逻辑，而非死记像素。团队在已见与未见两套任务集上对比了视频提示 ICL 策略与语言提示 VLA 随预训练数据增长的曲线：</p>
-<p>在 <strong>10 万小时</strong>数据规模下，面对未见过的长程任务（单次持续 4–8 分钟），<strong>视频提示策略的步骤累计成功率达到 66%，而同条件语言提示 VLA 仅为 9%</strong>（注：长任务评测允许在单步失败后由人工恢复以便继续评估后续步骤，属于步骤级分母，不能与短任务的整段无接管成功率直接作差）。同时报告也指出，在低数据规模下，语言策略在已见任务上反而占优——说明视频 ICL 具有显著的规模涌现门槛。</p>
+<span class="techTag">2026-08-18 · 具身视频上下文学习（Video-Prompted ICL）</span>
+<h3>S1：10 万小时预训练涌现“看一段视频做 4–8 分钟长任务”，未见任务 66% vs. 语言 9%</h3>
+<p class="researchConclusion"><strong>结论</strong>　S1 从底层就是为“免微调上下文学习”设计的旗舰基座：只需展示一段跨场景、跨视角甚至人类拍摄的示范视频，机器人无需更新权重即可执行 4–8 分钟长程新任务（煎薄饼、冲咖啡、拼装、盆栽等）。</p>
+<p>在 <strong>10 万小时</strong>预训练数据规模下，面对未见过的长程任务，<strong>S1 视频提示策略的步骤累计成功率达到 66%，而同条件语言提示 VLA 仅为 9%</strong>（注：长任务评测允许单步失败后由人工恢复以继续测后续步骤，属步骤级分母，不能与短任务零接管整段成功率直接作差）。报告也坦诚指出：低数据规模下语言策略在已见任务上反而占优——证明视频 ICL 存在显著的规模涌现门槛。</p>
 <div class="videoStrip">
-<figure class="filmPanel" id="film-0"><a class="playFilm" href="https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/lab-cup.mp4" data-kind="video" data-stream="https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/lab-cup.mp4" aria-expanded="false" aria-controls="screen-0"><span class="playMark" aria-hidden="true">▶</span><span>Skild Brain · 杯子精细操作</span></a><div class="screen" id="screen-0" hidden></div><figcaption><span>展示跨场景灵巧抓握与调整。</span> <a href="https://www.skild.ai/blogs/s1" target="_blank" rel="noopener noreferrer">S1 报告 ↗</a></figcaption></figure>
-<figure class="filmPanel" id="film-1"><a class="playFilm" href="https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/bandaid-edit.mp4" data-kind="video" data-stream="https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/bandaid-edit.mp4" aria-expanded="false" aria-controls="screen-1"><span class="playMark" aria-hidden="true">▶</span><span>Skild Brain · 撕贴创可贴与线缆整理</span></a><div class="screen" id="screen-1" hidden></div><figcaption><span>多步骤柔性微细物体操作实录。</span> <a href="https://www.skild.ai/blogs/s1" target="_blank" rel="noopener noreferrer">S1 报告 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-pancake-prompt"><a class="playFilm" href="https://www.skild.ai/blogs/s1" data-kind="video" data-stream="https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/pancakes-prompt.mp4" aria-expanded="false" aria-controls="screen-pancake-prompt"><span class="playMark" aria-hidden="true">▶</span><span>2026.08 · S1 输入提示：单段人类煎薄饼示范视频（零微调上下文提示）</span></a><div class="screen" id="screen-pancake-prompt" hidden></div><figcaption><span>作为 S1 推理期上下文提示输入的人类多步操作录像。</span> <a href="https://www.skild.ai/blogs/s1" target="_blank" rel="noopener noreferrer">S1 报告 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-pancake-exec"><a class="playFilm" href="https://www.skild.ai/blogs/s1" data-kind="video" data-stream="https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/pancakes.mp4" aria-expanded="false" aria-controls="screen-pancake-exec"><span class="playMark" aria-hidden="true">▶</span><span>2026.08 · S1 真机执行：免微调复现长程煎薄饼流程</span></a><div class="screen" id="screen-pancake-exec" hidden></div><figcaption><span>观看上述单段视频后不改权重，直接由机器人执行长程多步操作。</span> <a href="https://www.skild.ai/blogs/s1" target="_blank" rel="noopener noreferrer">S1 报告 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-0"><a class="playFilm" href="https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/lab-cup.mp4" data-kind="video" data-stream="https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/lab-cup.mp4" aria-expanded="false" aria-controls="screen-0"><span class="playMark" aria-hidden="true">▶</span><span>2026.08 · Skild Brain · 实验室杯子精细操作</span></a><div class="screen" id="screen-0" hidden></div><figcaption><span>展示跨场景灵巧抓握、倾倒与双臂微调。</span> <a href="https://www.skild.ai/blogs/s1" target="_blank" rel="noopener noreferrer">S1 报告 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-1"><a class="playFilm" href="https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/bandaid-edit.mp4" data-kind="video" data-stream="https://assets.skild.ai/site/v1/blog/sb-812a99baf442e4fb5939/bandaid-edit.mp4" aria-expanded="false" aria-controls="screen-1"><span class="playMark" aria-hidden="true">▶</span><span>2026.08 · Skild Brain · 撕贴创可贴与线缆整理</span></a><div class="screen" id="screen-1" hidden></div><figcaption><span>多步骤柔性微细物体操作实录。</span> <a href="https://www.skild.ai/blogs/s1" target="_blank" rel="noopener noreferrer">S1 报告 ↗</a></figcaption></figure>
 </div>
 <div class="refs researchSources"><a href="https://www.skild.ai/blogs/s1" target="_blank" rel="noopener noreferrer">Skild · S1 技术报告（图 4、图 7）↗</a><a href="../discussion-icl.html">本站上下文学习专题</a></div>
 </article>
 
+<article class="techBlock finding" id="zebra-arr" aria-label="2026年9月10日 Skild AI 商业化 10 个月突破 1 亿美元 ARR">
+<span class="techTag">2026-09-10 · 商业化里程碑 · The Hidden Pillar of Robotics</span>
+<h3>商业部署仅 10 个月突破 $100M ARR，落地 60+ 客户及 NVIDIA / 富士康 Blackwell 产线</h3>
+<p class="researchConclusion"><strong>结论</strong>　2026 年 9 月 10 日，Skild AI 宣布在首次商业部署后仅 <strong>10 个月</strong>内年化经常性收入（ARR）突破 <strong>1 亿美元</strong>，覆盖全球 <strong>60+ 付费企业客户</strong>与数百台活跃机器人，场景跨越仓储物流、巡检、数据中心与精密制造。</p>
+<p>其中最具标志性的制造标杆是与 <strong>NVIDIA 及富士康（Foxconn）</strong>的合作：在富士康休斯敦芯片与服务器工厂等基地，搭载 Skild Brain 的双臂机器人承担 <strong>NVIDIA Blackwell</strong> 系统产线上的精密锁付螺丝与部件安装任务。（注：公开口径尚未拆分原 Zebra/Fetch 存量仓储客户收入与新增纯软件 Skild Brain 订阅收入的各自占比。）</p>
+<figure class="filmPanel" id="film-arr"><a class="playFilm" href="https://www.skild.ai/blogs/skild-crosses-100m-arr" data-kind="video" data-stream="https://assets.skild.ai/site/v1/blog/rm-89f4efa0b11bdfa26926/cover.mp4" aria-expanded="false" aria-controls="screen-arr"><span class="playMark" aria-hidden="true">▶</span><span>2026.09 · Skild AI $100M ARR 全球多行业客户机队实战合集</span></a><div class="screen" id="screen-arr" hidden></div><figcaption><span>官方 $100M ARR 里程碑发布片：展示仓储、工厂装配与多形态机器人现场部署。</span> <a href="https://www.skild.ai/blogs/skild-crosses-100m-arr" target="_blank" rel="noopener noreferrer">官方公告 ↗</a></figcaption></figure>
+<div class="refs researchSources"><a href="https://www.skild.ai/blogs/skild-crosses-100m-arr" target="_blank" rel="noopener noreferrer">The Hidden Pillar of Robotics · $100M ARR ↗</a></div>
+</article>
+
 <article class="techBlock finding" id="research-2" aria-label="Physical Self-Play：140 年仿真自我对弈迁移到人形真机">
 <span class="anchorAlias" id="research-2-event"></span>
-<span class="techTag">支柱二 · 大规模仿真自我对弈强化学习</span>
-<h3>Physical Self-Play：用 140 年仿真经验自动拉升对抗难度</h3>
-<p>纯靠静态示范数据难以学出强抗扰与高动态应对能力。Skild 在基础策略上引入<strong>自我对弈强化学习</strong>：在 Isaac Sim 足球环境中，对手不断取自策略自身的最新检查点，随着双方水平水涨船高，相同的进球奖励会自动催生带球、护球、卡位与防倒恢复等复杂策略。团队累计运行了相当于 <strong>140 年</strong> 的并行仿真对弈经验，并成功将其零微调迁移到实体人形机器人上展开现场对抗。</p>
-<figure class="filmPanel" id="film-3"><a class="playFilm" href="https://assets.skild.ai/site/v1/blog/ps-6951ca2f9fab4531409a/soccer-sim2real.mp4" data-kind="video" data-stream="https://assets.skild.ai/site/v1/blog/ps-6951ca2f9fab4531409a/soccer-sim2real.mp4" aria-expanded="false" aria-controls="screen-3"><span class="playMark" aria-hidden="true">▶</span><span>Physical Self-Play：从仿真足球自我对弈到实体人形赛场</span></a><div class="screen" id="screen-3" hidden></div><figcaption><span>展示 140 年仿真自我对弈策略迁移到真机后的高动态护球与起身恢复。</span> <a href="https://www.skild.ai/blogs/physical-self-play" target="_blank" rel="noopener noreferrer">原文 ↗</a></figcaption></figure>
+<span class="techTag">2026-09-23 · 大规模仿真自我对弈强化学习</span>
+<h3>Physical Self-Play：在 S1 基座上跑 140 年仿真足球对弈，零微调迁移人形真机</h3>
+<p class="researchConclusion"><strong>结论</strong>　纯靠静态示范数据难以学出强抗扰与高动态博弈能力。Skild 在强基座 S1 上引入多智能体自我对弈强化学习，累计跑出相当于 <strong>140 年</strong>并行仿真对抗经验并零微调迁移至实体人形真机。</p>
+<p>在 Isaac Sim 足球环境中，对手不断取自策略自身的最新检查点；随着双方能力水涨船高，单一进球奖励会自动催生带球、护球、卡位、抗冲撞与倒地起身恢复等高动态技能，为具身基座的后训练开辟了类似 AlphaZero 的自进化路径。</p>
+<figure class="filmPanel" id="film-3"><a class="playFilm" href="https://assets.skild.ai/site/v1/blog/ps-6951ca2f9fab4531409a/soccer-sim2real.mp4" data-kind="video" data-stream="https://assets.skild.ai/site/v1/blog/ps-6951ca2f9fab4531409a/soccer-sim2real.mp4" aria-expanded="false" aria-controls="screen-3"><span class="playMark" aria-hidden="true">▶</span><span>2026.09 · Physical Self-Play：从 140 年仿真足球自我对弈到实体人形赛场</span></a><div class="screen" id="screen-3" hidden></div><figcaption><span>展示自我对弈策略迁移真机后的高动态带球、护球与倒地起身恢复。</span> <a href="https://www.skild.ai/blogs/physical-self-play" target="_blank" rel="noopener noreferrer">原文 ↗</a></figcaption></figure>
 <div class="refs researchSources"><a href="https://www.skild.ai/blogs/physical-self-play" target="_blank" rel="noopener noreferrer">Skild · Physical Self-Play 报告 ↗</a></div>
 </article>
 
-<article class="techBlock finding" id="research-3" aria-label="STEEL：面向异构机器人大规模仿真的 3.8× GPU 刚体求解器">
+<!-- ==================== ERA 3 ==================== -->
+<div class="eraHead"><span class="eraYear">2026.11</span><h3>联合 NVIDIA 发布 STEEL：面向开源 Newton 的 3.8× / 13.0× GPU 刚体求解器</h3></div>
+
+<article class="techBlock finding" id="research-3" aria-label="STEEL：面向异构机器人大规模仿真的 3.8× / 13.0× GPU 刚体求解器">
 <span class="anchorAlias" id="research-3-event"></span>
-<span class="techTag">支柱三 · 底层物理仿真算力基础设施</span>
-<h3>STEEL：联合 NVIDIA 打造 3.8 倍吞吐的 GPU 异构刚体求解器</h3>
-<p>要支撑“跨几十种形态并发跑亿级仿真步”，传统仿真器在异构关节与复杂接触并存时极易掉速。Skild 与 NVIDIA 合作将 GPU 刚体求解器 <strong>STEEL</strong> 接入开源 Newton 引擎（服务 Isaac Lab）：在单张 RTX PRO 6000 Blackwell 上测得的 20 项物理步进基准中，STEEL 有 19 项领先 PhysX，各取最佳批大小时实现<strong>几何平均 3.8 倍吞吐提速</strong>（注：该计时针对纯物理步进环节，整套 RL 训练加速还取决于策略推理与渲染占比）。</p>
-<div class="refs researchSources"><a href="https://www.skild.ai/blogs/steel" target="_blank" rel="noopener noreferrer">Skild × NVIDIA · STEEL 技术报告 ↗</a></div>
+<span class="techTag">2026-11-07 · Skild AI × NVIDIA · 底层物理仿真基建</span>
+<h3>STEEL：单卡 19/20 项胜 PhysX、均值提速 3.8×，多机异构批量并发最高达 13.0×</h3>
+<p class="researchConclusion"><strong>结论</strong>　要同时并发训练“跨几十种形态 × 刚柔多材质接触”的亿级仿真步，传统 PhysX 会在异构批量调度处掉速。Skild 联合 NVIDIA 将 GPU 刚体求解器 <strong>STEEL</strong> 贡献进开源 <strong>Newton</strong> 引擎（服务 Isaac Lab），在单张 RTX PRO 6000 Blackwell 上 20 项基准 19 项领先 PhysX，几何平均提速 <strong>3.8×</strong>，在<strong>不同机器人与任务混跑的异构批量上最高提速 13.0×</strong>。</p>
+<p>除刚体吞吐外，STEEL 还演示了柔顺水弹性接触抓取、Franka 线缆耦合、布料方块与 MPM 沙粒等复杂刚柔耦合场景（注：3.8×/13.0× 针对纯物理步进环节，整套 RL 端到端加速仍取决于渲染与策略推理占比）。</p>
+<figure class="researchFigure"><img loading="lazy" decoding="async" src="../assets/simulation-media/steel.webp" alt="STEEL 求解器在 Newton 中演示 Franka 柔顺接触抓取仿真画面。"><figcaption>STEEL × Newton 物理仿真：高吞吐 GPU 刚体与柔顺接触求解，支持跨形态异构批量并发。 <a href="https://www.skild.ai/blogs/steel" target="_blank" rel="noopener noreferrer">STEEL 报告 ↗</a></figcaption></figure>
+<div class="videoStrip">
+<figure class="filmPanel" id="film-steel-teaser"><a class="playFilm" href="https://www.skild.ai/blogs/steel" data-kind="video" data-stream="https://assets.skild.ai/site/v1/blog/fp-1a8dae8895300d67965f/teaser.mp4" aria-expanded="false" aria-controls="screen-steel-teaser"><span class="playMark" aria-hidden="true">▶</span><span>2026.11 · STEEL 官方总览演示：跨机器人、多任务与多世界并发仿真</span></a><div class="screen" id="screen-steel-teaser" hidden></div><figcaption><span>展示 STEEL 在开源 Newton 引擎中支撑的大规模异构物理仿真吞吐。</span> <a href="https://www.skild.ai/blogs/steel" target="_blank" rel="noopener noreferrer">STEEL 报告 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-steel-cable"><a class="playFilm" href="https://www.skild.ai/blogs/steel" data-kind="video" data-stream="https://assets.skild.ai/site/v1/blog/fp-1a8dae8895300d67965f/coupling-franka-cable.mp4" aria-expanded="false" aria-controls="screen-steel-cable"><span class="playMark" aria-hidden="true">▶</span><span>2026.11 · STEEL 刚柔耦合演示：Franka 机械臂高精度柔性线缆交互</span></a><div class="screen" id="screen-steel-cable" hidden></div><figcaption><span>验证刚体关节与连续柔性线缆的双向稳定物理耦合。</span> <a href="https://www.skild.ai/blogs/steel" target="_blank" rel="noopener noreferrer">STEEL 报告 ↗</a></figcaption></figure>
+</div>
+<div class="refs researchSources"><a href="https://www.skild.ai/blogs/steel" target="_blank" rel="noopener noreferrer">Skild × NVIDIA · STEEL 技术报告 ↗</a><a href="../discussion-simulation.html">本站仿真与评测专题</a></div>
+</article>
+
+<!-- ==================== ERA 4 ==================== -->
+<div class="eraHead"><span class="eraYear">2026.12（最新双发布）</span><h3>OpenShell 零信任机器人沙箱与 FlowDPG 物理世界流匹配强化学习</h3></div>
+
+<article class="techBlock finding" id="openshell" aria-label="2026年12月1日 OpenShell 零信任机器人编码智能体安全沙箱">
+<span class="techTag">2026-12-01 · Skild AI × NVIDIA / CNCF · 具身智能体安全</span>
+<h3>OpenShell：把 AI 编码智能体关进零信任沙箱，让机器人安全地现场写代码适应新任务</h3>
+<p class="researchConclusion"><strong>结论</strong>　要让通用机器人像编码 Agent 一样在现场临时写 Python 脚本组合技能、从抓取失败中自动改代码重试，前提是绝不能让提示词注入或错误代码改写底盘安全参数。Skild AI 联合 NVIDIA / CNCF 的开源 <strong>OpenShell</strong>，把智能体执行与物理安全彻底隔离在两个进程边界之外。</p>
+<ul>
+<li><strong>沙箱内极简授权</strong>：在搭载 NVIDIA Jetson AGX Orin 的 Dexmate 办公礼宾机器人上，编码 Agent 仅拥有 OpenShell 沙箱内的 Python 解释器，通过本地 API 调用高层技能（如开冰箱、抓饮料罐），文件与网络访问<strong>默认拒绝（Deny-by-Default）</strong>，且凭据由沙箱在外部注入、Agent 永不接触密钥；</li>
+<li><strong>沙箱外硬编码物理护栏</strong>：真正驱动电机的独立 <code>robot-service</code> 运行在沙箱之外，对每条运动指令执行硬编码关节力矩与急停校验——Agent 可以重写脚本反复重试失败抓取，但永远无法越权修改标定参数、力矩上限或绕过安全急停。</li>
+</ul>
+<figure class="filmPanel" id="film-openshell"><a class="playFilm" href="https://www.skild.ai/blogs/openshell" data-kind="video" data-stream="https://assets.skild.ai/site/v1/blog/os-c73dbfb9e6d9136ea017/openshell-film.mp4" aria-expanded="false" aria-controls="screen-openshell"><span class="playMark" aria-hidden="true">▶</span><span>2026.12 · OpenShell 真机演示：编码智能体在零信任沙箱内现场写脚本操控 Dexmate 取饮料</span></a><div class="screen" id="screen-openshell" hidden></div><figcaption><span>官方演示：Agent 在沙箱内动态编写并迭代 Python 控制逻辑，物理安全边界由外部 robot-service 确定性守护。</span> <a href="https://www.skild.ai/blogs/openshell" target="_blank" rel="noopener noreferrer">OpenShell 报告 ↗</a></figcaption></figure>
+<div class="refs researchSources"><a href="https://www.skild.ai/blogs/openshell" target="_blank" rel="noopener noreferrer">Making Agentic Robotics Safer with OpenShell ↗</a></div>
+</article>
+
+<article class="techBlock finding" id="flowdpg" aria-label="2026年12月9日 FlowDPG：面向物理世界流匹配策略的强化学习">
+<span class="techTag">2026-12-09（最新发表）· Skild AI × CMU × UPenn · 流匹配真机 RL</span>
+<h3>FlowDPG：绕开多步 ODE 反传崩溃，把真机 RL 塞进流匹配速度场，AirPods 8 阶段装配达 92%</h3>
+<p class="researchConclusion"><strong>结论</strong>　流匹配（Flow Matching）与扩散策略已成为操作标配，但传统策略梯度需要沿多步 ODE 去噪路径做时间反传（BPTT），在真机上显存开销大且数值极脆。<strong>FlowDPG</strong> 彻底绕开 BPTT：在单步干净动作估计处求 Critic 动作梯度，将其直接蒸馏进流匹配速度场，推理部署零改动；真机双 Franka <strong>AirPods 8 阶段毫米级精密装配端到端成功率达 92%</strong>，YAM 双臂 <strong>14 阶段炒蛋任务达 86%</strong>。</p>
+<ul>
+<li><strong>核心数学直觉</strong>：每次更新把两个互补向量合二为一——① 锚定在示范数据上的行为克隆速度场（保证动作安全可行）；② Critic 价值网络在单步干净动作估计处算出的上升方向（把策略主动推向更高回报与失败恢复）；</li>
+<li><strong>推理零代价 + 跨平台真机验证</strong>：由于只改训练期速度场蒸馏、不改动多步 ODE 采样流程，部署速度与架构完全不变；在双臂精密插装（AirPods 进盒/盖盖）与 14 步柔性热加工（打蛋、搅拌、翻炒、盛盘）上大幅领先价值条件化（Value-Conditioning）与伴随法等既有生成策略 RL 基线。</li>
+</ul>
+<div class="videoStrip">
+<figure class="filmPanel" id="film-flowdpg-airpods"><a class="playFilm" href="https://www.skild.ai/blogs/self-improvement-physical-world" data-kind="video" data-stream="https://assets.skild.ai/site/v1/blog/fd-d774726c786601b6d54c/assembly-uncut.mp4" aria-expanded="false" aria-controls="screen-flowdpg-airpods"><span class="playMark" aria-hidden="true">▶</span><span>2026.12 · FlowDPG 一镜到底：双 Franka 毫米级 AirPods 8 阶段精密装配（92% 端到端成功率）</span></a><div class="screen" id="screen-flowdpg-airpods" hidden></div><figcaption><span>经过物理世界真机强化学习微调后，连续自主完成耳机取放、对齐入槽与合盖全流程。</span> <a href="https://www.skild.ai/blogs/self-improvement-physical-world" target="_blank" rel="noopener noreferrer">FlowDPG 报告 ↗</a></figcaption></figure>
+<figure class="filmPanel" id="film-flowdpg-cook"><a class="playFilm" href="https://www.skild.ai/blogs/self-improvement-physical-world" data-kind="video" data-stream="https://assets.skild.ai/site/v1/blog/fd-d774726c786601b6d54c/cooking.mp4" aria-expanded="false" aria-controls="screen-flowdpg-cook"><span class="playMark" aria-hidden="true">▶</span><span>2026.12 · FlowDPG 长程接触实录：YAM 双臂 14 阶段炒蛋全流程（86% 评分）</span></a><div class="screen" id="screen-flowdpg-cook" hidden></div><figcaption><span>展示流匹配真机 RL 在复杂长程厨房工具与非刚体食材操作中的稳定性。</span> <a href="https://www.skild.ai/blogs/self-improvement-physical-world" target="_blank" rel="noopener noreferrer">FlowDPG 报告 ↗</a></figcaption></figure>
+</div>
+<div class="refs researchSources"><a href="https://www.skild.ai/blogs/self-improvement-physical-world" target="_blank" rel="noopener noreferrer">Self-Improvement in the Physical World · FlowDPG ↗</a><a href="../discussion-rl.html">本站强化学习与自进化专题</a></div>
 </article>
 </section>
 
 <section class="dossierSection" id="evidence">
-<h2>三、核心优势与客观边界</h2>
+<h2>五、核心优势、客观边界与纯大脑三强坐标</h2>
 <div class="evidenceSplit">
 <div class="evidenceBox verified">
 <h3>已验证的硬实力</h3>
 <ul>
-<li><strong>资本与仿真基建双龙头</strong>：14 亿美元 C 轮（超 140 亿美元估值）+ 自研 STEEL 求解器，具备把仿真强化学习拉到“百年经验级”的算力与工程纵深。</li>
-<li><strong>鲜明的差异化路线</strong>：在全行业扎堆“人类遥操模仿学习”时，率先把视频 ICL（S1）与多智能体自我对弈（Self-Play）两条非对称路径跑通。</li>
+<li><strong>资本、商业化与仿真基建三重龙头</strong>：140 亿美元估值 + 收购 Zebra 机器人部门 + 10 个月跨越 1 亿美元 ARR（含 NVIDIA / 富士康 Blackwell 产线），同时手握联合 NVIDIA 的 3.8×/13.0× STEEL 求解器。</li>
+<li><strong>全栈非对称技术拼图最完整</strong>：同时跑通了视频长程 ICL（S1 66%）、仿真自我对弈（140 年）、零信任编码沙箱（OpenShell）与无 BPTT 真机流匹配 RL（FlowDPG AirPods 92%），覆盖从仿真预训练到真机自进化的完整闭环。</li>
 </ul>
 </div>
 <div class="evidenceBox open">
 <h3>尚未公开 / 待验证边界</h3>
 <ul>
-<li><strong>透明学术评测较少</strong>：未开放模型权重与标准化外部基准（如无接管整段长任务成功率、跨本体微调成本表），S1 的 66% 依赖步骤累计且允许中途恢复。</li>
-<li><strong>自我对弈如何迁移到非对抗家务/工业操作</strong>：足球有清晰胜负奖励与可重置仿真，如何为擦桌子、装配线束构造自动升级难度的自我对弈目标仍是开放问题。</li>
-<li><strong>商业交付与营收未披露</strong>：巨额融资背后的客户现场复购、装机量与商业分成模式尚未公开。</li>
+<li><strong>$100M ARR 构成口径尚未拆分</strong>：2026 年 4 月收购了原 Fetch/Zebra 仓储机器人业务，9 月突破 1 亿美元 ARR 的公告未披露原 Fetch 存量硬件/车队收入与新增纯软件 Skild Brain 订阅的精确比例。</li>
+<li><strong>闭源模型与评测分母需审慎核对</strong>：Skild Brain 与 S1 模型闭源；S1 的 66% 为步骤累计分母且允许中途人工恢复，尚缺第三方实验室统一基准下的无接管整段长任务盲评。</li>
+<li><strong>自我对弈向非对抗任务的泛化</strong>：足球具有清晰胜负奖励与可重置仿真，如何为通用工业/家务自动构造难度递进的自我对弈奖励仍在探索中（目前精密装配主要仍靠 FlowDPG 真机 RL 补齐）。</li>
 </ul>
 </div>
 </div>
-</section>
 
-<section class="dossierSection" id="positioning">
+<div id="positioning">
 <span class="anchorAlias" id="synthesis"></span>
-<h2>四、行业坐标：纯大脑三强（Skild vs. PI vs. Generalist）</h2>
-<p class="sectionLead">2026 年全球估值最高的三大纯软件机器人大脑公司刚好押注了<strong>三种完全不同的数据飞轮</strong>：<strong>Physical Intelligence</strong> 押注跨本体遥操 + 现场人工接管 RL（RECAP）；<strong>Generalist</strong> 押注 50 万小时无迟滞人类穿戴物理交互（GEN-1.5）；<strong>Skild AI</strong> 押注超高吞吐 GPU 物理仿真（STEEL）+ 自我对弈 + 跨本体视频上下文提示（S1）。</p>
-<div class="reportRefs"><a href="pi.html">对比档案 · Physical Intelligence</a> · <a href="gen.html">对比档案 · Generalist</a> · <a href="nv.html">仿真伙伴 · NVIDIA</a></div>
+<h3>行业坐标：全球纯大脑三强 × 底层生态对照</h3>
+<div class="reportTable" tabindex="0" role="region" aria-label="Skild AI 与 Physical Intelligence、Generalist、NVIDIA 对照">
+<table>
+<thead><tr><th scope="col">对比维度</th><th scope="col">Skild AI</th><th scope="col">Physical Intelligence（PI）</th><th scope="col">Generalist（GEN）</th><th scope="col">NVIDIA（GEAR / Cosmos）</th></tr></thead>
+<tbody>
+<tr><th scope="row">核心数据飞轮</th><td>10 万形态高吞吐仿真（STEEL）+ 自我对弈 + 10 万h 视频 ICL + FlowDPG 真机 RL</td><td>跨本体真机遥操 + 现场人工接管 RL（RECAP）+ RL Token 在线加速</td><td>50 万+ 小时无迟滞穿戴同构夹爪采集（99% 从头训练）</td><td>开源仿真（Isaac/Newton）+ Cosmos 世界模型 + 40 万h 人类视频（GR00T 2）</td></tr>
+<tr><th scope="row">新任务适配方式</th><td>S1 单段视频零微调上下文（66%）；FlowDPG 真机 RL 冲刺 92%</td><td>π₀.₇ 异步视觉子目标 + Pi API 托管微调 + RL Token 在线强化</td><td>GEN-1.5 3–12 秒零梯度 ICL（59% / 10 步 83%）+ GEN-1.6 71× 效率</td><td>DreamZero / EgoScale / GR00T 开源权重供生态合作伙伴微调</td></tr>
+<tr><th scope="row">商业与资本坐标</th><td>$14B+ 估值；收购 Zebra；10 个月破 <strong>$100M ARR</strong>（60+ 客户）</td><td>纯软件标杆；开放 Pi API 商业托管适配</td><td>累计超 $500M 融资；以压缩客户现场适配预算 X 为核心标尺</td><td>GPU + Newton/STEEL + OpenShell 全栈底座赋能全球客户</td></tr>
+</tbody>
+</table>
+</div>
+<div class="reportRefs"><a href="pi.html">对比档案 · Physical Intelligence</a> · <a href="gen.html">对比档案 · Generalist</a> · <a href="nv.html">生态伙伴 · NVIDIA</a> · <a href="../discussion-icl.html">上下文学习专题</a></div>
+</div>
 </section>
 
 <section class="dossierSection" id="history">
-<h2>五、精简大事记与原始出处</h2>
+<h2>六、精简大事记与原始出处</h2>
 <details class="milestoneDetails" open>
-<summary>展开／收起关键里程碑（2023–2026，按时间排列）</summary>
+<summary>展开／收起关键里程碑（2023–2026.12，按时间排列）</summary>
 <ol class="milestoneList">
-<li><time datetime="2023">2023</time><div><strong>公司创立</strong>：CMU 教授 Deepak Pathak 与 Abhinav Gupta 创立 Skild AI。</div></li>
-<li><time datetime="2024-07-09">2024-07-09</time><div><strong>完成 3 亿美元 A 轮融资</strong>，明确跨本体通用机器人大脑路线。<a href="https://www.skild.ai/blogs/announcing-our-300m-series-a" target="_blank" rel="noopener noreferrer">A 轮公告 ↗</a></div></li>
-<li><time datetime="2026-01-14">2026-01-14</time><div><strong>完成 14 亿美元 C 轮融资，估值超 140 亿美元</strong>，创全球具身软件公司单轮纪录。<a href="https://www.skild.ai/blogs/series-c" target="_blank" rel="noopener noreferrer">C 轮公告 ↗</a></div></li>
-<li><time datetime="2026">2026</time><div><strong>陆续公布 S1、Physical Self-Play 与 STEEL</strong>：展示视频长程 ICL（66%）、140 年仿真足球迁移真机及联合 NVIDIA 的 3.8× GPU 求解器。<a href="https://www.skild.ai/blogs/s1" target="_blank" rel="noopener noreferrer">S1 ↗</a> · <a href="https://www.skild.ai/blogs/steel" target="_blank" rel="noopener noreferrer">STEEL ↗</a></div></li>
+<li><time datetime="2023">2023</time><div><strong>公司创立</strong>：CMU 教授 Deepak Pathak 与 Abhinav Gupta 在匹兹堡创立 Skild AI，确立全形态通用机器人大脑路线。</div></li>
+<li><time datetime="2024-07-09">2024-07-09</time><div><strong>完成 3 亿美元 A 轮融资（估值 15 亿）</strong>。<a href="https://www.skild.ai/blogs/announcing-our-300m-series-a" target="_blank" rel="noopener noreferrer">A 轮公告 ↗</a></div></li>
+<li><time datetime="2026-01-14">2026-01-14</time><div><strong>完成 14 亿美元 C 轮融资（估值超 140 亿）</strong>：软银领投，NVIDIA、Bezos Expeditions 等参投，创全球具身软件公司单轮纪录。<a href="https://www.skild.ai/blogs/series-c" target="_blank" rel="noopener noreferrer">C 轮公告 ↗</a></div></li>
+<li><time datetime="2026-04-15">2026-04-15</time><div><strong>收购 Zebra Technologies 机器人部门（原 Fetch Robotics）</strong>：切入大规模仓储机队部署与商业数据飞轮。<a href="https://www.skild.ai/blogs/skild-zebra" target="_blank" rel="noopener noreferrer">并购公告 ↗</a></div></li>
+<li><time datetime="2026-08-18">2026-08-18</time><div><strong>发布旗舰模型 S1</strong>：10 万小时预训练涌现单视频上下文学习，未见 4–8 分钟长程任务 66% vs. 语言 VLA 9%。<a href="https://www.skild.ai/blogs/s1" target="_blank" rel="noopener noreferrer">S1 报告 ↗</a></div></li>
+<li><time datetime="2026-09-10">2026-09-10</time><div><strong>突破 1 亿美元 ARR</strong>：首次商业部署仅 10 个月服务 60+ 企业客户，含 NVIDIA 与富士康 Blackwell 产线双臂装配。<a href="https://www.skild.ai/blogs/skild-crosses-100m-arr" target="_blank" rel="noopener noreferrer">$100M ARR 公告 ↗</a></div></li>
+<li><time datetime="2026-09-23">2026-09-23</time><div><strong>发布 Physical Self-Play</strong>：S1 基座经 140 年仿真足球自我对弈零微调迁移人形真机。<a href="https://www.skild.ai/blogs/physical-self-play" target="_blank" rel="noopener noreferrer">Self-Play 报告 ↗</a></div></li>
+<li><time datetime="2026-11-07">2026-11-07</time><div><strong>联合 NVIDIA 发布 STEEL 求解器</strong>：接入开源 Newton，20 基准均提速 3.8×、异构多机批量最高达 13.0×。<a href="https://www.skild.ai/blogs/steel" target="_blank" rel="noopener noreferrer">STEEL 报告 ↗</a></div></li>
+<li><time datetime="2026-12-01">2026-12-01</time><div><strong>发布 OpenShell 机器人安全沙箱</strong>：联合 NVIDIA / CNCF 隔离真机编码智能体与底层硬件护栏。<a href="https://www.skild.ai/blogs/openshell" target="_blank" rel="noopener noreferrer">OpenShell 报告 ↗</a></div></li>
+<li><time datetime="2026-12-09">2026-12-09</time><div><strong>发布 FlowDPG 真机流匹配强化学习</strong>：绕开 BPTT 瓶颈，实现双 Franka AirPods 8 阶段精密装配 92%、YAM 14 阶段炒蛋 86%。<a href="https://www.skild.ai/blogs/self-improvement-physical-world" target="_blank" rel="noopener noreferrer">FlowDPG 报告 ↗</a></div></li>
 </ol>
 </details>
 </section>
 
-<nav class="moreLinks" aria-label="延伸阅读"><a target="_blank" rel="noopener noreferrer" href="https://www.skild.ai/">Skild AI 官网 ↗</a><a href="index.html">全部 73 家企业专题</a><a href="../discussion-companies.html#tech-matrix">技术栈全景矩阵</a></nav><footer class="foot">具身纪事　·　资料截至 2026 年 11 月 30 日</footer></main></body></html>
+<nav class="moreLinks" aria-label="延伸阅读"><a target="_blank" rel="noopener noreferrer" href="https://www.skild.ai/blogs">Skild AI 官方博客 ↗</a><a href="index.html">全部 74 家企业专题</a><a href="../discussion-companies.html#tech-matrix">技术栈全景矩阵</a></nav>
+<footer class="foot">具身纪事　·　资料截至 2026 年 12 月 9 日</footer></main></body></html>
