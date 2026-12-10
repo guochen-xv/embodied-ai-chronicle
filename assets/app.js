@@ -332,8 +332,8 @@ function about(){
    </section>
    <section>
     <a href="#index"><img src="assets/company-films/pi.jpg" alt="Physical Intelligence 机器人操作场景"><h2>事件索引</h2></a>
-    <p>按论文名、公司、任务或日期查找记录。例如搜索 RT-1，可以对照论文和团队公告，查看训练数据、测试条件和结果出处。</p>
-    <a class="guideLink" href="#index?q=RT-1">查找 RT-1 的相关记录</a>
+    <p>按论文名、公司、任务或日期查找记录。例如搜索 Physical Intelligence，可以对照论文和团队公告，查看训练数据、测试条件和结果出处。</p>
+    <a class="guideLink" href="#index?q=Physical%20Intelligence">查找 Physical Intelligence 的相关记录</a>
    </section>
    <section>
     <a href="companies/index.html"><img src="assets/bmw.webp" alt=""><h2>企业专题</h2></a>
