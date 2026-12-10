@@ -194,7 +194,7 @@ function videoCount(e){
 }
 function node(e){
  if(!e)return '';
- const thumbnail=e.cover?.type==='img' ? e.cover.src : e.cover?.poster || (e.image ? 'assets/'+e.image+'.webp' : '');
+ const thumbnail=(e.cover && !isPlayable(e.cover) && e.cover.src) ? e.cover.src : e.cover?.poster || (e.image ? 'assets/'+e.image+'.webp' : '');
  const trackTag=e.yearbook&&e.tracks?.length?(route.track&&e.tracks.includes(route.track)?trackMap.get(route.track)?.short:trackMap.get(e.tracks[0])?.short):'';
  const subtitle=e.yearbook?[e.type,trackTag].filter(Boolean).join(' · '):expoCompany(e)?.role||e.feature?.label||e.org;
  const demos=videoCount(e);
@@ -331,7 +331,7 @@ function about(){
     <a class="guideLink" href="${yearbookURL(earlyChapter.id)}">从早期工业机械臂读起</a>
    </section>
    <section>
-    <a href="#index"><img src="assets/rt1.webp" alt=""><h2>事件索引</h2></a>
+    <a href="#index"><img src="assets/company-films/pi.jpg" alt="Physical Intelligence 机器人操作场景"><h2>事件索引</h2></a>
     <p>按论文名、公司、任务或日期查找记录。例如搜索 RT-1，可以对照论文和团队公告，查看训练数据、测试条件和结果出处。</p>
     <a class="guideLink" href="#index?q=RT-1">查找 RT-1 的相关记录</a>
    </section>
@@ -479,8 +479,8 @@ function annalMedia(art, cover=false) {
    : art.type==='embed'
    ? `<iframe loading="lazy" src="${esc(art.src)}" title="${caption}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
    : `<a href="${esc(art.src)}" target="_blank" rel="noopener" aria-label="查看原图：${caption}"><img loading="lazy" src="${esc(art.src)}" alt="${caption}"></a>`;
- const credit=art.source.startsWith('https:') ? ext(art.source,'出处') : `<a href="${esc(art.source)}">出处 ↗</a>`;
- return `<figure class="annalExhibit${cover?' annalCover':''}">${media}<figcaption>${caption}　${credit}</figcaption></figure>`;
+ const credit=art.source ? (art.source.startsWith('https:') ? ext(art.source,'出处') : `<a href="${esc(art.source)}">出处 ↗</a>`) : '';
+ return `<figure class="annalExhibit${cover?' annalCover':''}">${media}<figcaption>${caption}${credit ? '　'+credit : ''}</figcaption></figure>`;
 }
 function annalBrief(brief){
  if(!brief?.length)return '';
@@ -512,7 +512,7 @@ function yearbookReport(e) {
  }).join('')}
  ${e.expo?editionPanel(e.expo):''}
  ${evidenceSections ? `<section class="section annalSources"><h2>相关记录与出处</h2>${evidenceSections}</section>` : ''}
- ${e.links.length?`<nav class="section annalFurther" aria-label="相关专题"><h2>专题延伸</h2>${e.links.map(([url,label])=>`<a class="cross" href="${esc(url)}">${esc(label)} ↗</a>`).join('')}</nav>`:''}
+ ${e.links?.length?`<nav class="section annalFurther" aria-label="相关专题"><h2>专题延伸</h2>${e.links.map(([url,label])=>`<a class="cross" href="${esc(url)}">${esc(label)} ↗</a>`).join('')}</nav>`:''}
  <div class="articleFoot"><div>${prev?`<a href="${yearbookURL(prev.id)}"><small>← 上一篇</small>${esc(prev.title)}</a>`:''}</div><button class="plain" data-back>关闭报告</button><div>${next?`<a href="${yearbookURL(next.id)}"><small>下一篇 →</small>${esc(next.title)}</a>`:''}</div></div></article>`;
 }
 
